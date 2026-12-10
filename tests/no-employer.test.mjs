@@ -8,6 +8,7 @@ const BANNED = /\b(microsoft|copilot|azure|github|linkedin|vs ?code|work ?iq|dec
 
 // The author's per-post exceptions: these words are allowed only in the named file.
 const ALLOWED = {
+  'agent-memory-needs-a-night-shift.mdx': /\b(github|copilot)\b/gi,
   'copilot-cli-spotify-status-line.mdx': /\b(github|copilot)\b/gi,
   'talks/self-healing-operations.md': /\b(github|copilot|azure)\b/gi,
 }

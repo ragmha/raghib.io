@@ -248,23 +248,23 @@ html[data-theme='light'] .decision-hero {
     background: var(--theme-bg);
   }
 
-  .decision-cover[data-flow-hero='shared-bookmark'] .decision-hero-frame {
+  .decision-cover[data-stack-art] .decision-hero-frame {
     display: flex;
     flex-direction: column;
     aspect-ratio: auto;
-    padding-top: var(--bookmark-art-space, calc(100% * 740 / 1500));
+    padding-top: var(--flow-hero-art-space, calc(100% * 740 / 1500));
   }
 
-  .decision-cover[data-flow-hero='shared-bookmark'].illustration-failed {
-    --bookmark-art-space: 0px;
+  .decision-cover[data-stack-art].illustration-failed {
+    --flow-hero-art-space: 0px;
   }
 
-  .decision-cover[data-flow-hero='shared-bookmark'] .decision-hero-art {
+  .decision-cover[data-stack-art] .decision-hero-art {
     bottom: auto;
     aspect-ratio: 1500 / 740;
   }
 
-  .decision-cover[data-flow-hero='shared-bookmark'] .decision-cover-routes {
+  .decision-cover[data-stack-art] .decision-cover-routes {
     position: static;
     order: 1;
     padding-inline: 1.25rem;

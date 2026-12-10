@@ -8,11 +8,12 @@ interface Props {
 }
 
 const hero = flowHeroes[Astro.props.name as keyof typeof flowHeroes]
+const stackOnMobile = Astro.props.name === 'shared-bookmark' || Astro.props.name === 'microfilm-reader'
 ---
 
-<figure class="decision-hero decision-cover iso" data-flow-hero={Astro.props.name}>
-  {Astro.props.name === 'shared-bookmark' && (
-    <noscript><style is:inline>.decision-cover[data-flow-hero='shared-bookmark'] { --bookmark-art-space: 0px; }</style></noscript>
+<figure class="decision-hero decision-cover iso" data-flow-hero={Astro.props.name} data-stack-art={stackOnMobile ? '' : undefined}>
+  {stackOnMobile && (
+    <noscript><style is:inline>.decision-cover[data-stack-art] { --flow-hero-art-space: 0px; }</style></noscript>
   )}
   <div class="decision-hero-frame">
     <div class="decision-cover-routes">
