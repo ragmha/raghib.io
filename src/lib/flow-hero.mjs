@@ -1312,10 +1312,74 @@ function sharedBookmark(t) {
   t.label([199, 52, B + 18], 'TEST', { dy: 90, tone: 'blue' })
 }
 
+function microfilmReader(t) {
+  t.base(-248, -108, 496, 216)
+
+  // The reels feed past work through a single illuminated reader.
+  t.plate(-221, -52, 154, 87, B, 7, 'lo')
+  t.box(-191, -24, 126, 16, B + 7, 1, 'hi')
+  for (let x = -188; x < -65; x += 8) {
+    t.rule([x, -23], [x + 3, -23], B + 8, 'mid')
+    t.rule([x, -9], [x + 3, -9], B + 8, 'mid')
+  }
+  for (const x of [-185, -112]) {
+    t.cyl(x, -15, 23, B + 7, 6, 'lo')
+    t.cyl(x, -15, 19, B + 13, 6, 'mid')
+    t.ring(x, -15, 15, B + 19, 'hi')
+    for (const [dx, dy] of [[-9, 0], [9, 0], [0, -9], [0, 9]]) {
+      t.cyl(x + dx, -15 + dy, 3.2, B + 19, 0.6, 'lo', { steps: 12 })
+    }
+    t.cyl(x, -15, 4, B + 19, 4, 'hi', { steps: 16 })
+  }
+
+  t.plate(-67, -77, 146, 117, B, 8, 'mid')
+  t.box(-62, -72, 136, 75, B + 8, 77, 'lo')
+  t.box(-56, -4, 124, 9, B + 18, 63, 'hi')
+  t.box(-50, 5, 112, 2, B + 24, 51, 'blue', { lit: true })
+  for (const z of [B + 36, B + 48, B + 60]) {
+    t.seg([-40, 7, z], [-3, 7, z], 'hi')
+    t.seg([15, 7, z], [48, 7, z], 'hi')
+  }
+  t.seg([6, 7, B + 30], [6, 7, B + 69], 'lo')
+  t.dial(-35, 23, 12, B + 8, 0.65)
+  for (const x of [3, 20, 37]) t.box(x, 17, 9, 12, B + 8, 3, 'hi')
+
+  const trays = [
+    { y: -84, label: 'UPDATE', tone: 'green', dx: 55, dy: -45 },
+    { y: -25, label: 'PROPOSE', tone: 'blue', dx: 65, dy: 2 },
+    { y: 34, label: 'RETIRE', tone: 'red', dx: 38, dy: 47 },
+  ]
+  for (const { y, tone } of trays) {
+    t.tray(100, y, 109, 48, B, 14, () => {
+      for (let i = 0; i < 3; i++) t.box(117 + i * 5, y + 9, 71, 29, B + 3 + i * 2, 1.5, 'hi')
+      t.box(176, y + 9, 22, 29, B + 8.5, 0.8, tone)
+      t.rule([136, y + 18], [169, y + 18], B + 8.5, 'mid')
+      t.rule([136, y + 25], [158, y + 25], B + 8.5, 'mid')
+    }, tone)
+  }
+
+  t.label([-185, -15, B + 23], 'SESSION REELS', { dx: -100, dy: -65, tone: 'hi' })
+  t.label([6, 5, B + 78], 'COMPARE NOTES', { dy: -144, tone: 'hi' })
+  for (const { y, label, tone, dx, dy } of trays) {
+    t.label([209, y + 24, B + 14], label, { dx, dy, tone })
+  }
+}
+
 export const flowHeroSvg = hero => render(hero.label, hero.art)
 
 // Labels and outcomes paraphrase each article; nothing here adds a claim the post doesn't make.
 export const flowHeroes = {
+  'microfilm-reader': {
+    art: microfilmReader,
+    label: 'An isometric microfilm reader. Session reels feed a lit screen that shows two records side by side. Three trays hold corrected memories, proposed guidance changes for a person to review, and retired notes.',
+    outputs: [
+      { label: 'UPDATE', tone: 'green' },
+      { label: 'PROPOSE', tone: 'blue' },
+      { label: 'RETIRE', tone: 'red' },
+    ],
+    thesis: ['Save notes while you work.', 'Compare them between tasks.'],
+    note: 'A metaphor for memory maintenance. A proposal still needs someone to review it.',
+  },
   'latency-budget': {
     art: latencyBudget,
     label: 'An isometric inspection conveyor. A faster drive feeds a lit selector with three paths: a tray for an earlier answer, a measuring fixture for a check, and a bell for a clarifying question. The selector represents a choice about how to use time, not an automatic improvement in correctness.',

@@ -1,154 +1,108 @@
 ---
 title: "Agent Memory Needs a Night Shift"
 seoTitle: "Why AI Agent Memory Needs an Offline Pass"
-description: "An agent writes memories mid-task, one session at a time, so nothing compares them. A separate pass that reviews many sessions together can merge, correct, and retire notes. Why that pass is needed, and one product that runs it."
+description: "An agent can save a useful note mid-task and never notice when it goes stale. A background pass compares notes across sessions and checks them against current evidence."
 date: "2026-12-10"
 topics: ["AI Tools"]
 tags: ["ai", "agents", "memory", "context", "consolidation"]
 published: false
+hero: "microfilm-reader"
 ---
 
-An agent that remembers writes its notes while it works. It is halfway
-through a task, it has seen one session, and it records what seemed useful in
-that moment. Nothing in that loop ever lays two notes side by side and asks
-whether they agree.
+An agent can write a useful note halfway through a task. That same note
+can trip it up weeks later. Saving it was part of the task; checking
+whether it still holds usually isn't.
 
 In [When an AI Remembers the Wrong Thing](/writing/when-an-ai-remembers-the-wrong-thing/)
 I ended on a question: who audits the notes? The agent can't be both the author
-and the only auditor. This post is about one answer: a separate pass, run when
-no task is waiting, whose only job is to reread what was remembered. People
-have started calling it *dreaming*.
+and the only auditor. One answer is a separate pass that can compare notes
+across sessions without holding up the current task. That's the idea behind
+*dreaming*.
 
 ## The brain doesn't file everything during the day
 
-The name borrows from sleep research, and the borrowing is useful up to a
-point.
-
 In 1994, Wilson and McNaughton recorded place cells in rats and found that
 cells which fired together while the animal explored
-[fired together again during the sleep that followed](https://doi.org/10.1126/science.8036517).
-The day's experience was replayed offline. A year later, McClelland,
-McNaughton and O'Reilly gave a reason a brain might work that way. Their
+[tended to fire together again during subsequent sleep](https://doi.org/10.1126/science.8036517).
+A year later, McClelland, McNaughton and O'Reilly proposed a reason the
+brain might revisit recent experience. Their
 [complementary learning systems](https://doi.org/10.1037/0033-295X.102.3.419)
-account has a fast store that captures specific episodes and a slow one that
-learns general structure. Writing each new episode straight into the slow
-store would overwrite what it already knew, so new material is interleaved
-with old, gradually. Tononi and Cirelli's
+account pairs a system that quickly records specific episodes with a slower
+one that picks up patterns. Mixing new experiences with old ones gives the
+slower system a way to learn without letting the latest episode overwrite
+what it already knows. Tononi and Cirelli's
 [synaptic homeostasis hypothesis](https://doi.org/10.1016/j.neuron.2013.12.025)
-adds a second job for sleep: waking learning strengthens many connections, and
-sleep scales them back down, keeping what is consistent and letting the rest
-fade.
+proposes that sleep also weakens some of the connections strengthened
+during waking hours.
 
-Read loosely, those give two ideas worth stealing: **capture fast and
-consolidate later**, and **consolidation includes forgetting**.
+The analogy is about when the work happens. Capture can be quick;
+consolidation can revisit what to keep later. None of these studies tests
+whether a background job over text makes AI agents more reliable.
 
-Here the analogy stops. These are findings about neurons, and the last is a
-hypothesis still argued over. Dreams, the experience, aren't the mechanism
-in any of them. An agent's "dreaming" is a scheduled batch job over text. The
-name is a metaphor for timing and purpose, not evidence that the design works.
+## What a second pass can see
 
-## Why notes written mid-task drift
+A note written mid-task reflects the work in front of the agent. A separate
+pass can read across sessions and compare what they recorded with current
+sources. Consider three examples:
 
-My reasoning from how in-task memory works, not a measurement:
+- A repository has one note that says `make test` and another that says
+  `make check`. The newer note is a clue. If the current build workflow
+  confirms the switch, the pass can retire the old note. If the checked-in
+  instructions still say `make test`, it can propose a patch with the
+  workflow as evidence.
+- Two sessions record “show UTC in audit exports” and “use UTC in exported
+  audit logs.” If both refer to the same export, keep one note. If they
+  refer to different exports, merging them could erase a distinction the
+  next session needs.
+- Reviewers keep requesting a daylight-saving test on changes to recurring
+  schedules. A pass that sees those reviews together can draft guidance
+  for changes to scheduling code. A maintainer can decide whether the
+  requests reflect a standing rule or a series of exceptions.
 
-- **One session can't see a contradiction.** A note says tests run with one
-  command. A month later the project switches runners, and another session
-  writes the new command. Both notes now exist. Neither session saw the other.
-- **Duplicates crowd the context.** The same convention, learned three times
-  in three phrasings, takes three slots in the prompt and looks three times as
-  important.
-- **Nothing ever deletes.** Writing is triggered by something happening.
-  Forgetting would have to be triggered by something *not* happening, and
-  there is no in-task moment for that.
-- **The useful lesson is spread across sessions.** A reviewer who leaves the
-  same comment on five pull requests is stating a rule. No single review shows
-  it.
-
-None of these can be fixed by writing better notes in the moment. They need a
-view across many sessions, which a task-time agent doesn't have and shouldn't
-spend its context on.
-
-## What an offline pass does
-
-The pass runs between tasks, reads a batch of recent sessions alongside the
-current memories and checked-in guidance, and does editorial work: merge
-duplicates, replace a stale fact with its newer version, drop what nothing
-supports, and promote a repeated pattern into a written rule.
+Silence is weaker evidence. A note that says “skip PDF export for this
+draft” should never become a permanent preference, but an annual release
+rule doesn't stop applying because no recent session mentioned it.
 
 ```mermaid
 flowchart TD
-    accTitle: Capture during work, consolidate between tasks
-    accDescr: Sessions during the day write raw notes. A separate pass between tasks reads many sessions with the existing memories and guidance. Small memory edits are applied directly. Changes to checked-in guidance are proposed for a person to review. Notes nothing supports are dropped.
-    work["Sessions write notes during tasks"] --> pass["Offline pass reads many sessions together"]
-    memories["Existing memories and guidance"] --> pass
-    pass -->|merge, update| apply(["Memory edits applied"])
-    pass -->|new or changed rule| review(["Guidance change proposed for review"])
-    pass -->|unsupported| drop(["Forgotten"])
+    accTitle: Memory edits and guidance proposals
+    accDescr: A background pass compares session notes and saved memories against current sources. It can update memories directly or send a proposed change to shared rules for human review.
+    notes["Sessions<br/>Saved notes"] --> pass["Compare evidence"]
+    sources["Current sources"] --> pass
+    pass --> apply(["Edit memory"])
+    pass --> review(["Propose rules"])
 ```
 
-The split at the bottom matters more than the pass itself. A memory is cheap
-to get wrong and cheap to delete. A rule in a checked-in instruction file
-shapes every future session for everyone on the project, so a person should
-see it before it lands. That is the "notes a human curates" option from the
-earlier post, with the agent doing the drafting.
-
-This doesn't solve provenance. A consolidated note is still a claim, and a
-merge can blend two sources into one sentence that neither said. The pass
-reduces drift; it doesn't make a memory checkable.
+Deduplicating a note and changing a rule take different kinds of evidence.
+An exact duplicate can be straightforward to remove. A checked-in rule can
+affect everyone who works in that repository, so the proposal should show
+the evidence and leave the decision to a maintainer. A bad memory can affect
+future work too, especially when the agent can't trace the note to its source.
 
 ## GitHub Copilot Dreaming
 
-GitHub has shipped this pattern as
-[Copilot Dreaming](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-dreaming),
-in public preview. Everything below is from its public documentation.
+The [public preview documentation](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-dreaming)
+describes a background pass that uses eligible synced sessions to curate
+personal and repository memories. Dreaming updates the context the model
+receives. It doesn't train the model. It can add, change, or delete memories
+automatically, but changes to checked-in instructions or skills arrive in a
+pull request. Personal instruction and skill files are outside that process.
 
-It runs in the background over eligible synced sessions and pull request
-review feedback, and maintains Copilot Memory: adding, updating and deleting
-repository facts and personal preferences, and removing duplicates. It changes
-context, not the underlying model. It works on three things:
+The obsolete test command in the documentation's example shows why that split
+makes sense. A background pass can read older sessions alongside the current
+build setup. If it proposes an edit to the checked-in instructions, a
+maintainer can check the diff against the build before merging it.
 
-- **Repository memories and guidance.** It updates repository memories and can
-  propose changes to checked-in files such as `AGENTS.md`, `.github/instructions/`
-  and `.github/skills/`. The docs' example is instructions that name an
-  obsolete test command.
-- **Personal memories.** It curates them, but doesn't edit personal instruction
-  or skill files.
-- **Code review guidance.** It learns from feedback on merged pull requests.
-
-The design follows the split above. Memories change automatically, without
-approval per change. Instruction and skill changes arrive as a pull request and
-change nothing until someone merges it. The one exception is code review
-guidance, which is updated internally without a pull request.
-
-### Why it makes sense
-
-It puts consolidation where the information is: across many sessions and many
-reviews, not inside one. It gives the drift problems above a scheduled owner
-instead of hoping someone remembers to prune. And it treats the two kinds of
-context differently, which is the part most memory designs skip. Cheap notes
-are edited freely; shared rules go through the same review as code. The pull
-request also leaves a record of why the guidance changed, which a silently
-edited memory store doesn't.
-
-### What to weigh before turning it on
-
-- **Automatic edits cut both ways.** Memories can be deleted without your
-  sign-off, and turning the feature off doesn't restore them or undo anything
-  it changed. Review the memory list now and then, not only the pull requests.
-- **The review guidance is the least visible output.** It isn't in a file you
-  can diff, so you see its effect through future reviews.
-- **Every run costs.** Runs use AI credits even when they change nothing or
-  cover inactive repositories. Check which repositories it covers and set a
-  budget first.
-- **It needs session syncing.** The pass can only read sessions stored in the
-  account, which is a data decision for the team, not only a setting.
-- **AI-written guidance can be wrong.** A pull request is a gate only if
-  someone reads it.
+Code review has a different boundary. Dreaming can update internal review
+guidance from feedback on merged pull requests without opening a pull request
+of its own. Session syncing is required for personal memory curation and
+repository customization, but not for that review capability. Runs consume
+AI credits even when they change nothing, and disabling Dreaming doesn't
+undo the edits it already made.
 
 ## A check you can run
 
-Before or after enabling any consolidation pass, read your agent's memory list
-and count three things: pairs that say the same thing, pairs that contradict
-each other, and notes whose fact you know has changed. If all three are near
-zero, you may not need a night shift yet. If they aren't, the agent has been
-writing a diary nobody rereads.
+Start with a note you know has gone stale. Check what the agent uses for the
+next task that depends on it. If the curation pass removes the old test
+command but the next session still follows it from the checked-in guide,
+you've found where the correction needs to land.
