@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { indexWritingPosts, resolveReadNext } from '../src/lib/writing-index'
+import { indexWritingPosts, resolvePicks } from '../src/lib/writing-index'
 
 const entry = (id: string, published: boolean, date: string) => ({
   id,
@@ -52,7 +52,7 @@ test('read next keeps the chosen order and rejects links readers cannot follow',
   const b = post('b', true)
   const draft = post('draft', false)
   const resolve = (from: ReturnType<typeof post>) =>
-    resolveReadNext(from, [a, b, draft]).map(({ post }) => post.id)
+    resolvePicks(from, from.data.readNext, [a, b, draft]).map(({ post }) => post.id)
 
   assert.deepEqual(resolve(post('from', true, 'b', 'a')), ['b', 'a'])
   assert.deepEqual(resolve(post('from', true)), [])
