@@ -155,6 +155,9 @@ without `.mdx`. The build fails if a published post points at a missing or
 unpublished post, repeats one, or links to itself. Narration ignores frontmatter,
 so editing these lines needs no new audio.
 
+`/start-here/` is an ordered reading path. Its steps, posts and reasons live in
+`src/lib/start-here.ts`, with the same build-time checks as `readNext`.
+
 A post can open with a full-bleed cover image. Put the image in
 `src/assets/covers/` and add it to the frontmatter:
 
