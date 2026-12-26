@@ -1,0 +1,74 @@
+---
+import ArchiveLayout from '../layouts/ArchiveLayout.astro'
+import { estimateReadingTime, getPostSlug, getPublishedPosts } from '../lib/posts'
+import { START_HERE } from '../lib/start-here'
+import { resolvePicks } from '../lib/writing-index'
+
+const steps = resolvePicks(
+  { id: 'start-here', data: { published: true } },
+  START_HERE,
+  await getPublishedPosts(),
+)
+---
+
+<ArchiveLayout
+  title="Start Here: AI Agents in Order"
+  count={steps.length}
+  itemLabel="post"
+  description="A reading path through posts on AI agents: build the loop, limit its authority, move its work, manage its memory and review what it makes."
+>
+  <header class="post-head" slot="head">
+    <h1>Start here</h1>
+    <p class="post-lede">
+      Posts on AI agents, in an order that builds: from a working loop to
+      reviewing what it produces. Each also stands on its own, so skip ahead if you like.
+    </p>
+  </header>
+  <ol class="reading-path" role="list">
+    {steps.map(({ step, post, why }, i) => (
+      <li>
+        <span class="path-step">{i + 1}. {step} · {estimateReadingTime(post.body)}</span>
+        <h2><a href={`/writing/${getPostSlug(post)}/`}>{post.data.title}</a></h2>
+        <p>{why}</p>
+      </li>
+    ))}
+  </ol>
+  <p><a href="/writing/">All writing</a></p>
+</ArchiveLayout>
+
+<style>
+  .post-head {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  :global(.prose) .reading-path {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  :global(.prose) .reading-path li {
+    margin: 0;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .path-step {
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .reading-path h2 {
+    margin: 0.35rem 0;
+    font-size: 1.15rem;
+  }
+
+  .reading-path p {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+</style>

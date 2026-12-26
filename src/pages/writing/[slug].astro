@@ -8,7 +8,7 @@ import DecisionHero from '../../components/DecisionHero.astro'
 import FlowHero from '../../components/FlowHero.astro'
 import RstackBox from '../../components/RstackBox.astro'
 import ReadNext from '../../components/ReadNext.astro'
-import { resolveReadNext } from '../../lib/writing-index'
+import { resolvePicks } from '../../lib/writing-index'
 import {
   estimateReadingTime,
   getPostSlug,
@@ -21,7 +21,7 @@ export async function getStaticPaths() {
   const posts = await getVisiblePosts({ includeDrafts: import.meta.env.DEV })
   return posts.map((post) => ({
     params: { slug: getPostSlug(post) },
-    props: { post, readNext: resolveReadNext(post, posts) },
+    props: { post, readNext: resolvePicks(post, post.data.readNext ?? [], posts) },
   }))
 }
 

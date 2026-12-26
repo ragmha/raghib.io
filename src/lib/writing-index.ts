@@ -5,21 +5,32 @@ interface WritingIndexEntry {
   }
 }
 
-// Resolves a post's hand-picked follow-ups. Published posts may only point at
-// published posts, so a broken or unpublished target fails the build.
-export function resolveReadNext<T extends { id: string; data: { published: boolean; readNext?: { post: string; why: string }[] } }>(
-  post: T,
+interface Pick {
+  post: string
+  why: string
+}
+
+interface Pickable {
+  id: string
+  data: { published: boolean }
+}
+
+// Resolves a hand-picked list of posts in order. A missing, unpublished,
+// repeated or self-referencing pick fails the build. Drafts may point at drafts.
+export function resolvePicks<T extends Pickable, P extends Pick>(
+  from: Pickable,
+  picks: readonly P[],
   posts: readonly T[],
-): Array<{ post: T; why: string }> {
-  const seen = new Set([post.id])
-  return (post.data.readNext ?? []).map(({ post: id, why }) => {
-    const target = posts.find((entry) => entry.id === id)
-    if (!target || (post.data.published && !target.data.published)) {
-      throw new Error(`${post.id}: readNext post "${id}" is missing or unpublished`)
+): Array<Omit<P, 'post'> & { post: T }> {
+  const seen = new Set([from.id])
+  return picks.map((pick) => {
+    const target = posts.find((entry) => entry.id === pick.post)
+    if (!target || (from.data.published && !target.data.published)) {
+      throw new Error(`${from.id}: picked post "${pick.post}" is missing or unpublished`)
     }
-    if (seen.has(id)) throw new Error(`${post.id}: readNext repeats "${id}" or links to itself`)
-    seen.add(id)
-    return { post: target, why }
+    if (seen.has(pick.post)) throw new Error(`${from.id}: repeats "${pick.post}" or links to itself`)
+    seen.add(pick.post)
+    return { ...pick, post: target }
   })
 }
 
