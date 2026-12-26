@@ -38,7 +38,7 @@ async function serve(root, publicPath) {
     try {
       const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
       if (!pathname.startsWith(publicPath)) throw new Error('Outside the deck')
-      const path = resolve(base, pathname.slice(publicPath.length))
+      const path = resolve(base, pathname.slice(publicPath.length), pathname.endsWith('/') ? 'index.html' : '')
       if (!path.startsWith(base + sep)) throw new Error('Outside the served folder')
       const body = await readFile(path)
       response.writeHead(200, { 'Content-Type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(body)
@@ -159,6 +159,13 @@ export async function addTalk(source, {
         description: document.querySelector('meta[name="description"]')?.content.trim(),
         slides: window.Reveal.getTotalSlides(),
       }))
+      // reveal.js loads media as its slide comes near, so visit them all.
+      for (let slide = 0; slide < details.slides; slide++) {
+        await page.evaluate(() => window.Reveal.next({ skipFragments: true }))
+        await page.waitForTimeout(50)
+      }
+      await page.evaluate(() => window.Reveal.slide(0, 0))
+      await page.waitForTimeout(500)
       await page.addStyleTag({ content: '.reveal .controls, .reveal .progress, .reveal .slide-number, .reveal button { display: none !important; }' })
       await page.screenshot({ path: join(staging, 'social.png') })
       return details

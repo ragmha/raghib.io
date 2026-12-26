@@ -11,9 +11,9 @@ const entry = () => join(root, 'src/content/talks/sample-talk.md')
 const published = () => join(root, 'public/talks/sample-talk')
 
 // Stands in for reveal.js, which each real deck carries in its own folder.
-const reveal = 'window.Reveal = { isReady: () => true, getTotalSlides: () => 3 }'
+const reveal = 'window.Reveal = { isReady: () => true, getTotalSlides: () => 3, next: () => { new Image().src = document.body.dataset.later }, slide() {} }'
 
-const deck = (script = 'deck/reveal.js') => `<!doctype html>
+const deck = (script = 'deck/reveal.js', later = 'data:,') => `<!doctype html>
 <html lang="en">
 <head>
   <title>Sample: a talk</title>
@@ -23,7 +23,7 @@ const deck = (script = 'deck/reveal.js') => `<!doctype html>
   <link rel='canonical' href='https://elsewhere.example/'>
   <meta name='robots' content='index'>
 </head>
-<body><div class="reveal">Cover</div><script src="${script}"></script></body>
+<body data-later="${later}"><iframe src="demo/"></iframe><div class="reveal">Cover</div><script src="${script}"></script></body>
 </html>`
 
 before(async () => {
@@ -35,6 +35,8 @@ before(async () => {
   await writeFile(join(source, 'index.html'), deck())
   await writeFile(join(source, 'deck/reveal.js'), reveal)
   await writeFile(join(source, 'demo.html'), '<title>Demo</title>')
+  await mkdir(join(source, 'demo'))
+  await writeFile(join(source, 'demo/index.html'), '<title>Embedded demo</title>')
 })
 
 after(() => rm(root, { recursive: true, force: true }))
@@ -75,6 +77,8 @@ test('a broken deck leaves the published one in place', async () => {
   // A root-relative link would work only if the deck were the whole site.
   await writeFile(join(source, 'index.html'), `${deck('/deck/reveal.js')}<script src="extra.js"></script>`)
   await assert.rejects(addTalk(source, { root }), /Missing file: \/deck\/reveal\.js/)
+  await writeFile(join(source, 'index.html'), deck(undefined, 'later.png'))
+  await assert.rejects(addTalk(source, { root }), /Missing file: .*later\.png/)
   await writeFile(join(source, 'index.html'), deck())
   await assert.rejects(addTalk(source, { root, kind: 'typo' }), /not a kind/)
   await assert.rejects(addTalk(source, { root, date: '2027-02-31' }), /not a date/)

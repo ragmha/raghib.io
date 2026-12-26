@@ -30,15 +30,15 @@ const deckText = (html) => {
     if (node.tagName === 'script' && !/^text\/(template|x-markdown)$/.test(node.properties.type)) return SKIP
     if (['style', 'pre'].includes(node.tagName)) return SKIP
     if (node.type === 'text' || node.type === 'comment') text.push(node.value)
-    const { alt, ariaLabel, title, content } = node.properties ?? {}
-    text.push(...[alt, ariaLabel, title, content].filter(Boolean))
+    const { alt, ariaLabel, title, content, dataNotes } = node.properties ?? {}
+    text.push(...[alt, ariaLabel, title, content, dataNotes].filter(Boolean))
   })
   return text.join('\n')
 }
 
 test('the deck check reads what a visitor can and skips code', () => {
-  const text = deckText('<!-- note --><style>.css{}</style><script>code</script><pre><code>snippet</code></pre><script type="text/template">markdown</script><p aria-label = label>slide</p><img src="file.png" ALT=\'picture\'>')
-  assert.deepEqual(text.split('\n').sort(), ['label', 'markdown', 'picture', 'slide'].concat(' note ').sort())
+  const text = deckText('<!-- note --><style>.css{}</style><script>code</script><pre><code>snippet</code></pre><script type="text/template">markdown</script><p aria-label = label data-notes="notes">slide</p><img src="file.png" ALT=\'picture\'>')
+  assert.deepEqual(text.split('\n').sort(), ['label', 'markdown', 'notes', 'picture', 'slide'].concat(' note ').sort())
 })
 
 const dir = new URL('../src/content/writing/', import.meta.url)
@@ -47,15 +47,17 @@ const decks = new URL('../public/talks/', import.meta.url)
 const sources = [
   ...readdirSync(dir).filter((name) => name.endsWith('.mdx')).map((name) => [name, new URL(name, dir)]),
   ...readdirSync(talks).filter((name) => name.endsWith('.md')).map((name) => [`talks/${name}`, new URL(name, talks)]),
-  ...(existsSync(decks) ? readdirSync(decks) : []).map((slug) =>
-    [`talks/${slug}.html`, new URL(`${slug}/present.html`, decks)]),
+  // Every page and Markdown file a deck ships, since slides can load either.
+  ...(existsSync(decks) ? readdirSync(decks, { recursive: true }) : [])
+    .filter((path) => /\.(html?|md)$/i.test(path))
+    .map((path) => [`talks/${path}`, new URL(path, decks)]),
   ['flow-hero.mjs', new URL('../src/lib/flow-hero.mjs', import.meta.url)],
 ]
 
 for (const [name, url] of sources) {
   test(`${name} names no employer or employer product`, () => {
     const source = readFileSync(url, 'utf8')
-    let text = prose(name.endsWith('.html') ? deckText(source) : source)
+    let text = prose(/\.html?$/i.test(name) ? deckText(source) : source)
     if (ALLOWED[name]) text = text.replace(ALLOWED[name], '')
     const hit = text.match(BANNED)
     assert.equal(hit?.[0], undefined, `remove "${hit?.[0]}"`)
