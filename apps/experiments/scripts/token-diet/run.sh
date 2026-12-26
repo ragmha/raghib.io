@@ -198,9 +198,12 @@ run_one() { # run_one <variant> <rep>
   [ "$MODEL" = claude-sonnet-5.5 ] || dir=$RWORK/runs-$MODEL/$1$2
   if [ "$BATCH" = 2 ]; then
     dir=$(dirname "$dir")-batch2/$1$2
-    [ ! -e "$dir" ] || die "$dir exists; batch 2 keeps every run"
+    mkdir -p "$(dirname "$dir")"
+    # A plain mkdir claims the directory, so overlapping runs cannot share it.
+    mkdir "$dir" 2>/dev/null || die "cannot claim $dir; batch 2 keeps every run"
+  else
+    rm -rf "$dir" && mkdir -p "$dir"
   fi
-  rm -rf "$dir" && mkdir -p "$dir"
   # The agent sees its cwd and home in the system prompt, so keep both neutral.
   box=$(cd "$(mktemp -d /tmp/ws.XXXXXX)" && pwd -P)
   cp -R "$RWORK/fixture-repo" "$box/invoicer"

@@ -187,6 +187,8 @@ const versions = Object.fromEntries(
     }),
 )
 versions.copilot = copilot!
+// Setup installs Token Optimizer for either round; list it only when a run used it.
+if (!runs.some((run) => run.variant === 'f')) delete versions.tokenOptimizer
 
 const principles = read(kit, 'principles.md')
   .split('\n')
