@@ -24,6 +24,10 @@ permissions:
   contents: read
   pull-requests: read
 
+# Newer images use sudo-rs, which ignores the `sudo -E` that gh-aw relies on to
+# pass RUNNER_TEMP and the engine token into the sandbox.
+runs-on: ubuntu-24.04
+
 engine: copilot
 
 network: defaults
@@ -41,6 +45,8 @@ steps:
       python3 /tmp/gh-aw/article/scripts/generate-narration.py --text /tmp/gh-aw/narration
 
 safe-outputs:
+  threat-detection:
+    runs-on: ubuntu-24.04
   add-comment:
     target: "*"
     max: 1
