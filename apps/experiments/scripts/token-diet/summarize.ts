@@ -17,7 +17,10 @@ const round = process.env.ROUND === '2' ? 2 : 1
 const venv = join(kit, '.work/venv')
 const work = round === 2 ? join(kit, '.work/r2') : join(kit, '.work')
 const runModel = process.env.MODEL ?? 'claude-sonnet-5.5'
-const batch = process.env.BATCH === '2' ? '-batch2' : ''
+const batchNumber = process.env.BATCH || '1'
+// Anything else would read and replace the published dataset.
+if (!/^[12]$/.test(batchNumber)) throw new Error('BATCH must be 1 or 2')
+const batch = batchNumber === '2' ? '-batch2' : ''
 const suffix = `${runModel === 'claude-sonnet-5.5' ? '' : `-${runModel}`}${batch}`
 const runsDir = join(work, `runs${suffix}`)
 const outFile = join(kit, `../../src/data/token-diet${round === 2 ? '-2' : ''}${suffix}.json`)
