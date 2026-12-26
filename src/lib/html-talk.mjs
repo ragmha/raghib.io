@@ -1,10 +1,12 @@
 // HTML decks are self-contained reveal.js folders: index.html plus its assets,
 // linked by relative paths. They are served from public/talks/<slug>/, where
 // index.html becomes present.html because /talks/<slug>/ is the talk's page.
-import { cp, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
+import { cp, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { basename, extname, join, resolve, sep } from 'node:path'
+import { fromHtml } from 'hast-util-from-html'
 import { chromium } from 'playwright'
+import { visit } from 'unist-util-visit'
 import { parse, stringify } from 'yaml'
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -28,12 +30,15 @@ export function talkFrontmatter(markdown) {
   return parse(/^---\r?\n([\s\S]*?)\r?\n---/.exec(markdown)?.[1] ?? '') ?? {}
 }
 
-// Module scripts and fonts need HTTP, so file:// is not enough.
-async function serve(root) {
+// Module scripts and fonts need HTTP, so file:// is not enough. The deck is
+// served at its public path, so links that would break once published fail here.
+async function serve(root, publicPath) {
   const base = resolve(root)
   const server = createServer(async (request, response) => {
     try {
-      const path = resolve(base, `.${decodeURIComponent(new URL(request.url, 'http://localhost').pathname)}`)
+      const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+      if (!pathname.startsWith(publicPath)) throw new Error('Outside the deck')
+      const path = resolve(base, pathname.slice(publicPath.length))
       if (!path.startsWith(base + sep)) throw new Error('Outside the served folder')
       const body = await readFile(path)
       response.writeHead(200, { 'Content-Type': TYPES[extname(path)] ?? 'application/octet-stream' }).end(body)
@@ -45,8 +50,8 @@ async function serve(root) {
   return { url: `http://127.0.0.1:${server.address().port}`, close: () => server.close() }
 }
 
-export async function withDeck(directory, { query = '', viewport }, use) {
-  const server = await serve(directory)
+export async function withDeck(directory, slug, { query = '', viewport }, use) {
+  const server = await serve(directory, `/talks/${slug}/`)
   const browser = await chromium.launch()
   try {
     // Reduced motion settles entrance animations before anything is captured.
@@ -58,7 +63,7 @@ export async function withDeck(directory, { query = '', viewport }, use) {
         errors.push(`Missing file: ${new URL(response.url()).pathname}`)
       }
     })
-    await page.goto(`${server.url}/present.html${query}`)
+    await page.goto(`${server.url}/talks/${slug}/present.html${query}`)
     await page.waitForFunction(() => window.Reveal?.isReady(), undefined, { timeout: 15000 })
       .catch(() => { throw new Error(`The deck did not start. ${errors.join('; ')}`) })
     await page.evaluate(() => document.fonts.ready.then(() => undefined))
@@ -71,26 +76,44 @@ export async function withDeck(directory, { query = '', viewport }, use) {
   }
 }
 
-export async function exportDeckPdf(directory, output) {
-  await withDeck(directory, { query: '?print-pdf', viewport: { width: 1280, height: 720 } }, async (page) => {
+export async function exportDeckPdf(directory, slug, output) {
+  await withDeck(directory, slug, { query: '?print-pdf', viewport: { width: 1280, height: 720 } }, async (page) => {
     await page.locator('.pdf-page').first().waitFor()
     await page.pdf({ path: output, preferCSSPageSize: true, printBackground: true })
   })
 }
 
+const REPLACED = /^(robots|og:(url|image).*|twitter:(card|image).*)$/i
+
+function replaceHead(html, tags, isReplaced) {
+  let result = html
+  const removed = []
+  visit(fromHtml(html), 'element', (node) => {
+    if (isReplaced(node) && node.position) removed.push([node.position.start.offset, node.position.end.offset])
+  })
+  for (const [start, end] of removed.reverse()) result = result.slice(0, start) + result.slice(end)
+  return /<\/head\s*>/i.test(result)
+    ? result.replace(/<\/head\s*>/i, (close) => `${tags.map((tag) => `  ${tag}\n`).join('')}${close}`)
+    : `${tags.join('\n')}\n${result}`
+}
+
 // The talk page is the canonical, indexable one, as with Marp presentations.
 export function publicDeckHtml(html, canonical) {
-  const cleaned = html
-    .replace(/[ \t]*<meta\s[^>]*(?:name="robots"|property="og:(?:url|image)[^"]*"|name="twitter:(?:card|image)[^"]*")[^>]*>\n?/gi, '')
-    .replace(/[ \t]*<link\s[^>]*rel="canonical"[^>]*>\n?/gi, '')
-  return cleaned.replace(/<\/head>/i, () => `  <meta name="robots" content="noindex">
-  <link rel="canonical" href="${canonical}">
-  <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${canonical}social.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="${canonical}social.png">
-</head>`)
+  return replaceHead(html, [
+    '<meta name="robots" content="noindex">',
+    `<link rel="canonical" href="${canonical}">`,
+    `<meta property="og:url" content="${canonical}">`,
+    `<meta property="og:image" content="${canonical}social.png">`,
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:image" content="${canonical}social.png">`,
+  ], ({ tagName, properties }) =>
+    (tagName === 'link' && properties.rel?.includes('canonical'))
+    || (tagName === 'meta' && REPLACED.test(properties.name ?? properties.property ?? '')))
 }
+
+// Demo or notes pages inside a deck folder are not pages of the site.
+const unlistedHtml = (html) => replaceHead(html, ['<meta name="robots" content="noindex">'],
+  ({ tagName, properties }) => tagName === 'meta' && /^robots$/i.test(properties.name ?? ''))
 
 /**
  * @param {string} source
@@ -111,15 +134,26 @@ export async function addTalk(source, {
   const previous = await exists(entry) ? talkFrontmatter(await readFile(entry, 'utf8')) : {}
   if (await exists(entry) && previous.deck !== 'html') throw new Error(`${slug} is already a Marp talk`)
 
+  const published = String(date ?? previous.date ?? new Date().toISOString().slice(0, 10))
+  const format = kind ?? previous.kind ?? 'talk'
+  const day = new Date(published)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(published) || Number.isNaN(day.valueOf()) || !day.toISOString().startsWith(published)) {
+    throw new Error(`"${published}" is not a date. Use YYYY-MM-DD.`)
+  }
+  if (!['talk', 'workshop'].includes(format)) throw new Error(`"${format}" is not a kind. Use talk or workshop.`)
+
   const html = await readFile(join(source, 'index.html'), 'utf8')
   // Build beside the target, so a broken deck never replaces a working one.
   const staging = await mkdtemp(join(root, '.talk-'))
   try {
     await cp(source, staging, { recursive: true, filter: (path) => basename(path) !== '.DS_Store' })
     await rm(join(staging, 'index.html'))
+    for (const file of (await readdir(staging, { recursive: true })).filter((name) => /\.html?$/i.test(name))) {
+      await writeFile(join(staging, file), unlistedHtml(await readFile(join(staging, file), 'utf8')))
+    }
     await writeFile(join(staging, 'present.html'), publicDeckHtml(html, `${site}/talks/${slug}/`))
 
-    const deck = await withDeck(staging, { viewport: { width: 1200, height: 630 } }, async (page) => {
+    const deck = await withDeck(staging, slug, { viewport: { width: 1200, height: 630 } }, async (page) => {
       const details = await page.evaluate(() => ({
         title: document.title.trim(),
         description: document.querySelector('meta[name="description"]')?.content.trim(),
@@ -130,14 +164,15 @@ export async function addTalk(source, {
       return details
     })
     if (!deck.title || !deck.description) throw new Error('The deck needs a <title> and a description meta tag')
+    if (!deck.slides) throw new Error('The deck has no slides')
 
     await rm(target, { recursive: true, force: true })
     await cp(staging, target, { recursive: true })
     await writeFile(entry, `---\n${stringify({
       title: deck.title,
       description: deck.description,
-      date: date ?? previous.date ?? new Date().toISOString().slice(0, 10),
-      kind: kind ?? previous.kind ?? 'talk',
+      date: published,
+      kind: format,
       deck: 'html',
       slides: deck.slides,
     }, { lineWidth: 0 })}---\n`)

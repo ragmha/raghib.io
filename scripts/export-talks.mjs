@@ -32,7 +32,7 @@ for (const file of (await readdir(source)).filter((name) => name.endsWith('.md')
   const { deck: format, locked } = talkFrontmatter(markdown)
 
   if (format === 'html') {
-    await exportDeckPdf(`dist/talks/${slug}`, `dist/talks/${slug}/${slug}.pdf`)
+    await exportDeckPdf(`dist/talks/${slug}`, slug, `dist/talks/${slug}/${slug}.pdf`)
     continue
   }
 

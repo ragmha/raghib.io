@@ -22,12 +22,13 @@ const prose = (text) => text
   // A readNext target is a post's URL slug, like the link paths above.
   .replace(/^  - post: (["']?)[a-z0-9-]+\1$/gm, '')
 
-// HTML decks: slide text, speaker notes, comments, and spoken labels. Scripts,
-// styles, and file names are skipped.
+// HTML decks: slide text, speaker notes, comments, and spoken labels. Code,
+// styles, and file names are skipped. A text/template script holds Markdown slides.
 const deckText = (html) => {
   const text = []
   visit(fromHtml(html), (node) => {
-    if (node.tagName === 'script' || node.tagName === 'style') return SKIP
+    if (node.tagName === 'script' && !/^text\/(template|x-markdown)$/.test(node.properties.type)) return SKIP
+    if (['style', 'pre'].includes(node.tagName)) return SKIP
     if (node.type === 'text' || node.type === 'comment') text.push(node.value)
     const { alt, ariaLabel, title, content } = node.properties ?? {}
     text.push(...[alt, ariaLabel, title, content].filter(Boolean))
@@ -36,8 +37,8 @@ const deckText = (html) => {
 }
 
 test('the deck check reads what a visitor can and skips code', () => {
-  const text = deckText('<!-- note --><style>.css{}</style><script>code</script><p aria-label="label">slide</p><img src="file.png" alt="picture">')
-  assert.deepEqual(text.split('\n').sort(), ['label', 'picture', 'slide'].concat(' note ').sort())
+  const text = deckText('<!-- note --><style>.css{}</style><script>code</script><pre><code>snippet</code></pre><script type="text/template">markdown</script><p aria-label = label>slide</p><img src="file.png" ALT=\'picture\'>')
+  assert.deepEqual(text.split('\n').sort(), ['label', 'markdown', 'picture', 'slide'].concat(' note ').sort())
 })
 
 const dir = new URL('../src/content/writing/', import.meta.url)

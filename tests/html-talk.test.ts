@@ -20,7 +20,8 @@ const deck = (script = 'deck/reveal.js') => `<!doctype html>
   <meta name="description" content="What a sample shows.">
   <meta property="og:title" content="Sample: a talk">
   <meta property="og:url" content="https://elsewhere.example/">
-  <link rel="canonical" href="https://elsewhere.example/">
+  <link rel='canonical' href='https://elsewhere.example/'>
+  <meta name='robots' content='index'>
 </head>
 <body><div class="reveal">Cover</div><script src="${script}"></script></body>
 </html>`
@@ -33,6 +34,7 @@ before(async () => {
   await mkdir(join(root, 'public/talks'), { recursive: true })
   await writeFile(join(source, 'index.html'), deck())
   await writeFile(join(source, 'deck/reveal.js'), reveal)
+  await writeFile(join(source, 'demo.html'), '<title>Demo</title>')
 })
 
 after(() => rm(root, { recursive: true, force: true }))
@@ -51,7 +53,8 @@ test('adding a deck creates its page entry, presentation, and social card', asyn
   const html = await readFile(join(published(), 'present.html'), 'utf8')
   assert.match(html, /<meta name="robots" content="noindex">/)
   assert.deepEqual(html.match(/rel="canonical" href="[^"]*"/g), ['rel="canonical" href="https://raghib.io/talks/sample-talk/"'])
-  assert.doesNotMatch(html, /elsewhere/)
+  assert.doesNotMatch(html, /elsewhere|content='index'/)
+  assert.match(await readFile(join(published(), 'demo.html'), 'utf8'), /content="noindex"/)
   // The talk's own page answers at /talks/<slug>/, so the deck must not.
   await assert.rejects(stat(join(published(), 'index.html')))
   const png = await readFile(join(published(), 'social.png'))
@@ -68,7 +71,13 @@ test('a broken deck leaves the published one in place', async () => {
   const before = await readFile(join(published(), 'present.html'), 'utf8')
   await writeFile(join(source, 'extra.js'), reveal)
   await writeFile(join(source, 'index.html'), `${deck('deck/missing.js')}<script src="extra.js"></script>`)
-  await assert.rejects(addTalk(source, { root }), /Missing file: \/deck\/missing\.js/)
+  await assert.rejects(addTalk(source, { root }), /Missing file: \/talks\/sample-talk\/deck\/missing\.js/)
+  // A root-relative link would work only if the deck were the whole site.
+  await writeFile(join(source, 'index.html'), `${deck('/deck/reveal.js')}<script src="extra.js"></script>`)
+  await assert.rejects(addTalk(source, { root }), /Missing file: \/deck\/reveal\.js/)
+  await writeFile(join(source, 'index.html'), deck())
+  await assert.rejects(addTalk(source, { root, kind: 'typo' }), /not a kind/)
+  await assert.rejects(addTalk(source, { root, date: '2027-02-31' }), /not a date/)
   assert.equal(await readFile(join(published(), 'present.html'), 'utf8'), before)
   assert.ok(!(await readdir(root)).some((name) => name.startsWith('.talk-')))
 })
