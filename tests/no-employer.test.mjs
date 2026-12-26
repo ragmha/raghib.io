@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
+import { fromHtml } from 'hast-util-from-html'
+import { SKIP, visit } from 'unist-util-visit'
 
 // Posts are independent writing: no employer, employer product, or disclaimer.
 // Code blocks and URLs are skipped so companion-repo links still work.
@@ -20,12 +22,23 @@ const prose = (text) => text
   // A readNext target is a post's URL slug, like the link paths above.
   .replace(/^  - post: (["']?)[a-z0-9-]+\1$/gm, '')
 
-// HTML decks: slide text, speaker notes, and spoken labels, not file names.
-const deckText = (html) => html
-  .replace(/<!--[\s\S]*?-->/g, '')
-  .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '')
-  .replace(/<[^>]*>/g, (tag) =>
-    [...tag.matchAll(/\s(?:alt|aria-label|title|content)="([^"]*)"/g)].map(([, value]) => ` ${value} `).join('') || ' ')
+// HTML decks: slide text, speaker notes, comments, and spoken labels. Scripts,
+// styles, and file names are skipped.
+const deckText = (html) => {
+  const text = []
+  visit(fromHtml(html), (node) => {
+    if (node.tagName === 'script' || node.tagName === 'style') return SKIP
+    if (node.type === 'text' || node.type === 'comment') text.push(node.value)
+    const { alt, ariaLabel, title, content } = node.properties ?? {}
+    text.push(...[alt, ariaLabel, title, content].filter(Boolean))
+  })
+  return text.join('\n')
+}
+
+test('the deck check reads what a visitor can and skips code', () => {
+  const text = deckText('<!-- note --><style>.css{}</style><script>code</script><p aria-label="label">slide</p><img src="file.png" alt="picture">')
+  assert.deepEqual(text.split('\n').sort(), ['label', 'picture', 'slide'].concat(' note ').sort())
+})
 
 const dir = new URL('../src/content/writing/', import.meta.url)
 const talks = new URL('../src/content/talks/', import.meta.url)
