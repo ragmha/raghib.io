@@ -5,6 +5,7 @@
 #   ./run.sh run <rep> [a..f]   run variants in parallel into .work/runs/<variant><rep>
 #   ROUND=2 ./run.sh ...        the same for round 2 (regression hunt), under .work/r2
 #   MODEL=x EFFORT= ./run.sh run  another model into runs-x; an empty EFFORT omits the flag
+#   BATCH=2 ./run.sh ...        five more runs per setup into runs-batch2; never replaces a run
 set -euo pipefail
 
 KIT=$(cd "$(dirname "$0")" && pwd)
@@ -22,6 +23,10 @@ TOKEN_OPTIMIZER_SHA=a8d77d2275fde689d0d69e644f80c057de4e7238
 TOKEN_OPTIMIZER=$WORK/tools/token-optimizer
 PYTHON_BIN=${PYTHON_BIN:-$(command -v python3)}
 ROUND=${ROUND:-1}
+BATCH=${BATCH:-1}
+[[ $BATCH = [12] ]] || { echo "run.sh: BATCH must be 1 or 2" >&2; exit 1; }
+# The published runs used this version; batch 2 is only comparable on the same one.
+BATCH_COPILOT=1.0.99-3
 case $ROUND in
 1)
   RWORK=$WORK
@@ -121,7 +126,7 @@ build_optimizer_home() {
 
 setup() {
   [ -x "$WORK/tools/rtk" ] || die "put the rtk-oss 1.0.1 binary in $WORK/tools (see README.md)"
-  [ -x "$VENV/bin/python" ] || { uv venv -q --python 3.12 "$VENV" && uv pip install -q --python "$VENV/bin/python" pytest==8.4.2; }
+  [ -x "$VENV/bin/python" ] || { uv venv -q --python 3.12.10 "$VENV" && uv pip install -q --python "$VENV/bin/python" pytest==8.4.2; }
   build_repo
   # Round 2 reuses round 1's homes.
   if [ "$ROUND" = 1 ] || [ ! -d "$WORK/homes" ]; then build_homes; fi
@@ -191,7 +196,14 @@ selfcheck() {
 run_one() { # run_one <variant> <rep>
   local v=$1 dir=$RWORK/runs/$1$2 box f
   [ "$MODEL" = claude-sonnet-5.5 ] || dir=$RWORK/runs-$MODEL/$1$2
-  rm -rf "$dir" && mkdir -p "$dir"
+  if [ "$BATCH" = 2 ]; then
+    dir=$(dirname "$dir")-batch2/$1$2
+    mkdir -p "$(dirname "$dir")"
+    # A plain mkdir claims the directory, so overlapping runs cannot share it.
+    mkdir "$dir" 2>/dev/null || die "cannot claim $dir; batch 2 keeps every run"
+  else
+    rm -rf "$dir" && mkdir -p "$dir"
+  fi
   # The agent sees its cwd and home in the system prompt, so keep both neutral.
   box=$(cd "$(mktemp -d /tmp/ws.XXXXXX)" && pwd -P)
   cp -R "$RWORK/fixture-repo" "$box/invoicer"
@@ -219,6 +231,11 @@ run_one() { # run_one <variant> <rep>
 run() {
   local rep=${1:?usage: run.sh run <rep> [variants]} v
   shift
+  if [ "$BATCH" = 2 ]; then
+    [[ $rep = [1-5] ]] || die "batch 2 has runs 1 to 5"
+    [[ "$("$COPILOT" --version) " = *" $BATCH_COPILOT"[!0-9]* ]] ||
+      die "batch 2 needs Copilot CLI $BATCH_COPILOT; set COPILOT to it"
+  fi
   local pid status=0
   local -a pids=()
   [ $# -gt 0 ] || set -- a b c d e f
