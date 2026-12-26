@@ -1,17 +1,18 @@
 # dependencies
-/node_modules
+node_modules/
 
 # testing
 /coverage
+.checks/
+.copilot-export-fixture-*/
 
 # Astro
-/.astro/
-/dist/
+.astro/
+dist/
 
 # misc
 .DS_Store
 *.pem
-/.impeccable/hook.cache.json
 
 # local env files
 .env*.local

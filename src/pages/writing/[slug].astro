@@ -3,11 +3,14 @@ import { render, type CollectionEntry } from 'astro:content'
 import { Picture } from 'astro:assets'
 import WritingLayout from '../../layouts/WritingLayout.astro'
 import PartsNav from '../../components/PartsNav.astro'
+import AudioPlayer from '../../components/AudioPlayer.astro'
 import DecisionHero from '../../components/DecisionHero.astro'
-import RfpSandboxHero from '../../components/RfpSandboxHero.astro'
+import FlowHero from '../../components/FlowHero.astro'
+import RstackBox from '../../components/RstackBox.astro'
+import ReadNext from '../../components/ReadNext.astro'
+import { resolveReadNext } from '../../lib/writing-index'
 import {
   estimateReadingTime,
-  getPostCategory,
   getPostSlug,
   getVisiblePosts,
   getTagLabel,
@@ -18,26 +21,28 @@ export async function getStaticPaths() {
   const posts = await getVisiblePosts({ includeDrafts: import.meta.env.DEV })
   return posts.map((post) => ({
     params: { slug: getPostSlug(post) },
-    props: { post },
+    props: { post, readNext: resolveReadNext(post, posts) },
   }))
 }
 
 interface Props {
   post: CollectionEntry<'writing'>
+  readNext: { post: CollectionEntry<'writing'>; why: string }[]
 }
 
-const { post } = Astro.props
+const { post, readNext } = Astro.props
 const { Content, headings } = await render(post)
 const readingTime = estimateReadingTime(post.body)
 const minutes = parseInt(readingTime)
-const category = getPostCategory(post)
-const categoryHref = `/writing/category/${getTaxonomySlug(category)}/`
-const published = new Intl.DateTimeFormat('en-US', {
+const topicHref = (topic: string) => `/writing/topic/${getTaxonomySlug(topic)}/`
+const factDate = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
   year: 'numeric',
   timeZone: 'UTC',
-}).format(post.data.date)
+})
+const published = factDate.format(post.data.date)
+const updated = post.data.updated && factDate.format(post.data.updated)
 ---
 
 <WritingLayout
@@ -47,6 +52,7 @@ const published = new Intl.DateTimeFormat('en-US', {
   article={{
     headline: post.data.title,
     date: post.data.date,
+    updated: post.data.updated,
     image: post.data.socialImage,
   }}
 >
@@ -63,24 +69,35 @@ const published = new Intl.DateTimeFormat('en-US', {
   )}
   <div class="shell shell-solo">
     <main id="main" class="post-layout">
-      {post.data.hero === 'decision' && <DecisionHero />}
+      {post.data.hero && (post.data.hero === 'decision'
+        ? <DecisionHero />
+        : <FlowHero name={post.data.hero} />)}
       <header class="post-head">
         {!post.data.published && (
           <p class="draft-notice">Draft preview — not published. Review the account and conclusions before publishing.</p>
         )}
         <nav class="post-crumbs" aria-label="Breadcrumb">
           <a href="/writing/">Writing</a> / {post.data.published
-            ? <a href={categoryHref}>{category}</a>
-            : <span>{category}</span>}
+            ? <a href={topicHref(post.data.topics[0])}>{post.data.topics[0]}</a>
+            : <span>{post.data.topics[0]}</span>}
         </nav>
         <h1 id="post-title">{post.data.title}</h1>
         <p class="post-lede">{post.data.description}</p>
+        {post.data.published && <AudioPlayer slug={getPostSlug(post)} />}
         <dl class="post-facts">
-          <div><dt>Category:</dt><dd>{post.data.published
-            ? <a href={categoryHref}>{category}</a>
-            : <span>{category}</span>}</dd></div>
+          <div><dt>Topics:</dt><dd>{post.data.topics.map((topic, i) => (
+            <>{i > 0 && ', '}{post.data.published
+              ? <a href={topicHref(topic)}>{topic}</a>
+              : <span>{topic}</span>}</>
+          ))}</dd></div>
           <div><dt>Published:</dt><dd><time datetime={post.data.date.toISOString()}>{published}</time></dd></div>
+          {post.data.updated && (
+            <div><dt>Last updated:</dt><dd><time datetime={post.data.updated.toISOString()}>{updated}</time></dd></div>
+          )}
           <div><dt>Reading time:</dt><dd>{minutes} minute{minutes === 1 ? '' : 's'}</dd></div>
+          {post.data.lab && (
+            <div><dt>Lab:</dt><dd><a href={`/experiments/${post.data.lab}/`}>Explore the experiment</a></dd></div>
+          )}
           {post.data.tags.length > 0 && (
             <div>
               <dt>Tags:</dt>
@@ -96,14 +113,17 @@ const published = new Intl.DateTimeFormat('en-US', {
         </dl>
       </header>
 
-      {post.data.hero === 'rfp-sandbox' && <RfpSandboxHero />}
-
       <div class="post-body">
         <aside class="sidebar">
           <PartsNav headings={headings} />
         </aside>
         <article class="prose">
           <Content />
+          {post.data.lab && (
+            <p><a href={`/experiments/${post.data.lab}/`}>Explore the companion experiment →</a></p>
+          )}
+          {post.data.rstack && <RstackBox rstack={post.data.rstack} />}
+          {readNext.length > 0 && <ReadNext items={readNext} />}
 
           <hr class="rule-dotted" />
           <p class="doc-end"><a href="/writing/">← All writing</a></p>
