@@ -17,6 +17,8 @@ const prose = (text) => text
   .replace(/^```[\s\S]*?^```/gm, '')
   .replace(/\]\([^)]*\)/g, ']')
   .replace(/https?:\/\/\S+/g, '')
+  // A readNext target is a post's URL slug, like the link paths above.
+  .replace(/^  - post: (["']?)[a-z0-9-]+\1$/gm, '')
 
 const dir = new URL('../src/content/writing/', import.meta.url)
 const talks = new URL('../src/content/talks/', import.meta.url)
