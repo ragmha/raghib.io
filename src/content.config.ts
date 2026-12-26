@@ -30,7 +30,8 @@ const projectWriteups = defineCollection({
 })
 
 // Marp decks. The page renders each file with Marp, so its frontmatter also
-// carries Marp directives such as `paginate`; zod drops those here.
+// carries Marp directives such as `paginate`; zod drops those here. `deck: html`
+// entries are written by `bun run talk:add`; their slides are in public/talks/.
 const talks = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/talks' }),
   schema: z.object({
@@ -39,7 +40,13 @@ const talks = defineCollection({
     date: z.coerce.date(),
     kind: z.enum(['talk', 'workshop']),
     locked: z.boolean().default(false),
-  }),
+    deck: z.enum(['marp', 'html']).default('marp'),
+    slides: z.number().int().positive().optional(),
+  }).refine(
+    // Files in public/ are always served, so a lock would only hide the link.
+    (talk) => talk.deck === 'marp' || (!talk.locked && talk.slides),
+    'HTML decks need a slide count and cannot be locked',
+  ),
 })
 
 export const collections = { writing, projectWriteups, talks }

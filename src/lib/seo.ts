@@ -22,6 +22,7 @@ interface SeoInput {
   title?: string
   description?: string
   article?: ArticleMetadata
+  image?: { path: string; alt: string }
   noindex?: boolean
 }
 
@@ -31,6 +32,7 @@ export function getSeoMetadata({
   title = SITE_NAME,
   description = SITE_DESCRIPTION,
   article,
+  image: preview,
   noindex = false,
 }: SeoInput) {
   const canonical = getCanonicalUrl(url, site)
@@ -43,12 +45,12 @@ export function getSeoMetadata({
     sameAs: ['https://github.com/ragmha', 'https://www.linkedin.com/in/ragmha/'],
   }
   const image = {
-    url: new URL(article?.image ?? '/social-card.png', home),
+    url: new URL(preview?.path ?? article?.image ?? '/social-card.png', home),
     width: 1200,
     height: 630,
-    alt: article
+    alt: preview?.alt ?? (article
       ? `${article.headline} — article preview.`
-      : `${SITE_NAME}: independent writing on software, AI, and systems.`,
+      : `${SITE_NAME}: independent writing on software, AI, and systems.`),
   }
   const datePublished = article && !noindex ? article.date.toISOString() : undefined
   const dateModified = datePublished && article?.updated ? article.updated.toISOString() : undefined

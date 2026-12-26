@@ -1,10 +1,11 @@
 // Exports each unlocked talk to PDF and PowerPoint beside its page in dist.
 // Runs after `astro build` so the theme's fonts and site-absolute images
-// resolve from dist. The PowerPoint holds one image per slide.
+// resolve from dist. The PowerPoint holds one image per slide. HTML decks
+// export to PDF only.
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { marpCli } from '@marp-team/marp-cli'
 import { chromium } from 'playwright'
-import { parse } from 'yaml'
+import { exportDeckPdf, talkFrontmatter } from '../src/lib/html-talk.mjs'
 import { extractCoverSlide } from '../src/lib/talk-preview.ts'
 
 // Ubuntu 24.04 runners block the unprivileged user namespaces Chromium's
@@ -28,7 +29,12 @@ for (const file of (await readdir(source)).filter((name) => name.endsWith('.md')
   const deck = `dist/talks/${slug}/${slug}.md`
   // From dist/talks/<slug>/, ../../ is the site root.
   const withLocalPaths = (value) => value.replaceAll('](/', '](../../').replaceAll('src="/', 'src="../../')
-  const locked = parse(/^---\r?\n([\s\S]*?)\r?\n---/.exec(markdown)?.[1] ?? '')?.locked
+  const { deck: format, locked } = talkFrontmatter(markdown)
+
+  if (format === 'html') {
+    await exportDeckPdf(`dist/talks/${slug}`, `dist/talks/${slug}/${slug}.pdf`)
+    continue
+  }
 
   if (locked) {
     const preview = `dist/talks/${slug}/${slug}-preview.md`
@@ -40,9 +46,9 @@ for (const file of (await readdir(source)).filter((name) => name.endsWith('.md')
   }
 
   await writeFile(deck, withLocalPaths(markdown))
-  for (const format of ['--pdf', '--pptx']) {
-    const status = await marpCli([deck, format, ...exportOptions])
-    if (status !== 0) throw new Error(`Marp ${format} export failed for ${slug}`)
+  for (const flag of ['--pdf', '--pptx']) {
+    const status = await marpCli([deck, flag, ...exportOptions])
+    if (status !== 0) throw new Error(`Marp ${flag} export failed for ${slug}`)
   }
   await rm(deck)
 }

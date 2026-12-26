@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict'
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { after, before, test } from 'node:test'
+import { addTalk, talkFrontmatter } from '../src/lib/html-talk.mjs'
+
+let root: string
+let source: string
+const entry = () => join(root, 'src/content/talks/sample-talk.md')
+const published = () => join(root, 'public/talks/sample-talk')
+
+// Stands in for reveal.js, which each real deck carries in its own folder.
+const reveal = 'window.Reveal = { isReady: () => true, getTotalSlides: () => 3 }'
+
+const deck = (script = 'deck/reveal.js') => `<!doctype html>
+<html lang="en">
+<head>
+  <title>Sample: a talk</title>
+  <meta name="description" content="What a sample shows.">
+  <meta property="og:title" content="Sample: a talk">
+  <meta property="og:url" content="https://elsewhere.example/">
+  <link rel="canonical" href="https://elsewhere.example/">
+</head>
+<body><div class="reveal">Cover</div><script src="${script}"></script></body>
+</html>`
+
+before(async () => {
+  root = await mkdtemp(join(tmpdir(), 'raghib-html-talk-'))
+  source = join(root, 'sample-talk')
+  await mkdir(join(source, 'deck'), { recursive: true })
+  await mkdir(join(root, 'src/content/talks'), { recursive: true })
+  await mkdir(join(root, 'public/talks'), { recursive: true })
+  await writeFile(join(source, 'index.html'), deck())
+  await writeFile(join(source, 'deck/reveal.js'), reveal)
+})
+
+after(() => rm(root, { recursive: true, force: true }))
+
+test('adding a deck creates its page entry, presentation, and social card', async () => {
+  await addTalk(source, { root, date: '2027-01-05', kind: 'workshop' })
+
+  assert.deepEqual(talkFrontmatter(await readFile(entry(), 'utf8')), {
+    title: 'Sample: a talk',
+    description: 'What a sample shows.',
+    date: '2027-01-05',
+    kind: 'workshop',
+    deck: 'html',
+    slides: 3,
+  })
+  const html = await readFile(join(published(), 'present.html'), 'utf8')
+  assert.match(html, /<meta name="robots" content="noindex">/)
+  assert.deepEqual(html.match(/rel="canonical" href="[^"]*"/g), ['rel="canonical" href="https://raghib.io/talks/sample-talk/"'])
+  assert.doesNotMatch(html, /elsewhere/)
+  // The talk's own page answers at /talks/<slug>/, so the deck must not.
+  await assert.rejects(stat(join(published(), 'index.html')))
+  const png = await readFile(join(published(), 'social.png'))
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630])
+})
+
+test('updating a deck keeps its date and kind', async () => {
+  await addTalk(source, { root })
+  const { date, kind } = talkFrontmatter(await readFile(entry(), 'utf8'))
+  assert.deepEqual([date, kind], ['2027-01-05', 'workshop'])
+})
+
+test('a broken deck leaves the published one in place', async () => {
+  const before = await readFile(join(published(), 'present.html'), 'utf8')
+  await writeFile(join(source, 'extra.js'), reveal)
+  await writeFile(join(source, 'index.html'), `${deck('deck/missing.js')}<script src="extra.js"></script>`)
+  await assert.rejects(addTalk(source, { root }), /Missing file: \/deck\/missing\.js/)
+  assert.equal(await readFile(join(published(), 'present.html'), 'utf8'), before)
+  assert.ok(!(await readdir(root)).some((name) => name.startsWith('.talk-')))
+})
+
+test('a deck cannot replace a Marp talk or use an unsafe address', async () => {
+  await writeFile(join(root, 'src/content/talks/marp-talk.md'), '---\ntitle: Marp\n---\n')
+  await assert.rejects(addTalk(source, { root, slug: 'marp-talk' }), /already a Marp talk/)
+  await assert.rejects(addTalk(source, { root, slug: '../outside' }), /not a valid address/)
+})

@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "build": "bun run --filter experiments build && astro check && astro build && bun scripts/export-talks.mjs",
     "check": "astro check",
+    "talk:add": "bun scripts/add-talk.mjs",
     "theme:diagrams": "node scripts/theme-diagrams.mjs",
     "export:excalidraw": "bun scripts/export-excalidraw.mjs",
     "check:seo": "bun scripts/check-seo.mjs",

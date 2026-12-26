@@ -104,6 +104,30 @@ presentation?" link opens a prefilled public issue
 page's views with `gh issue list -l view-request` to see the demand.
 `astro dev` always shows locked decks. Remove `locked` to publish.
 
+### HTML decks
+
+A talk can also be a self-contained [reveal.js](https://revealjs.com) folder:
+an `index.html` with a title and description, plus its assets, linked by
+relative paths. To add or update one:
+
+```bash
+bun run talk:add ../decks/my-talk --date 2027-01-05   # add --kind workshop, or --slug
+```
+
+This copies the folder to `public/talks/<slug>/`, captures the first slide as
+the 1200x630 image shown when the link is shared, and writes the listing entry
+in `src/content/talks/<slug>.md`. Commit both. The deck opens at
+`/talks/<slug>/present.html`, and `/talks/<slug>/` embeds it with a PDF
+download. A deck that fails to start or has missing files is rejected, and the
+published copy is left alone. Run the command again to update a talk; its date
+and kind are kept.
+
+HTML decks can't be `locked`, because everything in `public/` is served.
+They have no PowerPoint export.
+
+**Copy link to this slide** on a talk's page gives a link that opens the
+presentation at the slide being shown.
+
 ## Writing and project writeups
 
 Every writing post uses `src/pages/writing/[slug].astro`, `WritingLayout.astro`,

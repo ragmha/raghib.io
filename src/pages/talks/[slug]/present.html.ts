@@ -4,6 +4,8 @@ import { renderPresentation } from '../../../lib/talk-presentation'
 
 export const getStaticPaths = (async () =>
   (await getTalks())
+    // HTML decks ship their own present.html in public/talks/<slug>/.
+    .filter((talk) => talk.data.deck === 'marp')
     .filter((talk) => !talk.data.locked || import.meta.env.DEV)
     .map((talk) => ({ params: { slug: talk.id }, props: { talk } }))
 ) satisfies GetStaticPaths

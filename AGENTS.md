@@ -68,6 +68,10 @@ content mill. Essays link to experiments, projects, and source code where useful
   `src/content/talks/*.md`, styled by `src/styles/talk-theme.css`. Slides use
   `##` headings; the page owns the H1. `bun run build` also exports each
   public deck to PDF and image-only PPTX.
+- Self-contained reveal.js decks are added with `bun run talk:add <folder>`,
+  which writes `public/talks/<slug>/` and the `deck: html` entry in
+  `src/content/talks/`. Edit the source folder and run it again; do not edit
+  the copy. These decks can't be locked and export to PDF only.
 - Talks follow the same rule as posts: no employer, product, client, or
   customer names (`tests/no-employer.test.mjs` scans them too).
 - `locked: true` keeps the full deck on request. The cover slide and a
