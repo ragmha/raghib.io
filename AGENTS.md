@@ -73,7 +73,13 @@ content mill. Essays link to experiments, projects, and source code where useful
   `src/content/talks/`. Edit the source folder and run it again; do not edit
   the copy. These decks can't be locked and export to PDF only.
 - Talks follow the same rule as posts: no employer, product, client, or
-  customer names (`tests/no-employer.test.mjs` scans them too).
+  customer names (`tests/no-employer.test.mjs` scans them too). When the author
+  decides a talk may name products, add its slug to `PRODUCT_TALKS` there.
+  The talk may then use the names in `PRODUCTS`, but still no employer, client,
+  or customer names. The only disclaimer is "Views are my own and not those of
+  my employer." Never say who the employer is. Teach ideas that carry over
+  between products, use products from several vendors as examples, say when not
+  to use one, and never promote.
 - `locked: true` keeps the full deck on request. The cover slide and a
   one-slide PDF preview remain public; a separate "Can I view this
   presentation?" link opens a public `view-request` issue to count demand.

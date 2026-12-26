@@ -15,6 +15,16 @@ const ALLOWED = {
   'talks/self-healing-operations.md': /\b(github|copilot|azure)\b/gi,
 }
 
+// Talks the author has decided may compare products and vendors by name, listed
+// by slug. Only the names in PRODUCTS pass.
+const PRODUCT_TALKS = new Set([])
+const PRODUCTS = /\b(github|(microsoft )?copilot|azure|vs ?code|work ?iq|openai|microsoft (365|foundry|fabric|teams|agent framework|entra|purview|defender|sentinel|learn|reactor))\b/gi
+
+const withoutExceptions = (name, text) => {
+  const slug = /^talks\/([^/.]+)/.exec(name)?.[1]
+  return text.replace(ALLOWED[name] ?? /$^/g, '').replace(PRODUCT_TALKS.has(slug) ? PRODUCTS : /$^/g, '')
+}
+
 const prose = (text) => text
   .replace(/^```[\s\S]*?^```/gm, '')
   .replace(/\]\([^)]*\)/g, ']')
@@ -41,6 +51,18 @@ test('the deck check reads what a visitor can and skips code', () => {
   assert.deepEqual(text.split('\n').sort(), ['label', 'markdown', 'notes', 'picture', 'slide'].concat(' note ').sort())
 })
 
+test('a product exception covers product names only', () => {
+  assert.doesNotMatch('Microsoft Foundry, GitHub Copilot, Azure and OpenAI'.replace(PRODUCTS, ''), BANNED)
+  assert.match('LinkedIn'.replace(PRODUCTS, ''), BANNED)
+  assert.match(withoutExceptions('talks/not-listed/present.html', 'GitHub Copilot'), BANNED)
+})
+
+test('the talks\' personal-views line passes', () => {
+  const line = 'Views are my own and not those of my employer.'
+  assert.equal(withoutExceptions('talks/any/present.html', deckText(`<p>${line}</p>`)), line)
+  assert.doesNotMatch(line, BANNED)
+})
+
 const dir = new URL('../src/content/writing/', import.meta.url)
 const talks = new URL('../src/content/talks/', import.meta.url)
 const decks = new URL('../public/talks/', import.meta.url)
@@ -57,8 +79,7 @@ const sources = [
 for (const [name, url] of sources) {
   test(`${name} names no employer or employer product`, () => {
     const source = readFileSync(url, 'utf8')
-    let text = prose(/\.html?$/i.test(name) ? deckText(source) : source)
-    if (ALLOWED[name]) text = text.replace(ALLOWED[name], '')
+    const text = withoutExceptions(name, prose(/\.html?$/i.test(name) ? deckText(source) : source))
     const hit = text.match(BANNED)
     assert.equal(hit?.[0], undefined, `remove "${hit?.[0]}"`)
     assert.doesNotMatch(text, /^\*\*(Disclaimer|Disclosure):\*\*/m, 'posts carry no employer disclaimer')
