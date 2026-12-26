@@ -159,7 +159,7 @@ export async function addTalk(source, {
         description: document.querySelector('meta[name="description"]')?.content.trim(),
         slides: window.Reveal.getTotalSlides(),
       }))
-      await page.addStyleTag({ content: '.reveal .controls, .reveal .progress, .reveal .slide-number { display: none !important; }' })
+      await page.addStyleTag({ content: '.reveal .controls, .reveal .progress, .reveal .slide-number, .reveal button { display: none !important; }' })
       await page.screenshot({ path: join(staging, 'social.png') })
       return details
     })
