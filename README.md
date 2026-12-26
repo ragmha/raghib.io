@@ -141,6 +141,20 @@ digits, and hyphens. Links use `tree` for skill directories and `blob` for files
 `bun scripts/rstack-urls.mjs` expands the frontmatter links for the weekly link
 check. Only declare resources present in the selected release.
 
+A post can end with one to three hand-picked follow-ups, each with a line on why
+it comes next:
+
+```yaml
+readNext:
+  - post: tool-access-is-not-permission-to-act
+    why: "Four ways to separate reading from acting, and what each costs."
+```
+
+This renders a **Read next** list after the article. `post` is the file name
+without `.mdx`. The build fails if a published post points at a missing or
+unpublished post, repeats one, or links to itself. Narration ignores frontmatter,
+so editing these lines needs no new audio.
+
 A post can open with a full-bleed cover image. Put the image in
 `src/assets/covers/` and add it to the frontmatter:
 
