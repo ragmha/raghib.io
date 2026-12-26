@@ -1,0 +1,176 @@
+---
+title: "I Stacked Three Token Savers. The Bill Didn't Shrink."
+seoTitle: "Do Token-Saving Tools Work on AI Agents?"
+description: "Across 55 recorded runs of a coding agent, combining three token-saving setups never lowered the median charge. What each one adds to the prompt, and what to measure before you install one."
+date: "2026-12-26"
+topics: ["AI Tools"]
+tags: ["ai", "agents", "tokens", "cost", "evaluation"]
+published: false
+lab: "token-diet"
+---
+
+{/* AUTHOR: one or two sentences on why you ran this. A bill, curiosity, a claim you doubted? What did you expect? */}
+
+Some add-ons promise to make a coding agent use fewer tokens. One makes it
+answer in clipped sentences. One filters the output of its commands. You can
+also write a few rules asking it to be brief. They work on different parts of
+the problem, so it seems reasonable to use all three.
+
+I gave a terminal coding agent two bug-fix tasks and ran each setup five times
+per task. In the first round, the combined setup used 39% more tokens than the
+plain agent at the median. In the second, it came out level. The median charge
+didn't fall either time.
+
+## What happened
+
+The setups were six short rules in the agent's instructions file;
+[caveman](https://github.com/JuliusBrussee/caveman), which switches it to terse
+replies; [rtk](https://github.com/rtk-ai/rtk), which filters command output;
+and all three together. Each figure is the change in the median against the
+plain agent on the same task.
+
+| Setup | Round 1 tokens | Round 1 charge | Round 2 tokens | Round 2 charge |
+|---|---|---|---|---|
+| Six short rules | +8% | +6% | −7% | −11% |
+| Terse replies | +11% | +15% | +2% | +6% |
+| Output filter | −15% | −1% | −17% | −14% |
+| All three | +39% | +24% | −0.4% | +0.5% |
+
+A fourth add-on, Token Optimizer, ran only in round one. Its median was 2%
+lower on tokens and 16% higher on charge.
+
+These are small samples and the runs varied widely. In round one, the plain
+agent used between 183,000 and 265,000 tokens, and the combined setup between
+194,000 and 418,000. Those ranges overlap, so I wouldn't expect anyone to get
+exactly 39%. I'd read the table as a reason to doubt that savings add up, not
+as a ranking.
+
+## The agent keeps rereading
+
+A model call starts with everything the agent needs to know: its instructions,
+its tool definitions and the conversation so far. The next call sends all of it
+again, plus whatever just happened. Most of that is read from a cache at a
+lower rate, but it still counts as tokens.
+
+<figure>
+  <svg viewBox="0 0 360 204" width="540" role="img" aria-labelledby="reread-title reread-desc">
+    <title id="reread-title">Tokens per model call in one plain run</title>
+    <desc id="reread-desc">Eight bars, one per model call, growing from about 21,000 to 32,000 tokens. In every call, most of the bar is context read from the cache, and a smaller part is new input and output.</desc>
+    <text x="12" y="21" fontSize="12" textAnchor="middle" fill="var(--theme-muted)">1</text>
+    <rect x="26" y="8" width="119.4" height="17" fill="var(--theme-faint)" />
+    <rect x="145.4" y="8" width="61.4" height="17" fill="var(--theme-blue)" />
+    <text x="212.8" y="21" fontSize="12" fill="var(--theme-text)">21k</text>
+    <text x="12" y="45" fontSize="12" textAnchor="middle" fill="var(--theme-muted)">2</text>
+    <rect x="26" y="32" width="179.0" height="17" fill="var(--theme-faint)" />
+    <rect x="205.0" y="32" width="6.3" height="17" fill="var(--theme-blue)" />
+    <text x="217.3" y="45" fontSize="12" fill="var(--theme-text)">21k</text>
+    <text x="12" y="69" fontSize="12" textAnchor="middle" fill="var(--theme-muted)">3</text>
+    <rect x="26" y="56" width="183.5" height="17" fill="var(--theme-faint)" />
+    <rect x="209.5" y="56" width="29.1" height="17" fill="var(--theme-blue)" />
+    <text x="244.6" y="69" fontSize="12" fill="var(--theme-text)">24k</text>
+    <text x="12" y="93" fontSize="12" textAnchor="middle" fill="var(--theme-muted)">4</text>
+    <rect x="26" y="80" width="210.7" height="17" fill="var(--theme-faint)" />
+    <rect x="236.7" y="80" width="41.2" height="17" fill="var(--theme-blue)" />
+    <text x="283.9" y="93" fontSize="12" fill="var(--theme-text)">29k</text>
+    <text x="12" y="117" fontSize="12" textAnchor="middle" fill="var(--theme-muted)">5</text>
+    <rect x="26" y="104" width="179.0" height="17" fill="var(--theme-faint)" />
+    <rect x="205.0" y="104" width="90.0" height="17" fill="var(--theme-blue)" />
+    <text x="301.0" y="117" fontSize="12" fill="var(--theme-text)">31k</text>
+    <text x="12" y="141" fontSize="12" textAnchor="middle" fill="var(--theme-muted)">6</text>
+    <rect x="26" y="128" width="261.9" height="17" fill="var(--theme-faint)" />
+    <rect x="287.9" y="128" width="9.9" height="17" fill="var(--theme-blue)" />
+    <text x="303.8" y="141" fontSize="12" fill="var(--theme-text)">31k</text>
+    <text x="12" y="165" fontSize="12" textAnchor="middle" fill="var(--theme-muted)">7</text>
+    <rect x="26" y="152" width="270.2" height="17" fill="var(--theme-faint)" />
+    <rect x="296.2" y="152" width="6.7" height="17" fill="var(--theme-blue)" />
+    <text x="308.9" y="165" fontSize="12" fill="var(--theme-text)">32k</text>
+    <text x="12" y="189" fontSize="12" textAnchor="middle" fill="var(--theme-muted)">8</text>
+    <rect x="26" y="176" width="271.9" height="17" fill="var(--theme-faint)" />
+    <rect x="297.9" y="176" width="7.5" height="17" fill="var(--theme-blue)" />
+    <text x="311.4" y="189" fontSize="12" fill="var(--theme-text)">32k</text>
+  </svg>
+  <figcaption>One plain run, call by call. Gray: read from cache. Blue: everything else.</figcaption>
+</figure>
+
+That run used 220,306 tokens over eight calls, and 191,486 of them were cache
+reads. Across all the runs, cache reads were 86% of tokens in round one and 91%
+in round two. The agent's own output was about 1%.
+
+So the number of calls matters a great deal. Runs with more calls used more
+tokens in both rounds, with a correlation of about 0.9. Some of that is simple
+arithmetic, since every extra call repeats the context. That's also the point:
+a tool that saves a few hundred tokens of output but leads to one more call can
+lose the whole saving.
+
+## What a saver costs before it saves
+
+An add-on has to tell the agent how to behave, and those instructions take up
+space in the prompt. The six rules added 169 tokens to the first call. The
+output filter added about 300. The terse-reply add-on, which also installs 20
+skills, added about 3,800.
+
+Together they added roughly 4,300 tokens in both rounds. It was the steadiest
+effect I measured. Over the nine calls of a typical combined run in round one,
+that's nearly 40,000 tokens, a little under half of the gap to the plain agent.
+I can't cleanly explain the rest. The combined setup's median was nine calls
+against the plain agent's eight, but in round two it made fewer calls, 13
+against 15. Five runs aren't enough to say whether the setup caused either.
+
+Terse replies did make the agent terser in round one: the prose it wrote fell
+from a median of 912 characters to 649. There wasn't much prose to cut. Three
+quarters of what the plain agent wrote was tool input, such as commands and
+edits. In round two, which asked for a written report, its median was slightly
+longer than the plain agent's.
+
+## A task that should have suited them
+
+Round one gave the output filter little to do. The agent was already piping its
+test output through `tail` and `grep`.
+
+Round two was built to favor the add-ons. The same three bugs were hidden in a
+longer commit history, the test suite printed more than twice as many lines,
+and the agent had to finish with a written incident note. There was more noise
+to filter and more prose to shorten.
+
+The output filter had the lowest median tokens and charge in both rounds, which
+makes it the one I'd test further. The combined setup still didn't beat the
+plain agent.
+
+## Tokens aren't the bill
+
+In round one, cache reads were 86% of the tokens but 17% of the charge. Writing
+new context to the cache was 13% of the tokens and 63% of the charge. Output
+was about 1% of the tokens and 19% of the charge.
+
+That's how an add-on can lower one number and raise the other, as Token
+Optimizer did. A tool that reports only the tokens it removed isn't telling you
+what you paid.
+
+## What this can't tell you
+
+This was one agent, one model and two tasks built around the same three bugs.
+Five runs per setup is enough to show how noisy a single comparison is, and not
+enough to settle which setup is best. A long session full of raw logs could
+give an output filter much more to remove.
+
+Quality held up, at least by the checks I used. In 54 of the 55 runs, the agent
+fixed the bugs, passed the tests and followed the commit rules. The exception
+was a plain run whose commit message used a scope the repository
+doesn't allow.
+
+## Before you install one
+
+1. **Look at the first call.** Compare its size with and without the add-on.
+   Later calls carry that difference too.
+2. **Count the calls.** If a run gets longer, shorter messages may not help.
+3. **Compare the charge as well as the tokens.** They can move in opposite
+   directions.
+4. **Repeat a task you actually do.** One run before and one after mostly
+   measures luck.
+5. **Add one thing at a time.** Two savings measured separately may not add up.
+
+{/* AUTHOR: do you use any of these now? One honest sentence would make a better ending than the list. */}
+
+The [experiment page](/experiments/token-diet/) shows every run, and the
+[reproduction kit](https://github.com/ragmha/raghib.io/tree/main/apps/experiments/scripts/token-diet)
+has the tasks, the setups and the checks. Rerunning it uses paid model credits.
