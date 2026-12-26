@@ -7,6 +7,8 @@ import AudioPlayer from '../../components/AudioPlayer.astro'
 import DecisionHero from '../../components/DecisionHero.astro'
 import FlowHero from '../../components/FlowHero.astro'
 import RstackBox from '../../components/RstackBox.astro'
+import ReadNext from '../../components/ReadNext.astro'
+import { resolveReadNext } from '../../lib/writing-index'
 import {
   estimateReadingTime,
   getPostSlug,
@@ -19,15 +21,16 @@ export async function getStaticPaths() {
   const posts = await getVisiblePosts({ includeDrafts: import.meta.env.DEV })
   return posts.map((post) => ({
     params: { slug: getPostSlug(post) },
-    props: { post },
+    props: { post, readNext: resolveReadNext(post, posts) },
   }))
 }
 
 interface Props {
   post: CollectionEntry<'writing'>
+  readNext: { post: CollectionEntry<'writing'>; why: string }[]
 }
 
-const { post } = Astro.props
+const { post, readNext } = Astro.props
 const { Content, headings } = await render(post)
 const readingTime = estimateReadingTime(post.body)
 const minutes = parseInt(readingTime)
@@ -120,6 +123,7 @@ const updated = post.data.updated && factDate.format(post.data.updated)
             <p><a href={`/experiments/${post.data.lab}/`}>Explore the companion experiment →</a></p>
           )}
           {post.data.rstack && <RstackBox rstack={post.data.rstack} />}
+          {readNext.length > 0 && <ReadNext items={readNext} />}
 
           <hr class="rule-dotted" />
           <p class="doc-end"><a href="/writing/">← All writing</a></p>

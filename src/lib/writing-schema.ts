@@ -28,6 +28,12 @@ export const createWritingSchema = <Image extends z.ZodType>(image: () => Image)
       .string()
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*$/)
       .optional(),
+    // Hand-picked follow-ups shown after the article, in order.
+    readNext: z
+      .array(z.object({ post: z.string().min(1), why: z.string().trim().min(1) }).strict())
+      .min(1)
+      .max(3)
+      .optional(),
     rstack: rstackSchema,
     cover: z
       .object({ src: image(), alt: z.string().trim().min(1) })
