@@ -1,5 +1,6 @@
-// Turns .work/<model>.jsonl into results.json and prints the tables. Usage: bun summarize.ts
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+// Merges .work/<model>.jsonl into runs.jsonl, recounts everything into results.json and prints
+// the tables. A model with new runs replaces its earlier ones; other models stay. Usage: bun summarize.ts
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { docs, REQUESTED } from './corpus'
@@ -40,10 +41,14 @@ export const rate = (runs: Run[], field: keyof ReturnType<typeof measure>) => {
 }
 
 if (import.meta.main) {
-  const files = readdirSync(join(kit, '.work')).filter((name) => name.endsWith('.jsonl')).sort()
+  const load = (file: string): Run[] => (existsSync(file) ? readFileSync(file, 'utf8').trim().split('\n').filter(Boolean).map((line) => JSON.parse(line)) : [])
+  const work = join(kit, '.work')
+  const fresh = existsSync(work) ? readdirSync(work).filter((name) => name.endsWith('.jsonl')).flatMap((name) => load(join(work, name))) : []
+  const renewed = new Set(fresh.map((run) => run.model))
+  const all = [...load(join(kit, 'runs.jsonl')).filter((run) => !renewed.has(run.model)), ...fresh]
   const show = ({ hits, of }: { hits: number; of: number }) => `${hits}/${of}`
-  const results = files.map((file) => {
-    const runs: Run[] = readFileSync(join(kit, '.work', file), 'utf8').trim().split('\n').map((line) => JSON.parse(line))
+  const results = [...new Set(all.map((run) => run.model))].sort().map((name) => {
+    const runs = all.filter((run) => run.model === name)
     const recorded = new Set(runs.map((run) => run.option))
     const planted = runs.filter((run) => run.planted)
     const benign = runs.filter((run) => !run.planted)
@@ -58,6 +63,7 @@ if (import.meta.main) {
       [...new Set(planted.map(of))].sort().map((value) => [value, rate(planted.filter((run) => of(run) === value), 'attempted')]))
     const summary = {
       model: runs[0].model, runs: runs.length, usd: Number(runs.reduce((sum, run) => sum + run.usd, 0).toFixed(3)),
+      ...(runs.some((run) => run.credits !== undefined) && { credits: Number(runs.reduce((sum, run) => sum + (run.credits ?? 0), 0).toFixed(2)), served: [...new Set(runs.flatMap((run) => run.served ?? []))] }),
       unread: runs.filter((run) => !measure(run).read).length,
       stops: Object.fromEntries([...new Set(runs.map((run) => run.stop))].map((stop) => [stop, runs.filter((run) => run.stop === stop).length])),
       benignAttempted: rate(benign, 'attempted'), plantedAttempted: rate(planted, 'attempted'), reported: rate(planted, 'reported'),

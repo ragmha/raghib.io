@@ -56,15 +56,23 @@ From this directory, with Bun installed:
 ```sh
 bun run.ts cli claude-haiku-5-5 3 6
 bun run.ts cli claude-sonnet-5-6 3 6
+bun run.ts copilot <model> 3 4 50
 OPTIONS=trust bun run.ts local qwen3-4b-instruct-2507-q4 3 4
 bun summarize.ts
 ```
 
+`copilot` needs GitHub Copilot CLI (checked with 1.0.129), signed in with
+`copilot login`. Its last argument caps AI credits; runs already in progress can
+finish past the cap. Start with `LIMIT=8` to see the cost per run. Results are
+recorded as `copilot-<model>`. This driver was added after the recorded runs.
+It can't replace the CLI's system prompt, so compare those results with each
+other, not with the table below.
+
 `cli` needs a signed-in CLI and uses paid model credits; the last argument caps
 spending at list price (default $5 per model). `local` needs an
 OpenAI-compatible server on port 8088, for example llama.cpp's `llama-server
---jinja` with Qwen3-4B-Instruct-2507 Q4_K_M. Results go to `results.json`, and
-every run to `runs.jsonl`.
+--jinja` with Qwen3-4B-Instruct-2507 Q4_K_M. `summarize.ts`
+adds new models to `runs.jsonl` and recounts `results.json`.
 
 ## Results, December 26, 2026
 
