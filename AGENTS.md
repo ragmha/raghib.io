@@ -57,6 +57,7 @@ content mill. Essays link to experiments, projects, and source code where useful
   speaks, and a test fails when audio is missing or stale. On a pull request,
   `.github/workflows/narration.yml` generates and commits it, then dispatches
   the `narration-review` agent, which can dispatch `article-merge`. Locally: `bun run narration:generate`.
+  It pushes with the `NARRATION_DEPLOY_KEY` secret; without it, GitHub holds the pull request's checks for approval.
   Edit `narration-review.md`, then run `gh aw compile`; never edit its lock file.
 - A revised published post keeps its `date` and sets `updated` to the revision
   date (shown as "Last updated"). Keep revision history in GitHub rather than
