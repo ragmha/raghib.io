@@ -76,8 +76,8 @@ content mill. Essays link to experiments, projects, and source code where useful
   customer names (`tests/no-employer.test.mjs` scans them too). When the author
   decides a talk may name products, add its slug to `PRODUCT_TALKS` there.
   The talk may then use the names in `PRODUCTS`, but still no employer, client,
-  or customer names. The only disclaimer is "Views are my own and not those of
-  my employer." Never say who the employer is. Teach ideas that carry over
+  or customer names, and no disclaimer. Covers use the author's full name,
+  Raghib Hasan. Teach ideas that carry over
   between products, use products from several vendors as examples, say when not
   to use one, and never promote. A `[confirm]` note marks an opinion the author
   has not settled, and fails the test.

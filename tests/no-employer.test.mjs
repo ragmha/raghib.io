@@ -57,12 +57,6 @@ test('a product exception covers product names only', () => {
   assert.match(withoutExceptions('talks/not-listed/present.html', 'GitHub Copilot'), BANNED)
 })
 
-test('the talks\' personal-views line passes', () => {
-  const line = 'Views are my own and not those of my employer.'
-  assert.equal(withoutExceptions('talks/any/present.html', deckText(`<p>${line}</p>`)), line)
-  assert.doesNotMatch(line, BANNED)
-})
-
 const dir = new URL('../src/content/writing/', import.meta.url)
 const talks = new URL('../src/content/talks/', import.meta.url)
 const decks = new URL('../public/talks/', import.meta.url)
@@ -83,6 +77,7 @@ for (const [name, url] of sources) {
     const hit = text.match(BANNED)
     assert.equal(hit?.[0], undefined, `remove "${hit?.[0]}"`)
     assert.ok(!/\[confirm\b/i.test(source), 'settle every [confirm] note before publishing')
+    assert.ok(!/\bviews are my own\b|\bmy employer\b/i.test(text), 'remove the disclaimer')
     assert.doesNotMatch(text, /^\*\*(Disclaimer|Disclosure):\*\*/m, 'posts carry no employer disclaimer')
   })
 }
