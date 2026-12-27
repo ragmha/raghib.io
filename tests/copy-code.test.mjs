@@ -11,9 +11,10 @@ const source = readFileSync(
 function page(clipboard) {
   const elements = []
   const errors = []
+  const timers = []
   const pre = {
-    append: (controls) => {
-      pre.controls = controls
+    replaceWith: (block) => {
+      pre.block = block
     },
   }
   const code = {
@@ -49,8 +50,10 @@ function page(clipboard) {
     },
     navigator: { clipboard },
     console: { error: (...args) => errors.push(args) },
+    setTimeout: (callback) => timers.push(callback),
+    clearTimeout: () => {},
   })
-  return { button: elements[1], status: elements[2], code, pre, errors }
+  return { button: elements[2], status: elements[3], code, pre, errors, timers }
 }
 
 test('copy preserves exact code text, announces success, and remains retryable', async () => {
@@ -65,12 +68,15 @@ test('copy preserves exact code text, announces success, and remains retryable',
   assert.equal(p.button.type, 'button')
   assert.equal(p.button.attributes['aria-label'], 'Copy code example 1')
   assert.equal(p.status.attributes.role, 'status')
-  assert.equal(p.pre.controls.children[1], p.button)
+  assert.equal(p.pre.block.children[0], p.pre)
+  assert.equal(p.pre.block.children[1].children[1], p.button)
   await p.button.click()
   assert.equal(copied, p.code.textContent)
   assert.equal(p.status.textContent, 'Copied!')
   assert.equal(p.button.disabled, false)
   assert.equal(p.errors.length, 0)
+  p.timers[0]()
+  assert.equal(p.status.textContent, '')
   await p.button.click()
   assert.equal(writes, 2)
 })

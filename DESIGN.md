@@ -70,7 +70,9 @@ and restrained hierarchy rather than simulated commands or dense chrome.
 - Links use plain text and underline behavior rather than buttons or card shells.
 - Index entries are rows separated by one-pixel rules.
 - Callouts use a full one-pixel border and a compact semantic label.
-- Code blocks use a solid near-black surface and one-pixel border.
+- Code blocks use the theme surface, a one-pixel border, and syntax colors that
+  follow the light or dark theme. The copy button is an icon in the top-right
+  corner; with a mouse it appears on hover or focus.
 - Images remain square-edged enough to read as evidence, not decorative media.
 - Diagram ink, paper, and highlighted surfaces adapt together through
   `scripts/theme-diagrams.mjs`; dark surfaces must not retain black export text.
