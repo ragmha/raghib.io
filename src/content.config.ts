@@ -42,6 +42,17 @@ const talks = defineCollection({
     locked: z.boolean().default(false),
     deck: z.enum(['marp', 'html']).default('marp'),
     slides: z.number().int().positive().optional(),
+    featured: z.boolean().default(false),
+    // Only events where the author gave this talk.
+    events: z.array(z.object({
+      name: z.string().min(1),
+      location: z.string().min(1),
+      date: z.coerce.date(),
+      url: z.string().url().optional(),
+    })).default([]),
+    code: z.string().url().optional(),
+    writeup: z.string().min(1).optional(),
+    video: z.string().url().optional(),
   }).refine(
     // Files in public/ are always served, so a lock would only hide the link.
     (talk) => talk.deck === 'marp' || (!talk.locked && talk.slides),

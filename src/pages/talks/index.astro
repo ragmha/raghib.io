@@ -1,30 +1,55 @@
 ---
 import ArchiveLayout from '../../layouts/ArchiveLayout.astro'
-import PostList from '../../components/PostList.astro'
-import { formatDate } from '../../lib/posts'
+import TalkList from '../../components/TalkList.astro'
 import { getTalks } from '../../lib/talks'
 
 const talks = await getTalks()
+const featured = talks.filter((talk) => talk.data.featured)
+const others = talks.filter((talk) => !talk.data.featured)
 ---
 
 <ArchiveLayout
   title="Talks"
   count={talks.length}
   itemLabel="talk"
-  description="Talks and workshops by Raghib Hasan, with slides to view online or download as PDF or PowerPoint."
+  description="Talks and workshops by Raghib Hasan, with slides to view online or download, and how to invite Raghib to speak."
 >
   <p class="talks-intro">
-    Slides from talks and workshops. Decks marked on request are not public yet; ask, and I will send them to you.
+    Slides from talks and workshops. If a deck is on request, ask and I will send it to you.
+    I can give any of these talks at your event: <a href="#invite">invite me to speak</a>.
   </p>
-  <PostList
-    posts={talks.map((talk) => ({
-      href: `/talks/${talk.id}/`,
-      date: formatDate(talk.data.date),
-      readingTime: talk.data.locked ? `${talk.data.kind} · on request` : talk.data.kind,
-      title: talk.data.title,
-      description: talk.data.description,
-    }))}
-  />
+
+  {featured.length > 0 && (
+    <>
+      <h2>Featured</h2>
+      <TalkList talks={featured} first />
+      <h2>More talks</h2>
+    </>
+  )}
+  {featured.length === 0 && <h2>All talks</h2>}
+  <TalkList talks={others} first={featured.length === 0} />
+
+  <section aria-labelledby="invite">
+    <h2 id="invite">Invite me to speak</h2>
+    <p>
+      I build software and start things. I speak about turning AI into things
+      people actually use, with ideas that work whichever product you choose.
+      I can cover:
+    </p>
+    <ul>
+      <li>How agents work, and when you don't need one</li>
+      <li>Security: prompt injection, permissions, and what an agent may do alone</li>
+      <li>Testing models and agents before and after launch</li>
+      <li>Giving agents access to company data</li>
+      <li>AI in software delivery: specs, code review, and older systems</li>
+      <li>Running AI in production: cost, failures, and recovery</li>
+    </ul>
+    <p>
+      A talk takes 30 to 60 minutes and usually includes a demo. To invite me,
+      <a href="https://www.linkedin.com/in/ragmha/">send me a message on LinkedIn</a>
+      with the event, the date, the audience, and the topic you have in mind.
+    </p>
+  </section>
 </ArchiveLayout>
 
 <style>

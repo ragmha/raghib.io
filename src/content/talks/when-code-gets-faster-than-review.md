@@ -4,6 +4,7 @@ description: "Why faster coding doesn't always mean faster delivery, and what te
 date: "2026-11-08"
 kind: "talk"
 locked: true
+writeup: "when-code-gets-faster-than-review"
 paginate: true
 ---
 

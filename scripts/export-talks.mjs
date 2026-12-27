@@ -36,6 +36,13 @@ for (const file of (await readdir(source)).filter((name) => name.endsWith('.md')
     continue
   }
 
+  // The talks list shows the first slide, which is public for locked talks too.
+  const cover = `dist/talks/${slug}/cover.md`
+  await writeFile(cover, withLocalPaths(extractCoverSlide(markdown)))
+  const coverStatus = await marpCli([cover, '--image', 'png', ...exportOptions])
+  if (coverStatus !== 0) throw new Error(`Marp cover export failed for ${slug}`)
+  await rm(cover)
+
   if (locked) {
     const preview = `dist/talks/${slug}/${slug}-preview.md`
     await writeFile(preview, withLocalPaths(extractCoverSlide(markdown)))

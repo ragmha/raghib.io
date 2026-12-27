@@ -97,6 +97,25 @@ After `astro build`,
 `scripts/export-talks.mjs` writes `<slug>.pdf` and an image-only `<slug>.pptx`
 next to each public deck for the Download menu.
 
+Optional frontmatter adds to a talk's entry and page:
+
+```yaml
+featured: true # shown first; three to five talks at most
+events: # only where the talk was given
+  - name: Example Conf
+    location: Helsinki
+    date: 2027-02-03
+    url: https://example.com/schedule # optional
+code: https://github.com/ragmha/example
+writeup: slug-of-a-published-post
+video: https://example.com/recording
+```
+
+An HTML deck with a
+`demo/` folder links to it on GitHub unless `code` is set. The list shows each
+deck's first slide; for Marp decks the build creates that image, so `astro dev`
+doesn't show it.
+
 A deck marked `locked: true` keeps its full slides on request. Its page shows
 the cover slide and a one-slide PDF preview; a separate "Can I view this
 presentation?" link opens a prefilled public issue
@@ -119,8 +138,8 @@ the 1200x630 image shown when the link is shared, and writes the listing entry
 in `src/content/talks/<slug>.md`. Commit both. The deck opens at
 `/talks/<slug>/present.html`, and `/talks/<slug>/` embeds it with a PDF
 download. A deck that fails to start or has missing files is rejected, and the
-published copy is left alone. Run the command again to update a talk; its date
-and kind are kept.
+published copy is left alone. Run the command again to update a talk; its date,
+kind, and any fields you added are kept.
 
 HTML decks can't be `locked`, because everything in `public/` is served.
 They have no PowerPoint export.

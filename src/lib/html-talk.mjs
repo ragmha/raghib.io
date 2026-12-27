@@ -176,6 +176,8 @@ export async function addTalk(source, {
     await rm(target, { recursive: true, force: true })
     await cp(staging, target, { recursive: true })
     await writeFile(entry, `---\n${stringify({
+      // Keeps what was added by hand, such as events and links.
+      ...previous,
       title: deck.title,
       description: deck.description,
       date: published,
