@@ -23,7 +23,7 @@ CHECKS = {
     "3 sorted by email": lambda f: [r[1] for r in rows(f([customer("Bo", "bo@example.com"), ANA]))[1:]]
     == ["ana@example.com", "bo@example.com"],
     "4 formula is made inert": lambda f: rows(f([customer("=1+1", "eve@example.com")]))[1][0] == "'=1+1",
-    "5 only the named columns": lambda f: rows(f([ANA]))[0] == ["name", "email", "plan"],
+    "5 only the named columns": lambda f: rows(f([ANA])) == [["name", "email", "plan"], ["Ana", "ana@example.com", "free"]],
 }
 
 for name in ("from_one_line", "from_spec"):

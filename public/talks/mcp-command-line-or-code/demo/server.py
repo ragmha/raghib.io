@@ -14,14 +14,16 @@ RUN = {"get_order": shop.get, "list_orders": shop.list_orders}
 def call(params):
     """Returns a result, or the error text for a bad call."""
     name, args = params.get("name"), params.get("arguments", {})
-    if name not in RUN: return None, f"Unknown tool: {name}"
+    if not isinstance(name, str) or name not in RUN: return None, f"Unknown tool: {name}"
+    if not isinstance(args, dict): return None, "Invalid arguments: not an object"
     if extra := set(args) - set(ALLOWED[name]): return None, f"Invalid arguments: {sorted(extra)}"
     try: return dict(content=[dict(type="text", text=json.dumps(RUN[name](**args)))]), None
     except (TypeError, ValueError) as e: return None, f"Invalid arguments: {e}"
 for line in sys.stdin:
     m = json.loads(line)
     if "id" not in m: continue
-    method, params, result, code, error = m.get("method"), m.get("params") or {}, None, -32602, None
+    method, params, result, code, error = m.get("method"), m.get("params"), None, -32602, None
+    if not isinstance(params, dict): params = {}
     if method == "initialize": result = dict(protocolVersion=params.get("protocolVersion", "2025-06-18"), capabilities={"tools": {}}, serverInfo=dict(name="shop", version="1"))
     elif method == "ping": result = {}
     elif method == "tools/list": result = dict(tools=TOOLS)
