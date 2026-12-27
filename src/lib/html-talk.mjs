@@ -12,6 +12,7 @@ import { parse, stringify } from 'yaml'
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
+  '.htm': 'text/html; charset=utf-8',
   '.css': 'text/css',
   '.js': 'text/javascript',
   '.mjs': 'text/javascript',
@@ -163,7 +164,8 @@ export async function addTalk(source, {
       recursive: true,
       // Links would still point into the source folder.
       dereference: true,
-      filter: (path) => basename(path) !== '.DS_Store',
+      // Hidden files such as .git or .env are not part of a deck, and all of it becomes public.
+      filter: (path) => path === source || !basename(path).startsWith('.'),
     })
     await rm(join(staging, 'index.html'))
     for (const file of (await readdir(staging, { recursive: true })).filter((name) => /\.html?$/i.test(name))) {
