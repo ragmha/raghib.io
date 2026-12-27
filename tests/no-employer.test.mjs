@@ -17,8 +17,22 @@ const ALLOWED = {
   'security-controls-for-agentic-development.mdx': /\bgithub\b/gi,
 }
 
+// Talks the author has decided may compare products and vendors by name, listed
+// by slug. Only the names in PRODUCTS pass.
+const PRODUCT_TALKS = new Set([
+  'can-your-agent-undo-that',
+  'where-should-an-agents-code-run',
+])
+const PRODUCTS = /\b(github|(microsoft )?copilot|azure|vs ?code|work ?iq|openai|microsoft (365|foundry|fabric|teams|agent framework|entra|purview|defender|sentinel|learn|reactor))\b/gi
+
+const withoutExceptions = (name, text) => {
+  const slug = /^talks\/([^/.]+)/.exec(name)?.[1]
+  const allowed = [ALLOWED[name], PRODUCT_TALKS.has(slug) && PRODUCTS].filter(Boolean)
+  return allowed.reduce((rest, names) => rest.replace(names, ''), text)
+}
+
 const prose = (text) => text
-  .replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, '')
+  .replace(/^[ \t]*(```|~~~)[\s\S]*?^[ \t]*\1/gm, '')
   .replace(/\]\([^)]*\)/g, ']')
   .replace(/https?:\/\/\S+/g, '')
   // A readNext target is a post's URL slug, like the link paths above.
@@ -42,7 +56,14 @@ const deckText = (html) => {
     if (node.type === 'text') {
       const value = raw ? node.value : node.value.replace(/\s+/g, ' ')
       lines[lines.length - 1] += value
-      return pieces.push(value)
+      pieces.push(value)
+      // Entities and inline HTML in Markdown show as text too.
+      if (raw) {
+        lines.push('')
+        read(fromHtml(prose(value), { fragment: true }), false)
+        lines.push('')
+      }
+      return
     }
     if (node.tagName === 'script' && !/^text\/(template|x-markdown)$/.test(node.properties.type)) return
     if (['style', 'pre'].includes(node.tagName)) return lines.push('')
@@ -67,11 +88,12 @@ test('the deck check reads what a visitor can and skips code', () => {
 test('indented code blocks in Markdown slides are skipped', () => {
   const slide = '<script type="text/template">\n  ## Slide\n  ```\n  azure login\n  ```\n  After</script>'
   assert.doesNotMatch(prose(deckText(slide)), BANNED)
+  assert.doesNotMatch(prose(deckText(slide.replaceAll('```', '~~~'))), BANNED)
   assert.match(prose(deckText(slide.replace('After', 'Azure'))), BANNED)
 })
 
 test('Markdown emphasis does not hide a name', () => {
-  for (const markdown of ['VS **Code**', 'Git_Hub_', 'VS `Code`']) {
+  for (const markdown of ['VS **Code**', 'Git_Hub_', 'VS `Code`', 'VS&nbsp;Code', 'Git<em>Hub</em>']) {
     assert.match(unmarked(prose(deckText(`<script type="text/template">${markdown}</script>`))), BANNED, markdown)
   }
 })
@@ -81,6 +103,12 @@ test('the deck check reads words that run across inline elements', () => {
     assert.match(deckText(html), BANNED, html)
   }
   assert.doesNotMatch(deckText('<p>Git</p><p>Hub</p>'), BANNED)
+})
+
+test('a product exception covers product names only', () => {
+  assert.doesNotMatch('Microsoft Foundry, GitHub Copilot, Azure and OpenAI'.replace(PRODUCTS, ''), BANNED)
+  assert.match('LinkedIn'.replace(PRODUCTS, ''), BANNED)
+  assert.match(withoutExceptions('talks/not-listed/present.html', 'GitHub Copilot'), BANNED)
 })
 
 const dir = new URL('../src/content/writing/', import.meta.url)
@@ -104,14 +132,14 @@ for (const [name, url] of sources) {
   test(`${name} names no employer or employer product`, () => {
     const source = readFileSync(url, 'utf8')
     const text = prose(/\.html?$/i.test(name) ? deckText(source) : source)
-    let words = unmarked(text)
-    if (ALLOWED[name]) words = words.replace(ALLOWED[name], '')
-    const hit = words.match(BANNED)
+    const hit = withoutExceptions(name, unmarked(text)).match(BANNED)
     assert.equal(hit?.[0], undefined, `remove "${hit?.[0]}"`)
     assert.doesNotMatch(
       text,
       /^\*\*(Disclaimer|Disclosure):\*\*/m,
       'posts carry no employer disclaimer',
     )
+    assert.doesNotMatch(source, /\[confirm\b/i, 'settle every [confirm] note before publishing')
+    if (name.startsWith('talks/')) assert.doesNotMatch(text, /\bviews are my own\b|\bmy employer\b/i, 'remove the disclaimer')
   })
 }

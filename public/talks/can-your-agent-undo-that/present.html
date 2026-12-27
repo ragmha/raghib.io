@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Your Agent Undo That?</title>
+<meta name="description" content="Git can’t take back an email or a deleted database. How to plan the way back before an agent acts.">
+<meta property="og:title" content="Can Your Agent Undo That?">
+<meta property="og:description" content="Git can’t take back an email or a deleted database. How to plan the way back before an agent acts.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/can-your-agent-undo-that/">
+  <meta property="og:url" content="https://raghib.io/talks/can-your-agent-undo-that/">
+  <meta property="og:image" content="https://raghib.io/talks/can-your-agent-undo-that/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/can-your-agent-undo-that/social.png">
+</head>
+<body data-footer="Can your agent undo that?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Agent safety</p><h1>Can Your Agent Undo That? <em>Plan the way back before it acts</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Shield with a tick"><path class="shape" d="M200 20L370 70V200C370 300 290 360 200 390C110 360 30 300 30 200V70Z"/><path class="ink" d="M120 200L180 260L290 140"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: a way to look at any action an agent can take and say, before it runs, how you’d get back. Everything here works with any model and any agent.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Plan the way back <span>21 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. In the demo, one agent run leaves six kinds of damage, and three ways of undoing it compete.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your agent just did the wrong thing. <em>What do you press?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask the room and wait. Most people say Git, or Ctrl+Z, or a checkpoint. Then ask what they’d press if the wrong thing was an email to four hundred customers. The silence is the talk.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A real case: nine seconds</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Task</b><h3>Fix a staging problem</h3><p>The agent looked for a key and found one.</p></li><li><b class="tag">Action</b><h3>One call deleted a volume</h3><p>It held the production data.</p></li><li><b class="tag">Backups</b><h3>They looked gone too</h3><p>The same delete had reached the backup records.</p></li></ul><p class="source">Sources: DevOps.com and Railway’s blog, April 2026</p></div>
+  <aside class="notes" data-minutes="2">This is PocketOS, a small company that makes software for car rental, in April 2026. A coding agent found an access token in an unrelated file and used it to delete a storage volume. The founder, Jer Crane, says it took about nine seconds. Most details come from Crane’s own posts. The provider, Railway, confirmed the call and the token, and got the data back.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The dashboard gave you 48 hours to change your mind. <em>The API gave you none.</em></h2><p class="source">Source: Railway’s blog and <a href="https://railway.com/changelog/2026-05-01-undoable-deletes">changelog</a>, 1 May 2026</p></div>
+  <aside class="notes" data-minutes="1">This is the detail I care about most. Railway already had an undo for exactly this action, but only for people clicking in the dashboard. A delete through the API ran at once. Within days they changed it, so that API deletes also wait 48 hours. We built our safety nets for human hands. Agents use the other door.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the undo button covers</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">You press</th><th scope="col">It brings back</th><th scope="col">It leaves</th></tr></thead><tbody><tr><th scope="row">Git</th><td>Files you committed</td><td>Ignored files, databases, live settings</td></tr><tr><th scope="row">An agent’s checkpoint</th><td>Files the agent edited itself</td><td>Most of what its shell commands did</td></tr><tr><th scope="row">A database restore</th><td>All the rows, as they were</td><td>Everything written since then</td></tr></tbody></table><p class="source">Sources: Claude Code docs, Checkpointing; <a href="https://flaviocopes.com/ai-glossary/checkpoints/">Flavio Copes</a> on Cursor</p></div>
+  <aside class="notes" data-minutes="2">The middle row comes from the Claude Code documentation, which is open about it: changes made by shell commands to other files aren’t tracked. Cursor’s checkpoints are also local and cover files. The third row surprises people. A restore brings back the old state, and it throws away whatever your colleagues did in between.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>They finished 84% of the tasks. <em>They recovered from 47% of the faults.</em></h2><p class="source">Source: UndoBench, arXiv 2610.05622, main study</p></div>
+  <aside class="notes" data-minutes="1.5">This is UndoBench, from October 2026. Agents that could do a task were then hit by a fault in the middle of it, and fewer than half got back to a good state. The 47% counts only jobs that they finish when nothing goes wrong. Being able to do a job and being able to repair it are different skills. Two small open models, twelve test workflows and mock systems, so treat it as a signal and not as your number. Two of its authors, Tanmay and Dolly Sah, have given a talk about it, listed in the sources.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Plan the way back</h2><p class="sub">Sort the action, pick the way back, then act.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. First a simple sorting, then the plan, then the places where undo goes wrong.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four kinds of action</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Kind</th><th scope="col">Example</th><th scope="col">The way back</th></tr></thead><tbody><tr><th scope="row">Put it back</th><td>Edit a file or a setting</td><td>Save the old value first</td></tr><tr><th scope="row">Make up for it</th><td>Refund a payment</td><td>A second action, at a cost</td></tr><tr><th scope="row">Take it back in time</th><td>Queued email, delayed delete</td><td>Cancel before the deadline</td></tr><tr><th scope="row">No way back</th><td>Data sent outside, a key leaked</td><td>Don’t let it happen alone</td></tr></tbody></table><p class="source">My simplified version of the levels in arXiv 2611.22075</p></div>
+  <aside class="notes" data-minutes="2">Researchers have proposed a finer scale with five levels. I use four because I can remember four. The third kind is the interesting one: you can often move an action into it by adding a delay. The last kind has no undo at all, and pretending otherwise is how people get hurt.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Of 203 tools rated as having an effect, <em>115 were rated impossible to undo.</em></h2><p class="source">Source: Can You Undo It?, arXiv 2611.22075, draft ratings</p></div>
+  <aside class="notes" data-minutes="1">A November 2026 preprint sorted 536 tools from 20 servers that agents connect to. Most were rated as having no effect. But among the rest, more than half landed in the worst group. The ratings are a draft, and one of the authors checked a sample with AI help, so don’t quote it as a law. The direction is what matters: sending and publishing are ordinary tools, and they don’t come back.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The plan comes before the action</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent proposes an action. It is sorted by its way back. The old state is saved, the action runs, and then the result is checked. If the check fails, the undo runs."><rect class="node" x="10" y="190" width="169" height="120" rx="10"/><text x="94" y="260">Propose</text><text class="small" x="116" y="365">What, and on what</text><rect class="node hot" x="398" y="190" width="150" height="120" rx="10"/><text class="on-hot" x="473" y="260">Sort</text><text class="small" x="473" y="365">Which of the four?</text><rect class="node" x="766" y="190" width="150" height="120" rx="10"/><text x="842" y="260">Save</text><text class="small" x="842" y="365">The old state</text><rect class="node" x="1135" y="190" width="150" height="120" rx="10"/><text x="1210" y="260">Act</text><text class="small" x="1210" y="365">Only what was planned</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Check</text><text class="small" x="1521" y="365">Is it what we wanted?</text><path class="wire" d="M179 250H394"/><path class="wire" d="M548 250H762"/><path class="wire" d="M916 250H1131"/><path class="wire" d="M1285 250H1500"/><path class="wire" d="M1579 190V90H842V186"/><text class="small" x="1210" y="65">If not, put it back</text></svg></div>
+  <aside class="notes" data-minutes="2">Nothing here needs a model. The sorting is a table in your code. The saving is done by your code too, so it happens even if the agent forgets. If there’s no way to save the old state, the action moves to the last kind, and a person decides.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The plan</h2></div>
+  <div class="body"><div class="exhibit"><h3>Four lines before any action</h3><pre>action:  delete 3 orders
+way back: put rows back from copy
+tested:  yes, on 26 December
+<mark>too late when: invoices go out</mark></pre></div><ol class="steps"><li>Write it before the action runs</li><li>Name the moment it becomes too late</li><li>No answer means a person decides</li></ol></div>
+  <aside class="notes" data-minutes="2">The last line is the one that people leave out. Almost everything can be undone for a while. A deleted order can come back until the invoice run, and then a customer has a wrong invoice. If the agent can’t fill in the second line, that isn’t a failure. That’s the most useful thing it will tell you all day.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Save the old state properly</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Before</b><h3>Copy first, then change</h3><p>A copy made afterwards is a copy of the damage.</p></li><li><b class="tag">Elsewhere</b><h3>Out of the agent’s reach</h3><p>A different place, and a login it doesn’t have.</p></li><li><b class="tag">Enough</b><h3>Including what Git ignores</h3><p>Settings, permissions and local files.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">The second one is the lesson from the nine seconds. The backups were reached by the same delete as the data. If the agent’s key can delete the copy, you have two originals and no backup. The recovery there came from the provider, not from the customer’s own copy.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Undo only what you did</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Way to undo</th><th scope="col">What it does to other people’s work</th></tr></thead><tbody><tr><th scope="row">Restore the whole copy</th><td>Erases everything done since</td></tr><tr><th scope="row">Put back only what you changed</th><td>Leaves the rest alone</td></tr><tr><th scope="row">Put back only if nobody touched it</th><td>Stops and asks when they did</td></tr></tbody></table><p class="source">Source: arXiv 2611.22075, file recovery tests. The default is my view.</p></div>
+  <aside class="notes" data-minutes="2">The world doesn’t pause while you decide. In the preprint, putting back a whole file erased later work in all eight trials where someone had edited it since. A guard that first checked if anything had changed kept it, all eight times, by stopping. The third row is my default. Undo is a write, and it deserves the same care as the first one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Making up for it isn’t undoing it</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Action</th><th scope="col">The second action</th><th scope="col">What stays</th></tr></thead><tbody><tr><th scope="row">Took a payment</th><td>Refund it</td><td>The processing fee, and days of waiting</td></tr><tr><th scope="row">Sent an email</th><td>Send a correction</td><td>Two emails, and some doubt</td></tr><tr><th scope="row">Booked a room</th><td>Cancel it</td><td>Perhaps a cancellation fee</td></tr></tbody></table><p class="source">Source: Stripe docs, Refund and cancel payments. Other rows are examples.</p></div>
+  <aside class="notes" data-minutes="2">The first row is from Stripe’s documentation: the original fees aren’t returned, and the customer sees the money about 5 to 10 business days later. So the balance is right again, and the history isn’t. Say that honestly in your plan. “We can refund it” is a cost, not an undo.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Buy time with a delay</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent’s message goes to an outbox and waits. During the wait anyone can cancel it. After the wait it goes to the customer."><rect class="node" x="10" y="190" width="150" height="120" rx="10"/><text x="85" y="260">Agent</text><text class="small" x="123" y="365">Writes the message</text><rect class="node hot" x="495" y="190" width="152" height="120" rx="10"/><text class="on-hot" x="571" y="260">Outbox</text><path class="wire stop" d="M571 310V430"/><text class="small" x="571" y="475">Cancel here</text><rect class="node" x="983" y="190" width="150" height="120" rx="10"/><text x="1058" y="260">Send</text><text class="small" x="1058" y="365">The last moment</text><rect class="node" x="1468" y="190" width="186" height="120" rx="10"/><text x="1561" y="260">Customer</text><text class="small" x="1561" y="365">No way back</text><path class="wire" d="M160 250H491"/><path class="wire" d="M647 250H979"/><path class="wire" d="M1133 250H1464"/></svg></div>
+  <aside class="notes" data-minutes="2">This is my favourite trick, because it changes the kind of the action. An email has no undo. An email in an outbox does. The same goes for deletes: mark it deleted, hide it, and remove it for real tomorrow. The dashed line is the cancel, for as long as the message waits. Railway’s 48 hours is the same idea.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Order the steps by their way back</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Step</th><th scope="col">Way back</th><th scope="col">When</th></tr></thead><tbody><tr><th scope="row">Draft the notice</th><td>Put it back</td><td>First</td></tr><tr><th scope="row">Update the orders</th><td>Put it back</td><td>Second</td></tr><tr><th scope="row">Refund the customers</th><td>Make up for it</td><td>Third</td></tr><tr><th scope="row">Send the notice</th><td>None after sending</td><td>Last, after a check</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">If a run has five steps and one can’t be undone, do that one last. Then every earlier mistake is found while you can still get back. Agents often do the opposite, because they write the email as soon as they know what it says. You can enforce this order in code.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Trying again isn’t a way back. <em>It did the work twice in 53% of trials.</em></h2><p class="source">Source: UndoBench, arXiv 2610.05622, simple retry after a lost answer</p></div>
+  <aside class="notes" data-minutes="1">UndoBench again. When an answer got lost, the simplest agents just tried again, and in more than half of the trials the outside world got two of something. Look first, then act. Did the refund already go through? The point is short: a retry goes forward, and an undo goes back. Don’t let the agent mix them up.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An undo you’ve never run <em>is a guess.</em></h2><p class="source">Source: Exercised, Rarely Recovered, arXiv 2611.27090</p></div>
+  <aside class="notes" data-minutes="1">A study of public reports about 50 agent tools found 128 reports of recovery being used for real. Nineteen describe a full recovery. For rollback it was one of fifteen. Most of the reports are bug tickets, so failures are over-represented, and it isn’t a failure rate. It does tell you that recovery features break in ways people didn’t expect. So run yours on an ordinary Tuesday.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Don’t trust the label</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The label says</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row">Read-only</th><td>The tool’s author says so</td></tr><tr><th scope="row">Destructive</th><td>The author thinks it might destroy</td></tr><tr><th scope="row">No label</th><td>Assume it changes things and can’t be undone</td></tr></tbody></table><p class="source">Source: Model Context Protocol blog, 16 March 2026</p></div>
+  <aside class="notes" data-minutes="1">Tools that speak the Model Context Protocol can carry hints like these. The project’s own blog says they’re hints and not guarantees, and that hints from servers you don’t trust shouldn’t be trusted. The defaults are sensible: with no label, a tool is assumed to be destructive. There’s no standard hint for how to undo something. So keep your own table.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d let an agent do alone</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Way back</th><th scope="col">Alone?</th><th scope="col">I’d want to see</th></tr></thead><tbody><tr><th scope="row">Put it back</th><td>Yes</td><td>A saved copy, and a tested undo</td></tr><tr><th scope="row">Make up for it</th><td>Up to a limit</td><td>A total for the day</td></tr><tr><th scope="row">Take it back in time</th><td>Yes, with a delay</td><td>Someone who looks in the outbox</td></tr><tr><th scope="row">None</th><td>No</td><td>A person, every time</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Notice what isn’t in the table: how clever the agent is. A better model makes fewer mistakes, and the ones it makes are just as permanent. Freedom should follow the way back.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">One run, six kinds of damage, three ways to undo it.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">Real Git, a real database and a real local service. The mail and the payments are stand-ins on this laptop.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the agent does</h3><pre>edits app.py        in Git
+edits .env          ignored by Git
+deletes 3 orders    database
+turns off checkout  live setting
+emails a customer
+refunds 40
+<mark>Then a colleague adds an order.</mark></pre></div><ol class="steps"><li>Take a guess: how many come back with Git?</li><li>And with a full copy?</li><li>Watch the colleague’s order</li></ol></div>
+  <aside class="notes" data-minutes="2">The command is python3 undo_lab.py. No model runs, because the actions are fixed, so it gives the same result every time. Ask for a show of hands on the first question before you run it. The last line is the trap: life goes on while you’re deciding what to do.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>Three ways to undo the same run</h3><pre>                 git  copy  plan
+app.py           back  back  back
+.env             NO    back  back
+orders           NO    back  back
+live setting     NO    back  back
+email            NO    NO    back
+refund           NO    NO    back
+<mark>colleague kept   yes   NO    yes</mark></pre></div><ol class="steps"><li>Git: one of six</li><li>Full copy: four, and it erased a colleague’s order</li><li>Plan: six, because the email never left</li></ol></div>
+  <aside class="notes" data-minutes="3">Git isn’t bad here. It did its one job. The full copy looks great until the last line. The plan gets the email back only because it was held in an outbox, and it had to be planned before the run. You can’t add a delay to an email that has gone. This was run on Python 3.13 on 27 December 2026, and the names are shortened.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Look closer</h2></div>
+  <div class="body"><div class="exhibit"><h3>Why the plan kept the order</h3><pre>for row in before["rows"]:
+  sql("INSERT OR IGNORE INTO
+<mark>    orders VALUES(?, ?)", row)</mark>outbox.clear()
+ledger.append(40)</pre></div><ol class="steps"><li>Adds back only the missing rows</li><li>Empties the outbox before it’s sent</li><li>Adds a second entry, and erases nothing</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Shortened from the file. Three kinds of action, three different undos, one line each. Look at the ledger: after the undo there are two entries, minus 40 and plus 40. The balance is right and the history is honest. That’s what making up for it looks like.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Each kind of action needs its own undo</th><td>How often agents go wrong</td></tr><tr><th scope="row">A full copy can hurt other people</th><td>Two people changing the same row</td></tr><tr><th scope="row">A delay turns “never” into “not yet”</th><td>What to do after the delay ends</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1">It’s a small, fixed example made to show one point, and the six actions were known in advance. In real life the agent will find a seventh. That’s why the default for anything unsorted should be: ask.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Pick one agent and fill this in</h3><pre>Its five riskiest actions:
+The way back for each:
+Too late when:
+Can its key delete the backup?
+<mark>Last time we tried the undo:</mark></pre></div><ol class="steps"><li>Start with whatever it can delete or send</li><li>Test one undo on a copy</li><li>Add a delay to one thing that has none</li></ol></div>
+  <aside class="notes" data-minutes="1">It takes about an hour, and the last line will probably be empty. If you only do one thing, check the fourth line. If the answer is yes, fix that before you do anything else.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Sort</h3><i>Before it runs</i><p>Put it back, make up for it, cancel in time, or never.</p></li><li><h3>Delay</h3><i>Where there’s no undo</i><p>An outbox or a soft delete buys you a way back.</p></li><li><h3>Rehearse</h3><i>On a quiet day</i><p>An undo you’ve never run is a guess.</p></li></ul></div>
+  <p class="ask">What can your agent do today that you couldn’t undo tonight?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. If they remember one thing, make it this: the way back is decided before the action, not after it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What did you last have to undo by hand?</em></h2></div>
+  <aside class="notes" data-minutes="5">Likely questions: doesn’t this slow the agent down (only for actions with no way back, and a delay costs the agent nothing), what about infrastructure tools (Terraform can refuse to destroy a resource, but its docs say the protection goes away if the block is removed), and can the agent write the undo itself (yes, as a proposal, and test it on a copy).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://blog.railway.com/p/your-ai-wants-to-nuke-your-database">Railway, Your AI wants to nuke your database</a></li><li><a href="https://devops.com/best-of-2026-when-ai-goes-really-really-wrong-how-pocketos-lost-all-its-data">DevOps.com, How PocketOS lost all its data</a></li><li><a href="https://arxiv.org/abs/2610.05622">UndoBench, task competence and recovery</a></li><li><a href="https://arxiv.org/abs/2611.22075">Can You Undo It? Reversibility classes for agent actions</a></li><li><a href="https://arxiv.org/abs/2611.27090">Exercised, Rarely Recovered: recovery in 50 agent tools</a></li><li><a href="https://code.claude.com/docs/en/checkpointing">Claude Code docs, Checkpointing</a></li><li><a href="https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/">Model Context Protocol blog, Tool annotations</a></li><li><a href="https://docs.stripe.com/refunds">Stripe docs, Refund and cancel payments</a></li><li><a href="https://www.youtube.com/watch?v=BT1Mo-fD-g0">Inspired by Tanmay Sah and Dolly Sah, Your Coding Agent Can’t Undo Its Own Mistakes</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>
