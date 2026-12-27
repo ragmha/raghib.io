@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { sep } from 'node:path'
 import { test } from 'node:test'
 import { fromHtml } from 'hast-util-from-html'
 
@@ -15,7 +16,7 @@ const ALLOWED = {
 }
 
 const prose = (text) => text
-  .replace(/^```[\s\S]*?^```/gm, '')
+  .replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, '')
   .replace(/\]\([^)]*\)/g, ']')
   .replace(/https?:\/\/\S+/g, '')
   // A readNext target is a post's URL slug, like the link paths above.
@@ -58,6 +59,12 @@ test('the deck check reads what a visitor can and skips code', () => {
   assert.deepEqual([...new Set(text.split('\n'))].sort(), ['label', 'markdown', 'notes', 'picture', 'slide'].concat(' note ').sort())
 })
 
+test('indented code blocks in Markdown slides are skipped', () => {
+  const slide = '<script type="text/template">\n  ## Slide\n  ```\n  azure login\n  ```\n  After</script>'
+  assert.doesNotMatch(prose(deckText(slide)), BANNED)
+  assert.match(prose(deckText(slide.replace('After', 'Azure'))), BANNED)
+})
+
 test('the deck check reads words that run across inline elements', () => {
   for (const html of ['<p>VS <em>Code</em></p>', '<p>VS&nbsp;Code</p>', '<p>Git<strong>Hub</strong></p>', '<p>Git<!-- x -->Hub</p>', '<b>Azure</b><b>cloud</b>']) {
     assert.match(deckText(html), BANNED, html)
@@ -74,7 +81,7 @@ const sources = [
   // Every page and Markdown file a deck ships, since slides can load either.
   ...(existsSync(decks) ? readdirSync(decks, { recursive: true }) : [])
     .filter((path) => /\.(html?|md)$/i.test(path))
-    .map((path) => [`talks/${path}`, new URL(path, decks)]),
+    .map((path) => [`talks/${path}`, new URL(path.split(sep).map(encodeURIComponent).join('/'), decks)]),
   ['flow-hero.mjs', new URL('../src/lib/flow-hero.mjs', import.meta.url)],
 ]
 
