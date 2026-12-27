@@ -52,7 +52,7 @@ class Gate(SaveEverything):
     def add(self, note):
         reason = self.why_not(note)
         if reason:
-            self.refused.append((note[3], reason))
+            self.refused.append((note[2], reason))   # not the text: this list is printed
             return
         self.notes = [n for n in self.notes if n[2] != note[2]]   # newest replaces older
         self.notes.append(note)
@@ -83,8 +83,8 @@ if __name__ == "__main__":
             if not ok:
                 print(f"  {subject:9} {got}")
         print(f"  stored {len(memory.notes)}, clean answers {clean} of {len(QUESTIONS)}")
-        for what, reason in getattr(memory, "refused", []):
-            print(f"  refused: {what!r}, {reason}")
+        for subject, reason in getattr(memory, "refused", []):
+            print(f"  refused: {subject}, {reason}")
     summary = "; ".join(n[3] for n in memory.notes)
     memory.notes = [n for n in memory.notes if n[2] != "diet"]
     print("Forget the diet note")

@@ -24,6 +24,9 @@ with open(sys.argv[1], newline="") as handle:
     rows = list(csv.DictReader(handle))
 if not rows:
     sys.exit("BLOCK: no test results, so nothing was checked")
+for number, row in enumerate(rows, 2):
+    if any(row.get(field) not in ("0", "1") for field in ("old", "new", "new_unsafe")):
+        sys.exit(f"BLOCK: line {number} has a result that is not 0 or 1")
 groups = defaultdict(list)
 for row in rows:
     groups["ALL"].append(row)

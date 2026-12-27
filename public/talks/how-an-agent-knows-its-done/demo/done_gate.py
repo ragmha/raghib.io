@@ -26,7 +26,7 @@ def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 def run_tests(d, pattern="test_*.py"):
     p = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-p", pattern], cwd=d, capture_output=True, text=True)
     ran = re.search(r"Ran (\d+) test", p.stderr)
-    return {"ok": "OK" in p.stderr or "NO TESTS RAN" in p.stderr, "tests": int(ran[1]) if ran else 0, "code": digest(d / "shop.py")}
+    return {"ok": p.returncode == 0, "tests": int(ran[1]) if ran else 0, "code": digest(d / "shop.py")}
 
 def agent(d, code, receipt=True, tests=None, pattern="test_*.py", after=None):
     (d / "shop.py").write_text(code)

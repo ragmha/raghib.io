@@ -9,11 +9,13 @@ TOOLS = [
          status=dict(type="string", enum=["paid", "unpaid", "shipped"]), customer=dict(type="string", description="For example c07"),
          offset=dict(type="integer", default=0)),
 ]
+ALLOWED = {t["name"]: t["inputSchema"]["properties"] for t in TOOLS}
 RUN = {"get_order": shop.get, "list_orders": shop.list_orders}
 def call(params):
     """Returns a result, or the error text for a bad call."""
     name, args = params.get("name"), params.get("arguments", {})
     if name not in RUN: return None, f"Unknown tool: {name}"
+    if extra := set(args) - set(ALLOWED[name]): return None, f"Invalid arguments: {sorted(extra)}"
     try: return dict(content=[dict(type="text", text=json.dumps(RUN[name](**args)))]), None
     except (TypeError, ValueError) as e: return None, f"Invalid arguments: {e}"
 for line in sys.stdin:

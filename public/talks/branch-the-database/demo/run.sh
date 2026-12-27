@@ -26,8 +26,8 @@ for migration in migration_bad.sql migration_good.sql; do
 done
 
 echo; echo "agent tries production"
-status=0
-answer=$(psql -qX "dbname=shop_demo user=demo_agent" -c 'DELETE FROM orders' 2>&1) || status=$?
+status=0                                                           # rolled back, in case it does get in
+answer=$(psql -qX "dbname=shop_demo user=demo_agent" -c BEGIN -c 'DELETE FROM orders' -c ROLLBACK 2>&1) || status=$?
 sed 's/^/  /' <<< "$answer"
 quiet -d postgres -c 'DROP DATABASE shop_demo_branch'              # branches are for throwing away
 # Only this refusal proves it. Getting in, even without a right to delete, or a failed login doesn't.

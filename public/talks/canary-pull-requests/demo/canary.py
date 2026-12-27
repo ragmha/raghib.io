@@ -6,6 +6,7 @@
 
 CMD gets a diff on standard input. It must print one finding per line, as
 `line: message`, using the line number in the new file, or nothing at all.
+A finding counts only if it names the bug and points within two lines of it.
 Wrap your AI reviewer in a small script that does that.
 
 The stand-ins aren't AI. They show what the two scores can and can't tell you.
@@ -64,6 +65,13 @@ def change(old, new):
     return changed, "".join(diff)
 
 
+def near_change(finding, changed, reach=2):
+    """Does the finding point at the change? A deletion has no line left, so its neighbours count."""
+    line = int(finding.split(":")[0])
+    blocks = difflib.SequenceMatcher(None, SOURCE.splitlines(), changed.splitlines(), False).get_opcodes()
+    return any(start + 1 - reach <= line <= end + reach for tag, _, _, start, end in blocks if tag != "equal")
+
+
 def noisy(diff):
     """Comments on every change, and never says what's wrong."""
     return ["1: Please double-check this change."]
@@ -93,7 +101,7 @@ def score(name, reviewer, runs):
         for _ in range(runs):
             findings = reviewer(diff)
             said += bool(findings)
-            hits += any(re.search(words, f, re.I) for f in findings)
+            hits += any(near_change(f, source) and re.search(words, f, re.I) for f in findings)
         caught += hits
         print(f"  {label:20} named it in {hits} of {runs}")
     for label, old, new in CLEAN:

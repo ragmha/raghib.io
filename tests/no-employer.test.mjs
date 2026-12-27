@@ -94,7 +94,7 @@ const PRODUCT_TALKS = new Set([
 const PRODUCTS = /\b(github|(microsoft )?copilot|azure|vs ?code|work ?iq|openai|microsoft (365|foundry|fabric|teams|agent framework|entra|purview|defender|sentinel|learn|reactor))\b/gi
 
 const withoutExceptions = (name, text) => {
-  const slug = /^talks\/([^/.]+)/.exec(name)?.[1]
+  const slug = /^talks\/([^/.]+)/.exec(name.replaceAll('\\', '/'))?.[1]
   const allowed = [ALLOWED[name], PRODUCT_TALKS.has(slug) && PRODUCTS].filter(Boolean)
   return allowed.reduce((rest, names) => rest.replace(names, ''), text)
 }
