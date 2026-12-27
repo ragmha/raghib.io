@@ -618,48 +618,93 @@ main {
 /* ------------------------------------------------------------- code */
 
 .prose pre {
-  position: relative;
   margin: var(--prose-block-space) 0;
   background: var(--code-bg);
   border: 1px solid var(--rule);
-  padding: 3.5rem 1.2rem 1.1rem;
+  padding: 1rem 1.2rem;
   overflow-x: auto;
+}
+
+.prose .astro-code,
+.prose .astro-code span {
+  color: var(--shiki-dark);
+}
+
+:root[data-theme='light'] .prose .astro-code,
+:root[data-theme='light'] .prose .astro-code span {
+  color: var(--shiki-light);
+}
+
+.code-block {
+  position: relative;
+  margin: var(--prose-block-space) 0;
+}
+
+/* The end padding lets a long first line scroll clear of the copy button. */
+.prose .code-block pre {
+  margin: 0;
+  padding-right: 3.25rem;
 }
 
 .code-controls {
   position: absolute;
-  top: 0.5rem;
-  left: 1.2rem;
+  top: 1px;
+  right: 1px;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  max-width: calc(100% - 2.4rem);
+  max-width: calc(100% - 2px);
+  background: var(--code-bg);
   color: var(--ink-muted);
   font-size: 0.7rem;
   line-height: 1.4;
-  white-space: normal;
+}
+
+.code-controls [role='status']:not(:empty) {
+  padding-inline: 0.5rem 0.25rem;
 }
 
 .code-controls button {
+  display: grid;
   flex-shrink: 0;
-  min-height: 28px;
-  padding: 0.2rem 0.5rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 0.25rem;
-  background: var(--code-bg);
-  color: var(--ink);
-  font: inherit;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
   cursor: pointer;
 }
 
 .code-controls button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  outline-offset: -4px;
+}
+
+.code-controls button:hover {
+  color: var(--ink);
+}
+
+.code-controls svg {
+  fill: none;
+  stroke: currentColor;
+}
+
+/* With a mouse, the button waits until the reader is on the block. */
+@media (hover: hover) {
+  .code-controls {
+    opacity: 0;
+  }
+
+  .code-block:is(:hover, :focus-within) .code-controls,
+  .code-controls:has([role='status']:not(:empty)) {
+    opacity: 1;
+  }
 }
 
 .prose pre code {
+  font-family: var(--font-mono);
   font-size: 0.82rem;
-  line-height: 1.7;
+  line-height: 1.6;
   letter-spacing: 0;
   background: none;
   border: none;
