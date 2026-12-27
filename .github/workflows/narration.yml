@@ -1,9 +1,13 @@
 name: Article narration
 
 # A pull request that changes writing gets narration.
-# Pushes and merges made with GITHUB_TOKEN start no workflows, so this job
-# dispatches the next steps itself: `SEO readiness` on the new head, then the
-# narration review agent, which can dispatch the merge.
+# The audio is pushed with NARRATION_DEPLOY_KEY, so GitHub starts the pull
+# request's checks as it does for a person's push. This workflow runs again on
+# that push, finds nothing stale, and dispatches the narration review agent,
+# which can dispatch the merge.
+# Without the secret, the push uses GITHUB_TOKEN. GitHub then holds the checks
+# for approval, so this workflow dispatches the next steps itself, and a person
+# has to approve the held checks before the pull request can merge.
 
 on:
   pull_request:
@@ -12,36 +16,50 @@ on:
       - 'src/content/writing/**'
       - 'scripts/generate-narration.py'
 
-permissions:
-  contents: write
-  pull-requests: read
-  actions: write
+permissions: {}
 
 concurrency:
   group: narration-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+  PR: ${{ github.event.pull_request.number }}
+  HUMAN_SHA: ${{ github.event.pull_request.head.sha }}
+  HEAD_REF: ${{ github.head_ref }}
+
 jobs:
-  narrate:
+  # Runs third-party packages, so it gets no write access and no deploy key.
+  generate:
     # Fork pull requests get no write token; they keep the manual path.
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    env:
-      GH_TOKEN: ${{ github.token }}
-      PR: ${{ github.event.pull_request.number }}
-      HUMAN_SHA: ${{ github.event.pull_request.head.sha }}
-      HEAD_REF: ${{ github.head_ref }}
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      stale: ${{ steps.stale.outputs.any }}
+      slugs: ${{ steps.posts.outputs.slugs }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.head_ref }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
 
       - id: stale
         run: |
           stale=$(python3 scripts/generate-narration.py --stale)
           echo "$stale"
           echo "any=$([ -n "$stale" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - id: posts
+        run: |
+          python3 scripts/generate-narration.py --text "$RUNNER_TEMP/narration"
+          slugs=$(gh pr diff "$PR" --name-only | sed -nE 's|^src/content/writing/([^/]+)\.mdx$|\1|p' |
+            while read -r slug; do [ -f "$RUNNER_TEMP/narration/$slug.txt" ] && echo "$slug"; done | paste -sd, -)
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
 
       - if: steps.stale.outputs.any == 'true'
         uses: actions/setup-python@v6
@@ -58,30 +76,64 @@ jobs:
           python -m pip install -q 'kokoro>=0.9.4' soundfile
           python scripts/generate-narration.py
 
-      - id: push
-        if: steps.stale.outputs.any == 'true'
+      - if: steps.stale.outputs.any == 'true'
+        run: |
+          git add public/audio
+          git diff --cached --binary > "$RUNNER_TEMP/narration.patch"
+
+      - if: steps.stale.outputs.any == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: narration
+          path: ${{ runner.temp }}/narration.patch
+          if-no-files-found: error
+          retention-days: 1
+
+  # Holds the credentials, so it runs no code from the pull request.
+  publish:
+    needs: generate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    env:
+      STALE: ${{ needs.generate.outputs.stale }}
+      SLUGS: ${{ needs.generate.outputs.slugs }}
+      HAS_KEY: ${{ secrets.NARRATION_DEPLOY_KEY != '' }}
+    steps:
+      - if: env.STALE == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          # An empty key makes checkout fall back to GITHUB_TOKEN.
+          ssh-key: ${{ secrets.NARRATION_DEPLOY_KEY }}
+
+      - if: env.STALE == 'true'
+        uses: actions/download-artifact@v7
+        with:
+          name: narration
+          path: ${{ runner.temp }}
+
+      - if: env.STALE == 'true'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/audio
+          # Take only audio from the job that ran third-party packages.
+          git apply --index --include='public/audio/*' "$RUNNER_TEMP/narration.patch"
+          # --include checks only a rename's destination, so check every path too.
+          outside=$(git diff --cached --name-only --no-renames | grep -v '^public/audio/' || true)
+          [ -z "$outside" ] || { echo "::error::The narration patch changes files outside public/audio: $outside"; exit 1; }
           git commit -m 'Generate article narration'
-          git push origin "HEAD:$HEAD_REF"
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          git push origin "HEAD:refs/heads/$HEAD_REF"
 
-      - id: posts
+      - if: env.STALE == 'true' && env.HAS_KEY != 'true'
         run: |
-          python3 scripts/generate-narration.py --text "$RUNNER_TEMP/narration"
-          slugs=$(gh pr diff "$PR" --name-only | sed -nE 's|^src/content/writing/([^/]+)\.mdx$|\1|p' |
-            while read -r slug; do [ -f "$RUNNER_TEMP/narration/$slug.txt" ] && echo "$slug"; done | paste -sd, -)
-          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          echo '::warning::NARRATION_DEPLOY_KEY is not set; approve the held checks before merging.'
+          gh workflow run seo.yml --ref "$HEAD_REF"
 
-      # The required check must report on the commit this job pushed.
-      - if: steps.push.outputs.pushed == 'true'
-        run: gh workflow run seo.yml --ref "$HEAD_REF"
-
-      - if: steps.posts.outputs.slugs != ''
-        env:
-          SLUGS: ${{ steps.posts.outputs.slugs }}
+      # After a deploy-key push, the run on the new commit does this instead.
+      - if: env.SLUGS != '' && (env.STALE != 'true' || env.HAS_KEY != 'true')
         run: |
           gh workflow run narration-review.lock.yml --ref main \
             -f pull_request="$PR" -f reviewed_sha="$HUMAN_SHA" -f posts="$SLUGS" ||
