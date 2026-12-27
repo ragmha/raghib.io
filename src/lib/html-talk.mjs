@@ -146,7 +146,7 @@ function relinkDeck(html, file) {
     for (const name of ['href', 'src']) {
       const link = properties[name]
       const at = data?.position?.properties?.[name]
-      if (typeof link !== 'string' || link.startsWith('#') || !at || !URL.canParse(link, base.href)) continue
+      if (typeof link !== 'string' || (base === page && link.startsWith('#')) || !at || !URL.canParse(link, base.href)) continue
       const target = new URL(link, base)
       if (target.origin !== page.origin || link.startsWith('/') || !['/', '/index.html'].includes(target.pathname)) continue
       const path = posix.relative(base.pathname.replace(/[^/]*$/, ''), '/present.html')

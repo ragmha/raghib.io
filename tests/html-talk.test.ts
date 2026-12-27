@@ -129,9 +129,11 @@ test('links in a page with its own base are read from that base', async () => {
   await writeFile(join(based, 'deck/reveal.js'), reveal)
   await writeFile(join(based, 'notes.html'), '<base href="notes/"><a href="index.html">Notes</a><a href="../index.html#/1">Deck</a>')
   await writeFile(join(based, 'notes/index.html'), 'Notes')
+  await writeFile(join(based, 'notes/more.html'), '<base href="../"><a href="#/2">Slide</a>')
   await addTalk(based, { root })
   assert.match(
     await readFile(join(root, 'public/talks/based-talk/notes.html'), 'utf8'),
     /<base href="notes\/"><a href="index\.html">Notes<\/a><a href="\.\.\/present\.html#\/1">/,
   )
+  assert.match(await readFile(join(root, 'public/talks/based-talk/notes/more.html'), 'utf8'), /<a href="present\.html#\/2">/)
 })
