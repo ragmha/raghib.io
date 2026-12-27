@@ -6,7 +6,7 @@
   "workspaces": ["apps/*"],
   "scripts": {
     "dev": "astro dev",
-    "build": "bun run --filter experiments build && astro check && astro build && node scripts/export-talks.mjs",
+    "build": "bun run --filter experiments build && astro check && astro build && bun scripts/export-talks.mjs",
     "check": "astro check",
     "talk:add": "bun scripts/add-talk.mjs",
     "theme:diagrams": "node scripts/theme-diagrams.mjs",
@@ -45,5 +45,5 @@
   "engines": {
     "node": ">=20.0.0"
   },
-  "packageManager": "bun@1.3.5"
+  "packageManager": "bun@1.4.5"
 }

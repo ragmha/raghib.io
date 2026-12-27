@@ -1,8 +1,7 @@
 // Exports each unlocked talk to PDF and PowerPoint beside its page in dist.
 // Runs after `astro build` so the theme's fonts and site-absolute images
 // resolve from dist. The PowerPoint holds one image per slide. HTML decks
-// export to PDF only. Runs in Node, because Bun can fail to connect to the
-// browser that Playwright starts.
+// export to PDF only.
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { marpCli } from '@marp-team/marp-cli'
 import { chromium } from 'playwright'
