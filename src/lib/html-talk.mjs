@@ -52,8 +52,9 @@ async function serve(root, publicPath) {
 
 export async function withDeck(directory, slug, { query = '', viewport }, use) {
   const server = await serve(directory, `/talks/${slug}/`)
-  const browser = await chromium.launch()
+  let browser
   try {
+    browser = await chromium.launch()
     // Reduced motion settles entrance animations before anything is captured.
     const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
     const errors = []
@@ -71,7 +72,7 @@ export async function withDeck(directory, slug, { query = '', viewport }, use) {
     if (errors.length) throw new Error(`The deck has errors. ${errors.join('; ')}`)
     return result
   } finally {
-    await browser.close()
+    await browser?.close()
     server.close()
   }
 }
