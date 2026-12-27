@@ -156,12 +156,12 @@ yes again    ignored</pre></div><ol class="steps"><li>The third 40 passes the to
 
 <section class="demo">
   <div class="lead"><h2>How it works</h2></div>
-  <div class="body"><div class="exhibit"><h3>The approval belongs to one call</h3><pre>def approve(tool, args):
-<mark>  asked = pending.pop(
-    key(tool, args))</mark>  if asked is None:
-    return "ignored"
-  return execute(tool, args)</pre></div><ol class="steps"><li>The key is made from the tool and values</li><li>pop removes it, so it works once</li><li>No key, no action</li></ol></div>
-  <aside class="notes" data-minutes="1.5">Slightly shortened from the file. The key is a hash of the tool name and all the values, so any change gives a different key. Taking it out of the list means that it can’t be used again. That is all it takes to stop both tricks. What it doesn’t do is check who said yes.</aside>
+  <div class="body"><div class="exhibit"><h3>The approval belongs to one request</h3><pre>def approve(number, tool, args):
+  asked = pending.get(number)
+<mark>  if asked != snapshot(tool, args):
+    return "ignored"</mark>  del pending[number]
+  return execute(*json.loads(asked))</pre></div><ol class="steps"><li>Every request gets its own number</li><li>The tool and values must still match</li><li>It’s deleted first, so it works once</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Slightly shortened from the file. Every request gets a new number, even when the same call is asked for twice, so a yes to one never covers the other. The tool and the values are saved when the person is asked, and any change means no match. Deleting the request means that the yes can’t be used again. What runs is the saved copy. That is all it takes to stop both tricks. What it doesn’t do is check who said yes.</aside>
 </section>
 
 <section class="wide">
