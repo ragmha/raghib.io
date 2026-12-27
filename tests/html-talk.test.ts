@@ -36,7 +36,7 @@ before(async () => {
   await writeFile(join(source, 'deck/reveal.js'), reveal)
   await writeFile(join(source, 'demo.html'), '<title>Demo</title>')
   await mkdir(join(source, 'demo'))
-  await writeFile(join(source, 'demo/index.html'), '<title>Embedded demo</title>')
+  await writeFile(join(source, 'demo/index.html'), '<title>Embedded demo</title><a href="../index.html#/2">Slide 2</a><a href="../?theme=dark&amp;x=1">Dark</a><a href="./">Demo</a><a href="/index.html">Site</a>')
 })
 
 after(() => rm(root, { recursive: true, force: true }))
@@ -57,6 +57,8 @@ test('adding a deck creates its page entry, presentation, and social card', asyn
   assert.deepEqual(html.match(/rel="canonical" href="[^"]*"/g), ['rel="canonical" href="https://raghib.io/talks/sample-talk/"'])
   assert.doesNotMatch(html, /elsewhere|content='index'/)
   assert.match(await readFile(join(published(), 'demo.html'), 'utf8'), /content="noindex"/)
+  const demo = await readFile(join(published(), 'demo/index.html'), 'utf8')
+  assert.deepEqual([...demo.matchAll(/href="([^"]*)"/g)].map(([, href]) => href), ['../present.html#/2', '../present.html?theme=dark&amp;x=1', './', '/index.html'])
   // The talk's own page answers at /talks/<slug>/, so the deck must not.
   await assert.rejects(stat(join(published(), 'index.html')))
   const png = await readFile(join(published(), 'social.png'))

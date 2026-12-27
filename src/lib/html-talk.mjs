@@ -3,7 +3,7 @@
 // index.html becomes present.html because /talks/<slug>/ is the talk's page.
 import { cp, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
-import { basename, extname, join, resolve, sep } from 'node:path'
+import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path'
 import { fromHtml } from 'hast-util-from-html'
 import { chromium } from 'playwright'
 import { visit } from 'unist-util-visit'
@@ -129,6 +129,24 @@ export function publicDeckHtml(html, canonical) {
 const unlistedHtml = (html) => replaceHead(html, ['<meta name="robots" content="noindex">'],
   ({ tagName, properties }) => tagName === 'meta' && /^robots$/i.test(properties.name ?? ''))
 
+// The deck's index.html is published as present.html, so links to it must follow.
+function relinkDeck(html, file) {
+  const page = new URL(file.split(sep).map(encodeURIComponent).join('/'), 'http://deck/')
+  const edits = []
+  visit(fromHtml(html, { verbose: true }), 'element', ({ properties, data }) => {
+    for (const name of ['href', 'src']) {
+      const link = properties[name]
+      const at = data?.position?.properties?.[name]
+      if (typeof link !== 'string' || link.startsWith('#') || !at || !URL.canParse(link, page.href)) continue
+      const target = new URL(link, page)
+      if (target.origin !== page.origin || link.startsWith('/') || !['/', '/index.html'].includes(target.pathname)) continue
+      const path = relative(dirname(file), 'present.html').split(sep).join('/')
+      edits.push([at.start.offset, at.end.offset, `${name}="${path}${target.search.replaceAll('&', '&amp;')}${target.hash.replaceAll('&', '&amp;')}"`])
+    }
+  })
+  return edits.reverse().reduce((result, [start, end, text]) => result.slice(0, start) + text + result.slice(end), html)
+}
+
 /**
  * @param {string} source
  * @param {{ root?: string, site?: string, slug?: string, date?: string, kind?: string }} [options]
@@ -169,9 +187,9 @@ export async function addTalk(source, {
     })
     await rm(join(staging, 'index.html'))
     for (const file of (await readdir(staging, { recursive: true })).filter((name) => /\.html?$/i.test(name))) {
-      await writeFile(join(staging, file), unlistedHtml(await readFile(join(staging, file), 'utf8')))
+      await writeFile(join(staging, file), unlistedHtml(relinkDeck(await readFile(join(staging, file), 'utf8'), file)))
     }
-    await writeFile(join(staging, 'present.html'), publicDeckHtml(html, `${site}/talks/${slug}/`))
+    await writeFile(join(staging, 'present.html'), publicDeckHtml(relinkDeck(html, 'index.html'), `${site}/talks/${slug}/`))
 
     const deck = await withDeck(staging, slug, { viewport: { width: 1200, height: 630 } }, async (page) => {
       const details = await page.evaluate(() => ({
