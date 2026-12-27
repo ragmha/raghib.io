@@ -82,7 +82,7 @@ for (const [name, url] of sources) {
     const text = withoutExceptions(name, prose(/\.html?$/i.test(name) ? deckText(source) : source))
     const hit = text.match(BANNED)
     assert.equal(hit?.[0], undefined, `remove "${hit?.[0]}"`)
-    assert.doesNotMatch(source, /\[confirm\b/i, 'settle every [confirm] note before publishing')
+    assert.ok(!/\[confirm\b/i.test(source), 'settle every [confirm] note before publishing')
     assert.doesNotMatch(text, /^\*\*(Disclaimer|Disclosure):\*\*/m, 'posts carry no employer disclaimer')
   })
 }
