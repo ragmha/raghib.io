@@ -12,15 +12,24 @@ export async function getTalks(): Promise<Talk[]> {
   return (await getCollection('talks')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 }
 
-export function talkEvents(talk: Talk): Array<{ text: string; date: Date; url?: string }> {
-  return [...talk.data.events]
-    .sort((a, b) => b.date.valueOf() - a.date.valueOf())
-    .map(({ name, location, date, url }) => ({ text: `${name}, ${location}, ${formatDate(date)}`, date, url }))
+// Featured talks lead the list, newest first within each group.
+export function byFeatured(talks: Talk[]): Talk[] {
+  return [...talks].sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
 }
 
+export function talkEvents(talk: Talk): Talk['data']['events'] {
+  return [...talk.data.events].sort((a, b) => b.date.valueOf() - a.date.valueOf())
+}
+
+export async function countSlides(talk: Talk): Promise<number> {
+  return talk.data.slides ?? (await renderDeck(talk)).match(/<svg data-marpit-svg/g)?.length ?? 0
+}
+
+export type TalkLinkLabel = 'Watch' | 'Slides' | 'PDF' | 'Code' | 'Write-up'
+
 // Links a talk has besides its page. A missing one is left out.
-export async function talkLinks(talk: Talk): Promise<Array<{ label: string; href: string }>> {
-  const { deck, locked, code, writeup, video } = talk.data
+export async function talkLinks(talk: Talk): Promise<Array<{ label: TalkLinkLabel; href: string }>> {
+  const { deck, locked, code, writeup } = talk.data
   const slugs = (await getPublishedPosts()).map(getPostSlug)
   if (writeup && !slugs.includes(writeup)) throw new Error(`${talk.id}: no published post called "${writeup}"`)
   const demo = `public/talks/${talk.id}/demo`
@@ -28,12 +37,13 @@ export async function talkLinks(talk: Talk): Promise<Array<{ label: string; href
   const demoCode = deck === 'html' && existsSync(demo)
     ? `https://github.com/ragmha/raghib.io/tree/main/${demo}`
     : undefined
-  return [
+  const links: Array<{ label: TalkLinkLabel; href?: string }> = [
     { label: 'Slides', href: locked ? undefined : `/talks/${talk.id}/present.html` },
+    { label: 'PDF', href: locked ? undefined : `/talks/${talk.id}/${talk.id}.pdf` },
     { label: 'Code', href: code ?? demoCode },
     { label: 'Write-up', href: writeup && `/writing/${writeup}/` },
-    { label: 'Video', href: video },
-  ].filter((link): link is { label: string; href: string } => Boolean(link.href))
+  ]
+  return links.flatMap(({ label, href }) => href ? [{ label, href }] : [])
 }
 
 // The page loads Marp's browser polyfill itself, so locked decks get it too.

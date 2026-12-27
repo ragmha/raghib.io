@@ -1,11 +1,9 @@
 ---
 import ArchiveLayout from '../../layouts/ArchiveLayout.astro'
 import TalkList from '../../components/TalkList.astro'
-import { getTalks } from '../../lib/talks'
+import { byFeatured, getTalks } from '../../lib/talks'
 
-const talks = await getTalks()
-const featured = talks.filter((talk) => talk.data.featured)
-const others = talks.filter((talk) => !talk.data.featured)
+const talks = byFeatured(await getTalks())
 ---
 
 <ArchiveLayout
@@ -14,20 +12,12 @@ const others = talks.filter((talk) => !talk.data.featured)
   itemLabel="talk"
   description="Talks and workshops by Raghib Hasan, with slides to view online or download, and how to invite Raghib to speak."
 >
-  <p class="talks-intro">
-    Slides from talks and workshops. If a deck is on request, ask and I will send it to you.
-    I can give any of these talks at your event: <a href="#invite">invite me to speak</a>.
-  </p>
+  <header slot="head" class="talks-head">
+    <h1>Talks</h1>
+    <p><a href="#invite">Invite me to speak</a></p>
+  </header>
 
-  {featured.length > 0 && (
-    <>
-      <h2>Featured</h2>
-      <TalkList talks={featured} first />
-      <h2>More talks</h2>
-    </>
-  )}
-  {featured.length === 0 && <h2>All talks</h2>}
-  <TalkList talks={others} first={featured.length === 0} />
+  <TalkList talks={talks} />
 
   <section aria-labelledby="invite">
     <h2 id="invite">Invite me to speak</h2>
@@ -53,7 +43,22 @@ const others = talks.filter((talk) => !talk.data.featured)
 </ArchiveLayout>
 
 <style>
-  .talks-intro {
+  .talks-head h1 {
+    margin: 0;
+    font-size: 2.1rem;
+    line-height: 1.2;
+  }
+
+  .talks-head p {
+    margin: 0.75rem 0 0;
     color: var(--ink-muted);
+  }
+
+  section {
+    padding-top: 2.75rem;
+  }
+
+  section h2 {
+    margin-top: 0;
   }
 </style>

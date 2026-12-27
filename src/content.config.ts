@@ -49,10 +49,10 @@ const talks = defineCollection({
       location: z.string().min(1),
       date: z.coerce.date(),
       url: z.string().url().optional(),
+      video: z.string().url().optional(),
     })).default([]),
     code: z.string().url().optional(),
     writeup: z.string().min(1).optional(),
-    video: z.string().url().optional(),
   }).refine(
     // Files in public/ are always served, so a lock would only hide the link.
     (talk) => talk.deck === 'marp' || (!talk.locked && talk.slides),
