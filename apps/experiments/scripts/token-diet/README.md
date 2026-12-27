@@ -109,3 +109,44 @@ ROUND=2 bun scripts/token-diet/summarize.ts   # writes src/data/token-diet-2.jso
 Round 2 writes only under `.work/r2/`: `fixture-repo`, `base.sha`,
 `versions.txt`, and `runs/`. It reuses round 1's `.work/venv`, `.work/tools`,
 and `.work/homes`. Its `setup` builds homes only if `.work/homes` is missing.
+
+## Batch 2: five more runs per setup
+
+`BATCH=2` repeats both rounds without touching the published runs or data. Runs
+go to `runs-batch2/`, the runner refuses to replace one, and the summaries are
+`src/data/token-diet-batch2.json` and `token-diet-2-batch2.json`. The page does
+not read those files.
+
+Rules fixed on 2026-12-26, before any batch 2 run:
+
+- Use the published versions, model, prompts, and effort. `compare.ts` stops if
+  the batches differ in any of them, or in the token rates.
+- Run all five repetitions. Report every completed run, including failed tasks.
+- If a run breaks before the agent finishes, such as a network or login error,
+  move its directory aside, note why, and run that one again. Never repeat a
+  run because of its result.
+- Report medians for the published runs, batch 2, and the two combined, for
+  both tokens and charge.
+- If batch 2 contradicts a claim in the write-up, change the write-up.
+
+The published 55 runs used 794 AI credits; expect a similar amount. From
+`apps/experiments`:
+
+```sh
+export BATCH=2 CREDITS=100
+export COPILOT="$PWD/scripts/token-diet/.work/copilot/node_modules/.bin/copilot"
+npm install --prefix scripts/token-diet/.work/copilot @github/copilot@1.0.99-3
+
+./scripts/token-diet/run.sh setup && ./scripts/token-diet/run.sh selfcheck
+for i in 1 2 3 4 5; do ./scripts/token-diet/run.sh run $i; done
+bun scripts/token-diet/summarize.ts
+
+export ROUND=2
+./scripts/token-diet/run.sh setup && ./scripts/token-diet/run.sh selfcheck
+for i in 1 2 3 4 5; do ./scripts/token-diet/run.sh run $i a b c d e; done
+bun scripts/token-diet/summarize.ts
+
+bun scripts/token-diet/compare.ts
+```
+
+Round 2 leaves out Token Optimizer because the published round did too.

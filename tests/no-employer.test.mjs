@@ -9,16 +9,18 @@ const BANNED =
 
 // The author's per-post exceptions: these words are allowed only in the named file.
 const ALLOWED = {
+  'agent-memory-needs-a-night-shift.mdx': /\b(github|copilot)\b/gi,
   'copilot-cli-spotify-status-line.mdx': /\b(github|copilot)\b/gi,
   'talks/self-healing-operations.md': /\b(github|copilot|azure)\b/gi,
   'security-controls-for-agentic-development.mdx': /\bgithub\b/gi,
 }
 
-const prose = (text) =>
-  text
-    .replace(/^```[\s\S]*?^```/gm, '')
-    .replace(/\]\([^)]*\)/g, ']')
-    .replace(/https?:\/\/\S+/g, '')
+const prose = (text) => text
+  .replace(/^```[\s\S]*?^```/gm, '')
+  .replace(/\]\([^)]*\)/g, ']')
+  .replace(/https?:\/\/\S+/g, '')
+  // A readNext target is a post's URL slug, like the link paths above.
+  .replace(/^  - post: (["']?)[a-z0-9-]+\1$/gm, '')
 
 const dir = new URL('../src/content/writing/', import.meta.url)
 const talks = new URL('../src/content/talks/', import.meta.url)

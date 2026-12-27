@@ -57,6 +57,7 @@ content mill. Essays link to experiments, projects, and source code where useful
   speaks, and a test fails when audio is missing or stale. On a pull request,
   `.github/workflows/narration.yml` generates and commits it, then dispatches
   the `narration-review` agent, which can dispatch `article-merge`. Locally: `bun run narration:generate`.
+  It pushes with the `NARRATION_DEPLOY_KEY` secret; without it, GitHub holds the pull request's checks for approval.
   Edit `narration-review.md`, then run `gh aw compile`; never edit its lock file.
 - A revised published post keeps its `date` and sets `updated` to the revision
   date (shown as "Last updated"). Keep revision history in GitHub rather than
@@ -75,6 +76,8 @@ content mill. Essays link to experiments, projects, and source code where useful
   presentation?" link opens a public `view-request` issue to count demand.
   This is a soft gate, not access control: never lock anything confidential.
   Remove `locked` to publish.
+- Presenter notes (HTML comments) on a public deck appear on its page beside
+  each slide. Write them for readers. A locked deck's page never shows them.
 
 ## Checks
 
@@ -88,6 +91,7 @@ bun run --filter experiments test
 bun run build
 bun run check:seo
 bun run check:vitals
+bun run check:a11y
 node apps/experiments/scripts/check-content-links.mjs
 bun run --filter experiments test:browser
 ```

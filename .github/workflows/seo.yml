@@ -78,6 +78,7 @@ jobs:
       - run: bun run build
       - run: bun run check:seo
       - run: bun run check:vitals
+      - run: bun run check:a11y
       - run: node apps/experiments/scripts/check-content-links.mjs
       - run: bun run --filter experiments test:browser
       - uses: actions/upload-artifact@v7

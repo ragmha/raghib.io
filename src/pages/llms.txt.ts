@@ -17,6 +17,7 @@ This file is a machine-readable index for LLMs and AI assistants. The full text 
 
 - [Home](${link('/')}): Introduction, latest writing, and projects.
 - [Writing](${link('/writing/')}): Every published article.
+- [Start here](${link('/start-here/')}): A reading path through the posts on AI agents.
 - [Projects](${link('/projects/')}): Open-source projects and write-ups.
 - [Talks](${link('/talks/')}): Slides from talks and workshops.
 - [Experiments](${link('/experiments/')}): Interactive experiments that accompany the writing.

@@ -247,4 +247,26 @@ html[data-theme='light'] .decision-hero {
     padding: .15rem .4rem;
     background: var(--theme-bg);
   }
+
+  .decision-cover[data-stack-art] .decision-hero-frame {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+    padding-top: var(--flow-hero-art-space, calc(100% * 740 / 1500));
+  }
+
+  .decision-cover[data-stack-art].illustration-failed {
+    --flow-hero-art-space: 0px;
+  }
+
+  .decision-cover[data-stack-art] .decision-hero-art {
+    bottom: auto;
+    aspect-ratio: 1500 / 740;
+  }
+
+  .decision-cover[data-stack-art] .decision-cover-routes {
+    position: static;
+    order: 1;
+    padding-inline: 1.25rem;
+  }
 }

@@ -4,6 +4,7 @@ import { describe, test } from 'node:test'
 import { correlation, cost, instructions, kinds, median, medianRun, reveal, total } from '../src/lib/token-diet'
 import type { Run, Tokens } from '../src/lib/token-diet'
 import { assertCompleteRuns } from '../scripts/token-diet/validate-runs'
+import { assertComparable, summarize } from '../scripts/token-diet/compare'
 
 const raw = readFileSync(new URL('../src/data/token-diet.json', import.meta.url), 'utf8')
 const data = JSON.parse(raw) as { principles: string[]; rates: Tokens; runs: Run[] }
@@ -141,5 +142,23 @@ describe('token diet data', () => {
   test('the page tokenizes the instructions file the kit installed', () => {
     const file = readFileSync(new URL('../scripts/token-diet/principles.md', import.meta.url), 'utf8')
     assert.equal(instructions(data.principles), file)
+  })
+})
+
+describe('batch 2 comparison', () => {
+  const run = (variant: string, tokens: number, charge: number) =>
+    ({ variant, success: true, nanoAiu: charge * 1e9, totals: { fresh: tokens }, calls: [{}] })
+
+  test('reports each setup against the baseline median', () => {
+    const [baseline, stacked] = summarize([run('a', 100, 10), run('a', 300, 20), run('e', 300, 12)])
+    assert.equal(baseline.tokens, 200)
+    assert.equal(stacked.tokenChange, 0.5)
+    assert.ok(Math.abs(stacked.chargeChange + 0.2) < 1e-9)
+  })
+
+  test('refuses batches measured under different conditions', () => {
+    const data = { model: 'm', versions: { copilot: '1' }, runs: [] }
+    assert.doesNotThrow(() => assertComparable(data, { ...data, versions: { copilot: '1' } }))
+    assert.throws(() => assertComparable(data, { ...data, versions: { copilot: '2' } }), /differ in versions/)
   })
 })

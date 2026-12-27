@@ -1,6 +1,7 @@
 // Turns .work/runs into src/data/token-diet.json for /token-diet/.
 // Usage: [ROUND=2] [MODEL=x] bun scripts/token-diet/summarize.ts (after ./run.sh run). Round 2 reads .work/r2;
 // a MODEL other than the default reads runs-<model> and writes token-diet[-2]-<model>.json.
+// BATCH=2 reads runs-batch2 and writes token-diet[-2]-batch2.json, leaving the published data alone.
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
@@ -16,7 +17,11 @@ const round = process.env.ROUND === '2' ? 2 : 1
 const venv = join(kit, '.work/venv')
 const work = round === 2 ? join(kit, '.work/r2') : join(kit, '.work')
 const runModel = process.env.MODEL ?? 'claude-sonnet-5.5'
-const suffix = runModel === 'claude-sonnet-5.5' ? '' : `-${runModel}`
+const batchNumber = process.env.BATCH || '1'
+// Anything else would read and replace the published dataset.
+if (!/^[12]$/.test(batchNumber)) throw new Error('BATCH must be 1 or 2')
+const batch = batchNumber === '2' ? '-batch2' : ''
+const suffix = `${runModel === 'claude-sonnet-5.5' ? '' : `-${runModel}`}${batch}`
 const runsDir = join(work, `runs${suffix}`)
 const outFile = join(kit, `../../src/data/token-diet${round === 2 ? '-2' : ''}${suffix}.json`)
 const read = (...path: string[]) => readFileSync(join(...path), 'utf8')
@@ -162,7 +167,7 @@ const runs = readdirSync(runsDir)
     }
   })
 
-const canonicalRoundOne = round === 1 && suffix === ''
+const canonicalRoundOne = round === 1 && (suffix === '' || suffix === '-batch2')
 assertCompleteRuns(runs, canonicalRoundOne)
 
 const pytest = spawnSync(join(venv, 'bin/python'), ['-m', 'pytest', '-q', '-p', 'no:cacheprovider'], {
@@ -185,6 +190,8 @@ const versions = Object.fromEntries(
     }),
 )
 versions.copilot = copilot!
+// Setup installs Token Optimizer for either round; list it only when a run used it.
+if (!runs.some((run) => run.variant === 'f')) delete versions.tokenOptimizer
 
 const principles = read(kit, 'principles.md')
   .split('\n')

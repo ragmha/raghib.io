@@ -30,6 +30,7 @@ bun run check                # Astro and TypeScript checks
 bun run build                # experiments, then the blog, into dist/
 bun run check:seo             # audit the fresh production build (requires Chromium)
 bun run check:vitals          # controlled mobile LCP/CLS regression checks
+bun run check:a11y            # axe-core WCAG 2.2 AA scan of every built page, light and dark
 bun run generate:social-card  # regenerate public/social-card.png
 bun run sync:projects         # refresh projects from the selected GitHub star list
 bun test --bail               # unit and publication-contract tests
@@ -91,7 +92,9 @@ with arrow-key navigation, fullscreen (`F`), and presenter notes (`P`).
 The standalone presentation's light/dark toggle shares the site's saved preference.
 Slides fade in over 200ms; reduced-motion mode disables the animation.
 PDF and PowerPoint exports stay static.
-**Read all slides** keeps the scrolling handout available. Presentations use
+**Slides and notes** below the player pairs each slide with its presenter notes,
+so write those comments for readers: Markdown paragraphs separated by blank
+lines, with inline links. A locked deck's page publishes no notes. Presentations use
 the site theme from `src/styles/talk-theme.css`; the standalone view is noindex.
 After `astro build`,
 `scripts/export-talks.mjs` writes `<slug>.pdf` and an image-only `<slug>.pptx`
@@ -140,6 +143,23 @@ missing versions and unlisted references fail the build. Versions must be
 digits, and hyphens. Links use `tree` for skill directories and `blob` for files.
 `bun scripts/rstack-urls.mjs` expands the frontmatter links for the weekly link
 check. Only declare resources present in the selected release.
+
+A post can end with one to three hand-picked follow-ups, each with a line on why
+it comes next:
+
+```yaml
+readNext:
+  - post: tool-access-is-not-permission-to-act
+    why: "Four ways to separate reading from acting, and what each costs."
+```
+
+This renders a **Read next** list after the article. `post` is the file name
+without `.mdx`. The build fails if a published post points at a missing or
+unpublished post, repeats one, or links to itself. Narration ignores frontmatter,
+so editing these lines needs no new audio.
+
+`/start-here/` is an ordered reading path. Its steps, posts and reasons live in
+`src/lib/start-here.ts`, with the same build-time checks as `readNext`.
 
 A post can open with a full-bleed cover image. Put the image in
 `src/assets/covers/` and add it to the frontmatter:
@@ -218,7 +238,9 @@ the input, small decision model and example routes without requiring JavaScript.
 The hero inherits the site's theme. Because it is about 580 KB, it is served
 as `/decision-hero.svg` and inlined after load, so it doesn't delay the title.
 To verify it in a browser, start the dev server and run
-`DECISION_HERO_TEST_URL=http://localhost:4329/writing/decide-cheaply-generate-carefully/ node --test tests/decision-hero.browser.mjs`.
+`DECISION_HERO_TEST_URL=http://localhost:4329/writing/decide-cheaply-generate-carefully/ FLOW_HERO_TEST_URL=http://localhost:4329/writing/test-app-behavior-without-rendering-ui/ node --test tests/decision-hero.browser.mjs`.
+This also checks the bookmark hero's mobile outcome labels in both themes,
+with artwork loaded or unavailable and with JavaScript disabled.
 
 An isometric hero can help explain some posts. When you choose one, its
 illustration appears above the title with a two-line thesis and a short note.
@@ -267,6 +289,7 @@ bun test --bail --timeout 20000
 bun run build
 bun run check:seo
 bun run check:vitals
+bun run check:a11y
 ```
 
 The audit reads the generated HTML in Chromium with page scripts disabled.

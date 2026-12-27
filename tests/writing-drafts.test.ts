@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { indexWritingPosts } from '../src/lib/writing-index'
+import { indexWritingPosts, resolvePicks } from '../src/lib/writing-index'
 
 const entry = (id: string, published: boolean, date: string) => ({
   id,
@@ -41,4 +41,24 @@ test('only the article route opts into development drafts and marks them noindex
     assert.match(source, /getPublishedPosts\(\)/)
     assert.doesNotMatch(source, /getVisiblePosts|includeDrafts/)
   }
+})
+
+test('read next keeps the chosen order and rejects links readers cannot follow', () => {
+  const post = (id: string, published: boolean, ...next: string[]) => ({
+    id,
+    data: { published, readNext: next.map((post) => ({ post, why: 'Because.' })) },
+  })
+  const a = post('a', true)
+  const b = post('b', true)
+  const draft = post('draft', false)
+  const resolve = (from: ReturnType<typeof post>) =>
+    resolvePicks(from, from.data.readNext, [a, b, draft]).map(({ post }) => post.id)
+
+  assert.deepEqual(resolve(post('from', true, 'b', 'a')), ['b', 'a'])
+  assert.deepEqual(resolve(post('from', true)), [])
+  assert.deepEqual(resolve(post('from', false, 'draft')), ['draft'])
+  assert.throws(() => resolve(post('from', true, 'gone')), /missing or unpublished/)
+  assert.throws(() => resolve(post('from', true, 'draft')), /missing or unpublished/)
+  assert.throws(() => resolve(post('from', true, 'a', 'a')), /repeats/)
+  assert.throws(() => resolve(post('a', true, 'a')), /links to itself/)
 })

@@ -1255,10 +1255,131 @@ function statusRelay(t) {
   t.label([157, 0, B + 42], 'STATUS LIGHT', { dx: 68, dy: -34, tone: 'green' })
 }
 
+function sharedBookmark(t) {
+  t.base(-270, -130, 540, 260)
+
+  // Screen and test controls feed the same state mechanism.
+  t.plate(-248, -96, 92, 76, B, 8, 'lo')
+  t.box(-237, -86, 70, 50, B + 8, 8, 'mid')
+  t.box(-232, -81, 60, 28, B + 16, 2, 'hi')
+  t.text(-202, -67, B + 18, 'SAVE', 7, 'mid')
+  t.cyl(-202, -42, 6, B + 16, 4, 'green', { steps: 14 })
+
+  t.plate(-248, 20, 92, 76, B, 8, 'lo')
+  t.box(-237, 30, 70, 50, B + 8, 8, 'mid')
+  t.box(-232, 35, 60, 28, B + 16, 2, 'hi')
+  t.text(-202, 49, B + 18, 'SAVE', 7, 'blue')
+
+  t.rail([[-156, -55, B + 1], [-110, -55, B + 1], [-75, -20, B + 1], [-58, -20, B + 1]], 'green')
+  t.rail([[-156, 58, B + 1], [-110, 58, B + 1], [-75, 20, B + 1], [-58, 20, B + 1]], 'blue')
+
+  t.plate(-72, -78, 144, 156, B, 10, 'lo')
+  t.cyl(0, 0, 50, B + 10, 24, 'mid')
+  t.ring(0, 0, 42, B + 34, 'hi')
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6
+    t.bar(
+      [Math.cos(a) * 44, Math.sin(a) * 44],
+      [Math.cos(a) * 55, Math.sin(a) * 55],
+      5,
+      B + 34,
+      7,
+      i % 3 === 0 ? 'hi' : 'mid',
+    )
+  }
+  t.cyl(0, 0, 20, B + 34, 13, 'green', { lit: true })
+  t.box(-18, -10, 36, 20, B + 47, 2, 'hi')
+  t.text(0, 1, B + 49, 'YES', 8, 'lo')
+
+  t.rail([[56, -20, B + 1], [96, -20, B + 1], [126, -55, B + 1], [148, -55, B + 1]], 'green')
+  t.rail([[56, 20, B + 1], [96, 20, B + 1], [126, 55, B + 1], [148, 55, B + 1]], 'blue')
+
+  t.plate(148, -92, 102, 72, B, 8, 'mid')
+  t.box(158, -82, 82, 52, B + 8, 8, 'lo')
+  t.box(165, -76, 68, 31, B + 16, 2, 'green')
+  t.text(199, -60, B + 18, 'YES', 8, 'hi')
+
+  t.plate(148, 20, 102, 72, B, 8, 'lo')
+  t.box(158, 30, 82, 52, B + 8, 8, 'mid')
+  t.box(165, 36, 68, 31, B + 16, 2, 'hi')
+  t.text(199, 52, B + 18, 'YES = YES', 6, 'mid')
+  t.cyl(230, 68, 4, B + 16, 3, 'green', { steps: 12 })
+
+  t.label([-202, -67, B + 18], 'SCREEN ACTION', { dx: -60, dy: -70, tone: 'green' })
+  t.label([-202, 49, B + 18], 'TEST ACTION', { dx: -60, dy: 80, tone: 'blue' })
+  t.label([0, 0, B + 47], 'SAVED STATE', { dy: -110, tone: 'green' })
+  t.label([199, -60, B + 18], 'UI', { dx: 40, dy: -65, tone: 'green' })
+  t.label([199, 52, B + 18], 'TEST', { dy: 90, tone: 'blue' })
+}
+
+function microfilmReader(t) {
+  t.base(-248, -108, 496, 216)
+
+  // The reels feed past work through a single illuminated reader.
+  t.plate(-221, -52, 154, 87, B, 7, 'lo')
+  t.box(-191, -24, 126, 16, B + 7, 1, 'hi')
+  for (let x = -188; x < -65; x += 8) {
+    t.rule([x, -23], [x + 3, -23], B + 8, 'mid')
+    t.rule([x, -9], [x + 3, -9], B + 8, 'mid')
+  }
+  for (const x of [-185, -112]) {
+    t.cyl(x, -15, 23, B + 7, 6, 'lo')
+    t.cyl(x, -15, 19, B + 13, 6, 'mid')
+    t.ring(x, -15, 15, B + 19, 'hi')
+    for (const [dx, dy] of [[-9, 0], [9, 0], [0, -9], [0, 9]]) {
+      t.cyl(x + dx, -15 + dy, 3.2, B + 19, 0.6, 'lo', { steps: 12 })
+    }
+    t.cyl(x, -15, 4, B + 19, 4, 'hi', { steps: 16 })
+  }
+
+  t.plate(-67, -77, 146, 117, B, 8, 'mid')
+  t.box(-62, -72, 136, 75, B + 8, 77, 'lo')
+  t.box(-56, -4, 124, 9, B + 18, 63, 'hi')
+  t.box(-50, 5, 112, 2, B + 24, 51, 'blue', { lit: true })
+  for (const z of [B + 36, B + 48, B + 60]) {
+    t.seg([-40, 7, z], [-3, 7, z], 'hi')
+    t.seg([15, 7, z], [48, 7, z], 'hi')
+  }
+  t.seg([6, 7, B + 30], [6, 7, B + 69], 'lo')
+  t.dial(-35, 23, 12, B + 8, 0.65)
+  for (const x of [3, 20, 37]) t.box(x, 17, 9, 12, B + 8, 3, 'hi')
+
+  const trays = [
+    { y: -84, label: 'UPDATE', tone: 'green', dx: 55, dy: -45 },
+    { y: -25, label: 'PROPOSE', tone: 'blue', dx: 65, dy: 2 },
+    { y: 34, label: 'RETIRE', tone: 'red', dx: 38, dy: 47 },
+  ]
+  for (const { y, tone } of trays) {
+    t.tray(100, y, 109, 48, B, 14, () => {
+      for (let i = 0; i < 3; i++) t.box(117 + i * 5, y + 9, 71, 29, B + 3 + i * 2, 1.5, 'hi')
+      t.box(176, y + 9, 22, 29, B + 8.5, 0.8, tone)
+      t.rule([136, y + 18], [169, y + 18], B + 8.5, 'mid')
+      t.rule([136, y + 25], [158, y + 25], B + 8.5, 'mid')
+    }, tone)
+  }
+
+  t.label([-185, -15, B + 23], 'SESSION REELS', { dx: -100, dy: -65, tone: 'hi' })
+  t.label([6, 5, B + 78], 'COMPARE NOTES', { dy: -144, tone: 'hi' })
+  for (const { y, label, tone, dx, dy } of trays) {
+    t.label([209, y + 24, B + 14], label, { dx, dy, tone })
+  }
+}
+
 export const flowHeroSvg = hero => render(hero.label, hero.art)
 
 // Labels and outcomes paraphrase each article; nothing here adds a claim the post doesn't make.
 export const flowHeroes = {
+  'microfilm-reader': {
+    art: microfilmReader,
+    label: 'An isometric microfilm reader. Session reels feed a lit screen that shows two records side by side. Three trays hold corrected memories, proposed guidance changes for a person to review, and retired notes.',
+    outputs: [
+      { label: 'UPDATE', tone: 'green' },
+      { label: 'PROPOSE', tone: 'blue' },
+      { label: 'RETIRE', tone: 'red' },
+    ],
+    thesis: ['Save notes while you work.', 'Compare them between tasks.'],
+    note: 'A metaphor for memory maintenance. A proposal still needs someone to review it.',
+  },
   'latency-budget': {
     art: latencyBudget,
     label: 'An isometric inspection conveyor. A faster drive feeds a lit selector with three paths: a tray for an earlier answer, a measuring fixture for a check, and a bell for a clarifying question. The selector represents a choice about how to use time, not an automatic improvement in correctness.',
@@ -1510,5 +1631,15 @@ export const flowHeroes = {
     ],
     thesis: ['An alert starts a decision.', 'It doesn’t make one.'],
     note: 'Fictional scenario. Query parameters are not access control, so the gate needs both locks.',
+  },
+  'shared-bookmark': {
+    art: sharedBookmark,
+    label: 'An isometric bookmark press. A screen control and a separate test console send the save action to one lit state mechanism. Its saved state flows to a rendered screen and a test assertion.',
+    outputs: [
+      { label: 'UI RENDERS', tone: 'green' },
+      { label: 'TEST ASSERTS', tone: 'blue' },
+    ],
+    thesis: ['One action changes one state.', 'Two routes can inspect it.'],
+    note: 'An illustrative reading-list action. The behavior path does not verify the rendered interface.',
   },
 }
