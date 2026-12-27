@@ -52,13 +52,16 @@ async function serve(root, publicPath) {
   return { url: `http://127.0.0.1:${server.address().port}`, close: () => server.close() }
 }
 
-export async function withDeck(directory, slug, { query = '', viewport }, use) {
+// Pass a browser to open many decks without starting one for each.
+export async function withDeck(directory, slug, { query = '', viewport, browser: shared }, use) {
   const server = await serve(directory, `/talks/${slug}/`)
   let browser
+  let context
   try {
-    browser = await chromium.launch()
+    browser = shared ?? await chromium.launch()
     // Reduced motion settles entrance animations before anything is captured.
-    const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
+    context = await browser.newContext({ viewport, reducedMotion: 'reduce' })
+    const page = await context.newPage()
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('response', (response) => {
@@ -74,13 +77,14 @@ export async function withDeck(directory, slug, { query = '', viewport }, use) {
     if (errors.length) throw new Error(`The deck has errors. ${errors.join('; ')}`)
     return result
   } finally {
-    await browser?.close()
+    await context?.close()
+    if (!shared) await browser?.close()
     server.close()
   }
 }
 
-export async function exportDeckPdf(directory, slug, output) {
-  await withDeck(directory, slug, { query: '?print-pdf', viewport: { width: 1280, height: 720 } }, async (page) => {
+export async function exportDeckPdf(directory, slug, output, browser) {
+  await withDeck(directory, slug, { query: '?print-pdf', viewport: { width: 1280, height: 720 }, browser }, async (page) => {
     await page.locator('.pdf-page').first().waitFor()
     await page.pdf({ path: output, preferCSSPageSize: true, printBackground: true })
   })

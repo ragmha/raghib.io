@@ -27,7 +27,8 @@ const PRODUCTS = /\b(github|(microsoft )?copilot|azure|vs ?code|work ?iq|openai|
 
 const withoutExceptions = (name, text) => {
   const slug = /^talks\/([^/.]+)/.exec(name)?.[1]
-  return text.replace(ALLOWED[name] ?? /$^/g, '').replace(PRODUCT_TALKS.has(slug) ? PRODUCTS : /$^/g, '')
+  const allowed = [ALLOWED[name], PRODUCT_TALKS.has(slug) && PRODUCTS].filter(Boolean)
+  return allowed.reduce((rest, names) => rest.replace(names, ''), text)
 }
 
 const prose = (text) => text

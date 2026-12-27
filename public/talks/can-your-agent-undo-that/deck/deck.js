@@ -64,7 +64,7 @@
   });
   labelTheme();
   Reveal.initialize({
-    width: 1920, height: 1080, margin: 0, center: false, hash: true, hashOneBasedIndex: true,
+    width: 1920, height: 1080, margin: 0, minScale: 0.05, center: false, hash: true, hashOneBasedIndex: true,
     transition: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'none' : 'fade', backgroundTransition: 'fade',
     keyboard: { 84: toggleTheme }, scrollActivationWidth: 0, controls: false, progress: true, pdfMaxPagesPerSlide: 1, pdfSeparateFragments: false,
     plugins: window.RevealNotes ? [RevealNotes] : []

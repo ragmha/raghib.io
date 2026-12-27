@@ -1,7 +1,8 @@
 // Exports each unlocked talk to PDF and PowerPoint beside its page in dist.
 // Runs after `astro build` so the theme's fonts and site-absolute images
 // resolve from dist. The PowerPoint holds one image per slide. HTML decks
-// export to PDF only.
+// export to PDF only. Runs in Node, because Bun can fail to connect to the
+// browser that Playwright starts.
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { marpCli } from '@marp-team/marp-cli'
 import { chromium } from 'playwright'
@@ -23,6 +24,9 @@ const exportOptions = [
   chromium.executablePath(),
 ]
 
+// Started for the first HTML deck and shared by the rest.
+let browser
+
 for (const file of (await readdir(source)).filter((name) => name.endsWith('.md'))) {
   const markdown = await readFile(`${source}/${file}`, 'utf8')
   const slug = file.replace(/\.md$/, '')
@@ -32,7 +36,8 @@ for (const file of (await readdir(source)).filter((name) => name.endsWith('.md')
   const { deck: format, locked } = talkFrontmatter(markdown)
 
   if (format === 'html') {
-    await exportDeckPdf(`dist/talks/${slug}`, slug, `dist/talks/${slug}/${slug}.pdf`)
+    browser ??= await chromium.launch()
+    await exportDeckPdf(`dist/talks/${slug}`, slug, `dist/talks/${slug}/${slug}.pdf`, browser)
     continue
   }
 
@@ -52,3 +57,5 @@ for (const file of (await readdir(source)).filter((name) => name.endsWith('.md')
   }
   await rm(deck)
 }
+
+await browser?.close()
