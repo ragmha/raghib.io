@@ -17,6 +17,19 @@ const ALLOWED = {
   'security-controls-for-agentic-development.mdx': /\bgithub\b/gi,
 }
 
+// Talks the author has decided may compare products and vendors by name, listed
+// by slug. Only the names in PRODUCTS pass.
+const PRODUCT_TALKS = new Set([
+  'can-your-agent-undo-that',
+  'where-should-an-agents-code-run',
+])
+const PRODUCTS = /\b(github|(microsoft )?copilot|azure|vs ?code|work ?iq|openai|microsoft (365|foundry|fabric|teams|agent framework|entra|purview|defender|sentinel|learn|reactor))\b/gi
+
+const withoutExceptions = (name, text) => {
+  const slug = /^talks\/([^/.]+)/.exec(name)?.[1]
+  return text.replace(ALLOWED[name] ?? /$^/g, '').replace(PRODUCT_TALKS.has(slug) ? PRODUCTS : /$^/g, '')
+}
+
 const prose = (text) => text
   .replace(/^[ \t]*(```|~~~)[\s\S]*?^[ \t]*\1/gm, '')
   .replace(/\]\([^)]*\)/g, ']')
@@ -91,6 +104,12 @@ test('the deck check reads words that run across inline elements', () => {
   assert.doesNotMatch(deckText('<p>Git</p><p>Hub</p>'), BANNED)
 })
 
+test('a product exception covers product names only', () => {
+  assert.doesNotMatch('Microsoft Foundry, GitHub Copilot, Azure and OpenAI'.replace(PRODUCTS, ''), BANNED)
+  assert.match('LinkedIn'.replace(PRODUCTS, ''), BANNED)
+  assert.match(withoutExceptions('talks/not-listed/present.html', 'GitHub Copilot'), BANNED)
+})
+
 const dir = new URL('../src/content/writing/', import.meta.url)
 const talks = new URL('../src/content/talks/', import.meta.url)
 const decks = new URL('../public/talks/', import.meta.url)
@@ -112,14 +131,14 @@ for (const [name, url] of sources) {
   test(`${name} names no employer or employer product`, () => {
     const source = readFileSync(url, 'utf8')
     const text = prose(/\.html?$/i.test(name) ? deckText(source) : source)
-    let words = unmarked(text)
-    if (ALLOWED[name]) words = words.replace(ALLOWED[name], '')
-    const hit = words.match(BANNED)
+    const hit = withoutExceptions(name, unmarked(text)).match(BANNED)
     assert.equal(hit?.[0], undefined, `remove "${hit?.[0]}"`)
     assert.doesNotMatch(
       text,
       /^\*\*(Disclaimer|Disclosure):\*\*/m,
       'posts carry no employer disclaimer',
     )
+    assert.doesNotMatch(source, /\[confirm\b/i, 'settle every [confirm] note before publishing')
+    if (name.startsWith('talks/')) assert.doesNotMatch(text, /\bviews are my own\b|\bmy employer\b/i, 'remove the disclaimer')
   })
 }
