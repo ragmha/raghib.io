@@ -148,7 +148,6 @@ test('links to demo files in a PDF point at the published site', async () => {
   await writeFile(join(folder, 'present.html'), '<script>window.Reveal = { isReady: () => true }</script><div class="pdf-page"><a href="demo/run.sh">Demo</a> <a href="#/2">Slide</a> <a href="https://example.com/x">Source</a></div>')
   await exportDeckPdf(folder, 'pdf-talk', join(root, 'talk.pdf'))
   const links = [...(await readFile(join(root, 'talk.pdf'), 'latin1')).matchAll(/\/URI \(([^)]*)\)/g)].map(([, url]) => url)
-  assert.ok(links.includes('https://raghib.io/talks/pdf-talk/demo/run.sh'), links.join())
-  assert.ok(links.includes('https://example.com/x'))
-  assert.ok(!links.some((url) => url.includes('raghib.io') && url.includes('#')))
+  // The slide link stays inside the PDF, so it has no address.
+  assert.deepEqual(links, ['https://raghib.io/talks/pdf-talk/demo/run.sh', 'https://example.com/x'])
 })
