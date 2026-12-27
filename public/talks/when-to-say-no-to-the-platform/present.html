@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-layout="ledger" data-theme="light" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When to Say No to the Platform</title>
+<meta name="description" content="How to tell if you need a big data platform, what each way of paying hides, and when something smaller is enough.">
+<meta property="og:title" content="When to Say No to the Platform">
+<meta property="og:description" content="How to tell if you need a big data platform, what each way of paying hides, and when something smaller is enough.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/when-to-say-no-to-the-platform/">
+  <meta property="og:url" content="https://raghib.io/talks/when-to-say-no-to-the-platform/">
+  <meta property="og:image" content="https://raghib.io/talks/when-to-say-no-to-the-platform/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/when-to-say-no-to-the-platform/social.png">
+</head>
+<body data-footer="When to Say No to the Platform">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <h1>When to Say No to the Platform <em>Fixed capacity, pay per use, or one machine</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Stacked cylinder with two inner lines"><path class="shape" d="M40 90C40 30 360 30 360 90V310C360 370 40 370 40 310Z"/><path class="ink" d="M80 165C120 200 280 200 320 165M80 245C120 280 280 280 320 245"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people and set the promise. By the end they can say no to a data platform for good reasons, or yes for good reasons. The platforms here are examples, and the questions work for any of them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Reasons to say no <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes in four parts. The demo is a break-even calculator for your own numbers. Questions at the end.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The question isn’t whether it’s a good platform <em>It’s whether you’d use enough of it</em></h2></div>
+  <aside class="notes" data-minutes="1">Most big platforms are good at something. That’s not a reason to buy one. Ask how many people pay for a platform where they use only one or two of the parts. Usually most hands go up. My view: Most bad platform decisions are about fit and not about quality.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four ways to pay for data work</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Way to pay</th><th scope="col">Example</th><th scope="col">You pay when</th></tr></thead><tbody><tr><th scope="row">Fixed size</th><td>Microsoft Fabric</td><td>It is on, busy or not</td></tr><tr><th scope="row">Per second</th><td>Snowflake</td><td>A warehouse is running</td></tr><tr><th scope="row">Per scan</th><td>BigQuery on demand</td><td>A query reads data</td></tr><tr><th scope="row">One machine</th><td>DuckDB, Postgres</td><td>The machine is on</td></tr></tbody></table><p class="source">Sources: Microsoft Fabric, Snowflake, and Google Cloud documentation, 2026</p></div>
+  <aside class="notes" data-minutes="2">The features overlap a great deal, so look at the payment model first. It decides which mistakes are expensive. With a fixed size, idle time is the waste. Per second, it’s a warehouse that never sleeps. Per scan, it’s a careless query. On one machine, it’s your own time. Several vendors offer more than one way, so check what your contract says.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two complaints, both half true</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Cost</b><h3>“It’s too expensive”</h3><p>True if it’s idle or too big. Not always true if it’s busy.</p></li><li><b class="tag">Work</b><h3>“It’s too complicated”</h3><p>True if you need one part. Less so if you’d build five.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">You hear these about every platform. They’re not wrong, but they’re missing half the sentence. Too expensive compared with what, and at how much use? Too complicated compared with which other way of doing the same jobs? The rest of the talk fills in those blanks. My view: Both complaints are usually about one mismatch: paying for much more than is used.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Most data isn’t big <em>And most questions are small</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Hold this thought through the next two slides. People buy for the largest job they can imagine. Then they run small jobs on it for years. Before you size anything, find out how much data a normal question reads. Few teams know the answer for their own system. My view: Teams size for a future that usually doesn’t arrive.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What query logs show</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Where</th><th scope="col">What was found</th><th scope="col">Keep in mind</th></tr></thead><tbody><tr><th scope="row">Amazon Redshift</th><td>About 94% of queries read under 10 GB</td><td>A sample, not all customers</td></tr><tr><th scope="row">Google BigQuery</th><td>90% of queries read under 100 MB</td><td>From memory, by a former insider</td></tr></tbody></table><p class="source">Sources: MotherDuck, Redshift files: The hunt for big data; Big Data Is Dead</p></div>
+  <aside class="notes" data-minutes="2">The first row is an analysis of a public data set of about half a billion queries. The second is from Jordan Tigani, who helped build BigQuery. He says his charts are drawn from memory. Both articles were published by MotherDuck, which sells a small-data product, so it benefits from this message. The Redshift data is public, so you can check it yourself. Better still, check your own logs.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Reasons to say no</h2><p class="sub">And the few good reasons to say yes</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the decision. First how fixed capacity behaves, because it surprises people most. Then the reasons to say no.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What happens when a fixed size is too small</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A big job is spread over time, debt builds up, then people see delays, and finally requests are refused."><rect class="node" x="10" y="190" width="250" height="120" rx="10"/><text x="135" y="260">Big job</text><rect class="node" x="358.5" y="190" width="250" height="120" rx="10"/><text x="483.5" y="260">Spread out</text><rect class="node hot" x="707" y="190" width="250" height="120" rx="10"/><text class="on-hot" x="832" y="260">Debt builds</text><rect class="node" x="1055.5" y="190" width="250" height="120" rx="10"/><text x="1180.5" y="260">Delays</text><rect class="node" x="1404" y="190" width="250" height="120" rx="10"/><text x="1529" y="260">Refusals</text><path class="wire" d="M260 250H354.5"/><path class="wire" d="M608.5 250H703"/><path class="wire" d="M957 250H1051.5"/><path class="wire" d="M1305.5 250H1400"/></svg><p class="source">Source: Microsoft Fabric documentation, Throttling</p></div>
+  <aside class="notes" data-minutes="1.5">I use Microsoft Fabric as the example because it documents this in detail. A heavy background job isn’t charged all at once. It’s spread over 24 hours. That’s friendly, until you’ve used up tomorrow as well. Then the system slows people down, and later refuses their requests. Any fixed size has some version of this. A single server just gets slow.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Who feels it, and when</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Future capacity already used</th><th scope="col">What people see</th></tr></thead><tbody><tr><th scope="row">Up to 10 minutes</th><td>Nothing</td></tr><tr><th scope="row">10 to 60 minutes</th><td>New reports wait 20 seconds</td></tr><tr><th scope="row">1 to 24 hours</th><td>New reports are refused</td></tr><tr><th scope="row">More than 24 hours</th><td>Everything is refused</td></tr></tbody></table><p class="source">Source: Microsoft Fabric documentation, Throttling</p></div>
+  <aside class="notes" data-minutes="1.5">Imagine a finance team at month end. One badly written job runs in the morning, and by the afternoon the dashboards stop. The person who caused it may work in another department. When people share one capacity, they share its bad days. Ask who in your company would get that phone call.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Every model has its own trap</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Way to pay</th><th scope="col">The trap</th><th scope="col">The guard</th></tr></thead><tbody><tr><th scope="row">Fixed size</th><td>Idle nights, crowded mornings</td><td>Pause it, or split the teams</td></tr><tr><th scope="row">Per second</th><td>It never goes to sleep</td><td>Suspend after a short time</td></tr><tr><th scope="row">Per scan</th><td>A query that reads everything</td><td>A limit on bytes per query</td></tr><tr><th scope="row">One machine</th><td>It breaks and nobody notices</td><td>Backups and an owner</td></tr></tbody></table><p class="source">Sources: Snowflake and Google Cloud documentation; the last row is my own</p></div>
+  <aside class="notes" data-minutes="2">So nobody escapes. Snowflake charges for at least 60 seconds each time a warehouse starts, so many tiny queries can add up. BigQuery on demand charges for what a query reads, not for what it returns. The right-hand column is the first thing to set up, before anyone loads real data.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A discount is a promise</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Commit</b><h3>About 40% less</h3><p>One example: a Fabric F8 for a year.</p></li><li><b class="tag">Lose</b><h3>Pausing saves nothing</h3><p>Unused reserved hours don’t carry over.</p></li><li><b class="tag">So</b><h3>Measure first</h3><p>Commit to the size you use every hour.</p></li></ul><p class="source">Sources: Zebra BI, prices checked August 2026; Azure reservation documentation</p></div>
+  <aside class="notes" data-minutes="1.5">Commitments exist on most platforms. This example uses third-party figures: about 1,051 dollars a month for the size called F8, or 625 with a one-year reservation. The discount assumes it’s on all the time. If you could switch it off at night and at weekends, you’d pay for roughly a third of the hours, and that beats the discount. My view: Don’t commit in the first three months.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Four reasons to say no</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Small</b><h3>It fits on one machine</h3><p>If your data fits, start there.</p></li><li><b class="tag">Single</b><h3>You need one part</h3><p>Buy the report tool or the database, not both.</p></li><li><b class="tag">Working</b><h3>What you have is fine</h3><p>A move costs a year of attention.</p></li><li><b class="tag">Nobody</b><h3>No one would run it</h3><p>A shared platform needs an owner.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Any one of these is enough for me. The third is the hardest to say aloud, because new things are more fun than old things that work. The fourth is the one people skip. Without someone who watches the use and talks to teams, a shared platform gets slow and nobody knows why. My view: Any one of these four is enough to say no for now.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>If you say no, then what?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Your situation</th><th scope="col">Something smaller</th><th scope="col">Its limit</th></tr></thead><tbody><tr><th scope="row">Reports for one team</th><td>A report tool on your database</td><td>Slow reports hurt the database</td></tr><tr><th scope="row">Gigabytes, a few analysts</th><td>DuckDB on one machine</td><td>Sharing takes some work</td></tr><tr><th scope="row">Large, but rare questions</th><td>Pay per scan</td><td>A bad query is expensive</td></tr><tr><th scope="row">An app that needs numbers</th><td>The database you have</td><td>Heavy questions need a copy</td></tr></tbody></table><p class="source">My own suggestions</p></div>
+  <aside class="notes" data-minutes="1.5">No needs an alternative, or people will buy something anyway. None of these is perfect, and I’ve put the limit next to each. The good thing about small choices is that you can leave them. Keep the data in an open format such as Parquet, and moving later is a job of weeks. My view: Each of these is a reasonable default for the situation beside it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Good reasons to say yes</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Many</b><h3>Teams share the data</h3><p>Copies between tools are your main problem.</p></li><li><b class="tag">Several</b><h3>You’d use most parts</h3><p>Loading, storing, models, and reports in one place.</p></li><li><b class="tag">Steady</b><h3>Busy most of the day</h3><p>A fixed size makes sense when it’s full.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">This isn’t a talk against platforms. If five teams copy the same data between six tools, one shared place can remove a lot of work and a lot of mistakes. The third card is about money. Fixed capacity is a good deal when it’s busy, and a poor one when it isn’t. My view: You need at least two of these three to say yes.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What complicated really means</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Choices</b><h3>Which store for which job?</h3><p>Microsoft Fabric lists five kinds of data store. Others have similar menus.</p></li><li><b class="tag">Skills</b><h3>Someone must know each part</h3><p>Every part you turn on needs a person.</p></li><li><b class="tag">Access</b><h3>Rules in several places</h3><p>Check who can see what, tool by tool.</p></li></ul><p class="source">Source: Microsoft Fabric documentation, Choose a data store</p></div>
+  <aside class="notes" data-minutes="2">Complicated is a fair complaint, so let’s be exact about it. The parts aren’t hard one by one. The work is in choosing between them and keeping the rules in line. In Fabric the five are a lakehouse, a warehouse, an SQL database, an event store, and a document database. If you can use one part and ignore the rest, much of the difficulty goes away. My view: Turn on one part at a time, and only when someone owns it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Size it from your own logs</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Look up</th><th scope="col">It tells you</th></tr></thead><tbody><tr><th scope="row">Data read by a normal query</th><td>If one machine is enough</td></tr><tr><th scope="row">The largest job each month</th><td>What you must survive</td></tr><tr><th scope="row">Busy hours each day</th><td>If fixed size makes sense</td></tr><tr><th scope="row">Queries run at the same time</th><td>If teams will collide</td></tr></tbody></table><p class="source">My own list</p></div>
+  <aside class="notes" data-minutes="2">Four numbers, and most databases can give you all of them. Use a normal month and a bad month. Be careful with the second row: don’t size everything for the largest job. Often you can run that one separately, at night or on something rented for an hour. My view: These four numbers are enough to choose a payment model.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Test it like you mean it</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Do</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">Use your worst real job</th><td>Demos use easy ones</td></tr><tr><th scope="row">Test at the size you’d buy</th><td>A trial may be much larger</td></tr><tr><th scope="row">Run two teams at once</th><td>Trouble comes from sharing</td></tr><tr><th scope="row">Time the way out</th><td>You learn how locked in you are</td></tr></tbody></table><p class="source">Source for the trial size: Microsoft Fabric documentation, Licences</p></div>
+  <aside class="notes" data-minutes="2">The second row catches people out. The Fabric trial, for example, runs at a size of 64 units. The smallest paid size has 2. If you test on the first and buy the second, you’re testing a different product. The last row takes one afternoon: export a table, load it somewhere else, and write down how long it took. My view: Timing the exit should be part of every trial.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Default</b><h3>Start small</h3><p>It’s easier to outgrow one machine than to leave a platform.</p></li><li><b class="tag">Money</b><h3>Pay per use, then commit</h3><p>Learn your pattern before you promise anything.</p></li><li><b class="tag">People</b><h3>Owner before contract</h3><p>If nobody will run it, the answer is no.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This is my opinion. The strongest argument against it is that ten small choices become a mess that nobody can govern. That’s real. I’d set two rules early: open formats, and one list of who owns which data. Then the small choices stay easy to change.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>The setup</h3><pre>Your month:
+  how many queries
+  how much each one reads
+Compared with three fixed sizes
+<mark>python3 cost.py</mark></pre></div><ol class="steps"><li>Start with 20,000 queries of 1 GB</li><li>Find the price per scan</li><li>Find where a fixed size wins</li></ol></div>
+  <aside class="notes" data-minutes="1">The script compares paying per scan with a fixed size. It uses BigQuery’s on-demand price and third-party prices for Fabric, because both are easy to find. You can put in any two vendors. It only compares price. It can’t tell if the fixed size could do the work.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Guess before I run it</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Your guess</th></tr></thead><tbody><tr><th scope="row">20,000 queries of 1 GB: cost per scan?</th><td>?</td></tr><tr><th scope="row">The smallest fixed size: cost?</th><td>$263 a month</td></tr><tr><th scope="row">How many queries before it’s cheaper?</th><td>?</td></tr></tbody></table><p class="source">US list prices. Storage, licences, and people are not included.</p></div>
+  <aside class="notes" data-minutes="3">Give people half a minute for the first one. Most guess far too high, because the word platform makes everything sound expensive. Then ask for the third as a number. Write the guesses down and run the script.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>python3 cost.py, shortened</h3><pre>20,000 x 1 GiB = 19.5 TiB
+<mark>pay per scan: $116 a month</mark>size    a month   cheaper above
+F2         $263          43 TiB
+F8       $1,051         169 TiB
+F64      $8,410       1,347 TiB</pre></div><ol class="steps"><li>Per scan costs less than half of F2</li><li>F2 wins above about 44,000 queries</li><li>F64 needs over a million</li></ol></div>
+  <aside class="notes" data-minutes="2">This is what the script printed. For this made-up month, paying per scan costs 116 dollars. The smallest fixed size is cheaper only if you run more than twice as many queries, and only if it can handle them. Now change the 1 to 10 and run it again. The answer turns around, and that’s why you need your own numbers.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What it leaves out</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Speed</b><h3>Can the size cope?</h3><p>Break-even is useless if reports are refused.</p></li><li><b class="tag">People</b><h3>Your own time</h3><p>Often the largest cost, and never on the bill.</p></li><li><b class="tag">Extras</b><h3>Storage and licences</h3><p>For example, below F64 each report viewer needs a paid licence.</p></li></ul><p class="source">Sources: Microsoft Fabric documentation; Zebra BI, prices checked August 2026</p></div>
+  <aside class="notes" data-minutes="2">A calculator like this starts the conversation. The third card can change the result. In Fabric, people who only view reports need a paid Power BI licence on sizes below F64, and don’t from F64 up. At 14 dollars each, about 600 viewers cost as much as the F64 itself. Every vendor has a rule like that somewhere, so go and find it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>From your own logs</h3><pre>How much does a normal query read?
+How many hours a day are we busy?
+Who would own a platform?
+<mark>What would leaving cost?</mark></pre></div><ol class="steps"><li>Look up the size of a normal query</li><li>Put your numbers in the script</li><li>Write down one reason to say no</li><li>Write down one reason to say yes</li></ol></div>
+  <aside class="notes" data-minutes="1">The first step often ends the discussion. If a normal query reads less than a gigabyte, you have many cheap options. If you can’t write down a reason to say no, you may not have looked hard enough.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Measure</h3><i>Before you choose</i><p>Find out how much a normal question reads.</p></li><li><h3>Match</h3><i>Payment to your pattern</i><p>Steady use suits a fixed size. Rare use suits pay per use.</p></li><li><h3>Say no</h3><i>With an alternative</i><p>And with the number that would change your mind.</p></li></ul></div>
+  <p class="ask">When would you recommend against adopting a data platform?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. Ask someone who bought a platform and someone who didn’t. Both usually have a story, and the stories are more useful than my slides.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What would change your mind?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is which platform I’d choose. I’d rather answer with a question: what does a normal day of your queries look like? Without that, any name I say is a guess.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://learn.microsoft.com/en-us/fabric/enterprise/throttling">Microsoft Fabric documentation, Throttling</a></li><li><a href="https://learn.microsoft.com/en-us/fabric/enterprise/licenses">Microsoft Fabric documentation, Licences</a></li><li><a href="https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/fabric-capacity">Azure documentation, Fabric capacity reservations</a></li><li><a href="https://docs.snowflake.com/en/user-guide/warehouses-overview">Snowflake documentation, Warehouses</a></li><li><a href="https://cloud.google.com/bigquery/pricing">Google Cloud, BigQuery pricing</a></li><li><a href="https://motherduck.com/blog/redshift-files-hunt-for-big-data/">MotherDuck, Redshift files: The hunt for big data</a></li><li><a href="https://motherduck.com/blog/big-data-is-dead/">MotherDuck, Big Data Is Dead</a></li><li><a href="https://zebrabi.com/power-bi-licensing/">Zebra BI, Power BI and Fabric prices</a></li><li><a href="https://www.youtube.com/watch?v=xtjZ5Sm4eVc">Starting point: Reactor recording, Fabric MythBusters</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

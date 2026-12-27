@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approve or Block</title>
+<meta name="description" content="What to look at before you let a new model into production, whichever vendor it comes from.">
+<meta property="og:title" content="Approve or Block">
+<meta property="og:description" content="What to look at before you let a new model into production, whichever vendor it comes from.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/approve-or-block/">
+  <meta property="og:url" content="https://raghib.io/talks/approve-or-block/">
+  <meta property="og:image" content="https://raghib.io/talks/approve-or-block/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/approve-or-block/social.png">
+</head>
+<body data-footer="Approve or Block">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <h1>Approve or Block <em>The evidence for a model upgrade</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Shield with a check mark"><path class="shape" d="M200 20L370 70V200C370 300 290 360 200 390C110 360 30 300 30 200V70Z"/><path class="ink" d="M120 200L180 260L290 140"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people and set the promise. By the end they’ll have a rule for approving or blocking a model change that they can run in a build. It works for any vendor and for open models too.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>The evidence to ask for <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes in four parts. The demo is a gate that says no to a model with a better average score. Questions at the end.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A new model is a change to production <em>Treat it like one</em></h2></div>
+  <aside class="notes" data-minutes="1">Nobody ships a new database version because the vendor’s benchmark went up. We do that with models. Ask how many people changed a model name in a settings file this year, and how many of those had a test that could have stopped them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>You can’t stay on the old one for ever</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Vendor</th><th scope="col">Notice for a released model</th><th scope="col">After the date</th></tr></thead><tbody><tr><th scope="row">OpenAI</th><td>At least 6 months</td><td>No longer accepts requests</td></tr><tr><th scope="row">Anthropic</th><td>At least 60 days</td><td>Requests fail with a 404</td></tr><tr><th scope="row">Microsoft Foundry</th><td>At least 60 days</td><td>Requests fail with a 410</td></tr><tr><th scope="row">Open weights</th><td>You decide</td><td>You patch and host it yourself</td></tr></tbody></table><p class="source">Sources: OpenAI, Anthropic, and Microsoft Foundry documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="2">These are the published policies as of December 2026. Read the exact text for your own models, because specialised and preview versions get less notice. Hosting an open model removes the deadline and hands you the upkeep. So the question isn’t whether you’ll change models. It’s whether you’ll be ready.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Know who presses the button</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Pinned</b><h3>A dated version</h3><p>It stays the same until it is retired.</p></li><li><b class="tag">Alias</b><h3>A name that moves</h3><p>Someone else decides when it changes.</p></li><li><b class="tag">Auto-upgrade</b><h3>A setting</h3><p>Some hosts move you when the default changes.</p></li></ul><p class="source">Source: Azure documentation, Model versions in Microsoft Foundry</p></div>
+  <aside class="notes" data-minutes="1.5">Look at your configuration tonight. If the model name has no date or version, you may already be upgrading without a review. Hosted services can also have an upgrade setting for each deployment. Microsoft Foundry has three: never, when the default changes, and when the version expires. Pin what you can, and put the retirement date in a calendar. My view: Production should always use a pinned version.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>84% in March <em>51% in June</em></h2><p class="source">Source: Chen, Zaharia, and Zou, How Is ChatGPT’s Behavior Changing over Time? 2023</p></div>
+  <aside class="notes" data-minutes="1.5">Researchers at Stanford and Berkeley asked GPT-4 the same kind of question in March and June 2023: is this number prime? Accuracy fell from 84 to 51 percent. In the same period it got better at multi-step questions. The authors link part of the drop to the newer version following step-by-step prompts less well. These models are old now, but the pattern isn’t. The name stayed the same and the behaviour moved.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Better on average can be worse for you</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Average</b><h3>Hides the loser</h3><p>Ten small gains can cover one serious loss.</p></li><li><b class="tag">Prompts</b><h3>Were tuned to the old one</h3><p>Your workarounds may now cause trouble.</p></li><li><b class="tag">Shape</b><h3>Can change quietly</h3><p>Extra words around JSON break the next step.</p></li></ul><p class="source">Source: Chen, Zaharia, and Zou, 2023, for the third point</p></div>
+  <aside class="notes" data-minutes="2">The same study found more formatting mistakes in generated code from the newer versions. That’s the third card. The answer might be fine for a person and useless to the program that reads it. Ask the room what in their system reads model output without a human looking. My view: Teams should look for the category that got worse before they look at the average.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>The evidence to ask for</h2><p class="sub">Assume it’s better. Then look for where it isn’t.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">From the problem to the method. I begin with a vendor that got this wrong in public and wrote down why, which I respect.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: the update that agreed too much</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Offline tests and the A/B test looked good. Expert testers said it felt slightly off. It launched, and was rolled back days later."><rect class="node" x="10" y="190" width="250" height="120" rx="10"/><text x="135" y="260">Offline tests</text><rect class="node" x="358.5" y="190" width="250" height="120" rx="10"/><text x="483.5" y="260">A/B test</text><rect class="node hot" x="707" y="190" width="250" height="120" rx="10"/><text class="on-hot" x="832" y="260">Expert testers</text><rect class="node" x="1055.5" y="190" width="250" height="120" rx="10"/><text x="1180.5" y="260">Launch</text><rect class="node" x="1404" y="190" width="250" height="120" rx="10"/><text x="1529" y="260">Rollback</text><path class="wire" d="M260 250H354.5"/><path class="wire" d="M608.5 250H703"/><path class="wire" d="M957 250H1051.5"/><path class="wire" d="M1305.5 250H1400"/><text class="small" x="135" y="150">Looked good</text><text class="small" x="483.5" y="150">Looked good</text><text class="small" x="832" y="150">“Slightly off”</text><text class="small" x="1180.5" y="150">24–25 April</text><text class="small" x="1529" y="150">28 April</text></svg><p class="source">Source: OpenAI, Expanding on what we missed with sycophancy, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">In April 2025 OpenAI released a GPT-4o update that became far too agreeable. The offline tests generally looked good, and the A/B test looked good. Some expert testers said the behaviour felt slightly off. The team launched on the numbers. Rollout finished on 25 April and the rollback began on the 28th.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What they changed afterwards</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Block</b><h3>Behaviour can stop a launch</h3><p>Even when the A/B numbers look good.</p></li><li><b class="tag">Listen</b><h3>People’s doubts count</h3><p>Spot checks weigh more in the decision.</p></li><li><b class="tag">Measure</b><h3>Test the thing that failed</h3><p>Agreeableness is now part of the checks.</p></li></ul><p class="source">Source: OpenAI, Expanding on what we missed with sycophancy, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">OpenAI wrote that launching was the wrong call. Take the middle card home. When a careful person says something feels wrong and the numbers say it’s fine, the numbers may be measuring something else. Give that person the power to pause the release.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The path to a decision</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Your own cases go through both models, the results are compared, someone decides, and the new model gets a small share of traffic."><rect class="node" x="10" y="190" width="250" height="120" rx="10"/><text x="135" y="260">Your cases</text><rect class="node" x="358.5" y="190" width="250" height="120" rx="10"/><text x="483.5" y="260">Both models</text><rect class="node" x="707" y="190" width="250" height="120" rx="10"/><text x="832" y="260">Compare</text><rect class="node hot" x="1055.5" y="190" width="250" height="120" rx="10"/><text class="on-hot" x="1180.5" y="260">Decide</text><rect class="node" x="1404" y="190" width="250" height="120" rx="10"/><text x="1529" y="260">Small share</text><path class="wire" d="M260 250H354.5"/><path class="wire" d="M608.5 250H703"/><path class="wire" d="M957 250H1051.5"/><path class="wire" d="M1305.5 250H1400"/></svg></div>
+  <aside class="notes" data-minutes="1.5">Five steps, and the vendor’s benchmark isn’t one of them. Run the same cases through the old model and the new one. Compare case by case. A named person decides. Then a small share of real traffic goes to the new model, with a way back. The next slides take these one at a time.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Build the cases from your own work</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Common</b><h3>What people ask daily</h3><p>Sample real requests, with private data removed.</p></li><li><b class="tag">Costly</b><h3>Where a mistake hurts</h3><p>Refunds, medical words, anything legal.</p></li><li><b class="tag">Broken</b><h3>What failed before</h3><p>Every past incident becomes a case.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Public benchmarks tell you if a model is worth testing. They can’t tell you if it’s right for your work. The third card is the cheapest one: each time something goes wrong, add it. After a year you have a test set nobody else has. Label each case with its category, because the demo needs that. My view: A few hundred of your own cases beat any public benchmark for this decision.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Six pieces of evidence</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Evidence</th><th scope="col">Approve when</th><th scope="col">Block when</th></tr></thead><tbody><tr><th scope="row">Quality by category</th><td>No category got worse</td><td>One did, and it matters</td></tr><tr><th scope="row">Safety</th><td>No new unsafe answers</td><td>Even one new one</td></tr><tr><th scope="row">Format and tool calls</th><td>The next step still works</td><td>Anything fails to parse</td></tr><tr><th scope="row">Speed</th><td>Within your promise</td><td>Slower than your promise</td></tr><tr><th scope="row">Cost per finished task</th><td>Within budget</td><td>Cheaper calls, more retries</td></tr><tr><th scope="row">A person’s read</th><td>Nobody is uneasy</td><td>Someone is, and can say why</td></tr></tbody></table><p class="source">My own list. Set the limits for your own product.</p></div>
+  <aside class="notes" data-minutes="2">Agree these before you see results. It’s much harder to be honest about a limit after someone has announced the new model. The fifth row catches people out. A cheaper model that needs three attempts isn’t cheaper, so measure the finished task and not the call. My view: These six are the right set, and one new unsafe answer is enough to block.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How many cases are enough?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Cases</th><th scope="col">If 90% pass, the true rate is about</th><th scope="col">Can you see a 3 point drop?</th></tr></thead><tbody><tr><th scope="row">50</th><td>79% to 96%</td><td>No</td></tr><tr><th scope="row">200</th><td>85% to 93%</td><td>No</td></tr><tr><th scope="row">500</th><td>87% to 92%</td><td>Barely</td></tr><tr><th scope="row">1,000</th><td>88% to 92%</td><td>Often</td></tr></tbody></table><p class="source">Wilson 95% intervals, calculated for this talk</p></div>
+  <aside class="notes" data-minutes="2">I calculated these ranges with a standard formula, the Wilson 95 percent interval. With 50 cases, a model that passes 90 percent could really be anywhere from 79 to 96. That can’t settle an argument. The last column is a rough judgement for comparing two separate scores. Running both models on the same cases helps a lot, and that’s the next slide.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Compare case by case</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The old and new model answer the same case. Either both agree, or the new one is now worse, or it is now better."><rect class="node" x="10" y="90" width="430" height="120" rx="10"/><text x="225" y="160">Old model</text><rect class="node" x="10" y="350" width="430" height="120" rx="10"/><text x="225" y="420">New model</text><rect class="node" x="657" y="220" width="350" height="120" rx="10"/><text x="832" y="290">Same case</text><rect class="node" x="1224" y="40" width="430" height="120" rx="10"/><text x="1439" y="110">Both agree</text><rect class="node hot" x="1224" y="220" width="430" height="120" rx="10"/><text class="on-hot" x="1439" y="290">Now worse</text><rect class="node" x="1224" y="400" width="430" height="120" rx="10"/><text x="1439" y="470">Now better</text><path class="wire" d="M440 150H548V250H653"/><path class="wire" d="M440 410H548V310H653"/><path class="wire" d="M1007 250H1115V100H1220"/><path class="wire" d="M1007 280H1220"/><path class="wire" d="M1007 310H1115V460H1220"/></svg><p class="source">Source: Anthropic, A statistical approach to model evaluations, 2024</p></div>
+  <aside class="notes" data-minutes="1.5">Don’t compare two averages. Look at each case and ask what changed. Cases where both agree tell you nothing about the difference. The ones that flipped carry the evidence. Anthropic’s guidance on test statistics recommends the same paired approach. And you can read the cases that got worse, which teaches you more than any score.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>If a model does the marking</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Order</b><h3>The first answer wins more</h3><p>Swap the order and mark it twice.</p></li><li><b class="tag">Length</b><h3>Longer looks better</h3><p>Check that it isn’t rewarding padding.</p></li><li><b class="tag">Drift</b><h3>The judge can change too</h3><p>Pin its version as well.</p></li></ul><p class="source">Source: Zheng and others, Judging LLM-as-a-Judge, 2023. The third point is my own.</p></div>
+  <aside class="notes" data-minutes="1.5">Using a model as the judge is normal, and often good enough. In one well-known study GPT-4 agreed with people more than 80 percent of the time, about as often as people agree with each other. The same study found these biases: the judge gave a consistent answer in only 65 percent of cases when the order was swapped. Mark a sample by hand and compare.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Pick any tool that shows the flips</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Tool</th><th scope="col">Who makes it</th><th scope="col">Good to know</th></tr></thead><tbody><tr><th scope="row">promptfoo</th><td>Open source</td><td>Runs from a file, fits in a build</td></tr><tr><th scope="row">Inspect</th><td>UK AI Security Institute</td><td>Open source, written in Python</td></tr><tr><th scope="row">Microsoft Foundry</th><td>Azure</td><td>Marks changes by significance</td></tr><tr><th scope="row">A script and a CSV</th><td>You</td><td>A short one, as in the demo</td></tr></tbody></table><p class="source">Sources: project and product documentation</p></div>
+  <aside class="notes" data-minutes="1.5">The tool isn’t the hard part. The cases and the limits are. I’d check one thing: can it show you which cases changed from pass to fail? The one in Microsoft Foundry, for example, labels each result as improved, degraded, or inconclusive. Inconclusive is not a pass. It means you don’t know yet. My view: Start with a script. Move to a tool when the script annoys you.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Then give it a small share</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Real traffic reaches a router, which sends 95 percent to the old model and 5 percent to the new one."><rect class="node" x="10" y="220" width="430" height="120" rx="10"/><text x="225" y="290">Real traffic</text><rect class="node" x="657" y="220" width="350" height="120" rx="10"/><text x="832" y="290">Router</text><rect class="node" x="1224" y="90" width="430" height="120" rx="10"/><text x="1439" y="160">Old model, 95%</text><rect class="node hot" x="1224" y="350" width="430" height="120" rx="10"/><text class="on-hot" x="1439" y="420">New model, 5%</text><path class="wire" d="M440 280H653"/><path class="wire" d="M1007 250H1115V150H1220"/><path class="wire" d="M1007 310H1115V410H1220"/><text class="small" x="832" y="400">Going back is one setting</text></svg></div>
+  <aside class="notes" data-minutes="1.5">Tests miss things, so start small. A router or gateway sends a few percent to the new model, and most of them can split by weight. Keep each conversation on one model. Watch the same six pieces of evidence, plus complaints. The percentages are an example. What matters is that going back is one setting and that someone has tried it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Keep watching after launch</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Anthropic, August to September 2025</th><th scope="col">What it teaches</th></tr></thead><tbody><tr><th scope="row">Three bugs lowered quality for some users</th><td>The model name never changed</td></tr><tr><th scope="row">At worst, 16% of Sonnet 4 requests in an hour</th><td>Averages hid it</td></tr><tr><th scope="row">Their tests “simply didn’t capture” it</th><td>Tests go stale</td></tr><tr><th scope="row">User reports pointed to it</th><td>Make reporting easy</td></tr></tbody></table><p class="source">Source: Anthropic, A postmortem of three recent issues, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">This is another honest write-up, this time from Anthropic. The causes were in the serving system, not in a new model. So a gate at release time isn’t enough. Run a small set of your cases every day against production, and give users one button that says this answer was bad.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Trust</b><h3>Cases over benchmarks</h3><p>Your own failures tell you more than a public score.</p></li><li><b class="tag">Power</b><h3>One person can say no</h3><p>A gate that nobody may close is only a report.</p></li><li><b class="tag">Freedom</b><h3>Tests let you switch</h3><p>Own the cases and you can change vendor.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This is my opinion. The strongest objection is speed: a gate slows you down while competitors ship. I’d answer that a gate you can run in an hour is faster than an incident. But a very small product with no costly mistakes may not need all of this.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>The setup</h3><pre>400 made-up test cases
+4 kinds: orders, shipping,
+         refunds, returns
+Each case run on old and new
+<mark>New model's average is higher</mark></pre></div><ol class="steps"><li>Look at the average</li><li>Look at each category</li><li>Would you approve it?</li></ol></div>
+  <aside class="notes" data-minutes="1">The data is invented so that we can all see the same thing. The script reads a CSV file with one row per case, so you can use your own results from any tool. It runs offline.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The average</h2></div>
+  <div class="body"><div class="exhibit"><h3>All 400 cases</h3><pre>        old     new
+ALL   79.0%   83.8%
+
+worse in     22 cases
+better in    41 cases
+<mark>p = 0.023</mark></pre></div><ol class="steps"><li>Up almost five points</li><li>Unlikely to be luck</li><li>Hands up: who approves?</li></ol></div>
+  <aside class="notes" data-minutes="3">Stop here and take the vote. It’s a real improvement by any normal standard, and this is the number that would go in the announcement. Ask someone who voted yes what they’d want to see next. Then run the full script.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The gate</h2></div>
+  <div class="body"><div class="exhibit"><h3>python3 gate.py results.csv</h3><pre>           old    new      p
+orders    77.5%  86.2%  0.004
+shipping  72.5%  82.5%  0.008
+refunds   90.0%  74.3%  0.007
+returns   84.0%  92.0%  0.289
+
+<mark>BLOCK: refunds got worse</mark></pre></div><ol class="steps"><li>Two categories improved</li><li>Refunds fell by 16 points</li><li>Returns: not enough cases to say</li></ol></div>
+  <aside class="notes" data-minutes="2">This is the real output, with a few columns removed. Refunds went from 90 to 74 percent. Thirteen cases got worse and two got better. If refunds are the costly category, the better average doesn’t matter. Returns looks better, but with 50 cases the script can’t tell.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Proves</b><h3>Categories matter</h3><p>A better average can hide a real loss.</p></li><li><b class="tag">Doesn’t</b><h3>A pass means safe</h3><p>It only means nothing here stopped it.</p></li><li><b class="tag">Careful</b><h3>Many categories</h3><p>Test twenty and one may fail by luck.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The third card is for the statisticians. If you test many categories, some will look bad by chance. Read the failing cases before you argue about the number. The script ends with an error code when it blocks, so it can stop a build the way a failing test does.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For your main model</h3><pre>Is the version pinned?
+When is it retired?
+Who can say no?
+<mark>Which category can't get worse?</mark></pre></div><ol class="steps"><li>Write down the retirement date</li><li>Collect 50 cases from real use</li><li>Label them by category</li><li>Name the person who decides</li></ol></div>
+  <aside class="notes" data-minutes="1">Fifty cases won’t settle a close call, as we saw. They’re enough to catch something badly broken, and they’re a start. The last step is the one teams skip. If nobody can say no, you don’t have a gate.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Approve</h3><i>With evidence</i><p>Your cases, no category worse, and a way back.</p></li><li><h3>Block</h3><i>Without debate</i><p>A new unsafe answer, a broken format, or a costly category down.</p></li><li><h3>Wait</h3><i>When you can't tell</i><p>Inconclusive means more cases, not a yes.</p></li></ul></div>
+  <p class="ask">What evidence would make you block a model upgrade?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. Let two people answer, ideally one who builds and one who has to explain incidents. Their answers are usually different, and the gate needs both. My view: Waiting is a valid decision, and more teams should use it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which category can’t get worse?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is what to do when the old model is about to be retired and the new one fails the gate. My answer is to fix the prompt first, then try other models from any vendor with the same cases. That’s the hidden benefit of owning the test set: it lets you change vendor.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://developers.openai.com/api/docs/deprecations">OpenAI, Deprecations</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Anthropic, Model deprecations</a></li><li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirements">Azure documentation, Model retirements in Microsoft Foundry</a></li><li><a href="https://arxiv.org/abs/2307.09009">Chen and others, How Is ChatGPT’s Behavior Changing over Time?</a></li><li><a href="https://openai.com/index/expanding-on-sycophancy/">OpenAI, Expanding on what we missed with sycophancy</a></li><li><a href="https://anthropic.com/research/statistical-approach-to-model-evals">Anthropic, A statistical approach to model evaluations</a></li><li><a href="https://arxiv.org/abs/2306.05685">Zheng and others, Judging LLM-as-a-Judge</a></li><li><a href="https://anthropic.com/engineering/a-postmortem-of-three-recent-issues">Anthropic, A postmortem of three recent issues</a></li><li><a href="https://www.youtube.com/watch?v=eqNfEguwk_o">Starting point: Reactor recording, Model Governance at Scale</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>99% Right, and Still Failing</title>
+<meta name="description" content="Why small errors sink long agent jobs, and four ways to design around it without waiting for a better model.">
+<meta property="og:title" content="99% Right, and Still Failing">
+<meta property="og:description" content="Why small errors sink long agent jobs, and four ways to design around it without waiting for a better model.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/99-percent-right-and-still-failing/">
+  <meta property="og:url" content="https://raghib.io/talks/99-percent-right-and-still-failing/">
+  <meta property="og:image" content="https://raghib.io/talks/99-percent-right-and-still-failing/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/99-percent-right-and-still-failing/social.png">
+</head>
+<body data-footer="99% Right, and Still Failing">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Reliable agents</p>
+    <h1>99% Right, <em>and Still Failing</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A cloud with a heartbeat line"><path class="shape" d="M110 320C30 320 20 225 80 205C70 110 180 75 225 135C280 95 350 145 330 210C395 235 380 320 310 320Z"/><path class="ink" d="M95 245H155L185 185L220 285L245 245H305"/></svg>
+  <aside class="notes" data-minutes="1">The promise: you leave with four ways to make a long job finish, and none of them is “wait for a better model”. The title is arithmetic, and we do it together on the third slide.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>8 min</span></li><li>Design for the long job <span>18.5 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>10 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The demo runs twenty thousand made-up jobs in a few seconds.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>99% right at each step. <em>37% of 100-step jobs finish</em></h2><p class="source">My own arithmetic: 0.99 to the power of 100</p></div>
+  <aside class="notes" data-minutes="1.5">Multiply 0.99 by itself a hundred times and you get 0.366. Let the room guess before you show the second line. Most people say eighty or ninety. This assumes that each step fails independently and that one bad step spoils the job. Both are simplifications, and we will take them apart. Derek Meegan of Browserbase uses the same sum in his talk about browser agents.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Same agent, longer job</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Steps</th><th scope="col">99% a step</th><th scope="col">99.9% a step</th></tr></thead><tbody><tr><th scope="row">10</th><td>90%</td><td>99%</td></tr><tr><th scope="row">50</th><td>61%</td><td>95%</td></tr><tr><th scope="row">100</th><td>37%</td><td>90%</td></tr><tr><th scope="row">500</th><td>1%</td><td>61%</td></tr></tbody></table><p class="source">My own arithmetic</p></div>
+  <aside class="notes" data-minutes="1.5">Read the table downwards. At ten steps you hardly notice the problem, and a demo usually has about ten steps. That is one reason why demos look so good. Then read it across: one more nine at each step turns a coin flip into something you could use.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What counts as a step?</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Choice</b><h3>The model decides something</h3><p>Which button, which file, which tool.</p></li><li><b class="tag">World</b><h3>Something outside answers</h3><p>A page loads slowly, a service is down.</p></li><li><b class="tag">Memory</b><h3>It has to recall</h3><p>What did the user say forty steps ago?</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">You can’t count steps exactly, and you don’t need to. Count the places where something can go wrong. A single tool call can hold all three. The point of counting is to have fewer of them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>It solved 78% of the tasks at least once in ten tries. <em>And 36% all ten times</em></h2><p class="source">Source: Gonzalez-Pumariega and others, On the Reliability of Computer Use Agents, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">This one is measured. GPT-5 with a harness called Agent S3, on OSWorld, a set of tasks on a real desktop. Most benchmarks give you something close to the first number. Your customer gets the second one. When someone shows you a score, ask how many tries it took.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Design for the long job</h2><p class="sub">Fewer steps, checked steps, saved steps, and a good way to stop.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Four moves, in the order I would try them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four moves</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Make the job shorter, check each risky step, save after each good one, and stop loudly when stuck."><rect class="node hot" x="20" y="200" width="330" height="120" rx="10"/><text class="on-hot" x="185" y="270">Fewer steps</text><rect class="node" x="450" y="200" width="330" height="120" rx="10"/><text x="615" y="270">Check</text><rect class="node" x="880" y="200" width="330" height="120" rx="10"/><text x="1045" y="270">Save</text><rect class="node" x="1310" y="200" width="330" height="120" rx="10"/><text x="1475" y="270">Stop</text><path class="wire" d="M350 260H446"/><path class="wire" d="M780 260H876"/><path class="wire" d="M1210 260H1306"/></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Fewer steps comes first because it is the only one that removes the problem. Checking finds it. Saving limits what it costs. Stopping makes sure you hear about it. Most teams start with retries, which is part of the second move, and that is why it only half works.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Move 1: take steps away</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Code</b><h3>You already know how</h3><p>Signing in needs no thinking. Write it once.</p></li><li><b class="tag">Direct</b><h3>Skip the screen</h3><p>One API call can replace twenty clicks.</p></li><li><b class="tag">Split</b><h3>Two short jobs</h3><p>With a check between them.</p></li></ul><p class="source">The first idea follows Derek Meegan’s talk. The rest is my view</p></div>
+  <aside class="notes" data-minutes="1.5">Go through a real run and ask at each step: did this need a decision? If the answer was the same every time, it belongs in code. Meegan describes the same direction for browser agents: keep the agent for what is really unclear, such as a window that wasn’t there yesterday.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Which steps deserve a model?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Step</th><th scope="col">Give it to</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">Sign in</th><td>Code</td><td>It is the same every time</td></tr><tr><th scope="row">Find the right order</th><td>Code</td><td>There is a number</td></tr><tr><th scope="row">Understand “the blue one”</th><td>The model</td><td>It depends on the words</td></tr><tr><th scope="row">Close a pop-up you didn’t expect</th><td>The model</td><td>You can’t list them all</td></tr><tr><th scope="row">Press the pay button</th><td>Code, after a check</td><td>It must happen exactly once</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A return in a web shop, from my own head. Five steps, and two of them need a model. With an API for the first and the last, a run with forty clicks becomes two decisions. That is worth more than any prompt.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Move 2: a retry only helps <em>if something noticed the mistake</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A retry button is easy to add. Knowing when to press it is the real work. The agent thinks it is done, so it won’t ask for another try. You need a check that looks at the world and not at the agent: is there an order number, does the file exist, did the total change?</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>In 68 of 95 failed runs, the evidence was already there. <em>The agents acted on it in 7</em></h2><p class="source">Source: Wang and others, Dependable Long-Horizon LLM Agents, 2026. Labelled by a model</p></div>
+  <aside class="notes" data-minutes="1.5">Researchers went back through 95 failed runs of agent teams. In 72 percent of them something in the run had already contradicted the mistake before it showed. In seven the agents did something about it. The labels were made by a model and not by people, so take the exact numbers with care. The advice stands: let something other than the agent do the checking.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Checks that look at the world</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The agent says</th><th scope="col">Check</th></tr></thead><tbody><tr><th scope="row">“I sent the email”</th><td>There is a message in the sent folder</td></tr><tr><th scope="row">“The booking is confirmed”</th><td>There is a booking number, and it opens</td></tr><tr><th scope="row">“The tests pass”</th><td>You ran them, not the agent</td></tr><tr><th scope="row">“I updated the price”</th><td>Read the price back from the shop</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The pattern is the same every time: read it back from the place where it matters. It costs one more call. Notice that none of these checks needs a model.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When a retry makes it worse</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Twice</b><h3>The first one worked</h3><p>Now there are two orders. Use a key that stops repeats.</p></li><li><b class="tag">Same</b><h3>It fails the same way</h3><p>Trying harder won’t open a locked door.</p></li><li><b class="tag">Mess</b><h3>Half of it is done</h3><p>Clean up first, then try again.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Retrying is safe when doing it twice gives the same result as doing it once. If it isn’t, give each action a key and let the other side refuse the second one. The middle box is about errors that aren’t random. In the demo you will see how much they matter.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A plan you save is worth little <em>if the plan is what’s wrong</em></h2><p class="source">Source: Wang and others, Dependable Long-Horizon LLM Agents, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Move three is saving: after each good step, write down where you are, so a failure costs one step and not the whole job. It is good for crashes. But in the same study, going back to an earlier point would have been enough in 35 of 95 runs. In 56 the mistake was in the plan or the instructions, and a restore would have played it again. So save, but save after a check.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Move 4: stop well</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Limit</b><h3>A number of steps</h3><p>Twice what a good run needs.</p></li><li><b class="tag">Loop</b><h3>The same action again</h3><p>Three times the same thing means stuck.</p></li><li><b class="tag">Hand over</b><h3>Say where you are</h3><p>What is done, what isn’t, what you tried.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A job that stops and says so is a small problem. A job that carries on and says it is finished is a big one. Limits are crude and they work. The third box is what people skip: the person who takes over should not have to start from the beginning.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Longer jobs, measured</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">How long the job is</th><th scope="col">Finished, ten models</th></tr></thead><tbody><tr><th scope="row">Short</th><td>76%</td></tr><tr><th scope="row">Medium</th><td>60%</td></tr><tr><th scope="row">Long</th><td>51%</td></tr><tr><th scope="row">Very long</th><td>52%</td></tr></tbody></table><p class="source">Source: Khanal, Tao and Zhou, Beyond pass@1, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">A study of ten models from 2026. The average drops by 24 points from short to very long. It isn’t as steep as my arithmetic, because real agents notice some mistakes and fix them. They also tried giving agents a notebook for long jobs. It never helped in that test, and it hurt six of the ten models.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The best model on short jobs <em>was about fourth on very long ones</em></h2><p class="source">Source: Khanal, Tao and Zhou, Beyond pass@1, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">GLM-4.5 Air finished 95 percent of the short jobs, the highest of the ten. On very long jobs it was at 67 percent, and others were near 80. So if your jobs are long, a ranking from short tasks can point you to the wrong model. Test at the length you will really use.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How reliable does it have to be?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The job</th><th scope="col">Good enough</th><th scope="col">If it fails</th></tr></thead><tbody><tr><th scope="row">Draft I will read</th><td>60%</td><td>I write it myself</td></tr><tr><th scope="row">Nightly report</th><td>95%, and tells me if not</td><td>I run it again</td></tr><tr><th scope="row">Paying invoices</th><td>Never alone</td><td>Somebody loses money</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The percentages are mine. The question is what happens on the bad day. For something I read anyway, 60 percent can be a good deal. For a report, I can live with a failure if I hear about it. For money I wouldn’t accept any number without a person or a hard rule at the end.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>long_job.py, one job</h3><pre>for each step:
+  99% of the time: carry on
+  otherwise: did a check see it?
+<mark>    no:  the job is silently wrong</mark>    yes: try again, or stop</pre></div><ol class="steps"><li>20,000 jobs for each design</li><li>Count the jobs that finish</li><li>Count the ones that fail silently</li></ol></div>
+  <aside class="notes" data-minutes="1.5">A simulation, with no model. It lets us change one thing at a time, which you can’t do with a real agent. Watch the second count. Finished is what we like to talk about. Silent is what hurts.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Five designs</h2></div>
+  <div class="body"><div class="exhibit"><h3>python long_job.py</h3><pre>                      done silent
+100 steps              36%    64%
+better model, 99.5%    61%    39%
+20 steps               82%    18%
+<mark>100, check + 1 retry    90%    10%</mark>20, check + 1 retry    98%     2%</pre><p class="source">Source: demo/long_job.py</p></div><ol class="steps"><li>Half the errors: 61%</li><li>A fifth of the steps: 82%</li><li>A check with one retry: 90%</li></ol></div>
+  <aside class="notes" data-minutes="3">Go through it line by line. The first row says 36 and not 37, because twenty thousand random jobs never land exactly on the arithmetic. A model that makes half as many mistakes takes us from 36 to 61. Cutting the job to twenty steps does better. A check that sees nine out of ten mistakes, with one retry, does better still. Both together give 98. We didn’t touch the model in the last three rows.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Stuck</h2></div>
+  <div class="body"><div class="exhibit"><h3>Half of the errors repeat</h3><pre>                      done silent
+100, check + 1 retry   90%    10%
+<mark>100, half get stuck    57%    12%</mark></pre><p class="source">Source: demo/long_job.py</p></div><ol class="steps"><li>The same check, the same retry</li><li>Half of the errors come back</li><li>The rest stop, and say so</li></ol></div>
+  <aside class="notes" data-minutes="2">Here half the mistakes are the kind that happen again when you retry, like a page that needs a login. We fall from 90 to 57. But look at silent: it hardly moves. The other thirty percent or so stopped and told us. That is still a much better place to be than row one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Checking beat a better model</th><td>Build the check first</td><td>I assumed it sees 90%</td></tr><tr><th scope="row">Fewer steps also won</th><td>Move steps into code</td><td>You can’t always</td></tr><tr><th scope="row">Retries fail on errors that repeat</th><td>Change something before you retry</td><td>I made up the half</td></tr></tbody></table><p class="source">Source: demo/long_job.py</p></div>
+  <aside class="notes" data-minutes="1.5">All the inputs are mine, so don’t quote 90 percent as a promise. What I trust is the direction, and you can check it by changing the numbers. Set the check to see only half the mistakes and look at what happens to silent.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d do in order</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">First</th><th scope="col">Then</th><th scope="col">Last</th></tr></thead><tbody><tr><th scope="row">Remove steps</th><td>Check the result of the risky ones</td><td>Change the model</td></tr><tr><th scope="row">Stop loudly</th><td>Save after a check</td><td>Add more agents</td></tr><tr><th scope="row">Run it ten times</th><td>Look at the worst run</td><td>Publish the average</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Read it from left to right. The right column is where it’s tempting to put the energy. A better model is welcome, and it will lift all of this. But it is the one thing on the slide that you can’t do yourself on a Tuesday.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Report it like this</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Every</b><h3>All ten runs worked</h3><p>Not “it worked in at least one”.</p></li><li><b class="tag">Length</b><h3>At the real length</h3><p>Say how many steps a job has.</p></li><li><b class="tag">Silent</b><h3>Wrong and nobody knew</h3><p>The number to bring down first.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">If you report only one thing from this talk, report the silent failures. You find them by checking a sample of the jobs that said they were done. That takes an hour a week and nobody enjoys it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Take one long job</h3><pre>Count the steps in a good run
+Mark the ones that needed
+a decision
+<mark>Move one of the others to code</mark>Add one check that reads it back</pre></div><ol class="steps"><li>Run it ten times before</li><li>Run it ten times after</li><li>Compare the worst runs</li></ol></div>
+  <aside class="notes" data-minutes="1">One step into code and one check. That is small enough to do this week, and the ten runs before and after will show if it was worth it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Shorten</h3><i>First</i><p>Every step you remove can’t fail.</p></li><li><h3>Check</h3><i>The world</i><p>Not what the agent says about it.</p></li><li><h3>Stop</h3><i>Out loud</i><p>A failure you hear about is a small one.</p></li></ul></div>
+  <p class="ask">How many steps does your longest job have?</p>
+  <aside class="notes" data-minutes="1">Leave the question up.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which step would you take away first?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">Likely question: don’t agents fix their own mistakes? Sometimes, and that is why the measured drop is less steep than the arithmetic. But they fix what they notice. Another: isn’t 99 percent too pessimistic for new models? Use your own number. With 99.9 a hundred-step job is at 90 percent, and people will ask for five hundred steps next.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2603.29231">Khanal, Tao and Zhou, Beyond pass@1</a></li><li><a href="https://arxiv.org/abs/2604.17849">Gonzalez-Pumariega and others, On the Reliability of Computer Use Agents</a></li><li><a href="https://arxiv.org/abs/2611.13254">Wang and others, Dependable Long-Horizon LLM Agents</a></li><li><a href="https://arxiv.org/abs/2406.12045">Yao and others, τ-bench (where pass^k comes from)</a></li><li><a href="https://queue.acm.org/detail.cfm?id=3096459">Treynor Sloss and others, The Calculus of Service Availability</a></li><li><a href="https://www.sean-weldon.com/blog/2026-10-03-why-99-accurate-browser-agents-still-fail-derek-meegan-browserbase">Write-up of Derek Meegan’s talk, by Sean Weldon</a></li><li><a href="https://www.youtube.com/watch?v=5xi_S1f9sDU">Starting point: Why 99% Accurate Browser Agents Still Fail (video)</a></li><li><a href="https://www.youtube.com/watch?v=Emo5FGGY-wM">Starting point: Why 80% Reliability Isn’t Good Enough (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

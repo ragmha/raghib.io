@@ -1,0 +1,5 @@
+[
+  {"name": "baseline", "when": {}, "require": {"pull_request": true, "approvals": 0}},
+  {"name": "critical", "when": {"criticality": "high"}, "require": {"approvals": 2, "code_scanning": true}},
+  {"name": "unknown", "when": {"criticality": null}, "require": {"approvals": 1, "code_scanning": true}}
+]

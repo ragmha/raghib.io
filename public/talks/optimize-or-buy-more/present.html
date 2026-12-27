@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimize or Buy More?</title>
+<meta name="description" content="How to tell whether an overloaded warehouse, GPU pool, or model API needs a fix or a bigger size.">
+<meta property="og:title" content="Optimize or Buy More?">
+<meta property="og:description" content="How to tell whether an overloaded warehouse, GPU pool, or model API needs a fix or a bigger size.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/optimize-or-buy-more/">
+  <meta property="og:url" content="https://raghib.io/talks/optimize-or-buy-more/">
+  <meta property="og:image" content="https://raghib.io/talks/optimize-or-buy-more/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/optimize-or-buy-more/social.png">
+</head>
+<body data-footer="Optimize or Buy More?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Enterprise data and demos</p>
+    <h1>Optimize or Buy More? <em>When shared capacity runs out</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Rising bars"><path class="shape" d="M40 370V240H130V370ZM155 370V150H245V370ZM270 370V50H360V370Z"/><path class="ink" d="M85 300V310M200 210V310M315 110V310"/></svg>
+  <aside class="notes" data-minutes="1">Set the promise. By the end, people can look at a throttled system and say which of four fixes to try first, and why. This holds for a data warehouse, a GPU pool, and a model API with a token limit.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Find the shape, then choose <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes. The demo is a small simulator with one overloaded pool and four fixes. One of the fixes works perfectly on one platform and does nothing on another.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Buying more is the easy answer. <em>Sometimes it is also the right one.</em></h2></div>
+  <aside class="notes" data-minutes="1">I don’t want to give a talk that says always optimize. Engineers’ time costs money too. The skill is knowing which case you are in, and that takes about an hour with the right chart.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three pools, one problem</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Data</b><h3>Warehouse or Spark</h3><p>Queries and jobs share compute units, slots, or nodes.</p></li><li><b class="tag">Models</b><h3>API limits</h3><p>Calls share requests and tokens per minute.</p></li><li><b class="tag">Hardware</b><h3>Your own GPUs</h3><p>Users share memory and time on the card.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The words differ, and the problem is the same. Many kinds of work share one limited pool. When it’s full, something waits, gets refused, or costs extra. AI teams meet all three pools at once, because one agent request can touch a model and a warehouse.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What happens when the pool is full</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="People, scheduled jobs and agents all send work to one pool. When it is full, work waits, is refused, or costs extra."><rect class="node" x="10" y="30" width="300" height="120" rx="10"/><text x="160" y="100">People</text><rect class="node" x="10" y="210" width="300" height="120" rx="10"/><text x="160" y="280">Scheduled jobs</text><rect class="node" x="10" y="390" width="300" height="120" rx="10"/><text x="160" y="460">Agents</text><rect class="node hot" x="610" y="210" width="300" height="120" rx="10"/><text class="on-hot" x="760" y="280">One pool</text><rect class="node" x="1250" y="30" width="404" height="120" rx="10"/><text x="1452" y="100">Work waits</text><rect class="node" x="1250" y="210" width="404" height="120" rx="10"/><text x="1452" y="280">Work is refused</text><rect class="node" x="1250" y="390" width="404" height="120" rx="10"/><text x="1452" y="460">Work costs extra</text><path class="wire" d="M310 90H460V240H606"/><path class="wire" d="M310 270H606"/><path class="wire" d="M310 450H460V300H606"/><path class="wire" d="M910 240H1080V90H1246"/><path class="wire" d="M910 270H1246"/><path class="wire" d="M910 300H1080V450H1246"/></svg></div>
+  <aside class="notes" data-minutes="2">Read the right-hand side as a menu. A warehouse with a queue makes work wait. A model API refuses with error 429. Some platforms let you go over and charge more for it. Find out which one yours does before anything else, because it decides who notices first: your users or your finance team.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: one query at Shopify</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Data read per query</th><td>About 75 GB</td><td>About 508 MB</td></tr><tr><th scope="row">Projected cost a month</th><td>About $949,000</td><td>About $1,370</td></tr><tr><th scope="row">The change</th><td>No clustering</td><td>Clustered on two filter columns</td></tr></tbody></table><p class="source">Source: Shopify Engineering, Reducing BigQuery Costs, 2022</p></div>
+  <aside class="notes" data-minutes="2">In 2022, Calvin Zhou at Shopify described a query that was about to go into production. At the planned request rate it was projected to cost nearly a million dollars a month. They clustered the table on two columns that the query already filtered on. No purchase would have been a sensible answer here. These are the article’s own projections, from before launch.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>First find the shape. <em>Then pick the fix.</em></h2></div>
+  <aside class="notes" data-minutes="1">The Shopify fix was right for Shopify, because one query dominated. If a hundred small things fill your pool, there is no such query to find. So the shape of the load comes first.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Find the shape, then choose</h2><p class="sub">Spike, plateau, or one big job</p></div>  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Three shapes and four fixes. We’ll match them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three shapes of overload</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Spike</b><h3>High for an hour</h3><p>Monday at nine, a launch, or a retry storm.</p></li><li><b class="tag">Plateau</b><h3>High all day</h3><p>Every day is full, and growing.</p></li><li><b class="tag">Giant</b><h3>One job dominates</h3><p>Take it away and the problem goes.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Look at two weeks of usage, split by job and by user. You can usually name the shape in a minute. If you can’t, the chart is not split finely enough. Ask people which one they have at work.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Which fix first</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Find the shape. A giant job leads to fixing that job. A spike leads to moving or limiting work. A plateau leads to buying more."><rect class="node" x="10" y="210" width="280" height="120" rx="10"/><text x="150" y="280">Two weeks of use</text><rect class="node" x="480" y="30" width="240" height="120" rx="10"/><text x="600" y="100">Giant</text><rect class="node" x="480" y="210" width="240" height="120" rx="10"/><text x="600" y="280">Spike</text><rect class="node" x="480" y="390" width="240" height="120" rx="10"/><text x="600" y="460">Plateau</text><rect class="node hot" x="980" y="30" width="400" height="120" rx="10"/><text class="on-hot" x="1180" y="100">Fix that job</text><rect class="node" x="980" y="210" width="400" height="120" rx="10"/><text x="1180" y="280">Move or limit work</text><rect class="node" x="980" y="390" width="400" height="120" rx="10"/><text x="1180" y="460">Buy more</text><path class="wire" d="M290 240H380V90H476"/><path class="wire" d="M290 270H476"/><path class="wire" d="M290 300H380V450H476"/><path class="wire" d="M720 90H976"/><path class="wire" d="M720 270H976"/><path class="wire" d="M720 450H976"/></svg></div>
+  <aside class="notes" data-minutes="2">This is the whole talk on one slide. Start at the top, because a giant is the cheapest to fix and also makes the other shapes look worse than they are. Buy last, once you know that what’s left is honest, steady demand.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Fix 1: shrink the big job</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Read less</b><h3>Columns, partitions, keys</h3><p>Most waste is data that was read and thrown away.</p></li><li><b class="tag">Do less</b><h3>Only what changed</h3><p>Refresh yesterday, not five years.</p></li><li><b class="tag">Send less</b><h3>Shorter prompts</h3><p>Old chat history and unused tools cost tokens on every call.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The first two are the classic data fixes, and they’re what Shopify did. The third is the same idea for models. An agent that carries twenty tool descriptions into every call pays for them every time.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Fix 2: move or batch it</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Later</b><h3>Work that can wait</h3><p>Refreshes, evaluations, and summaries can run at night.</p></li><li><b class="tag">Batch</b><h3>A separate limit</h3><p>Batch jobs don’t use up OpenAI’s live request limits.</p></li><li><b class="tag">Reuse</b><h3>Cached input</h3><p>Claude’s default input limits don’t count cached reads.</p></li></ul><p class="source">Source: OpenAI docs, Rate limits; Claude docs, Rate limits, read December 2026</p></div>
+  <aside class="notes" data-minutes="2">Moving work costs nothing, so it’s tempting to do it first. It only helps if your platform charges for work when it runs. The demo shows a case where moving it changes nothing at all. For model APIs, batching and caching are often better than a higher tier. The details differ between vendors, so read yours.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Fix 3: decide who waits</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Rank</b><h3>Name what matters</h3><p>Checkout before a chatbot, and a chatbot before a report.</p></li><li><b class="tag">Limit</b><h3>A share for each team</h3><p>One team’s loop shouldn’t stop everybody else.</p></li><li><b class="tag">Refuse</b><h3>Say no early</h3><p>A quick refusal is kinder than a slow timeout.</p></li></ul><p class="source">Source: Google, Site Reliability Engineering, Handling Overload</p></div>
+  <aside class="notes" data-minutes="2">Google’s reliability book describes this well. Each request carries a level of importance, and the least important is dropped first. Each customer has a quota, so under overload only the one who misbehaves sees errors. The hard part is getting people to agree on the ranking before the bad day.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Retries</h2></div>  <div class="body"><div class="exhibit"><h3>How a spike feeds itself</h3><pre>for attempt in range(3):
+    reply = call(request)
+    if reply.status != 429:
+        break
+<mark>    wait = reply.retry_after
+    sleep(wait + random())</mark></pre></div><ol class="steps"><li>Use the wait time the server sends</li><li>Add a little randomness</li><li>Retry in one layer only</li></ol><p class="source">Source: OpenAI docs, Rate limits; Google SRE book</p></div>
+  <aside class="notes" data-minutes="1.5">If three layers each retry three times, one request can become twenty-seven. OpenAI’s docs also warn that failed requests can count toward your limit, so hammering makes it worse. Check whether your SDK already retries before you add your own loop.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Fix 4: buy more</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Steady</b><h3>The base is full</h3><p>What remains is useful work, every day.</p></li><li><b class="tag">Reserved</b><h3>Buy the base</h3><p>Commit only to the level you never go below.</p></li><li><b class="tag">Flexible</b><h3>Rent the peak</h3><p>Pay as you go for what sits above it.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Two questions tell you that you’re ready. Has the biggest job been looked at? And is the pool full on an ordinary day, not only on a bad one? If both are yes, buy, and don’t feel guilty. Splitting base and peak is the usual compromise.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How platforms charge for a peak</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Platform</th><th scope="col">What you pay for</th><th scope="col">What a peak does</th></tr></thead><tbody><tr><th scope="row">Snowflake</th><td>Seconds a warehouse runs</td><td>Waits, or you start a bigger one</td></tr><tr><th scope="row">BigQuery on demand</th><td>Data each query reads</td><td>Raises the bill</td></tr><tr><th scope="row">Microsoft Fabric</th><td>A fixed size, averaged over time</td><td>Slows, refuses, or bills at 3 times</td></tr><tr><th scope="row">Model APIs</th><td>Tokens, under a rate limit</td><td>Returns error 429</td></tr></tbody></table><p class="source">Source: Snowflake, BigQuery, Microsoft Fabric, OpenAI, and Claude docs, read December 2026</p></div>
+  <aside class="notes" data-minutes="2">This is why advice from one platform fails on another. On BigQuery on demand, moving a query to midnight changes nothing on the bill. On Snowflake, a small warehouse left running may cost more than a large one that stops. Microsoft Fabric averages scheduled work over 24 hours, and its optional overage costs three times the normal rate.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: what I’d do first</h2></div>  <div class="body"><ul class="points"><li><b class="tag">First</b><h3>Look for the giant</h3><p>Before any talk about size, I’d take out the largest job.</p></li><li><b class="tag">Fine</b><h3>Buying is respectable</h3><p>When people’s time costs more than the capacity, I’d buy.</p></li><li><b class="tag">Avoid</b><h3>Clever and unreadable</h3><p>I’d keep a clear, slightly wasteful query over a trick.</p></li></ul><p class="source">My view, not a measured result.</p></div>
+  <aside class="notes" data-minutes="1.5">The strongest counter-argument is that buying first gives the team room to breathe while it looks. I think that’s fair during an incident, as long as somebody writes down the date when the extra size goes away again.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When not to optimize</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Small</b><h3>The saving is tiny</h3><p>Two weeks of work to save the price of lunch.</p></li><li><b class="tag">Fragile</b><h3>It gets harder to read</h3><p>The next person has to maintain your trick.</p></li><li><b class="tag">Moving</b><h3>It’s about to change</h3><p>A new model or schema will undo the work.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Work out the saving before the work. If a job costs 50 euros a month, leave it alone, however ugly it is. This is also where I expect some disagreement, so ask for it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Do we optimize, or buy more? <em>Fix the giant. Move the spike. Buy for the plateau.</em></h2></div>
+  <aside class="notes" data-minutes="1">This is the question the talk started from. One sentence for each shape. Now let’s test it, including the part about moving things.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>  <div class="body"><div class="exhibit"><h3>What is in the script</h3><pre>A pool of 100 units
+A big refresh at 8 in the morning
+Office users from 8 to 5
+<mark>python3 pool.py</mark></pre></div><ol class="steps"><li>One overloaded day</li><li>Four fixes</li><li>Two ways of charging for work</li></ol></div>
+  <aside class="notes" data-minutes="1">The script is in the demo folder and needs only Python. The workload is made up. The first way charges for work while it runs, like a warehouse or a GPU. The second averages scheduled work over 24 hours, as some shared platforms do. Ask the room to vote for a fix before you run it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The longest wait on a normal day</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Fix</th><th scope="col">Charged as it runs</th><th scope="col">Averaged over 24 h</th></tr></thead><tbody><tr><th scope="row">Today</th><td>84 min</td><td>17 min</td></tr><tr><th scope="row">Move the refresh to midnight</th><td>0 min</td><td>17 min</td></tr><tr><th scope="row">Halve the refresh</th><td>60 min</td><td>0 min</td></tr><tr><th scope="row">Buy double</th><td>0 min</td><td>0 min</td></tr></tbody></table><p class="source">Source: demo/pool.py in this deck, made-up workload</p></div>
+  <aside class="notes" data-minutes="4">Run it live and go through it row by row. Moving the refresh solves everything in the first column and nothing in the second. Halving it does the reverse: it solves the second column and leaves an hour’s wait in the first. Buying double always works, and it’s the only fix with a bill every month.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why the columns disagree</h2></div>  <div class="body"><ul class="points"><li><b class="tag">As it runs</b><h3>Time of day matters</h3><p>The clash was at eight. Midnight was empty.</p></li><li><b class="tag">Averaged</b><h3>Only size matters</h3><p>The same work is spread over the same 24 hours.</p></li><li><b class="tag">So</b><h3>Ask one question first</h3><p>How does my platform charge for work over time?</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This is the finding I’d like people to take home. The same fix is perfect in one place and useless in the other, and the reason is a billing rule, not an engineering one. It also explains why advice from a colleague on another platform can be sincere and wrong.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What the demo leaves out</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Simple</b><h3>One day, repeated</h3><p>Real weeks have Mondays, holidays, and launches.</p></li><li><b class="tag">Polite</b><h3>Work waits quietly</h3><p>Real users press refresh and add to the load.</p></li><li><b class="tag">Yours</b><h3>Use your own data</h3><p>Put your jobs in the script. It takes ten minutes.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">I kept it small so that everyone can read it. It shows the shape of the problem and it doesn’t predict your bill. Change the four numbers at the top to your own jobs, and check the result against your platform’s usage report.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>  <div class="body"><div class="exhibit"><h3>One table to fill in</h3><pre>job          share  can wait?
+refresh        41%  yes
+dashboards     22%  no
+agent evals    15%  yes
+<mark>everything else 22%</mark></pre></div><ol class="steps"><li>Export two weeks of usage by job</li><li>Name the shape</li><li>Fix or move the top line</li><li>Then talk about size</li></ol></div>
+  <aside class="notes" data-minutes="1">The numbers on the slide are only an example of the format. Look hard at the first line. Bring this table to the budget meeting. It changes the discussion from opinion to a list.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>  <div class="body"><ul class="levels"><li><h3>In the hallway</h3><i>30 seconds</i><p>Find the shape first. Buy only for steady, useful demand.</p></li><li><h3>At a whiteboard</h3><i>2 minutes</i><p>The right fix depends on how your platform charges for time.</p></li><li><h3>At a keyboard</h3><i>One proof point</i><p>Put your own jobs into the script and move one.</p></li></ul></div>  <p class="ask">Which single job would you stop first?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. If someone answers it at once, they’ve already done the hard part.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Spike, plateau, or giant?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. Start with a show of hands for the three shapes. A common question is about autoscaling. It helps with spikes. It also hides giants, because the bill grows quietly and nobody is woken up, so set a limit and an alert.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>  <div class="body"><ul class="sources"><li><a href="https://www.youtube.com/watch?v=p-l-xhZDY6Y">Reactor recording, New Billing and Capacity Tools</a></li><li><a href="https://shopify.engineering/reducing-bigquery-costs">Shopify Engineering, Reducing BigQuery Costs</a></li><li><a href="https://sre.google/sre-book/handling-overload/">Google SRE book, Handling Overload</a></li><li><a href="https://developers.openai.com/api/docs/guides/rate-limits">OpenAI docs, Rate limits</a></li><li><a href="https://platform.claude.com/docs/en/api/rate-limits">Claude docs, Rate limits</a></li><li><a href="https://docs.snowflake.com/user-guide/warehouses-considerations">Snowflake, Warehouse considerations</a></li><li><a href="https://cloud.google.com/bigquery/pricing">Google Cloud, BigQuery pricing</a></li><li><a href="https://learn.microsoft.com/en-us/fabric/enterprise/throttling">Microsoft Fabric docs, Throttling policy</a></li><li><a href="https://learn.microsoft.com/en-us/fabric/enterprise/capacity-overage-overview">Microsoft Fabric docs, Capacity overage</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

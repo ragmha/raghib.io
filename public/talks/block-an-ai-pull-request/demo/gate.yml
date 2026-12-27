@@ -1,0 +1,25 @@
+# Example to adapt. Require only the "gate" job in your branch rules.
+# It fails unless every earlier job finished with "success", so a skipped or
+# cancelled job can't count as a pass.
+name: gate
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "replace with your tests"
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "replace with your scan"
+  gate:
+    if: always()
+    needs: [test, scan]
+    runs-on: ubuntu-latest
+    env:
+      T: ${{ needs.test.result }}
+      S: ${{ needs.scan.result }}
+    steps:
+      - run: test $T$S = successsuccess

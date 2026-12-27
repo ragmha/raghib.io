@@ -1,0 +1,31 @@
+kind,question,answer
+name,where is copytree defined,shutil.copytree
+name,nlargest,heapq.nlargest
+name,get_close_matches,difflib.get_close_matches
+name,what does getmro return,inspect.getmro
+name,compare_digest vs token_hex,secrets.token_hex
+name,mkdtemp arguments,tempfile.mkdtemp
+name,guess_extension,mimetypes.guess_extension
+name,cmp_to_key,functools.cmp_to_key
+name,standard_b64decode,base64.standard_b64decode
+name,monthrange,calendar.monthrange
+meaning,delete a folder and everything inside it,shutil.rmtree
+meaning,read a password without showing it on screen,getpass.unix_getpass|getpass.win_getpass
+meaning,make a long paragraph fit in 70 columns,textwrap.wrap|textwrap.fill
+meaning,cut a sentence short and put dots at the end,textwrap.shorten
+meaning,remember results so the same call is not computed twice,functools.lru_cache|functools.cache
+meaning,middle value of a list of numbers,statistics.median
+meaning,how spread out are my numbers,statistics.stdev|statistics.pstdev|statistics.variance|statistics.pvariance
+meaning,find out if a program is installed,shutil.which
+meaning,put a list in random order,random.Random.shuffle
+meaning,unguessable string for a password reset link,secrets.token_urlsafe
+mixed,random pick with weights and k results,random.Random.choices
+mixed,wait for a Thread to finish,threading.Thread.join
+mixed,safely quote a string for the shell,shlex.quote
+mixed,terminal size in columns and lines,shutil.get_terminal_size
+mixed,turn a string into a Path that is absolute,pathlib.Path.absolute|pathlib.Path.resolve
+mixed,Popen wait until the child process ends,subprocess.Popen.wait
+mixed,put an item in the Queue without waiting,queue.Queue.put_nowait
+mixed,remove common leading spaces dedent,textwrap.dedent
+mixed,zip extract every file,zipfile.ZipFile.extractall
+mixed,leap year check,calendar.isleap

@@ -1,0 +1,13 @@
+diff --git a/src/main/java/shop/OrderController.java b/src/main/java/shop/OrderController.java
+index f31c234..0371aa3 100644
+--- a/src/main/java/shop/OrderController.java
++++ b/src/main/java/shop/OrderController.java
+@@ -22,7 +22,7 @@ public class OrderController {
+         return order.sku + ":" + one + ":" + request.getMethod();
+     }
+ 
+-    @GetMapping("/orders")
++    @GetMapping({"/orders", "/orders/"})
+     public String list() {
+         return "orders";
+     }

@@ -3,11 +3,12 @@
 // index.html becomes present.html because /talks/<slug>/ is the talk's page.
 import { cp, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
-import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path'
+import { basename, extname, join, posix, resolve, sep } from 'node:path'
 import { fromHtml } from 'hast-util-from-html'
 import { chromium } from 'playwright'
-import { visit } from 'unist-util-visit'
+import { EXIT, visit } from 'unist-util-visit'
 import { parse, stringify } from 'yaml'
+import { TALK_TOPICS } from './talk-topics.mjs'
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const TYPES = {
@@ -17,6 +18,7 @@ const TYPES = {
   '.js': 'text/javascript',
   '.mjs': 'text/javascript',
   '.json': 'application/json',
+  '.wasm': 'application/wasm',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -51,13 +53,16 @@ async function serve(root, publicPath) {
   return { url: `http://127.0.0.1:${server.address().port}`, close: () => server.close() }
 }
 
-export async function withDeck(directory, slug, { query = '', viewport }, use) {
+// Pass a browser to open many decks without starting one for each.
+export async function withDeck(directory, slug, { query = '', viewport, browser: shared }, use) {
   const server = await serve(directory, `/talks/${slug}/`)
   let browser
+  let context
   try {
-    browser = await chromium.launch()
+    browser = shared ?? await chromium.launch()
     // Reduced motion settles entrance animations before anything is captured.
-    const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
+    context = await browser.newContext({ viewport, reducedMotion: 'reduce' })
+    const page = await context.newPage()
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
     page.on('response', (response) => {
@@ -73,14 +78,24 @@ export async function withDeck(directory, slug, { query = '', viewport }, use) {
     if (errors.length) throw new Error(`The deck has errors. ${errors.join('; ')}`)
     return result
   } finally {
-    await browser?.close()
+    await context?.close()
+    if (!shared) await browser?.close()
     server.close()
   }
 }
 
-export async function exportDeckPdf(directory, slug, output) {
-  await withDeck(directory, slug, { query: '?print-pdf', viewport: { width: 1280, height: 720 } }, async (page) => {
+export async function exportDeckPdf(directory, slug, output, browser, site = 'https://raghib.io') {
+  await withDeck(directory, slug, { query: '?print-pdf', viewport: { width: 1280, height: 720 }, browser }, async (page) => {
     await page.locator('.pdf-page').first().waitFor()
+    // A PDF keeps absolute links, and this server is gone when somebody reads it.
+    await page.evaluate((origin) => {
+      const here = location.href.split('#')[0]
+      for (const link of document.querySelectorAll('a[href]')) {
+        const url = new URL(link.href, location.href)
+        if (url.origin !== location.origin || url.href.split('#')[0] === here) continue
+        link.href = origin + url.pathname + url.search + url.hash
+      }
+    }, site)
     await page.pdf({ path: output, preferCSSPageSize: true, printBackground: true })
   })
 }
@@ -132,15 +147,23 @@ const unlistedHtml = (html) => replaceHead(html, ['<meta name="robots" content="
 // The deck's index.html is published as present.html, so links to it must follow.
 function relinkDeck(html, file) {
   const page = new URL(file.split(sep).map(encodeURIComponent).join('/'), 'http://deck/')
+  const tree = fromHtml(html, { verbose: true })
+  let base = page
+  visit(tree, 'element', ({ tagName, properties }) => {
+    if (tagName !== 'base' || typeof properties.href !== 'string') return
+    if (URL.canParse(properties.href, page.href)) base = new URL(properties.href, page)
+    return EXIT
+  })
   const edits = []
-  visit(fromHtml(html, { verbose: true }), 'element', ({ properties, data }) => {
+  visit(tree, 'element', ({ tagName, properties, data }) => {
+    if (tagName === 'base') return
     for (const name of ['href', 'src']) {
       const link = properties[name]
       const at = data?.position?.properties?.[name]
-      if (typeof link !== 'string' || link.startsWith('#') || !at || !URL.canParse(link, page.href)) continue
-      const target = new URL(link, page)
+      if (typeof link !== 'string' || (base === page && link.startsWith('#')) || !at || !URL.canParse(link, base.href)) continue
+      const target = new URL(link, base)
       if (target.origin !== page.origin || link.startsWith('/') || !['/', '/index.html'].includes(target.pathname)) continue
-      const path = relative(dirname(file), 'present.html').split(sep).join('/')
+      const path = posix.relative(base.pathname.replace(/[^/]*$/, ''), '/present.html')
       edits.push([at.start.offset, at.end.offset, `${name}="${path}${target.search.replaceAll('&', '&amp;')}${target.hash.replaceAll('&', '&amp;')}"`])
     }
   })
@@ -149,7 +172,7 @@ function relinkDeck(html, file) {
 
 /**
  * @param {string} source
- * @param {{ root?: string, site?: string, slug?: string, date?: string, kind?: string }} [options]
+ * @param {{ root?: string, site?: string, slug?: string, date?: string, kind?: string, topic?: string }} [options]
  */
 export async function addTalk(source, {
   root = '.',
@@ -157,6 +180,7 @@ export async function addTalk(source, {
   slug = basename(resolve(source)),
   date,
   kind,
+  topic,
 } = {}) {
   if (!SLUG.test(slug)) throw new Error(`"${slug}" is not a valid address. Use lowercase letters, digits, and hyphens.`)
   if (!await exists(join(source, 'index.html'))) throw new Error(`${source} has no index.html`)
@@ -168,11 +192,16 @@ export async function addTalk(source, {
 
   const published = String(date ?? previous.date ?? new Date().toISOString().slice(0, 10))
   const format = kind ?? previous.kind ?? 'talk'
+  const section = topic ?? previous.topic
   const day = new Date(published)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(published) || Number.isNaN(day.valueOf()) || !day.toISOString().startsWith(published)) {
     throw new Error(`"${published}" is not a date. Use YYYY-MM-DD.`)
   }
   if (!['talk', 'workshop'].includes(format)) throw new Error(`"${format}" is not a kind. Use talk or workshop.`)
+
+  if (!Object.hasOwn(TALK_TOPICS, section ?? '')) {
+    throw new Error(`${section === undefined ? 'A new deck needs a topic' : `"${section}" is not a topic`}. Use one of: ${Object.keys(TALK_TOPICS).join(', ')}.`)
+  }
 
   const html = await readFile(join(source, 'index.html'), 'utf8')
   // Build beside the target, so a broken deck never replaces a working one.
@@ -197,9 +226,14 @@ export async function addTalk(source, {
         description: document.querySelector('meta[name="description"]')?.content.trim(),
         slides: window.Reveal.getTotalSlides(),
       }))
-      // reveal.js loads media as its slide comes near, so visit them all.
-      for (let slide = 0; slide < details.slides; slide++) {
-        await page.evaluate(() => window.Reveal.next({ skipFragments: true }))
+      // reveal.js loads media as its slide comes near, so visit them all,
+      // including the uncounted ones that getTotalSlides leaves out.
+      const every = '.reveal .slides section:not(.stack)'
+      for (let slide = 0; slide < await page.locator(every).count(); slide++) {
+        await page.evaluate(([selector, index]) => {
+          const { h, v } = window.Reveal.getIndices(document.querySelectorAll(selector)[index])
+          window.Reveal.slide(h, v)
+        }, [every, slide])
         await page.waitForTimeout(50)
       }
       await page.evaluate(() => window.Reveal.slide(0, 0))
@@ -220,10 +254,11 @@ export async function addTalk(source, {
       description: deck.description,
       date: published,
       kind: format,
+      topic: section,
       deck: 'html',
       slides: deck.slides,
     }, { lineWidth: 0 })}---\n`)
-    return { slug, ...deck }
+    return { slug, topic: section, ...deck }
   } finally {
     await rm(staging, { recursive: true, force: true })
   }

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-layout="ledger" data-theme="light" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Budgets That Hold</title>
+<meta name="description" content="How token costs behave, who makes the bill, and which limits really stop spending.">
+<meta property="og:title" content="Token Budgets That Hold">
+<meta property="og:description" content="How token costs behave, who makes the bill, and which limits really stop spending.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/token-budgets-that-hold/">
+  <meta property="og:url" content="https://raghib.io/talks/token-budgets-that-hold/">
+  <meta property="og:image" content="https://raghib.io/talks/token-budgets-that-hold/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/token-budgets-that-hold/social.png">
+</head>
+<body data-footer="Token Budgets That Hold">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <h1>Token Budgets That Hold <em>Growing AI use without a surprise bill</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Three rising bars with a gauge line"><path class="shape" d="M40 370V240H130V370ZM155 370V150H245V370ZM270 370V50H360V370Z"/><path class="ink" d="M85 300V310M200 210V310M315 110V310"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people and set the promise. By the end they can estimate what a session costs, find who makes the bill, and set limits that stop spending instead of only reporting it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Limits that hold <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes in four parts. The demo is a small cost calculator that people can take home. Questions at the end.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Don’t limit how many people use AI <em>Limit how surprised you can be</em></h2></div>
+  <aside class="notes" data-minutes="1">Many companies react to a big bill by taking tools away from everyone. That stops the people who cost almost nothing. Ask the room: who has seen an AI bill that nobody could explain? Keep that example in mind for the demo. My view: Cutting access for everyone is the wrong first response to a large bill.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>From seats to tokens</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Before</th><th scope="col">Now</th><th scope="col">What it changes</th></tr></thead><tbody><tr><th scope="row">Price per person</th><td>Price per token</td><td>Use decides the bill</td></tr><tr><th scope="row">Same every month</th><td>Different every month</td><td>Finance needs a range</td></tr><tr><th scope="row">One model</th><td>Many models</td><td>The choice sets the price</td></tr><tr><th scope="row">A person asks</th><td>An agent keeps going</td><td>One request, many turns</td></tr></tbody></table><p class="source">Source for the example in the notes: GitHub documentation, 2026</p></div>
+  <aside class="notes" data-minutes="2">Software used to be sold by the seat, so finance could multiply. Many AI tools now charge by use, at least above an included amount. GitHub Copilot, for example, moved its business plans to credits: one credit is one cent, and each seat adds credits to a shared pool. The last row matters most. An agent can run for an hour from one sentence.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where the cost comes from</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="New input, cached input, and output each have their own price per token. Together they make the bill."><rect class="node hot" x="10" y="40" width="430" height="120" rx="10"/><text class="on-hot" x="225" y="110">New input</text><rect class="node" x="10" y="220" width="430" height="120" rx="10"/><text x="225" y="290">Cached input</text><rect class="node" x="10" y="400" width="430" height="120" rx="10"/><text x="225" y="470">Output</text><rect class="node" x="657" y="220" width="350" height="120" rx="10"/><text x="832" y="290">Price per token</text><rect class="node" x="1224" y="220" width="430" height="120" rx="10"/><text x="1439" y="290">The bill</text><path class="wire" d="M440 100H548V250H653"/><path class="wire" d="M440 280H653"/><path class="wire" d="M440 460H548V310H653"/><path class="wire" d="M1007 280H1220"/><text class="small" x="832" y="400">Set by the model</text></svg></div>
+  <aside class="notes" data-minutes="1.5">Three streams with three prices. New input is what the model hasn’t seen. Cached input is what it saw a moment ago, and it’s much cheaper. Output costs the most per token. In a chat, output often matters most. In a long agent session, input takes over, because the whole conversation is sent again on every turn.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>List prices per million tokens</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Model</th><th scope="col">New input</th><th scope="col">Cached input</th><th scope="col">Output</th></tr></thead><tbody><tr><th scope="row">GPT-6 Luna</th><td>$0.10</td><td>$0.01</td><td>$0.50</td></tr><tr><th scope="row">Claude Haiku 5.5</th><td>$0.10</td><td>$0.01</td><td>$0.50</td></tr><tr><th scope="row">GPT-6.2 Sol</th><td>$2.00</td><td>$0.10</td><td>$10.00</td></tr><tr><th scope="row">Claude Sonnet 5.6</th><td>$2.00</td><td>$0.10</td><td>$10.00</td></tr><tr><th scope="row">Claude Opus 5.6</th><td>$4.00</td><td>$0.20</td><td>$20.00</td></tr><tr><th scope="row">GPT-6.3 Astra</th><td>$8.00</td><td>$0.40</td><td>$40.00</td></tr></tbody></table><p class="source">Sources: OpenAI and Anthropic pricing pages, 26 December 2026. Haiku costs five times as much when a prompt is over 100,000 tokens.</p></div>
+  <aside class="notes" data-minutes="2">Read on 26 December 2026. They change, so check them before you rely on them. Don’t compare the names. Look at the spread: the same tokens cost 80 times more on the last row than on the first. And within one row, cached input is 10 to 20 times cheaper than new input. Those two gaps are where the savings are. Writing to the cache costs a little extra, and very long prompts cost more.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Agents use about 4 times the tokens of a chat <em>Several agents together, about 15</em></h2><p class="source">Source: Anthropic, How we built our multi-agent research system, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">These are Anthropic’s own numbers, from a write-up of its research system in 2025. They describe one company’s workload, so treat them as a sense of scale. They explain a common surprise. A team tests with chat, sets a budget, and then turns on agents. The number of users stays the same and the bill doesn’t.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Limits that hold</h2><p class="sub">Control the few sessions that make the bill</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the method. First where the money goes, then how to spend less, then how to stop.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three sessions, one job title</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Light</b><h3>A few questions a day</h3><p>Costs so little that a limit is wasted effort.</p></li><li><b class="tag">Regular</b><h3>Agents on real tasks</h3><p>Worth it if the tasks finish.</p></li><li><b class="tag">Heavy</b><h3>Long runs, largest model</h3><p>A handful of people, most of the bill.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">This is the shape to look for in your own data. I expect a few people to make most of the bill, and the demo shows how that happens. Heavy doesn’t mean wasteful. The heaviest user may be your most productive engineer, or may have left a loop running over the weekend. You can’t tell from the bill, so ask. My view: Talk to the heaviest users before setting any limit.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What makes one session expensive</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Length</b><h3>Everything is sent again</h3><p>Each turn pays for all the turns before it.</p></li><li><b class="tag">Breaks</b><h3>The cache is lost</h3><p>Changing model or tools midway starts over.</p></li><li><b class="tag">Baggage</b><h3>Tools you don’t use</h3><p>Every tool description travels with each request.</p></li></ul><p class="source">Source: GitHub documentation, Optimizing AI usage</p></div>
+  <aside class="notes" data-minutes="1.5">All three are habits, so they cost nothing to fix. GitHub’s advice for Copilot users says the same as most vendors: start a new session for a new problem, keep one model through a session, and turn on only the tools you need. Caches also expire. Coming back to yesterday’s long session can mean paying full price for all of it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Spend less for the same work</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Habit</th><th scope="col">Why it works</th><th scope="col">Watch out</th></tr></thead><tbody><tr><th scope="row">Plan big, build small</th><td>The large model runs briefly</td><td>A bad plan costs more later</td></tr><tr><th scope="row">Fresh session per task</th><td>Less old text sent again</td><td>Write down what to keep</td></tr><tr><th scope="row">Batch what can wait</th><td>Often half price</td><td>Results come later</td></tr><tr><th scope="row">Give it tests</th><td>Fewer wrong turns</td><td>Tests must be right</td></tr><tr><th scope="row">Say when to stop</th><td>No extra work</td><td>Be specific</td></tr></tbody></table><p class="source">Sources: OpenAI and Anthropic pricing pages; GitHub documentation</p></div>
+  <aside class="notes" data-minutes="1.5">Both OpenAI and Anthropic list a 50 percent discount for batch work, so overnight jobs belong there. The fourth row is my favourite. An agent that can run the tests finds its own mistakes, and that saves whole rounds of retries. Good engineering turns out to be cheap engineering.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An alert tells you about the money <em>A limit stops it</em></h2><p class="source">Sources: OpenAI and GitHub documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">This is the difference that decides whether a budget holds. An alert sends an email, and the agent keeps running while the email waits. OpenAI’s documentation says it plainly: alerts only notify, and a hard limit makes requests fail. In GitHub Copilot, the setting that makes a company budget stop is off until you turn it on. Go and check which kind you have.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where a request can be stopped</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A request passes a session limit, a personal limit, a team limit, and a company limit. Any of them can stop it."><rect class="node" x="10" y="190" width="250" height="120" rx="10"/><text x="135" y="260">Request</text><rect class="node" x="358.5" y="190" width="250" height="120" rx="10"/><text x="483.5" y="260">Session</text><rect class="node hot" x="707" y="190" width="250" height="120" rx="10"/><text class="on-hot" x="832" y="260">Person</text><rect class="node" x="1055.5" y="190" width="250" height="120" rx="10"/><text x="1180.5" y="260">Team</text><rect class="node" x="1404" y="190" width="250" height="120" rx="10"/><text x="1529" y="260">Company</text><path class="wire" d="M260 250H354.5"/><path class="wire" d="M608.5 250H703"/><path class="wire" d="M957 250H1051.5"/><path class="wire" d="M1305.5 250H1400"/><path class="wire stop" d="M483.5 310V430"/><text class="small" x="483.5" y="475">Stops a loop</text><path class="wire stop" d="M832 310V430"/><text class="small" x="832" y="475">Stops a bad week</text><path class="wire stop" d="M1180.5 310V430"/><text class="small" x="1180.5" y="475">Protects others</text><path class="wire stop" d="M1529 310V430"/><text class="small" x="1529" y="475">Worst case</text></svg></div>
+  <aside class="notes" data-minutes="1.5">Four places to stop, from small to large. The session limit catches a loop. The personal limit catches a bad week. The team limit keeps one project from using another’s money. The company limit is for the worst case. The nearest limit should trip first. If the company limit trips first, one person can stop everyone. My view: The personal limit is the most useful one, so set it first.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the tools can stop</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Tool</th><th scope="col">Where you can set a limit</th><th scope="col">Read the small print</th></tr></thead><tbody><tr><th scope="row">OpenAI API</th><td>Organization, project, or key</td><td>Not instant, can go slightly over</td></tr><tr><th scope="row">Claude Enterprise</th><td>Per person each month</td><td>No default means unlimited</td></tr><tr><th scope="row">GitHub Copilot</th><td>Person, team, or company</td><td>Some stops are off by default</td></tr><tr><th scope="row">LiteLLM, open source</th><td>Key, team, or user</td><td>You run it yourself</td></tr></tbody></table><p class="source">Sources: OpenAI, Anthropic, GitHub, and LiteLLM documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="2">All four do roughly the same job, so use what’s in front of your traffic already. The right-hand column is what bites. Stops can lag behind spending, so set the limit a little under the real maximum. If you use several vendors, a gateway of your own gives you one place to count.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A setup to start from</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Session</b><h3>Low, and easy to raise</h3><p>The agent stops and asks to go on.</p></li><li><b class="tag">Person</b><h3>About twice normal use</h3><p>Room for a good week, not for a runaway.</p></li><li><b class="tag">Company</b><h3>What you can explain</h3><p>The most you could defend in a meeting.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Measure for a month before choosing numbers. Then find the usual heavy user, and set the personal limit at about double that. Make raising it quick. If a request for more takes two weeks, people will use a personal account, and then you can’t see anything. My view: Twice normal use is a sensible first personal limit. It is a starting guess, not a researched number.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Worst case</h2></div>
+  <div class="body"><div class="exhibit"><h3>Say it on one page</h3><pre>People              100
+Personal limit     $ 60
+Most it can cost $6,000
+
+<mark>Company limit    $4,000</mark></pre></div><ol class="steps"><li>Multiply people by the personal limit</li><li>If that’s too much, add a company limit</li><li>Decide who loses access first</li></ol><p class="source">Example numbers, made up for this talk</p></div>
+  <aside class="notes" data-minutes="1.5">Finance doesn’t need to understand tokens. They need the largest possible number and the likely one. The personal limits give the largest number. If it’s more than you can accept, the company limit cuts it. The last step is a real decision: when the company limit trips, does everyone stop, or only some? Agree on it before it happens.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Measure the finished task</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Easy to count</th><th scope="col">Better question</th></tr></thead><tbody><tr><th scope="row">Tokens used</th><td>Did the task finish?</td></tr><tr><th scope="row">People active</th><td>Did they stop doing something else?</td></tr><tr><th scope="row">Lines of code</th><td>Was it merged, and did it stay?</td></tr><tr><th scope="row">Cost per request</th><td>Cost per finished task, with retries</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">Token counts show activity. Leaders will ask what they got for it. The honest measure is cost per finished task, retries included. It often changes the ranking of models too, because a cheap model that needs four attempts costs more than it looks. Even vendor dashboards call their return figures estimates, so don’t present them as proof. My view: If you can’t define a finished task, you aren’t ready to judge the return.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>In your own code</h2></div>
+  <div class="body"><div class="exhibit"><h3>A budget inside the agent loop</h3><pre>spent = 0
+while not done:
+    reply = call_model(messages)
+    spent += price(reply.usage)
+<mark>    if spent &gt; limit:
+        return ask_person(spent)</mark>    messages = next_step(reply)</pre></div><ol class="steps"><li>Every major API returns token counts</li><li>Check after each turn</li><li>Ask a person, with what’s done so far</li></ol><p class="source">Sketch in Python, not tied to a vendor</p></div>
+  <aside class="notes" data-minutes="2">If you build your own agents, this is the cheapest protection there is. Each response says how many tokens it used. Add them up and stop when it’s too much. Stopping by asking is better than stopping by failing, because the work so far isn’t lost. The code is a sketch, so names will differ in your framework.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When to spend more</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Hard</b><h3>The small model fails</h3><p>Paying for retries is worse than paying once.</p></li><li><b class="tag">Rare</b><h3>It runs once a week</h3><p>Saving two dollars isn’t worth your hour.</p></li><li><b class="tag">Risky</b><h3>Mistakes are expensive</h3><p>Check with a second model or a person.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">A talk about budgets can make people stingy, so here’s the other side. People’s time usually costs more than tokens. If the large model finishes a hard job in one go, it’s the cheap option. Save the effort for work that runs thousands of times. My view: For rare or difficult work, use the best model you can and don’t optimize it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Access</b><h3>Give it to everyone</h3><p>Light use costs little, and you can’t predict who will find the good ideas.</p></li><li><b class="tag">Limits</b><h3>Make them personal</h3><p>Shared limits punish the wrong people.</p></li><li><b class="tag">Models</b><h3>Start small, go up</h3><p>Prove that a task needs the large one.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This is my opinion. The opposite view is also reasonable: some teams should default to the best model, because people’s time costs more than tokens. I’d agree for a few hard jobs. I don’t agree as a default for everything.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>The setup</h3><pre>One agent session
+  2 million tokens read
+  40 thousand written
+A team of 100 people
+<mark>Offline: python3 tokens.py</mark></pre></div><ol class="steps"><li>Price one session on six models</li><li>Turn the cache off</li><li>Price a whole team</li></ol></div>
+  <aside class="notes" data-minutes="1">The script uses the list prices from the earlier slide. The sessions and the team are invented. Everyone can change them at the top of the file. Two million tokens sounds like a lot, but it’s the same conversation sent again on every turn.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Guess before I run it</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Your guess</th></tr></thead><tbody><tr><th scope="row">One session on the smallest model?</th><td>?</td></tr><tr><th scope="row">The same session on the largest?</th><td>?</td></tr><tr><th scope="row">How much more without the cache?</th><td>?</td></tr><tr><th scope="row">What share of the bill do 5 heavy people make?</th><td>?</td></tr></tbody></table><p class="source">70 light, 25 regular, and 5 heavy users. All made up.</p></div>
+  <aside class="notes" data-minutes="3">Ask for numbers out loud and write them down if you can. The last question gets the widest range. Then run the script and read the first table slowly.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>One session</h2></div>
+  <div class="body"><div class="exhibit"><h3>Output, shortened</h3><pre>               cached   no cache
+gpt-6-luna      $0.06      $0.27
+claude-haiku    $0.06      $0.27
+gpt-6.2-sol     $1.08      $5.40
+claude-opus     $2.16     $10.80
+<mark>gpt-6.3-astra   $4.32     $21.60</mark></pre></div><ol class="steps"><li>The model changes the price 72 times</li><li>The cache changes it 5 times</li><li>Cached here means 90% of the input</li></ol></div>
+  <aside class="notes" data-minutes="2">This is what the script printed. The same work costs six cents or more than four dollars. That doesn’t mean the small model can do the job. It means the choice deserves a test. Losing the cache multiplies every row by about five, and nobody sees it happen.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The team</h2></div>
+  <div class="body"><div class="exhibit"><h3>One month, 100 people</h3><pre>light    70 people    1%
+regular  25 people   17%
+<mark>heavy     5 people   82%</mark>no limit          $3,176
+$60 per person      $884</pre></div><ol class="steps"><li>Five people make 82% of the bill</li><li>A $60 limit touches only them</li><li>95 people never notice</li></ol></div>
+  <aside class="notes" data-minutes="2">With these made-up numbers, five people make 82 percent of the bill. A personal limit of 60 dollars cuts the total by about 70 percent, and 95 people never meet it. Whether you should cut those five is a different question. It depends on what they finish. Run this on your own export and see if the shape is the same.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Find out four things</h3><pre>Who are the 5 heaviest users?
+Is your limit a stop or an email?
+Which model is the default?
+<mark>What is the largest possible bill?</mark></pre></div><ol class="steps"><li>Export last month’s usage</li><li>Talk to the top five</li><li>Turn one alert into a real stop</li><li>Write the worst case on one page</li></ol></div>
+  <aside class="notes" data-minutes="1">All four can be done in a week. The second one is a conversation and not an investigation. Go and learn from them, because they’ve usually found something the others would like to know.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Few</h3><i>Look at the top five</i><p>A small group usually makes most of the bill.</p></li><li><h3>Stop</h3><i>Test the limit</i><p>If it has never stopped anything, you don’t know that it works.</p></li><li><h3>Finish</h3><i>Count finished tasks</i><p>Tokens are a cost, not a result.</p></li></ul></div>
+  <p class="ask">How do you grow AI use without losing control of the spend?</p>
+  <aside class="notes" data-minutes="1">Three short ones. Leave the question up. If someone from finance is in the room, ask them first, because their answer is usually the most practical. My view: A limit nobody has tested doesn’t count as a limit.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Who makes your bill?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is whether prices will fall and make this pointless. Prices per token may well fall, but agents also use more tokens, so I’d still want to know who makes the bill.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://developers.openai.com/api/docs/pricing">OpenAI, API pricing</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic, Claude pricing</a></li><li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, How we built our multi-agent research system</a></li><li><a href="https://developers.openai.com/api/docs/guides/spend-limits">OpenAI, Spend limits</a></li><li><a href="https://platform.claude.com/docs/manage-claude/spend-limits-api">Anthropic, Spend limits API</a></li><li><a href="https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets">GitHub, Budgets for Copilot</a></li><li><a href="https://docs.github.com/en/copilot/tutorials/optimize-ai-usage">GitHub, Optimizing AI usage</a></li><li><a href="https://docs.litellm.ai/docs/proxy/budgets">LiteLLM, Budgets</a></li><li><a href="https://www.youtube.com/watch?v=TYeC2xd7d1g">Starting point: Reactor recording, Budgets and Tokenomics</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

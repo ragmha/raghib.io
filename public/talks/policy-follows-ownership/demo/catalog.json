@@ -1,0 +1,6 @@
+[
+  {"repo": "payments-api", "owner": "team-payments", "criticality": "high", "lifecycle": "production"},
+  {"repo": "team-wiki", "owner": "team-docs", "criticality": "low", "lifecycle": "production"},
+  {"repo": "price-lab", "owner": "team-shop", "criticality": "low", "lifecycle": "experimental"},
+  {"repo": "old-reports", "owner": null, "criticality": null, "lifecycle": "production"}
+]

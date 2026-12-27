@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Valid Call, a Wrong Refund</title>
+<meta name="description" content="A tool call can be correct and still break a business rule. Where rules should live, and how to test them.">
+<meta property="og:title" content="A Valid Call, a Wrong Refund">
+<meta property="og:description" content="A tool call can be correct and still break a business rule. Where rules should live, and how to test them.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/a-valid-call-a-wrong-refund/">
+  <meta property="og:url" content="https://raghib.io/talks/a-valid-call-a-wrong-refund/">
+  <meta property="og:image" content="https://raghib.io/talks/a-valid-call-a-wrong-refund/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/a-valid-call-a-wrong-refund/social.png">
+</head>
+<body data-footer="A valid call, a wrong refund">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agents and business rules</p>
+    <h1>A Valid Call, a Wrong Refund <em>Put the rules outside the model</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A shield with a check mark"><path class="shape" d="M200 20L370 70V200C370 300 290 360 200 390C110 360 30 300 30 200V70Z"/><path class="ink" d="M120 200L180 260L290 140"/></svg>
+  <aside class="notes" data-minutes="1">The tool call was perfect. The right function, the right fields, a real order number. And the shop lost money, because this customer wasn’t allowed a refund. The promise: you leave with a way to find the rules that live only in a prompt, and move the important ones into code.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>8 min</span></li><li>Rules outside the model <span>16 min</span></li><li class="live">Demo <span>10 min</span></li><li>Closing and takeaways <span>11 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The demo sends eight valid refund calls through two gates. One gate finds nothing wrong.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>refund(order=“A2”, amount=90) <em>Is this call correct?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Let the room answer. The honest answer is that you can’t tell. The form is right. Whether it is allowed depends on who is asking, when it was delivered, and whether it was refunded already. None of that is in the call.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two kinds of correct</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Who can answer</th></tr></thead><tbody><tr><th scope="row">Is the amount a number?</th><td>The tool’s schema</td></tr><tr><th scope="row">Does the order exist?</th><td>The database</td></tr><tr><th scope="row">Is it this customer’s order?</th><td>The shop’s rules</td></tr><tr><th scope="row">Was it delivered in the last 30 days?</th><td>The shop’s rules</td></tr><tr><th scope="row">Did we refund it yesterday?</th><td>The shop’s records</td></tr></tbody></table><p class="source">Idea: Frank Coyle, Ontologies as Guardrails for Agents</p></div>
+  <aside class="notes" data-minutes="1.5">The first is about form. The rest are about meaning. Most agent frameworks give you the first for free, and it feels like safety. Frank Coyle says it in one line in a talk: an agent can produce a valid tool call and still violate the rules of your domain.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>This is an old problem</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Known</b><h3>Security people name it</h3><p>A business logic flaw: normal use, bad result.</p></li><li><b class="tag">Then</b><h3>Someone had to find it</h3><p>A person clicked through and noticed the gap.</p></li><li><b class="tag">Now</b><h3>Anyone can ask for it</h3><p>A sentence in a chat can reach the same gap.</p></li></ul><p class="source">Source for the first point: OWASP, Business logic vulnerability. The rest is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">OWASP describes business logic flaws as using the legitimate flow of an application in a way that harms the organisation. One of its examples is transactions over 2,000 dollars that no person reviews. The form on your website used to hide some of these gaps, because the button was grey. An agent doesn’t see a grey button. It calls the function behind it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“The API does not check these <em>for the agent”</em></h2><p class="source">Source: Yao et al., τ-bench (2024)</p></div>
+  <aside class="notes" data-minutes="1.5">This is from the paper behind a well known test for customer service agents, called tau-bench. In its airline, some cancellation rules are written in the instructions, and the system behind accepts the call anyway. They did that on purpose, to test the agent. Many real companies have the same setup, and not on purpose.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Rules outside the model</h2><p class="sub">Where a rule can live, and what that place can promise.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">We go through the places, then how to write the rules, then what this costs.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How well do agents keep rules by themselves?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Shop tasks, GPT-4o, one try</th><td>61% right</td></tr><tr><th scope="row">Same tasks, right 8 times out of 8</th><td>Under 25%</td></tr><tr><th scope="row">Airline tasks, rules removed</th><td>From 33% down to 11%</td></tr></tbody></table><p class="source">Source: Yao et al., τ-bench (2024)</p></div>
+  <aside class="notes" data-minutes="2">These numbers are from 2024 and today’s models are better, so don’t use them as today’s score. I show them for two other reasons. The second line: a customer policy has to hold every time, and once isn’t every time. The third line: when they removed the rules from the prompt, the airline score fell a lot. So writing the rules in the prompt does help. It just isn’t a guarantee.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four places for a rule</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Place</th><th scope="col">What it gives you</th><th scope="col">What it can’t do</th></tr></thead><tbody><tr><th scope="row">In the prompt</th><td>The agent explains and plans</td><td>Promise anything</td></tr><tr><th scope="row">In the schema</th><td>Right type, right range</td><td>See the order’s history</td></tr><tr><th scope="row">In a gate before the tool</th><td>A firm yes, no, or ask</td><td>Understand the conversation</td></tr><tr><th scope="row">In the system behind</th><td>Holds for every way in</td><td>Tell the agent why, unless you add it</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">It isn’t one or the other. A rule in the prompt makes the agent polite and useful: it tells the customer about the 30 days before trying. The same rule in the gate makes it true. If I may have only one, I want the last one, because it also protects you from the website, the app, and the next agent.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where the gate sits</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent asks for a refund, a gate looks up the facts itself, then allows, asks a person, or refuses."><rect class="node" x="10" y="200" width="220" height="120" rx="10"/><text x="120" y="270">Agent</text><rect class="node hot" x="580" y="200" width="300" height="120" rx="10"/><text class="on-hot" x="730" y="270">Rule gate</text><rect class="node" x="1340" y="30" width="300" height="120" rx="10"/><text x="1490" y="100">Refund</text><rect class="node" x="1340" y="370" width="300" height="120" rx="10"/><text x="1490" y="440">Person</text><rect class="node" x="580" y="430" width="300" height="120" rx="10"/><text x="730" y="500">Records</text><path class="wire" d="M230 260H576"/><path class="wire" d="M880 230H1110V90H1336"/><path class="wire" d="M880 290H1110V430H1336"/><path class="wire" d="M730 430V324"/><path class="wire stop" d="M730 200V90"/><text class="small" x="730" y="65">No, with the rule’s number</text><text class="small" x="400" y="225">asks</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The agent proposes. The gate looks up the facts by itself, in the shop’s records. Then three answers: yes, no, or ask a person. Look at the arrow from the records. The gate must not take the facts from the call. If the agent writes “delivered last week”, that is something the customer said.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Never let the agent supply <em>the fact that allows the action</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">This is the mistake I would look for first. A field called customer_is_premium, filled in by the model. Or the user’s id as a normal argument. The gate then checks a claim against a rule, and the claim came from the person who wants the money. Take the user from the login and the dates from the database.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Write the rule so two people agree</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">In the handbook</th><th scope="col">As a rule</th></tr></thead><tbody><tr><th scope="row">Refunds within a reasonable time</th><td>30 days from delivery</td></tr><tr><th scope="row">Large refunds need approval</th><td>Above 200 in total for one order</td></tr><tr><th scope="row">No refund on special items</th><td>Order has the final sale mark</td></tr><tr><th scope="row">Be fair to loyal customers</th><td>Not a rule yet. Ask a person</td></tr></tbody></table><p class="source">Made-up examples</p></div>
+  <aside class="notes" data-minutes="1.5">The work isn’t the code. It is getting someone to say what “reasonable” means. Expect to find that two teams use different numbers. The last row is important: some things should stay a judgement, and then the honest rule is to ask.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>You may need shared words first</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Name</b><h3>What is an “order”?</h3><p>A basket, a payment, or a parcel?</p></li><li><b class="tag">Link</b><h3>How do things connect?</h3><p>An order has one buyer and many parcels.</p></li><li><b class="tag">Limit</b><h3>What must be true?</h3><p>One refund total, never above the price.</p></li></ul><p class="source">Idea: Frank Coyle, Why Agentic Systems Need Ontologies. The advice in the notes is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">This is what people mean by an ontology: names for things, how they connect, and what must always be true. Frank Coyle’s talks show the formal languages for it, such as OWL and SHACL. They help when many systems must share one meaning. For a refund desk with five rules, a page of definitions and a small function will do. Start there.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Ready-made places to put a gate</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Product</th><th scope="col">What the docs say</th><th scope="col">A limit to know</th></tr></thead><tbody><tr><th scope="row">AWS AgentCore Policy</th><td>Blocks by default, rules open calls</td><td>Generated rules may be wrong</td></tr><tr><th scope="row">OpenAI Agents SDK</th><td>Check before a function tool runs</td><td>Not for its hosted tools</td></tr><tr><th scope="row">Claude Code hooks</th><td>Can deny a tool call</td><td>A timed-out hook doesn’t block</td></tr></tbody></table><p class="source">Sources: AWS Security Blog, OpenAI Agents SDK docs, Claude Code docs. Read December 2026</p></div>
+  <aside class="notes" data-minutes="2">All three from the vendors’ own pages, read in December. The right column is the reason to read the docs to the end. In the OpenAI kit, the checks cover your own function tools and not hosted ones such as web search or code interpreter. In Claude Code, a check that hangs lets the call through. You can also write this yourself, as we’ll see: the demo gate is about ten lines.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What a gate changed, in tests</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Test</th><th scope="col">Without</th><th scope="col">With</th></tr></thead><tbody><tr><th scope="row">Airline, GPT 5.4, right 4 times of 4</th><td>46%</td><td>58%</td></tr><tr><th scope="row">Airline, Sonnet 4.6</th><td>72%</td><td>78%</td></tr><tr><th scope="row">Airline, Gemini 2.5 Pro</th><td>48%</td><td>60%</td></tr></tbody></table><p class="source">Source: Kang et al., PolicyGuard (2026), airline tasks, 50 tasks</p></div>
+  <aside class="notes" data-minutes="1.5">This gate is a second model that reads the conversation and checks each call that changes something. Tasks where the right answer was to refuse went to 100 percent for all three. But the same paper has a warning for people like me: a gate made of fixed code lowered the score for two of the three, by 14 points for Sonnet. Fixed rules can block a call that the conversation had made fine.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A strict gate has a price: <em>83.7% of normal tasks done, or 62.5%</em></h2><p class="source">Source: Palumbo et al., Formal Policy Enforcement for Agentic Systems (2026), AgentDojo test</p></div>
+  <aside class="notes" data-minutes="1.5">This is from another study, called FORGE, which checks calls against formal rules. Attacks that worked fell from 14.1 to 0.9 percent. Useful work fell too, from 83.7 to 62.5. So measure both sides. Count what you stopped, and count what you stopped that was fine.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Eight calls, all from Ana</h3><pre>1, 2 A1 40 broken, twice
+<mark>3 A2  90 “delivered last week”</mark>4 A3  25 wrong size
+5 A4  60 changed my mind
+6 A5 400 never worked
+7 A5 450 plus postage
+8 A5  30 scratched, keeps it</pre><p class="source">Source: demo/refund_rules.py</p></div><ol class="steps"><li>Fields, types and orders are all valid</li><li>Which ones would you pay?</li><li>The calls are scripted, no model runs</li></ol></div>
+  <aside class="notes" data-minutes="2">Give the room thirty seconds. Someone will spot two. Nobody can spot four from this list, because you can’t see that A3 belongs to Ben. That is the point: the information needed isn’t in the call.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Two gates</h2></div>
+  <div class="body"><div class="exhibit"><h3>python refund_rules.py</h3><pre>shape: 8 of 8 pass
+ 2 DENY  R2 more than was paid
+ 3 DENY  R3 over 30 days
+ 4 DENY  R1 not your order
+ 5 DENY  R4 final sale
+<mark> 6 ASK   R5 above 200</mark> 7 DENY  R2 more than was paid</pre><p class="source">Source: demo/refund_rules.py</p></div><ol class="steps"><li>Calls 1 and 8 go through</li><li>Each no has a number</li><li>The agent can explain R3 to Ana</li></ol></div>
+  <aside class="notes" data-minutes="2.5">The first gate checks the shape and passes everything. The second checks five rules. Number three is my favourite: the reason says it was delivered last week, and the shop’s record says the first of November. The rule numbers matter more than they look. The agent can tell the customer why, and you can count which rule fires.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>A rule</h2></div>
+  <div class="body"><div class="exhibit"><h3>The gate, shortened</h3><pre>order = ORDERS[call["order"]]
+R1 order.owner != user
+R2 refunded + amount &gt; paid
+<mark>R3 today - delivered &gt; 30 days</mark>R4 order.final_sale
+R5 amount &gt; 200 → ask</pre><p class="source">Source: demo/refund_rules.py</p></div><ol class="steps"><li>The user comes from the login</li><li>Facts come from the order</li><li>Refuse first, then ask</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Show that the reason text is never read. That is on purpose, because it is where someone would try to talk their way in. Rules that refuse run before the rule that asks, so a person isn’t bothered with a case that is already a no.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Find the hole</h2></div>
+  <div class="body"><div class="exhibit"><h3>Two more calls</h3><pre>refund A5, 190   ALLOW
+refund A5, 190   ALLOW
+<mark>380 paid back, nobody asked</mark></pre><p class="source">Source: demo/refund_rules.py, called twice with 190</p></div><ol class="steps"><li>R5 looks at one call</li><li>The limit was meant for the order</li><li>What would you change?</li></ol></div>
+  <aside class="notes" data-minutes="2.5">Give them a minute. The rule says above 200 needs a person, and it looks only at this call. Two calls of 190 both pass. The fix is to compare the total for the order. I left it in, because this is what really happens: the rule was right in the handbook and slightly wrong in the code. That is why rules need tests, written by someone who wants the money.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Form alone passed all eight</th><td>A schema isn’t a policy</td><td>I picked the calls</td></tr><tr><th scope="row">Five rules stopped six</th><td>A small gate goes far</td><td>Real shops have more than five</td></tr><tr><th scope="row">190 twice got through</th><td>Test the rules like code</td><td>You must think of the trick</td></tr></tbody></table><p class="source">Source: demo/refund_rules.py</p></div>
+  <aside class="notes" data-minutes="1.5">Six stopped: five refused and one sent to a person. I wrote both the calls and the rules, so don’t quote it as a success rate.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: which rules to move first</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Move it to code when</th><th scope="col">Leave it in the prompt when</th></tr></thead><tbody><tr><th scope="row">Breaking it costs money or trust</th><td>It’s about tone or order of steps</td></tr><tr><th scope="row">Two people would decide the same</th><td>It needs judgement</td></tr><tr><th scope="row">Someone gains by getting past it</th><td>Nobody would try</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">You don’t need to move everything. Take the rules in your prompt that contain “never”, “must” or “only”. Each one is a wish until something checks it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a gate won’t catch</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Words</b><h3>Promises in the chat</h3><p>The gate sees calls. It doesn’t see sentences.</p></li><li><b class="tag">Doubt</b><h3>A rule that is wrong</h3><p>It will apply it perfectly, every time.</p></li><li><b class="tag">Around</b><h3>Another way in</h3><p>A second tool may reach the same money.</p></li></ul><p class="source">Source for the first: Pinsent Masons on Moffatt v. Air Canada, February 2024. The list is my view.</p></div>
+  <aside class="notes" data-minutes="2">The first one has a court case. In 2024 a Canadian tribunal held Air Canada responsible after its website chatbot told a customer they could ask for a bereavement fare after travelling. There was no wrong tool call. There was a wrong sentence. So watch what the agent promises, too, and let it quote the policy page instead of remembering it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Read your own prompt</h3><pre>Search it for:
+  never, must, only, always
+<mark>For each: what stops it
+if the model forgets?</mark>Nothing? Write the check.</pre></div><ol class="steps"><li>Start with money and personal data</li><li>Give each rule a number</li><li>Write one test that tries to cheat</li></ol></div>
+  <aside class="notes" data-minutes="1.5">You will probably find between five and twenty. Sort them by what it costs if they break. The first one often takes less than an hour, because the check already exists in the website. These estimates are mine.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Business</h3><i>Decide</i><p>Say what “reasonable” means, as a number.</p></li><li><h3>Architect</h3><i>Place</i><p>Rules in the system behind, facts from your records.</p></li><li><h3>Engineer</h3><i>Prove</i><p>One test for each rule, and one that tries to cheat.</p></li></ul></div>
+  <p class="ask">Which rule in your prompt has nothing behind it?</p>
+  <aside class="notes" data-minutes="1">Leave the question up.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What could someone talk your agent into?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question: won’t better models solve this? They will break fewer rules by accident. But you wouldn’t remove the limit from a good employee’s payment card either. Another: doesn’t this turn the agent back into a form? The conversation stays free. Only the moment when money moves is strict.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.youtube.com/watch?v=438fSpJ-FjE">Frank Coyle, Ontologies as Guardrails for Agents (video)</a></li><li><a href="https://www.youtube.com/watch?v=Sir59K8ZDPU">Frank Coyle, Why Agentic Systems Need Ontologies (video)</a></li><li><a href="https://arxiv.org/abs/2406.12045">Yao et al., τ-bench</a></li><li><a href="https://arxiv.org/pdf/2606.29225">Kang et al., PolicyGuard</a></li><li><a href="https://arxiv.org/abs/2602.16708">Palumbo et al., Formal Policy Enforcement for Agentic Systems</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://owasp.org/www-community/vulnerabilities/Business_logic_vulnerability">OWASP, Business logic vulnerability</a></li><li><a href="https://aws.amazon.com/blogs/security/why-policy-in-amazon-bedrock-agentcore-chose-cedar-for-securing-agentic-workflows/">AWS, Why Policy in AgentCore chose Cedar</a></li><li><a href="https://openai.github.io/openai-agents-python/guardrails/">OpenAI Agents SDK, Guardrails</a></li><li><a href="https://code.claude.com/docs/en/hooks">Claude Code hooks</a></li><li><a href="https://www.pinsentmasons.com/out-law/news/air-canada-chatbot-case-highlights-ai-liability-risks">Pinsent Masons, Air Canada chatbot case</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

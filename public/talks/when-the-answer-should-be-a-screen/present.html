@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Answer Should Be a Screen</title>
+<meta name="description" content="When an agent should answer with a form, a chart or a button and not with text, and how to do that safely.">
+<meta property="og:title" content="When the Answer Should Be a Screen">
+<meta property="og:description" content="When an agent should answer with a form, a chart or a button and not with text, and how to do that safely.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/when-the-answer-should-be-a-screen/">
+  <meta property="og:url" content="https://raghib.io/talks/when-the-answer-should-be-a-screen/">
+  <meta property="og:image" content="https://raghib.io/talks/when-the-answer-should-be-a-screen/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/when-the-answer-should-be-a-screen/social.png">
+</head>
+<body data-footer="When the Answer Should Be a Screen">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Beyond the chat box</p>
+    <h1>When the Answer <em>Should Be a Screen</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A circle with a branching path"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">The promise: you leave with a simple way to decide between text, a form and a chart, and a safe way to let an agent build the last two. I am not here to tell you that chat is dead. A lot of answers should stay text.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>7.5 min</span></li><li>Choose the shape, keep it safe <span>19.5 min</span></li><li class="live">Demo <span>7.5 min</span></li><li>Closing and takeaways <span>9 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo an agent asks for three screens and only gets one of them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“Which day?” “For how many?” “Inside or outside?” <em>Three questions. One small form</em></h2></div>
+  <aside class="notes" data-minutes="1">Read the questions out slowly, with a pause after each, so that the room feels the wait. We have had forms for this for thirty years. Then chat came, and we went back to asking one thing at a time.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What text is bad at</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Choose</b><h3>Seven options in a list</h3><p>You type back the name of the one you want.</p></li><li><b class="tag">Compare</b><h3>Three plans, five numbers</h3><p>You can’t hold it in your head.</p></li><li><b class="tag">Adjust</b><h3>“A bit cheaper, please”</h3><p>A slider says it better.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Text is good for an explanation and for one answer. It is slow when the reader has to do something with it. Choose, compare, adjust: when you hear one of those verbs, think about a screen.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>People chose the generated screen 84% of the time <em>over a chat answer</em></h2><p class="source">Source: Chen and others, Generative Interfaces for Language Models, 2025. Against Claude 3.7 in chat</p></div>
+  <aside class="notes" data-minutes="1.5">This is from a Stanford study with a hundred prepared questions. The screens were built by a model, on the spot, and people compared them with a chat answer from Claude 3.7. Against another chat model it was 69 percent. That is a big win. But look at the next slide before you go home and build it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>With people’s own questions, it was 51% to 41% <em>Still ahead, but no longer by much</em></h2><p class="source">Source: Chen and others, Generative Interfaces for Language Models, 2025. 380 questions from 76 people</p></div>
+  <aside class="notes" data-minutes="1.5">The same researchers also took 380 questions from 76 people’s own use. Now the screen won 51 percent and lost 41, and the rest were ties. So for close to half of what people really ask, a screen isn’t better. That is why the skill isn’t making screens. It is knowing when.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Choose the shape, keep it safe</h2><p class="sub">First the decision, then the way to build it.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Half of this part is about when. The other half is about how to do it without letting an agent run code in front of your user.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What does the person do next?</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 610" role="img" aria-label="One question with four answers. Read leads to text, fill in leads to a form, compare leads to a table or chart, and approve leads to a button."><rect class="node hot" x="20" y="240" width="400" height="120" rx="10"/><text class="on-hot" x="220" y="310">What’s next?</text><rect class="node" x="1050" y="20" width="560" height="120" rx="10"/><text x="1330" y="90">Read: text</text><rect class="node" x="1050" y="170" width="560" height="120" rx="10"/><text x="1330" y="240">Fill in: a form</text><rect class="node" x="1050" y="320" width="560" height="120" rx="10"/><text x="1330" y="390">Compare: a chart</text><rect class="node" x="1050" y="470" width="560" height="120" rx="10"/><text x="1330" y="540">Approve: a button</text><path class="wire" d="M420 270L1046 80"/><path class="wire" d="M420 290L1046 230"/><path class="wire" d="M420 310L1046 380"/><path class="wire" d="M420 330L1046 530"/></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">This is the whole decision. Don’t ask what the answer is. Ask what the person does with it. If they read it and go on, text. If they have to give you something, a form. If they weigh things, a table or a chart. If they say yes or no to something, a button that shows exactly what happens.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same request, the right shape</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">They ask</th><th scope="col">Good answer</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">“Is the shop open today?”</th><td>Text</td><td>One fact</td></tr><tr><th scope="row">“Book a table for Friday”</th><td>A form with Friday filled in</td><td>Two things are missing</td></tr><tr><th scope="row">“How did sales go this year?”</th><td>A chart and one sentence</td><td>A pattern over time</td></tr><tr><th scope="row">“Delete the old backups”</th><td>A list, a size, and a button</td><td>They have to see it first</td></tr><tr><th scope="row">“Why is my bill higher?”</th><td>Text, with a small table</td><td>A story with two numbers</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">In the second row, notice that Friday is already filled in. The agent’s job is to fill in what it knows and ask only for the rest. In the third row, the sentence matters as much as the chart. Say what the person should see in it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Stay with text when</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Short</b><h3>One line is enough</h3><p>A card around one fact is just decoration.</p></li><li><b class="tag">Reason</b><h3>You explain step by step</h3><p>In the study, people liked text for maths.</p></li><li><b class="tag">Far</b><h3>They aren’t looking</h3><p>Voice, a watch, an email.</p></li></ul><p class="source">Sources: Chen and others for the second. The rest is my view</p></div>
+  <aside class="notes" data-minutes="1.5">The Stanford study found that chat did well for maths-heavy answers and simple how-to questions, because extra parts only got in the way. The third one is mine: many answers are read somewhere that can’t show your form. So there must always be a text version.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three ways to make a screen</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Way</th><th scope="col">The agent sends</th><th scope="col">You control</th></tr></thead><tbody><tr><th scope="row">Ready-made</th><td>Data for a part you built</td><td>Everything</td></tr><tr><th scope="row">Described</th><td>A list of parts from your set</td><td>The parts and how they look</td></tr><tr><th scope="row">Written</th><td>Its own page, with code</td><td>Only the box around it</td></tr></tbody></table><p class="source">The three ways follow Ruben Casas, Postman, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Ruben Casas from Postman lays out these three in his talk at AI Engineer Europe. Going down the table you get more freedom and less control. I’d start at the top. Most products need about five ready-made parts, and they cover most of what people do.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two open formats, two ideas</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">MCP Apps</th><th scope="col">A2UI</th></tr></thead><tbody><tr><th scope="row">What is sent</th><td>A web page</td><td>A description of parts</td></tr><tr><th scope="row">Who draws it</th><td>The page, inside a closed frame</td><td>Your app, with its own parts</td></tr><tr><th scope="row">Kept safe by</th><td>The frame and a list of allowed sites</td><td>Only parts you registered</td></tr><tr><th scope="row">Status</th><td>Stable, January 2026</td><td>Version 1.0, November 2026</td></tr></tbody></table><p class="source">Sources: MCP Apps specification; Google Developers Blog, A2UI 1.0</p></div>
+  <aside class="notes" data-minutes="2">MCP Apps is part of the Model Context Protocol world. A2UI was started by Google. They aren’t rivals in every case: Google says its web renderer also works inside MCP Apps. Use the first when a tool brings its own screen into someone else’s chat. Use the second when it is your app and you want it to look like your app.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Describe the screen. <em>Don’t send code</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">When the agent sends a description, your code reads it and draws it. If it asks for something you don’t know, you don’t draw it. When it sends code, you have to trust the code, or lock it in. The agent may have read a web page written by somebody who wants something from your user. So treat what it sends like something from a stranger.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>A description</h2></div>
+  <div class="body"><div class="exhibit"><h3>A2UI, one message, shortened</h3><pre>{"updateComponents": {
+  "surfaceId": "greeting",
+  "components": [{
+<mark>    "component": "Text",</mark>    "id": "root",
+    "text": {"@path": "/name"}
+  }]}}</pre><p class="source">Source: A2UI specification, version 1.0</p></div><ol class="steps"><li>It names a part, and holds no code</li><li>The data comes in its own message</li><li>A part that isn’t known isn’t drawn</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This is based on the example in the A2UI specification. Text is the name of a part that the app already has. The path says where the words come from, and they arrive in another message. That is a nice detail: the agent can lay out a screen without ever seeing the private data on it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>If you do let it send a page</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Frame</b><h3>Closed off from yours</h3><p>It can’t read your page or your cookies.</p></li><li><b class="tag">Sites</b><h3>No connection by default</h3><p>It has to list each site, and you can say no.</p></li><li><b class="tag">Tools</b><h3>Only the ones you allow</h3><p>A button isn’t a back door.</p></li></ul><p class="source">Source: MCP Apps specification, 2026-01-26</p></div>
+  <aside class="notes" data-minutes="1.5">These are the rules of MCP Apps in my own words. The page runs in a closed frame. If it lists no sites, it can’t reach any. And tools can be marked as usable by the model, the page, or both. If you build your own version, copy these three first.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Never ask for a secret <em>in a form an agent made</em></h2><p class="source">Source: Model Context Protocol, Elicitation, 2026-07-28</p></div>
+  <aside class="notes" data-minutes="1.5">A form looks official, and people type what it asks for. The Model Context Protocol has a rule for its simple forms: a server must not ask for passwords, keys, tokens or card details there. For those, it must send the person to a real web page. That rule is worth taking over even if you never use the protocol.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Always have a text version</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Reach</b><h3>Some places show only text</h3><p>Email, a terminal, an old app.</p></li><li><b class="tag">Access</b><h3>A screen reader needs words</h3><p>Labels, not just colours.</p></li><li><b class="tag">Memory</b><h3>The agent has to remember</h3><p>What did the person pick, in words?</p></li></ul><p class="source">Sources: MCP Apps for the principle. The boxes are my view</p></div>
+  <aside class="notes" data-minutes="1.5">MCP Apps says the same: a tool must return something meaningful in text even when it has a screen. The third box catches people out. If someone moves a slider and the agent doesn’t hear about it, the next answer is wrong. Write the choice back into the conversation.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a made-up screen costs</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Wait</b><h3>“A minute or two”</h3><p>Google’s own figure for building a full page.</p></li><li><b class="tag">Change</b><h3>Different every time</h3><p>People can’t learn where the button is.</p></li><li><b class="tag">Test</b><h3>What do you test?</h3><p>The parts, and the rules for choosing them.</p></li></ul><p class="source">Source: Leviathan and others, Generative UI, Google Research, 2026, for the first</p></div>
+  <aside class="notes" data-minutes="1.5">The minute or two is from Google’s paper, and they add that people rated the results without counting the wait. In real life people count it. The second one bothers me most: we get fast with a tool because things stay where they are. So keep the same shape for the same question.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>People still preferred the page an expert made <em>56% to 30%</em></h2><p class="source">Source: Leviathan and others, Generative UI, Google Research, 2026. Information questions</p></div>
+  <aside class="notes" data-minutes="1.5">The same Google paper. On questions where people look for information, generated pages beat plain chat text by a wide margin, 90 percent. Against a page made by a human expert, they lost. So if you know a screen will be used every day, design it. Let the agent make the ones nobody would have had time to build.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the agent asked for</h3><pre>{"say": "Which day, how many…",
+ "title": "Book a table",
+ "parts": [
+<mark>  {"kind": "date", "label": "Day"},</mark>  {"kind": "number", …},
+  {"kind": "choice", …}]}</pre></div><ol class="steps"><li>We know three kinds of parts</li><li>Each reply is checked first</li><li>No match, and only the text is shown</li></ol></div>
+  <aside class="notes" data-minutes="1.5">No model here. I wrote three replies by hand, one good and two bad, so that everyone gets the same demo. The “say” line is the text version. If it is missing, the reply is refused as well.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Three replies</h2></div>
+  <div class="body"><div class="exhibit"><h3>python safe_screen.py</h3><pre>good  draw
+<mark>code  text only:
+      unknown part: script</mark>asks  text only:
+      asks for a secret</pre><p class="source">Source: demo/safe_screen.py</p></div><ol class="steps"><li>The first becomes a screen</li><li>The second tried to send a script</li><li>The third wanted a card number</li></ol></div>
+  <aside class="notes" data-minutes="2.5">The second one isn’t caught because we recognised an attack. It is caught because “script” isn’t on our short list. That is the advantage of a list of what is allowed. The third uses a normal number field with the label “Card number”, so the list isn’t enough and there is a second rule.</aside>
+</section>
+
+<section class="picture wide">
+  <div class="lead"><h2>One form, one turn</h2></div>
+  <div class="body"><figure><img src="screen.png" alt="A form titled Book a table with fields for day and people, a menu for inside or outside, and a button that says Check for a table"></figure><p class="source">Source: demo/safe_screen.py</p></div>
+  <aside class="notes" data-minutes="2">This is what the program drew from the first reply. Three questions would have been three turns in a chat. Notice the button: it says what happens next, and it doesn’t say “Submit”. And our code chose the colours and sizes, not the agent.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">An unknown part is never drawn</th><td>Keep a short list</td><td>Someone has to look after it</td></tr><tr><th scope="row">A secret was caught by its label</th><td>Add a rule for secrets</td><td>“Your 16 digits” would get through</td></tr><tr><th scope="row">Three turns became one</th><td>Use forms for missing facts</td><td>It says nothing about what people like</td></tr></tbody></table><p class="source">Source: demo/safe_screen.py</p></div>
+  <aside class="notes" data-minutes="1.5">Be honest about the second row. My rule looks for a few words, and anybody can write around it. In a real product, let sensitive things go through one page that you own, and tell people that you will never ask for them anywhere else.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: where I’d start</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Start with</th><th scope="col">Later</th><th scope="col">Maybe never</th></tr></thead><tbody><tr><th scope="row">Five ready-made parts</th><td>The agent combines them</td><td>The agent writes pages</td></tr><tr><th scope="row">A form for missing facts</th><td>Charts with one sentence</td><td>A dashboard on request</td></tr><tr><th scope="row">A button before each risky step</th><td>Remembering what people prefer</td><td>A new look every time</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The first column is a week or two of ordinary work, and it solves most of what bothers people about chat. The third column is what gets shown on stage. It’s fun, and I would like to be wrong about it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>How to know it helped</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Turns</b><h3>Fewer steps to done</h3><p>Count from the question to the result.</p></li><li><b class="tag">Escape</b><h3>They type anyway</h3><p>The form was the wrong shape.</p></li><li><b class="tag">Finish</b><h3>They complete it</h3><p>Half-filled forms tell you a lot.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1">The middle one is the best signal. If people ignore the form and type an answer instead, let them, and write down what they typed. That is your list of what to change.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Read ten chats</h3><pre>Where did the agent ask
+three things in a row?
+Where did a list have more
+than five rows?
+<mark>Pick one, and draw the form</mark></pre></div><ol class="steps"><li>On paper first</li><li>Fill in what you already know</li><li>Keep the text version</li></ol></div>
+  <aside class="notes" data-minutes="1">Ten real chats are enough to find one good place. Draw it on paper before anyone writes code, and show it to a colleague without explaining it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Ask</h3><i>What do they do next?</i><p>Read, fill in, compare, or approve.</p></li><li><h3>Describe</h3><i>Don’t send code</i><p>Draw only the parts you know.</p></li><li><h3>Keep</h3><i>The words</i><p>Every screen has a text version.</p></li></ul></div>
+  <p class="ask">Which of your chats should have been a form?</p>
+  <aside class="notes" data-minutes="1">Leave the question up.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Text, form, chart, or button?</em></h2></div>
+  <aside class="notes" data-minutes="4">Likely question: won’t people soon just talk to it? For many things, yes, and then you want text. But try choosing a seat on a plane by voice. Another: which format should I bet on? If you follow the shape from today, a list of parts with a text version, moving from one to another is work but not a rewrite.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2508.19227">Chen and others, Generative Interfaces for Language Models</a></li><li><a href="https://arxiv.org/abs/2604.09577">Leviathan and others, Generative UI: LLMs are Effective UI Generators</a></li><li><a href="https://github.com/modelcontextprotocol/ext-apps">MCP Apps specification</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation">Model Context Protocol, Elicitation</a></li><li><a href="https://developers.googleblog.com/en/a2ui-1-0-generative-ui">Google Developers Blog, A2UI 1.0</a></li><li><a href="https://a2ui.org/specification/v1.0-a2ui/">A2UI specification 1.0</a></li><li><a href="https://ai.engineer/talks/hCMrEfPG2Yg-generative-ui-for-mcp">Ruben Casas, Designing Generative UI for MCP Apps (talk)</a></li><li><a href="https://www.youtube.com/watch?v=Krzs8GeiWTc">Starting point: Generative UI... in Python? (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

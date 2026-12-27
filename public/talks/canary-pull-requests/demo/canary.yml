@@ -1,0 +1,21 @@
+# Example workflow, written from the docs and not run. Adapt it to your host.
+# It re-tests the reviewer when its rules change, and once a week in case the
+# model behind it changed. ./my-reviewer.sh is your own wrapper: it reads a
+# diff on standard input and prints `line: message` for each finding.
+name: canary
+on:
+  pull_request:
+    paths:
+      - REVIEW.md
+      - AGENTS.md
+      - ".github/instructions/**"
+  schedule:
+    - cron: "0 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 canary.py --reviewer ./my-reviewer.sh --runs 3

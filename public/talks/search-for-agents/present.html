@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search for Agents</title>
+<meta name="description" content="When plain text search is enough for an agent, when it needs an index, and how to test it on your own files.">
+<meta property="og:title" content="Search for Agents">
+<meta property="og:description" content="When plain text search is enough for an agent, when it needs an index, and how to test it on your own files.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/search-for-agents/">
+  <meta property="og:url" content="https://raghib.io/talks/search-for-agents/">
+  <meta property="og:image" content="https://raghib.io/talks/search-for-agents/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/search-for-agents/social.png">
+</head>
+<body data-footer="Search for Agents">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Building agents</p>
+    <h1>Search for Agents <em>Exact words, meaning, or both?</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A database cylinder"><path class="shape" d="M40 90C40 30 360 30 360 90V310C360 370 40 370 40 310Z"/><path class="ink" d="M80 165C120 200 280 200 320 165M80 245C120 280 280 280 320 245"/></svg>
+  <aside class="notes" data-minutes="1">Before an agent can answer or change anything, it has to find the right thing to read. There are two families of search, and people argue about them as if one had to win. The promise for today: a way to choose, with evidence, and a small test you can copy for your own files.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>6.5 min</span></li><li>What the evidence says <span>15.5 min</span></li><li class="live">Demo <span>10 min</span></li><li>Closing and takeaways <span>12.5 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo we ask 30 questions about 1,180 functions and compare three kinds of search. One of the results went against what I expected.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An agent can’t reason about <em>a file it never opened</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1">When an agent gives a wrong answer, we tend to blame the model. Very often the model never saw the right page. So before you change the model, ask what it read.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two ways to find something</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">Exact words</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">How it works</th><td>Matches the letters you typed</td><td>Compares numbers made from the text</td></tr><tr><th scope="row">Common tools</th><td>grep, BM25</td><td>Embeddings and an index</td></tr><tr><th scope="row">Good at</th><td>Names, codes, error messages</td><td>Questions in other words</td></tr><tr><th scope="row">Bad at</th><td>Synonyms</td><td>Rare names, telling near twins apart</td></tr><tr><th scope="row">Before you start</th><td>Nothing, or a light index</td><td>Build an index and keep it fresh</td></tr></tbody></table><p class="source">A general description. The “bad at” row is what we test in the demo.</p></div>
+  <aside class="notes" data-minutes="2">Grep looks for a piece of text. BM25 also looks for words, but ranks the results: rare words count more, and long documents count a bit less. Embeddings turn text into a list of numbers so that similar meanings land near each other. Say this slowly, because the rest of the talk depends on it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The person has changed. <em>The searcher is now a model</em></h2><p class="source">Idea: Jo Kristian Bergum, The unreasonable effectiveness of BM25 for agentic search</p></div>
+  <aside class="notes" data-minutes="1.5">Jo Kristian Bergum makes this point in a talk on BM25. People type two or three words. A model can write a long, specific query, try ten versions, and read every result. A simple tool becomes much stronger when the user is that patient. This is why a method from the nineties is back in the conversation.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>What the evidence says</h2><p class="sub">Four studies. They seem to disagree, until you look at the setup.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">I picked these because each measures something slightly different. Watch the setup, not only the score.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four tests, four answers</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Who tested</th><th scope="col">What they searched</th><th scope="col">What they found</th></tr></thead><tbody><tr><th scope="row">Sen et al.</th><td>Old chat history</td><td>Exact words usually ahead</td></tr><tr><th scope="row">Cursor</th><td>Code, large and small</td><td>Meaning adds 12.5% accuracy</td></tr><tr><th scope="row">Braintrust</th><td>Bug fixes in one code base</td><td>Same accuracy, 4 times the cost</td></tr><tr><th scope="row">Xue et al.</th><td>Files in code repositories</td><td>Combining is the safe choice</td></tr></tbody></table><p class="source">Sources: the papers and posts on the last slide. Braintrust figures are from the video description</p></div>
+  <aside class="notes" data-minutes="2">Cursor sells a code editor with its own meaning-based index, and it reports 12.5 percent higher accuracy on average, from 6.5 to 23.5 depending on the model. Braintrust sells evaluation tools; in their test vector search reached the same accuracy and cost about four times as much. The other two are research papers. None of them is wrong. They asked different questions.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Same search, different agent program</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Model and program</th><th scope="col">Exact words</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">GPT-5.4, Codex CLI</th><td>93.1</td><td>75.9</td></tr><tr><th scope="row">Same, results saved to a file</th><td>55.2</td><td>67.2</td></tr><tr><th scope="row">Claude Opus 4.6, Claude Code</th><td>76.7</td><td>75.0</td></tr><tr><th scope="row">Same, results saved to a file</th><td>68.1</td><td>79.3</td></tr></tbody></table><p class="source">Source: Sen et al., Is Grep All You Need? (2026), table 1</p></div>
+  <aside class="notes" data-minutes="2">This is my favourite table in the talk. The numbers are percent correct on 116 questions about old conversations. First line: exact words win by a lot. Second line: the same model and the same search, but the results go to a file that the agent has to open. Now meaning wins. The way results reach the model moved the score more than the kind of search did. The authors say clearly that they don’t claim grep wins in general.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The way results reach the model <em>can matter more than the search</em></h2><p class="source">Source: Sen et al., Is Grep All You Need? (2026): 93.1 against 55.2</p></div>
+  <aside class="notes" data-minutes="1.5">If you take one thing to work tomorrow, take this. Before you buy an index, look at what the agent gets back. Is it cut off? Is it a file it has to open? Does it show the path and the line number? In one of the rows we just saw, that changed the score by almost 38 points.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When exact words are enough</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Names</b><h3>You know what it’s called</h3><p>Functions, error codes, order numbers.</p></li><li><b class="tag">Fresh</b><h3>It changes every minute</h3><p>There is no index that can be out of date.</p></li><li><b class="tag">Small</b><h3>It fits in one place</h3><p>The agent can try again for almost nothing.</p></li></ul><p class="source">Idea: George He, Grep or Embeddings? The grouping is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Code is the best case for this. It is text, it is local, and one file points to the next through imports and names. George He of LlamaIndex explains it this way in a talk, and adds that company documents are the opposite: huge, messy, and full of scans.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When you need meaning</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Words</b><h3>People say it differently</h3><p>The manual says “terminate”, they ask how to quit.</p></li><li><b class="tag">Scale</b><h3>Too much to look through</h3><p>Large collections, where a second try is slow.</p></li><li><b class="tag">Format</b><h3>It isn’t plain text</h3><p>Slides and scans need reading first.</p></li></ul><p class="source">The 1,000-file figure in the notes is from Cursor. The grouping is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">The first is the real reason. If nobody shares vocabulary with the document, exact words find nothing. Cursor also saw the biggest effect on how much code people kept in projects of a thousand files or more: 2.6 percent, against 0.3 percent overall. That is a real gain and a small one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Let the model write the words</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A question goes to the model, which writes likely names, then exact search finds the file."><rect class="node" x="10" y="200" width="260" height="120" rx="10"/><text x="140" y="270">Question</text><rect class="node hot" x="450" y="200" width="300" height="120" rx="10"/><text class="on-hot" x="600" y="270">Likely names</text><rect class="node" x="930" y="200" width="280" height="120" rx="10"/><text x="1070" y="270">Exact search</text><rect class="node" x="1390" y="200" width="260" height="120" rx="10"/><text x="1520" y="270">Right file</text><path class="wire" d="M270 260H446"/><path class="wire" d="M750 260H926"/><path class="wire" d="M1210 260H1386"/><path class="wire" d="M1070 320V450H600V324"/><text class="small" x="835" y="500">Nothing found? Guess again</text></svg><p class="source">Source: Xue et al., Embeddings vs. Grep (2026)</p></div>
+  <aside class="notes" data-minutes="2">This is the trick between the two camps. You ask how to stop people logging in too often. The model guesses names that might be in the code: rate limit, throttle, max attempts. Then a plain search finds them. Xue and colleagues call it generate-then-grep. On their curated questions it beat meaning-based search, 0.613 against 0.532 on their ranking score. They warn that the model may already know these public projects, so test it on yours.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Could we pick the right one each time?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Approach</th><th scope="col">Ranking score</th></tr></thead><tbody><tr><th scope="row">Exact words only</th><td>0.432</td></tr><tr><th scope="row">Meaning only</th><td>0.533</td></tr><tr><th scope="row">Combine both, always</th><td>0.551</td></tr><tr><th scope="row">Choose for each question</th><td>0.557</td></tr></tbody></table><p class="source">Source: Xue et al., Embeddings vs. Grep (2026), 539 questions, table 3</p></div>
+  <aside class="notes" data-minutes="1.5">Everybody’s first idea is a router: look at the question and choose. The authors tried it. It gained 0.005 over always combining, which is too small to call a difference, and they say no method they tried could predict the winner for a question. So combining by default is reasonable. It is also only 0.019 better than meaning alone, so don’t expect magic.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How two lists become one</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Two searches run, their rankings are merged by position, and the agent reads the top five."><rect class="node" x="10" y="60" width="320" height="120" rx="10"/><text x="170" y="130">Exact words</text><rect class="node" x="10" y="360" width="320" height="120" rx="10"/><text x="170" y="430">Meaning</text><rect class="node hot" x="560" y="210" width="340" height="120" rx="10"/><text class="on-hot" x="730" y="280">Merge by rank</text><rect class="node" x="1120" y="210" width="300" height="120" rx="10"/><text x="1270" y="280">Top five</text><path class="wire" d="M330 120H445V240H556"/><path class="wire" d="M330 420H445V300H556"/><path class="wire" d="M900 270H1116"/></svg><p class="source">Reciprocal rank fusion, as in demo/search_three_ways.py</p></div>
+  <aside class="notes" data-minutes="1.5">The usual way is called reciprocal rank fusion. You ignore the scores, because they aren’t comparable, and use only the position. A document near the top of either list ends up near the top of the merged list. It is about four lines of code. It has a weakness too, and we will see it in the demo.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What some coding tools do</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Tool</th><th scope="col">Exact words</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">Cursor</th><td>Yes</td><td>Yes, its own model</td></tr><tr><th scope="row">VS Code with Copilot</th><td>Yes</td><td>Yes, with an index</td></tr><tr><th scope="row">Copilot cloud agent</th><td>Yes</td><td>Added in March 2026</td></tr></tbody></table><p class="source">Sources: Cursor blog, VS Code docs, GitHub changelog. Read December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">These are all from the vendors’ own pages. GitHub says adding meaning-based search made its cloud agent 2 percent faster with no change in quality. Cursor says the combination works best. Claude Code is the well known example of the other choice: search tools and no index, which speakers at the conference describe, though I haven’t put it in the table because I didn’t find it stated in the official docs. Check again before you rely on this, it changes quickly.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>30 questions, 1,180 functions</h3><pre>name     cmp_to_key
+meaning  delete a folder and
+         everything inside it
+<mark>mixed    zip extract every file</mark></pre><p class="source">Source: demo/search_three_ways.py, my own run</p></div><ol class="steps"><li>The files are Python’s own library</li><li>I fixed each right answer before the first run</li><li>Count: is it in the first five?</li></ol></div>
+  <aside class="notes" data-minutes="1.5">I used Python’s standard library because everybody has it. Each function with a description is one document. Ten questions use the exact name, ten use none of the right words, ten are in between. The meaning model is small, general, and not made for code. A better one would do better. Ask the room to vote: which search wins?</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Results</h2></div>
+  <div class="body"><div class="exhibit"><h3>Right answer in the first five</h3><pre>          words  meaning  both
+name       9      10      10
+meaning    3       6       4
+mixed      8       8       9
+<mark>all 30    20      24      23</mark></pre><p class="source">Source: demo/search_three_ways.py, my own run</p></div><ol class="steps"><li>Meaning did well on names too</li><li>Combining didn’t win</li><li>One question apart is a tie</li></ol></div>
+  <aside class="notes" data-minutes="3.5">I expected both to win, and it didn’t. 24 against 23 is a tie with thirty questions. Look at the second line: exact words found three of ten, and when you merge a bad list with a decent one, the bad one pulls it down. In the studies we saw, both lists were decent. So the advice is: combine when each one is useful alone.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>One miss</h2></div>
+  <div class="body"><div class="exhibit"><h3>Where the right answer landed</h3><pre>“cut a sentence short and
+ put dots at the end”
+words    1026
+meaning     2
+<mark>both       27</mark></pre><p class="source">Source: demo/search_three_ways.py, my own run</p></div><ol class="steps"><li>The right one: textwrap.shorten</li><li>No useful word in common</li><li>Merging pushed it off the page</li></ol></div>
+  <aside class="notes" data-minutes="2">This is the weakness of merging by rank. Meaning had it in second place. Exact words had it in place 1,026, because almost nothing matches. The merged list puts it 27th, and an agent that reads the first five never sees it. Now ask the room: what words would you search for? Someone will say truncate, or shorten. That is what the model does when it writes the words itself.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Another miss</h2></div>
+  <div class="body"><div class="exhibit"><h3>“where is copytree defined”</h3><pre>words     15
+meaning    1
+<mark>both       2</mark></pre><p class="source">Source: demo/search_three_ways.py, my own run</p></div><ol class="steps"><li>The name is right there</li><li>“where” and “defined” got in the way</li><li>An agent would search for copytree</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This one is my fault, and it is typical. I sent the whole question to the word search, and the common words matched other functions. A person or an agent would type only the name and get it at once. So a poor result can come from a poor query. Look at the queries before you blame the search.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Meaning won on other words</th><td>Exact words alone isn’t enough</td><td>An agent can retry, my script can’t</td></tr><tr><th scope="row">Merging hid a good answer</th><td>Check each list alone first</td><td>Another weighting may fix it</td></tr><tr><th scope="row">24 against 23</th><td>Don’t choose on this</td><td>30 questions, one small model</td></tr></tbody></table><p class="source">Source: demo/search_three_ways.py, my own run</p></div>
+  <aside class="notes" data-minutes="1.5">Be clear about the size. Thirty questions that I wrote, one library, one small model, and no agent. The useful part isn’t my score. It is that the test is small enough to rebuild with your files.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three things a score doesn’t show</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Ask</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">Who may see this document?</th><td>An index can forget the permissions</td></tr><tr><th scope="row">How old is the index?</th><td>Yesterday’s answer looks just as sure</td></tr><tr><th scope="row">What did the whole task cost?</th><td>Cheap search can mean many more tries</td></tr></tbody></table><p class="source">The last row follows Braintrust’s result. The rest is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Permissions come first. If you copy documents into an index, the access rules must come along, and be checked for the person asking. I have a separate talk on that. On cost, compare a finished task and not one search: in Braintrust’s test the agent kept on searching because the pieces it got lacked context.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: where I’d start</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">If you have</th><th scope="col">Start with</th><th scope="col">Add later</th></tr></thead><tbody><tr><th scope="row">Code</th><td>Exact words, model writes them</td><td>Meaning, if it misses</td></tr><tr><th scope="row">Company documents</th><td>Both</td><td>Better reading of scans</td></tr><tr><th scope="row">Under about 500 pages</th><td>No search, send it all</td><td>Search, when it grows</td></tr></tbody></table><p class="source">My view. The 500 pages are from Anthropic, Contextual Retrieval</p></div>
+  <aside class="notes" data-minutes="2">The third row comes from Anthropic’s advice in 2024: under 200,000 tokens, which is about 500 pages, you can put everything in the prompt. Watch the cost of that if you ask many questions. For code I would start simple, because an index is one more thing to run and keep fresh.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Fix these before you add an index</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Results</b><h3>Show path and line</h3><p>So the agent can open the right place.</p></li><li><b class="tag">Limit</b><h3>Say when it was cut</h3><p>“20 of 340 shown” tells it to narrow down.</p></li><li><b class="tag">Empty</b><h3>Help when nothing matches</h3><p>Suggest other words. Don’t return a blank.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">These cost an afternoon. The last one is easy to miss: an agent that gets an empty result often decides that the thing doesn’t exist. Say “no exact match, try a shorter term” and it will try again.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>A test of your own</h3><pre>Take 20 real questions
+Write the right file for each
+<mark>Run words, meaning, both</mark>Count: in the first five?
+Read every miss</pre></div><ol class="steps"><li>Take questions from chat or tickets</li><li>Fix the answers before you run</li><li>Keep the file, it’s your test from now on</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Use questions people really asked. Write down the right answers first, or you will grade yourself kindly. Reading the misses teaches you more than the total does.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Look</h3><i>First</i><p>Check what the agent read before you blame the model.</p></li><li><h3>Start</h3><i>Simple</i><p>Exact words, with the model writing them.</p></li><li><h3>Measure</h3><i>Then add</i><p>Add meaning when your own misses ask for it.</p></li></ul></div>
+  <p class="ask">What was the last thing your agent couldn’t find?</p>
+  <aside class="notes" data-minutes="1">Leave the question up.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which question would your search miss?</em></h2></div>
+  <aside class="notes" data-minutes="5">A likely question: which embedding model should I use? I would answer with the test, because the ranking changes every few months. Another: what about graphs or the editor’s own “find references”? They are very good for code, because they follow real links instead of similar text. Use them if your agent can reach them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2605.15184">Sen et al., Is Grep All You Need?</a></li><li><a href="https://arxiv.org/pdf/2611.20455">Xue et al., Embeddings vs. Grep</a></li><li><a href="https://cursor.com/blog/semsearch">Cursor, Improving agent with semantic search</a></li><li><a href="https://www.youtube.com/watch?v=T3SS931wU0I">Jess Wang, Braintrust, We Ran the Eval (video)</a></li><li><a href="https://www.youtube.com/watch?v=fZH97QHHYjY">Jo Kristian Bergum, BM25 for agentic search (video)</a></li><li><a href="https://www.youtube.com/watch?v=X4w2Pkz5tDY">George He, LlamaIndex, Grep or Embeddings? (video)</a></li><li><a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic, Contextual Retrieval</a></li><li><a href="https://code.visualstudio.com/docs/agents/reference/workspace-context">VS Code, How Copilot understands your workspace</a></li><li><a href="https://github.blog/changelog/2026-03-17-copilot-coding-agent-works-faster-with-semantic-code-search/">GitHub, Copilot coding agent and semantic code search</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

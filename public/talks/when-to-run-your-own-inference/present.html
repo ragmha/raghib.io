@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Is Running Your Own Model Worth It?</title>
+<meta name="description" content="A way to decide between paying per token and running GPUs yourself, with a break-even you can calculate.">
+<meta property="og:title" content="When Is Running Your Own Model Worth It?">
+<meta property="og:description" content="A way to decide between paying per token and running GPUs yourself, with a break-even you can calculate.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/when-to-run-your-own-inference/">
+  <meta property="og:url" content="https://raghib.io/talks/when-to-run-your-own-inference/">
+  <meta property="og:image" content="https://raghib.io/talks/when-to-run-your-own-inference/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/when-to-run-your-own-inference/social.png">
+</head>
+<body data-footer="When to run your own inference">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Running AI systems in production</p>
+    <h1>When is running your own model worth it? <em>A decision you can calculate</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Three rising bars"><path class="shape" d="M40 370V240H130V370ZM155 370V150H245V370ZM270 370V50H360V370Z"/><path class="ink" d="M85 300V310M200 210V310M315 110V310"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: by the end they can put their own numbers into one calculation, and name the reasons that have nothing to do with cost. I don’t quote GPU prices, because they change and depend on your contract.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>The cost, the work, and the good reasons <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes. The demo is a calculator, so think of your own monthly token count while I talk. Five minutes are kept for questions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A GPU costs the same <em>whether anyone is asking or not</em></h2></div>
+  <aside class="notes" data-minutes="1">This is the whole economic argument in one line. Pay per token and an idle hour is free. Rent a GPU and an idle hour costs the same as a busy one. So the question is less about price per token, and more about how busy you can keep the machine.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three reasons people give</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Cost</b><h3>“It will be cheaper”</h3><p>Sometimes. It depends on how busy the GPUs are.</p></li><li><b class="tag">Control</b><h3>“We need this exact model”</h3><p>Your own fine-tune, a fixed version, or unusual settings.</p></li><li><b class="tag">Place</b><h3>“Data must stay here”</h3><p>A real rule, or a feeling. Find out which.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Ask the room which one brought them here. Cost is the most common and the weakest without a calculation. Control and place can be decisive even when the numbers say no. For the third, ask to see the rule in writing, because many providers now offer regional processing.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four ways to run a model</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Option</th><th scope="col">You pay for</th><th scope="col">You run</th></tr></thead><tbody><tr><th scope="row">Pay per token</th><td>Tokens</td><td>Nothing</td></tr><tr><th scope="row">Reserved capacity</th><td>A fixed amount per hour</td><td>Capacity planning</td></tr><tr><th scope="row">Managed GPUs</th><td>Model copies, by time</td><td>Model choice and scaling</td></tr><tr><th scope="row">Your own cluster</th><td>Machines, by time</td><td>Everything</td></tr></tbody></table><p class="source">Examples: Azure provisioned throughput, Foundry managed compute, Bedrock Custom Model Import</p></div>
+  <aside class="notes" data-minutes="2.5">The first row is what most APIs from OpenAI, Anthropic, Google, and others offer. The second is dedicated throughput, such as Azure’s provisioned units. The third is Foundry managed compute or Bedrock Custom Model Import, where the provider runs the serving software. The fourth is vLLM or something similar on Kubernetes, in any cloud. People often compare only the first and the last. The third deserves a look.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What you take over</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Your app calls a router, which sends requests to a model server on GPU nodes. Images, drivers, and scaling all belong to you."><rect class="node" x="10" y="60" width="200" height="120" rx="10"/><text x="110" y="130">App</text><rect class="node" x="430" y="60" width="220" height="120" rx="10"/><text x="540" y="130">Router</text><rect class="node hot" x="870" y="60" width="290" height="120" rx="10"/><text class="on-hot" x="1015" y="130">Model server</text><rect class="node" x="1380" y="60" width="270" height="120" rx="10"/><text x="1515" y="130">GPU nodes</text><rect class="node" x="430" y="360" width="220" height="120" rx="10"/><text x="540" y="430">Scaling</text><rect class="node" x="1330" y="360" width="320" height="120" rx="10"/><text x="1490" y="430">Drivers, patches</text><path class="wire" d="M210 120H426"/><path class="wire" d="M650 120H866"/><path class="wire" d="M1160 120H1376"/><path class="wire" d="M650 420H1015V184"/><path class="wire" d="M1515 360V184"/><text class="small" x="1015" y="35">Yours in a cluster of your own</text></svg></div>
+  <aside class="notes" data-minutes="2.5">With a per-token API you own the first box. With your own cluster you own all six. None of them is exotic, but each one has upgrades, alerts, and a night when it breaks. Ask who in the team has replaced a GPU driver before.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>The cost, the work, and the good reasons</h2><p class="sub">Busy machines are cheap. Quiet ones are not.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">First what the measurements say, then the work people forget, then when it is worth it anyway.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same GPU, very different prices</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Load on one H100</th><th scope="col">Cost per million output tokens</th></tr></thead><tbody><tr><th scope="row">1 request a second</th><td>$7.60</td></tr><tr><th scope="row">Fully loaded</th><td>$0.31</td></tr><tr><th scope="row">Difference</th><td>About 24 times</td></tr></tbody></table><p class="source">Source: Patil, Beyond Per-Token Pricing, arXiv 2606.11690, 2026</p></div>
+  <aside class="notes" data-minutes="2.5">These are measurements for Llama 3.1 8B from a 2026 paper by Chitral Patil. The hardware, the model, and the rental price are identical. Only the number of requests changes. The setup has limits: random text, one serving engine, and a single author. The shape is what matters, and across the paper’s setups the gap was between 17 and 36 times on that GPU.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Benchmarks quote a full GPU <em>Your traffic has nights and weekends</em></h2></div>
+  <aside class="notes" data-minutes="1">Providers mix the traffic of many customers, so their machines stay busy. Yours follow your own users. If they work office hours in one time zone, the machine is quiet for most of the week. Look at your own graph of requests per hour before you look at any price list.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The break-even in one line</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Piece</th><th scope="col">Where you get it</th></tr></thead><tbody><tr><th scope="row">GPU cost per hour</th><td>Your cloud contract</td></tr><tr><th scope="row">Nodes that stay on</th><td>At least two, if one may fail</td></tr><tr><th scope="row">Tokens per second</th><td>Your own load test</td></tr><tr><th scope="row">Price per million tokens</th><td>What you pay today</td></tr><tr><th scope="row">Hours of people’s time</th><td>An honest guess, then track it</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Monthly cost divided by the price you pay per million tokens gives the tokens you need. Compare that with what the machines can produce. If you need more than they can make, it never pays off. The demo does exactly this. The third row is where people cheat, by using the number from a blog post instead of their own test at a speed users accept.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What the studies leave out</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">People</b><h3>Not in the model</h3><p>A 2025 cost study counts hardware and power, and leaves staff for later.</p></li><li><b class="tag">Load</b><h3>Assumed to be full</h3><p>It compares against the most the hardware could produce.</p></li><li><b class="tag">Models</b><h3>They get replaced</h3><p>The model you tuned for may be old in a year.</p></li></ul><p class="source">Source: Pan and others, arXiv 2509.18101, 2025. The last point is my own.</p></div>
+  <aside class="notes" data-minutes="1.5">I want to be fair to the paper from Carnegie Mellon. It is careful, it states these limits, and it finds that small models can pay back within a few months. But that is the best case, because the machines are assumed to be busy in working hours and nobody is paid to run them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The work, by option</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Task</th><th scope="col">Managed GPUs</th><th scope="col">Your own cluster</th></tr></thead><tbody><tr><th scope="row">GPU drivers and patches</th><td>Provider</td><td>You, or a managed node pool</td></tr><tr><th scope="row">Serving software upgrades</th><td>Provider</td><td>You</td></tr><tr><th scope="row">Scaling rules</th><td>You choose the limits</td><td>You build and test them</td></tr><tr><th scope="row">Content filters</th><td>Check. May be separate</td><td>You add them</td></tr><tr><th scope="row">The 3 a.m. alert</th><td>Shared</td><td>You</td></tr></tbody></table><p class="source">Sources: Foundry managed compute docs; Kubernetes GPU docs from Azure. Simplified.</p></div>
+  <aside class="notes" data-minutes="2">A simplified view, so check your provider. In Foundry managed compute, for example, the docs say the built-in safety filters are not in the path, and you call them yourself. On Kubernetes the line moves too: some clouds now install and maintain the drivers for you if you ask for it when creating the node pool.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Scaling is slow, so scale on the queue</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Slow</b><h3>Minutes to a new copy</h3><p>KAITO’s guide allows up to 10 for the machine, 20 for the model.</p></li><li><b class="tag">Signal</b><h3>Watch waiting requests</h3><p>vLLM reports the queue, cache use, and time to first token.</p></li><li><b class="tag">Trap</b><h3>A busy GPU looks full</h3><p>It can read as busy with plenty of room left.</p></li></ul><p class="source">Sources: KAITO on Kubernetes guide; vLLM metrics; Google Kubernetes Engine inference guide</p></div>
+  <aside class="notes" data-minutes="2">A web server starts in seconds. A model server needs a machine, a driver, and many gigabytes of weights. By the time the new one is ready, the spike may be over. So keep some room, scale on the length of the queue, and send the overflow to a per-token API if your data rules allow it. Google’s Kubernetes guidance also favours queue and batch size over GPU utilisation.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Fast for one, or cheap for all</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">First word</b><h3>How long until it starts</h3><p>People notice this in chat. Nobody notices it in a nightly job.</p></li><li><b class="tag">Together</b><h3>More at once is cheaper</h3><p>The server groups requests, and each one gets a little slower.</p></li><li><b class="tag">Decide</b><h3>Set the limit first</h3><p>Then find the most requests you can serve within it.</p></li></ul><p class="source">See: vLLM metrics for time to first token and queue length</p></div>
+  <aside class="notes" data-minutes="1.5">The low price per token comes from serving many requests together. Push that too far and every user waits. So a tokens-per-second number means nothing without the waiting time that came with it. Choose the limit with your product owner, test up to it, and put that result in the calculator.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Batch work changes the answer</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Live requests go to a per-token API. Overnight jobs go into a queue that keeps your own GPU busy until it is empty, and then the GPU is switched off."><rect class="node" x="10" y="60" width="300" height="120" rx="10"/><text x="160" y="130">Live requests</text><rect class="node" x="680" y="60" width="320" height="120" rx="10"/><text x="840" y="130">Per-token API</text><rect class="node" x="10" y="360" width="300" height="120" rx="10"/><text x="160" y="430">Overnight jobs</text><rect class="node" x="560" y="360" width="220" height="120" rx="10"/><text x="670" y="430">Queue</text><rect class="node hot" x="1000" y="360" width="250" height="120" rx="10"/><text class="on-hot" x="1125" y="430">Your GPU</text><rect class="node" x="1470" y="360" width="184" height="120" rx="10"/><text x="1562" y="430">Off</text><path class="wire" d="M310 120H676"/><path class="wire" d="M310 420H556"/><path class="wire" d="M780 420H996"/><path class="wire" d="M1250 420H1466"/><text class="small" x="1125" y="325">Busy until the queue is empty</text></svg><p class="source">Batch discount example: Azure deployment types documentation</p></div>
+  <aside class="notes" data-minutes="2">If nobody is waiting, you can fill the machine completely and then switch it off. That is the cheap end of the table we saw. So a mixed setup is often sensible: live traffic on an API, and bulk summaries, labels, or embeddings on your own GPU. Compare with batch discounts first. Several providers offer them, and Azure lists fifty percent.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Good reasons that aren’t cost</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Rules</b><h3>It can’t leave the building</h3><p>A written rule, a disconnected site, or a contract.</p></li><li><b class="tag">Fixed</b><h3>The model must not change</h3><p>You need the same version for years, for example in a regulated product.</p></li><li><b class="tag">Yours</b><h3>You trained it</h3><p>A fine-tuned open model that nobody else will host.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">If one of these holds, the break-even is only the price of a requirement. Pay it and move on. For the second, look at the retirement pages of the API providers: hosted models are commonly switched off within a year or two of release. Weights on your own disk stay.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Keep a way back</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Shape</b><h3>One interface for all</h3><p>vLLM can serve an OpenAI-style API, so most client code stays the same.</p></li><li><b class="tag">Tests</b><h3>The same questions</h3><p>Run one evaluation set against every option you might use.</p></li><li><b class="tag">Terms</b><h3>A short commitment</h3><p>Rent by the month until your load has been steady for a while.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">You will probably change your mind, in one direction or the other. Moving is cheap if the code talks to one interface and you can measure quality. It is expensive if prompts, tools, and contracts all assume one setup. The interface being the same doesn’t mean the answers are, so keep the tests.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: where I’d start</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Default</b><h3>Pay per token</h3><p>Until you can show a steady, high load for three months.</p></li><li><b class="tag">Next</b><h3>Managed GPUs</h3><p>When you need your own model, and not your own cluster.</p></li><li><b class="tag">Last</b><h3>Your own cluster</h3><p>When a team already runs GPUs and wants to.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The word team in the third point is deliberate. One enthusiastic person is a risk. People who disagree usually have large steady volume or strict data rules, and they are often right for their own case.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>breakeven.py, example numbers</h3><pre>--gpu-hour 4
+--price 0.60
+--tokens-per-sec 2500
+--nodes 2
+<mark>--team-hours 40 --team-rate 90</mark></pre></div><ol class="steps"><li>Read the inputs aloud</li><li>Run it without the team</li><li>Run it with the team</li><li>Put in a number from the room</li></ol><p class="source">Example inputs, not real prices</p></div>
+  <aside class="notes" data-minutes="1.5">These inputs are examples to show the calculation, and not real prices. Say that clearly. Run python3 demo/breakeven.py with the values on the slide. Then take a real number from someone who is willing to share one.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>Two nodes, every hour of the month</h3><pre>GPU nodes    5,840 a month
+Team time    3,600 a month
+Break-even, GPU only:
+   74% busy
+<mark>Break-even, GPU and team:
+   120% busy  (never)</mark></pre></div><ol class="steps"><li>The GPUs alone could pay off</li><li>74% busy is a lot, day and night</li><li>With people, it never does</li></ol><p class="source">Output of demo/breakeven.py with example inputs</p></div>
+  <aside class="notes" data-minutes="2.5">Let the last line sink in. Forty hours a month is one person for a quarter of their time, which is modest for a system that has to stay up. In this example it turns a maybe into a no. With ten times the traffic the team cost would hardly change, and the answer could turn around.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Which input moves the answer most?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Change one thing</th><th scope="col">Break-even with team</th></tr></thead><tbody><tr><th scope="row">As shown</th><td>120% busy</td></tr><tr><th scope="row">Price per token twice as high</th><td>60% busy</td></tr><tr><th scope="row">Twice the tokens per second</th><td>60% busy</td></tr><tr><th scope="row">Team time cut in half</th><td>97% busy</td></tr></tbody></table><p class="source">Calculated with demo/breakeven.py from the same example inputs</p></div>
+  <aside class="notes" data-minutes="2">All three rows come from the same script. Doubling the speed you get from a machine does as much as doubling the price you avoid. That is why your own load test matters more than the price list. Also try halving the per-token price, since prices have tended to fall.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Being right today isn’t enough <em>Run it again with next year’s price</em></h2></div>
+  <aside class="notes" data-minutes="2">The per-token price is the one input you don’t control. If a new small model does your job for half the price, your break-even doubles. A year’s GPU commitment is a bet against that. Ask what price drop would make you regret it, and whether you can leave.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Four numbers before any GPU</h3><pre>1. Tokens a month, by hour
+2. What you pay per million
+3. Your quietest eight hours
+<mark>4. Who would run it, by name</mark></pre></div><ol class="steps"><li>Export your usage</li><li>Run the calculator</li><li>Ask about batch discounts</li><li>Try a managed option for a week</li></ol></div>
+  <aside class="notes" data-minutes="1">You can get the first three from your provider’s usage page in half an hour. The fourth is the hard one. If there is no name, you have your answer for now.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Remember</h3><i>One idea</i><p>You pay for the hours, so keep the machine busy.</p></li><li><h3>Decide</h3><i>With your team</i><p>Is the reason cost, control, or place? Each needs different evidence.</p></li><li><h3>Run</h3><i>This week</i><p>Load-test one model at a speed your users accept. Then calculate.</p></li></ul></div>
+  <p class="ask">When is running your own inference worth the extra work?</p>
+  <aside class="notes" data-minutes="1">Spoken version: when you have a steady high load and a team that wants to run it, or a rule that leaves no choice. Otherwise pay per token, and look at managed GPUs when you need your own model.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>How busy would your GPU be at 3 a.m.?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. If nobody starts, use the question on the slide. Likely ones: what about sharing one GPU between models? It helps to fill the machine, and adds work. What about spot machines? Good for batch jobs that can restart, risky for live traffic. Which serving engine? This talk doesn’t compare them. Test two with your own prompts.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.alphaxiv.org/abs/2606.11690">Patil, Beyond Per-Token Pricing</a></li><li><a href="https://arxiv.org/html/2509.18101v3">Pan and others, Cost-benefit analysis of on-premise LLMs</a></li><li><a href="https://learn.microsoft.com/en-gb/azure/foundry/concepts/managed-compute-overview">Foundry docs, Managed compute</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/import-model-calculate-cost.html">Amazon Bedrock docs, Cost of a custom model</a></li><li><a href="https://docs.cloud.google.com/kubernetes-engine/docs/best-practices/machine-learning/inference/autoscaling">Google Kubernetes Engine, Autoscaling LLM inference</a></li><li><a href="https://learn.microsoft.com/en-us/azure/aks/ai-toolchain-operator">Azure Kubernetes Service, Deploy a model with KAITO</a></li><li><a href="https://docs.vllm.ai/en/latest/usage/metrics.html">vLLM docs, Production metrics</a></li><li><a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types">Azure docs, Deployment types and batch pricing</a></li><li><a href="https://www.youtube.com/watch?v=_uybxmIaQiw">Related recording: From GitHub to GPU</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

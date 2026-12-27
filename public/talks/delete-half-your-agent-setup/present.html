@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete Half Your Agent Setup</title>
+<meta name="description" content="Rules written for last year’s model can hold back this year’s. How to sort your agent’s instructions, and how to test what happens without one.">
+<meta property="og:title" content="Delete Half Your Agent Setup">
+<meta property="og:description" content="Rules written for last year’s model can hold back this year’s. How to sort your agent’s instructions, and how to test what happens without one.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/delete-half-your-agent-setup/">
+  <meta property="og:url" content="https://raghib.io/talks/delete-half-your-agent-setup/">
+  <meta property="og:image" content="https://raghib.io/talks/delete-half-your-agent-setup/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/delete-half-your-agent-setup/social.png">
+</head>
+<body data-footer="Delete Half Your Agent Setup">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Working with agents</p>
+    <h1>Delete Half Your Agent Setup <em>How to test what to remove</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Hexagon with three connected paths"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">The promise: by the end, people can take one line out of their agent’s instructions, and know whether it did anything. The half in the title is a dare, not a finding. Some of you should delete more, and some of you less.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>What to remove, and how to know <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo we plant good, bad, and useless rules in a simulated agent, and see whether a test can find them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Every rule was added <em>because something once went wrong</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Think of your own instructions file. Someone saw a mistake and added a line. Then another. It only grows, because adding is easy and removing feels dangerous. Ask the room: who has more than 200 lines? And who has ever deleted one and checked what happened? In most rooms I’d expect far fewer hands the second time.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Rules get old in three ways</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Outgrown</b><h3>The model learned it</h3><p>“Think step by step” helped an older model.</p></li><li><b class="tag">Clashing</b><h3>Two rules disagree</h3><p>“Document it” and “no comments”.</p></li><li><b class="tag">Stale</b><h3>The project moved on</h3><p>It describes a folder that is gone.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The rule was right on the day it was written. Then something around it changed: the model, the other rules, or the project. You get no warning. An old rule doesn’t fail like old code does. The agent just does slightly worse, or costs slightly more, and you blame the model.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A real case: 80% removed</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Who</b><h3>Anthropic, July 2026</h3><p>The instructions inside its own coding tool.</p></li><li><b class="tag">What</b><h3>Over 80% cut</h3><p>For its newest models.</p></li><li><b class="tag">Result</b><h3>No measurable loss</h3><p>On its own coding tests.</p></li></ul><p class="source">Source: Anthropic, The new rules of context engineering, July 2026</p></div>
+  <aside class="notes" data-minutes="2">Anthropic says its system prompt had held the newer models back. One request could contain “leave documentation as appropriate” and “DO NOT add comments”. They replaced strict rules with a general one: match the style of the code around you. It is a vendor reporting on its own product and its own tests, so I take it as a good example and not as proof.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Others found the same</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Vercel</b><h3>Removed 80% of the tools</h3><p>4 of 5 test questions became 5 of 5.</p></li><li><b class="tag">GitHub</b><h3>About 40 tools to 13</h3><p>2 to 5 points better on two benchmarks.</p></li><li><b class="tag">Cursor</b><h3>Softened one line</h3><p>“Be THOROUGH” made GPT-5 search too much.</p></li></ul><p class="source">Sources: Vercel, December 2025; GitHub, November 2025; OpenAI GPT-5 prompting guide</p></div>
+  <aside class="notes" data-minutes="1.5">Three companies, different models, the same direction. But look at the numbers with me. Vercel’s test had five questions. One more right answer took it from 80 to 100 percent. They also say it only worked because their data was already well described. GitHub tested on public benchmarks. So the direction is believable, and the sizes shouldn’t be copied.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>What to remove, and how to know</h2><p class="sub">Less, but not blindly.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">First what the research says, then how to sort your own rules, then how to test one.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a study of these files found</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Success</b><h3>No general improvement</h3><p>With a context file, agents solved about as many tasks.</p></li><li><b class="tag">Cost</b><h3>Over 20% more</h3><p>More steps, and more reading.</p></li><li><b class="tag">Obeyed</b><h3>The rules were followed</h3><p>Tools named in the file were used far more.</p></li></ul><p class="source">Source: Evaluating AGENTS.md, arXiv 2602.11988, version 3, September 2026</p></div>
+  <aside class="notes" data-minutes="2.5">Researchers from ETH Zurich and LogicStar tested files such as AGENTS.md with four setups from three vendors. Files written by a model were slightly worse than no file, and files written by people slightly better, but neither difference from having no file is certain. The third card explains it: agents do follow the file. So every extra line is extra work, whether it helps or not. They only tested Python, and only whether the task was solved.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Good skills do help. <em>Nearly 17 points on average, but not on every task</em></h2><p class="source">Source: SkillsBench, arXiv 2602.12670</p></div>
+  <aside class="notes" data-minutes="1.5">Now the other side, so nobody goes home and deletes everything. SkillsBench tested written instructions for special tasks, called skills. With well-made ones, the pass rate went from 34 to 51 percent. In 13 of the 87 tasks, they made things worse. Small, focused skills beat large ones. So the message isn’t “less is more”. It is “find out which ones work”.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>With 500 rules at once, <em>the best model followed 68%</em></h2><p class="source">Source: How Many Instructions Can LLMs Follow at Once?, arXiv 2507.11538</p></div>
+  <aside class="notes" data-minutes="1.5">This is from a 2025 test that gave models up to 500 simple instructions in one request. The models are older now, and yours is probably better. The pattern is the useful part: as the list grows, some rules get dropped, and those near the start are favoured. So a useless rule isn’t free. It competes with the one that you care about.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sort before you test</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Kind of rule</th><th scope="col">Example</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">A fact it can’t see</th><td>“Use uv, not pip”</td><td>Keep</td></tr><tr><th scope="row">A fact it can see</th><td>A list of the folders</td><td>Delete first</td></tr><tr><th scope="row">How to think</th><td>“Be thorough”</td><td>Delete, then test</td></tr><tr><th scope="row">A clash</th><td>“Document it”, “no comments”</td><td>Choose one</td></tr><tr><th scope="row">A safety rule</th><td>“Never touch production”</td><td>Move it out of the text</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">Go through your file with these five. You can settle a good part of it without any test. The second row is the easy win: the agent can list the folders itself, and the study says that overviews didn’t help it find the right files. The last row is special, and it gets its own slide.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>One file</h2></div>
+  <div class="body"><div class="exhibit"><h3>Five lines become two</h3><pre>You are an expert. Be thorough.
+src/ has the code, docs/ the docs.
+Document it. Don’t add comments.
+Never touch production.
+Use uv, not pip.
+<mark># after
+Use uv, not pip.
+gen/ is written by the build.</mark></pre></div><ol class="steps"><li>A pep talk: gone</li><li>What it can see: gone</li><li>A clash: settled by the code around it</li><li>Production: now a missing login</li></ol></div>
+  <aside class="notes" data-minutes="2">I made this file up, but you’ll recognise it. Five lines become two. The two that stay are facts that the agent can’t guess: which tool you use, and that one folder gets overwritten. The second one is new. We found it by asking what the agent gets wrong, and not what it should be like. The production line didn’t disappear. It became a login that the agent doesn’t have.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>If breaking the rule would be a disaster, <em>it shouldn’t be only a sentence</em></h2><p class="source">My view.</p></div>
+  <aside class="notes" data-minutes="1.5">“Never touch production” in a text file is a wish. If it matters, take away the login, or add a check in code that says no. Then you can delete the sentence, or keep it as an explanation. This is also the answer to the biggest fear about deleting: that you remove the one line that was holding everything up. If one line was, that is the first thing to fix.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Take one out, compare, decide</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Run the same tasks with all rules and with one rule taken out. Compare the results, then keep, delete, or test more."><rect class="node" x="10" y="220" width="260" height="120" rx="10"/><text x="140" y="290">Same tasks</text><rect class="node" x="470" y="60" width="300" height="120" rx="10"/><text x="620" y="130">All rules</text><rect class="node hot" x="450" y="380" width="340" height="120" rx="10"/><text class="on-hot" x="620" y="450">One taken out</text><rect class="node" x="970" y="220" width="240" height="120" rx="10"/><text x="1090" y="290">Compare</text><rect class="node" x="1400" y="220" width="250" height="120" rx="10"/><text x="1525" y="290">Decide</text><path class="wire" d="M270 260H360V120H466"/><path class="wire" d="M270 300H360V440H446"/><path class="wire" d="M770 120H880V260H966"/><path class="wire" d="M790 440H880V300H966"/><path class="wire" d="M1210 280H1396"/></svg></div>
+  <aside class="notes" data-minutes="2.5">It is the same idea as removing a wire to see which light goes out. Researchers call it ablation. Keep everything else the same: tasks, model, tools. Change one rule at a time. If you remove ten at once and it gets better, that’s fine, you can stop. If it gets worse, you won’t know why.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Measure three things</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Passed</b><h3>Did it solve the task?</h3><p>Decided by a test, not by feeling.</p></li><li><b class="tag">Cost</b><h3>Tokens and minutes</h3><p>A rule can be harmless and still expensive.</p></li><li><b class="tag">Used</b><h3>Did the rule come up?</h3><p>If no task touches it, you have tested nothing.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The third is the one that people forget. Suppose the rule says to ask before a data migration, and none of your tasks has a migration. You take it out, and nothing changes. That doesn’t mean it is useless. It means that you never tested it. A smoke alarm looks useless on every day without a fire.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Five runs can’t tell you. <em>Agents give a different answer each time</em></h2></div>
+  <aside class="notes" data-minutes="2">The same agent with the same setup passes today and fails tomorrow. So a small difference can be luck. That is why I was careful with the five questions earlier. In the demo you’ll see how bad it is: with five runs, a rule that does nothing seems to cost 40 points. If you can’t afford many runs, look for the big effects, and check directly whether the rule was followed.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Cheaper than a big test</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Watch</b><h3>Look for the behaviour</h3><p>Did it use uv? That needs few runs.</p></li><li><b class="tag">Read</b><h3>Open ten real runs</h3><p>Which rules did it act on?</p></li><li><b class="tag">Undo</b><h3>Keep it easy to restore</h3><p>One rule, one change, one note.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Most teams won’t do a thousand runs, and shouldn’t. If a rule says to use uv, don’t measure the pass rate. Look at whether it used uv, with and without the rule. If it does it anyway, delete the line. And make each removal its own small change, so you can bring one rule back in a minute.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Six rules, planted on purpose</h3><pre>use uv, not pip            helps
+never edit generated files helps
+read every file first      hurts
+think step by step         nothing
+overview of the folders    nothing
+<mark>ask before a migration     vital</mark></pre></div><ol class="steps"><li>The agent is simulated</li><li>We know the true answer</li><li>Can the test find it?</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The file is demo/ablate.py, with only the standard library. Be clear about this one: there is no model in it. I wrote down what each rule does, and then I test as if I didn’t know. So this says nothing about any real model. It checks the method. The migration rule is vital, but none of the simulated tasks has a migration.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>5 runs</h2></div>
+  <div class="body"><div class="exhibit"><h3>Change in pass rate, taken out</h3><pre>use uv, not pip          +0  +/-50
+read every file first    +0  +/-50
+<mark>think step by step      -40  +/-55</mark>ask before a migration  -40  +/-55</pre></div><ol class="steps"><li>A useless rule looks vital</li><li>The bad rule looks harmless</li><li>The range tells you not to trust it</li></ol></div>
+  <aside class="notes" data-minutes="2">Ask what people would do with this table. Many would keep “think step by step”, because removing it seems to cost 40 points. In truth it does nothing. The number after plus or minus is the warning: 40 down, give or take 55, means that we don’t know. The full output has all six rules.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>1,000 runs</h2></div>
+  <div class="body"><div class="exhibit"><h3>The same six rules</h3><pre>use uv, not pip     -14   keep
+generated files     -11   keep
+read every file      +8   delete
+think step by step   -1   delete
+folder overview      -3   can’t tell
+<mark>migration   +2   NOT TESTED</mark></pre></div><ol class="steps"><li>The helpful rules show up</li><li>Reading everything cost 9k tokens too</li><li>One is still unclear</li><li>One was never tested</li></ol></div>
+  <aside class="notes" data-minutes="2.5">Now the planted answers mostly come out. Two things are worth a pause. The folder overview does nothing, and even with a thousand runs the test can’t promise that. I set the script to call a rule safe to delete only if it’s unlikely to cost more than five points. And the migration rule would look safe to delete if the script didn’t count how often it came up. I ran this on 27 December 2026.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Five runs misled us</th><td>Small tests make up stories</td><td>That 1,000 is the right number</td></tr><tr><th scope="row">The bad rule was found</th><td>Taking one out works</td><td>That your rule is bad</td></tr><tr><th scope="row">A vital rule looked idle</th><td>Count how often it comes up</td><td>What to do about rare cases</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">For rare and dangerous cases, write a task that forces the situation, or put the protection in code. To use the script for real, replace one function with a call to your own agent. The rest stays the same. Then start with your ten most common tasks.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: what I’d delete first</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">First</b><h3>What it can see itself</h3><p>Folder lists, and copies of the readme.</p></li><li><b class="tag">Then</b><h3>Advice on how to think</h3><p>Be careful, be thorough, step by step.</p></li><li><b class="tag">Never blind</b><h3>Facts and safety</h3><p>Test the first. Move the second into code.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">I’d also put a date and a reason next to each rule that stays. When a new model arrives, that list tells you what to try without. A rule with no reason is the first one that I’d question.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For each line in your file</h3><pre>Can the agent see this itself?
+Does another line disagree?
+What went wrong when we added it?
+<mark>What happens without it?</mark></pre></div><ol class="steps"><li>Delete what it can see</li><li>Settle one clash</li><li>Take one out, and watch</li></ol></div>
+  <aside class="notes" data-minutes="1">You need an hour for this. Start with the first two questions, because they need no testing. Then choose a single rule for the last one. Do it again when you change to a new model.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Your agent’s instructions need a clean-up each time the model changes.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Keep facts it can’t see. Move safety into code. Question the rest.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Take one rule out. Can you see a difference?</p></li></ul></div>
+  <p class="ask">Which line in your setup would nobody miss?</p>
+  <aside class="notes" data-minutes="1">If somebody in the room has a favourite, ask for it. The examples are usually funny, and they make the point better than I can.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which line would nobody miss?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question is how many runs are enough. It depends on the size of the effect: large effects show up in tens of runs, small ones need hundreds or more. Another is whether to let the agent clean its own file. It can suggest cuts and find clashes. I’d still test, because a model’s opinion about its own rules isn’t a measurement.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">Anthropic, The new rules of context engineering</a></li><li><a href="https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools">Vercel, We removed 80% of our agent’s tools</a></li><li><a href="https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/">GitHub, Making Copilot smarter with fewer tools</a></li><li><a href="https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide">OpenAI, GPT-5 prompting guide, with Cursor’s example</a></li><li><a href="https://arxiv.org/abs/2602.11988">Evaluating AGENTS.md, arXiv 2602.11988</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2602.12670">SkillsBench, arXiv 2602.12670</a></li><li><a href="https://arxiv.org/abs/2507.11538">How Many Instructions Can LLMs Follow at Once?</a></li><li><a href="https://www.youtube.com/watch?v=AnUH-wLTizU">AI Engineer talk that prompted this one: I deleted 90% of my harness</a></li><li><a href="https://www.youtube.com/watch?v=vy7o1g2iHY8">AI Engineer talk: How I deleted 95% of my agent skills</a></li><li><a href="https://www.youtube.com/watch?v=ys6YQ2yfBpM">AI Engineer talk: Your Old Prompts Are Making Claude Worse</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

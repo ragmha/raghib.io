@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can an Agent Sign Up for Your Product?</title>
+<meta name="description" content="What happens when an agent meets your sign-up page, and how to give it a door that a person still controls.">
+<meta property="og:title" content="Can an Agent Sign Up for Your Product?">
+<meta property="og:description" content="What happens when an agent meets your sign-up page, and how to give it a door that a person still controls.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/can-an-agent-sign-up/">
+  <meta property="og:url" content="https://raghib.io/talks/can-an-agent-sign-up/">
+  <meta property="og:image" content="https://raghib.io/talks/can-an-agent-sign-up/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/can-an-agent-sign-up/social.png">
+</head>
+<body data-footer="Can an Agent Sign Up?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Products and agents</p>
+    <h1>Can an Agent Sign Up <em>for your product?</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A hexagon with three lines meeting in the middle"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">The promise: you leave able to test this on your own product in ten minutes, and with a design that lets agents in without opening the door to everybody. If you like, name your product now and we use it as the example.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>7.5 min</span></li><li>A door for agents <span>19 min</span></li><li class="live">Demo <span>7.5 min</span></li><li>Closing and takeaways <span>10 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The demo runs a small server with two doors, and a visitor that has no browser.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Ask an agent to pick a tool. <em>Will it pick one it can’t sign up for?</em></h2></div>
+  <aside class="notes" data-minutes="1">This is a question and not a statistic. A developer tells a coding agent to add email to an app. The agent looks at a few services. One needs a browser, a puzzle and a phone. Another gives it a test key. Which one ends up in the code?</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Who is at the door?</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Person</b><h3>With a browser</h3><p>The visitor your page was made for.</p></li><li><b class="tag">Helper</b><h3>An agent sent by a person</h3><p>Real customer, different hands.</p></li><li><b class="tag">Abuse</b><h3>A script nobody asked for</h3><p>A thousand accounts before lunch.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Today we mostly sort visitors into two groups: people and bots. The middle group breaks that. It behaves like a bot and it brings a customer. If you block everything that isn’t a person, you block your customer’s assistant as well. If you let everything in, you get the third one.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The best agent finished a third <em>of everyday tasks on live websites</em></h2><p class="source">Source: Zhang and others, ClawBench, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">ClawBench tried 153 ordinary tasks on 144 real websites with eight models. The best one finished 33 percent. For 68 of the tasks, no model succeeded. Newer models may do better, so check for newer results before you say this on stage. The interesting part is why they failed.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where they got stuck</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Reason</th><th scope="col">Out of 26 failures</th></tr></thead><tbody><tr><th scope="row">A wall against bots</th><td>8</td></tr><tr><th scope="row">Stopped before the last button</th><td>7</td></tr><tr><th scope="row">Stuck at login or sign-up</th><td>5</td></tr><tr><th scope="row">Picked the wrong product</th><td>4</td></tr><tr><th scope="row">Ran in circles</th><td>3</td></tr></tbody></table><p class="source">Source: Zhang and others, ClawBench, 2026. A sample from one model</p></div>
+  <aside class="notes" data-minutes="1.5">This is a small sample: 26 failed runs of one model, and a run can have more than one reason. But look at rows one and three. Those aren’t about how clever the agent is. The website said no, or never said how. And some of those websites want to say no, which is their right.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>A door for agents</h2><p class="sub">A way to find it, a way in, and a person who owns the account.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">We start with what they see today and then build the door one piece at a time.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What your sign-up page looks like to an agent</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">For a person</th><th scope="col">For an agent without a browser</th></tr></thead><tbody><tr><th scope="row">A form</th><td>An empty page and a script</td></tr><tr><th scope="row">“Pick every square with a bus”</th><td>A wall</td></tr><tr><th scope="row">“Check your email”</th><td>Whose email?</td></tr><tr><th scope="row">“Accept the terms”</th><td>Can it agree for someone?</td></tr><tr><th scope="row">“Here is your key, copy it now”</th><td>A secret in the chat history</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Go through it slowly, because each row is a different problem. The first is technical. The second is on purpose. The third and fourth are about who the customer really is. The last one is a security problem that we create ourselves when we tell people to paste a key into a chat.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Better for agents <em>is often better for people too</em></h2><p class="source">Source: W3C, Understanding Accessible Authentication, WCAG 2.2</p></div>
+  <aside class="notes" data-minutes="1.5">Labels on form fields, errors in plain text, pages that work without a mouse. Accessibility people have asked for this for years. The web accessibility guidelines already say that you can’t demand a memory test or a puzzle to log in without offering another way. Pictures of buses are allowed at the middle level and not at the highest one. So start with what helps everybody.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A door in four steps</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent finds the door, starts small with few rights, a person claims the account, and then it gets more rights."><rect class="node" x="20" y="200" width="300" height="120" rx="10"/><text x="170" y="270">Find</text><rect class="node hot" x="450" y="200" width="320" height="120" rx="10"/><text class="on-hot" x="610" y="270">Start small</text><rect class="node" x="900" y="200" width="320" height="120" rx="10"/><text x="1060" y="270">A person claims</text><rect class="node" x="1350" y="200" width="290" height="120" rx="10"/><text x="1495" y="270">Do more</text><path class="wire" d="M320 260H446"/><path class="wire" d="M770 260H896"/><path class="wire" d="M1220 260H1346"/></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Find: the agent has to learn that there is a door. Start small: it gets an account that can do very little. Then a person says “yes, that’s mine”. After that the account can do real things. The third step is what makes the second one safe to offer.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Step 1: help it find the door</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Error</b><h3>Let the 401 help</h3><p>Say where to sign up in the answer itself.</p></li><li><b class="tag">Docs</b><h3>A plain text version</h3><p>No menus, no pop-ups, one page per task.</p></li><li><b class="tag">Example</b><h3>One call that works</h3><p>It will copy it, so make it a good one.</p></li></ul><p class="source">The first follows auth.md and OAuth protected resource metadata. The rest is my view</p></div>
+  <aside class="notes" data-minutes="1.5">The first is my favourite because it reaches the agent at exactly the right moment. It tried your API, it got “not allowed”, and in the same answer it learns where to go. There is a web standard for that pointer, called protected resource metadata, and auth.md builds on it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>97% of llms.txt files were never opened <em>in the month they were counted</em></h2><p class="source">Source: Ahrefs, We Analyzed 137K Sites, June 2026</p></div>
+  <aside class="notes" data-minutes="1.5">llms.txt is a file that is meant to tell AI tools what is on your site. Ahrefs looked at 137 thousand sites in May 2026. 28 percent had the file, and 97 percent of those got no requests at all. Their customers care about search, so it isn’t the whole web. Among AI tools, coding agents such as Claude Code were some of the more active readers. So for developer docs it may be worth it. Just don’t think that the file is the door.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Step 2: start small</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Try</b><h3>Something useful, no risk</h3><p>A test area that disappears after a few days.</p></li><li><b class="tag">Little</b><h3>Few rights</h3><p>Read and try. No sending, no spending.</p></li><li><b class="tag">Limit</b><h3>A cap for each source</h3><p>Otherwise you built a gift for abusers.</p></li></ul><p class="source">Example: cloudflare.com/auth.md, read December 2026. The rest is my view</p></div>
+  <aside class="notes" data-minutes="1.5">The agent can show its person something that works before anybody fills in a form. One real example: Cloudflare’s file for agents mentions a temporary deploy without an account. The third box is not optional. An open door with no limit will be found.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Step 3: a person claims it</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Code</b><h3>The agent shows a code</h3><p>“Open this page and enter K7-22.”</p></li><li><b class="tag">Sign in</b><h3>The person signs in</h3><p>In their own browser, on your page.</p></li><li><b class="tag">Yes</b><h3>They see what they allow</h3><p>In words, not in names of rights.</p></li></ul><p class="source">Based on the claim step in auth.md. The wording is my view</p></div>
+  <aside class="notes" data-minutes="1.5">You know this from signing in on a television. The device shows a code, and you finish on your phone. The agent never sees a password, and the person sees exactly whose account it will be. That also answers the question about the terms: a person accepts them, not the agent.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three questions, three standards</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">One answer</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">Which software is this?</th><td>A web address with its details</td><td>Draft, recommended for MCP</td></tr><tr><th scope="row">Was this request really sent by it?</th><td>A signature on each request</td><td>Draft, web bot auth</td></tr><tr><th scope="row">Who is it working for?</th><td>A claim by a person, auth.md</td><td>New, one company leads it</td></tr></tbody></table><p class="source">Sources: WorkOS blog; IETF draft, HTTP Message Signatures for Bots. December 2026</p></div>
+  <aside class="notes" data-minutes="2">These get mixed up all the time, so keep the questions apart. The first is called client ID metadata documents. MCP now recommends it in place of open registration, which let any program create a client. The second is work at the IETF. The third is from WorkOS, who sell sign-in products, so they have an interest. All three are young. Build so that you can replace them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A signature proves which key signed it. <em>“It says nothing about… whether the Agent is benign”</em></h2><p class="source">Source: IETF, HTTP Message Signatures for Bots, draft 01, October 2026</p></div>
+  <aside class="notes" data-minutes="1.5">That is from the IETF draft itself, and it’s good that they wrote it down. It proves that the holder of a key at a certain web address signed the request. It doesn’t tell you who runs the agent, or if you should trust it. A signed agent can still have been tricked by a page it read. So signatures help you sort visitors and set limits. They don’t replace rights and limits.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real file for agents, today</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Cloudflare’s auth.md says</th><th scope="col">What I like about it</th></tr></thead><tbody><tr><th scope="row">Don’t try to register this way yet</th><td>It is honest about what isn’t ready</td></tr><tr><th scope="row">Look for an existing login first</th><td>Fewer new accounts and keys</td></tr><tr><th scope="row">Don’t ask people to paste keys in chat</th><td>It teaches the agent a safe habit</td></tr><tr><th scope="row">Here are the ways that work now</th><td>The agent has a next step</td></tr></tbody></table><p class="source">Source: cloudflare.com/auth.md, read December 2026. The right column is my view</p></div>
+  <aside class="notes" data-minutes="1.5">You can open this file in your browser. Cloudflare was one of the first names linked to auth.md, and their own file tells agents not to use that way yet. I think it’s a good example: a short text that says what works, what doesn’t, and what never to do. You could write that for your product this afternoon, without building anything.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What can go wrong</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Flood</b><h3>Free accounts by the thousand</h3><p>Limit them, and let unclaimed ones expire.</p></li><li><b class="tag">Trick</b><h3>Someone else’s code</h3><p>A person claims an account a stranger made.</p></li><li><b class="tag">Forgotten</b><h3>Nobody owns it</h3><p>No claim after a week, no account.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The middle one is nasty. I start an account, send you the code, and you claim it. Now we share an account and you don’t know it. So show on the claim page what was already done and when, and cut off the old access when a person claims. WorkOS points to this boundary too: anonymous access needs care after a claim.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>When the answer is no</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Your product</th><th scope="col">Let an agent start?</th></tr></thead><tbody><tr><th scope="row">A developer tool with a test area</th><td>Yes</td></tr><tr><th scope="row">A shop</th><td>Look and fill the basket, a person pays</td></tr><tr><th scope="row">A bank</th><td>No, a person opens the account</td></tr><tr><th scope="row">Something that sends messages</th><td>Not before a person claims it</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Not every product should do this, and it is fine to say no. But say it in words the agent can read: “A person has to do this step, here is the link”. That is so much better than a puzzle and an empty page, because the agent can pass it on to its person.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>two_doors.py, on this computer</h3><pre>Door 1  /signup
+        a script and a puzzle
+<mark>Door 2  /api/notes answers 401
+        and says where to look</mark>
+Visitor: plain web requests,
+no browser</pre></div><ol class="steps"><li>Knock on door 1</li><li>Knock on door 2</li><li>Try to write before anyone claims it</li></ol></div>
+  <aside class="notes" data-minutes="1.5">A real server and real requests, on my own machine. The visitor is a script that does what an agent without a browser would do. Door 2 has the shape of auth.md with simplified names. It is for teaching, so don’t put it on the internet.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Door 1</h2></div>
+  <div class="body"><div class="exhibit"><h3>The page for people</h3><pre>GET /signup           200
+form fields it finds  0
+<mark>next step             none</mark></pre><p class="source">Source: demo/two_doors.py</p></div><ol class="steps"><li>The server says all is well</li><li>The page is empty without a browser</li><li>Nothing tells the visitor what to do</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Status 200, so your monitoring is green. The visitor got a heading and a script, and has nowhere to go. An agent with a browser would get one step further, to the puzzle. This is the failure you never see in your own numbers.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Door 2</h2></div>
+  <div class="body"><div class="exhibit"><h3>The door for agents</h3><pre>GET /api/notes        401
+POST /agent/identity  201, may read
+read a note           200
+write a note          403, not yet
+<mark>agent claims itself   403</mark>person claims it      200
+write a note          201</pre><p class="source">Source: demo/two_doors.py</p></div><ol class="steps"><li>The “no” says where to go</li><li>It can read, and not write</li><li>Only a person can claim it</li></ol></div>
+  <aside class="notes" data-minutes="3">Follow the numbers. The first no has a pointer in it. The agent registers itself and gets one right. It tries to write and is told to ask its person. Then it tries to claim the account itself, and that fails, because a claim needs a signed-in person. After the person claims it, the same write works.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">A 200 can be a dead end</th><td>Test without a browser</td><td>Some agents do have one</td></tr><tr><th scope="row">A “no” can be a signpost</th><td>Write your errors for a reader</td><td>The agent has to read them</td></tr><tr><th scope="row">The person stays in charge</th><td>Offer little before the claim</td><td>I faked the sign-in</td></tr></tbody></table><p class="source">Source: demo/two_doors.py</p></div>
+  <aside class="notes" data-minutes="1.5">In the demo, the signed-in person is just a cookie, and there are no limits and no expiry. Those are the parts that take real work. What the demo does show is that the idea fits in about a hundred lines, and that most of it is saying clearly what comes next.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d build, in order</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">When</th><th scope="col">I’d do</th><th scope="col">I’d wait with</th></tr></thead><tbody><tr><th scope="row">This week</th><td>Clear errors and one plain text page</td><td>A new sign-up flow</td></tr><tr><th scope="row">This quarter</th><td>A test area without an account</td><td>Full access for agents</td></tr><tr><th scope="row">When people ask for it</th><td>A claim step with a code</td><td>Betting on one standard</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The top left is nearly free and helps people as well. I would only build the claim step when I saw agents get stuck in my own logs, because the standards are still moving.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What to count</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Knock</b><h3>401s with no follow-up</h3><p>Someone tried and gave up.</p></li><li><b class="tag">Start</b><h3>Accounts nobody claimed</h3><p>Curious, or abuse?</p></li><li><b class="tag">Stay</b><h3>Claimed and still used</h3><p>The only number that is a customer.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Agents don’t show up in your page statistics, because many of them never run the script that counts visits. So look in the server logs. The first number is probably there already, and I would guess that nobody has looked. That is a guess.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Ask an agent to sign up</h3><pre>“Sign me up for our product
+and make one real call.
+<mark>Stop and tell me when you
+need me, and why.”</mark></pre></div><ol class="steps"><li>Use a test account of your own</li><li>Write down every place it stops</li><li>Fix the first one</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Try it on your own product and not on somebody else’s. The list of places where it stops is your plan. If the talk is short on questions, do it live now with a product from the room, if its owner agrees.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Say</h3><i>Where to go</i><p>Every “no” should name the next step.</p></li><li><h3>Start</h3><i>With very little</i><p>Useful, limited, and it disappears by itself.</p></li><li><h3>Claim</h3><i>By a person</i><p>An agent can knock. A person owns the account.</p></li></ul></div>
+  <p class="ask">Where does an agent get stuck on your site?</p>
+  <aside class="notes" data-minutes="1">Leave the question up.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Would you let one in?</em></h2></div>
+  <aside class="notes" data-minutes="4">Likely question: won’t agents just learn to use the browser? Many can already, and then they meet the puzzle. You decide if that is what you want your customer’s helper to meet. Another: isn’t this a gift to spammers? They already have scripts for your form. A door with small rights and limits gives them less than a full free account does.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2604.08523">Zhang and others, ClawBench</a></li><li><a href="https://github.com/workos/auth.md">auth.md on GitHub</a></li><li><a href="https://workos.com/blog/mcp-client-identity-dcr-cimd-auth-md">WorkOS, client registration, metadata documents and auth.md</a></li><li><a href="https://www.cloudflare.com/auth.md">Cloudflare’s file for agents</a></li><li><a href="https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol">IETF draft, HTTP Message Signatures for Bots</a></li><li><a href="https://ahrefs.com/blog/llmstxt-study/">Ahrefs, llms.txt study</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html">W3C, Understanding Accessible Authentication</a></li><li><a href="https://www.youtube.com/watch?v=nSkmXakJ6eo">Starting point: Auth for Agents (video)</a></li><li><a href="https://www.youtube.com/watch?v=YX4Z4XqZ9Vo">Starting point: Most of Your Docs Readers Are Now AI Agents (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

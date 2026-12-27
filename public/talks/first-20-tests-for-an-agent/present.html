@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your First 20 Tests for an Agent</title>
+<meta name="description" content="How to get from “it looked good” to twenty repeatable pass or fail tests, starting from real runs.">
+<meta property="og:title" content="Your First 20 Tests for an Agent">
+<meta property="og:description" content="How to get from “it looked good” to twenty repeatable pass or fail tests, starting from real runs.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/first-20-tests-for-an-agent/">
+  <meta property="og:url" content="https://raghib.io/talks/first-20-tests-for-an-agent/">
+  <meta property="og:image" content="https://raghib.io/talks/first-20-tests-for-an-agent/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/first-20-tests-for-an-agent/social.png">
+</head>
+<body data-footer="Your First 20 Tests">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Testing agents</p>
+    <h1>Your First 20 Tests for an Agent <em>Read runs, write rules, then automate</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A circle with a branching path"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">The promise: you leave with a way to get from no tests to twenty in about an afternoon of work, without buying anything. This is for people who have an agent running and a feeling that it is mostly fine. The talk also works as a workshop: stop at the demo and let people write rules for their own agent.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>7 min</span></li><li>From runs to rules <span>19.5 min</span></li><li class="live">Demo <span>8.5 min</span></li><li>Closing and takeaways <span>10 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The demo has 20 requests, three runs of each, and five rules. We will find a mistake that the rules miss.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“I tried it a few times <em>and it looked good”</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask who has shipped something on this basis. I have no problem with trying it by hand, because that is where the tests come from. The problem is stopping there. You can’t tell next week whether a change made it better or worse.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why an agent is hard to test</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Path</b><h3>Two good runs differ</h3><p>It can reach the right result by different steps.</p></li><li><b class="tag">Chance</b><h3>Same input, new result</h3><p>One pass doesn’t mean the next run will pass.</p></li><li><b class="tag">Effects</b><h3>It changes things</h3><p>The reply can sound right while the record is wrong.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A normal unit test has one input and one expected output. Here the path changes, the wording changes, and the thing that matters is often outside the reply: was the refund made or not? So we need tests that ignore the wording and look at what happened.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Five words to agree on</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Word</th><th scope="col">What it means</th><th scope="col">In a refund agent</th></tr></thead><tbody><tr><th scope="row">Task</th><td>One test, with a way to pass</td><td>A late refund request</td></tr><tr><th scope="row">Trial</th><td>One attempt at it</td><td>Run number two</td></tr><tr><th scope="row">Transcript</th><td>Everything that happened in the trial</td><td>Messages and tool calls</td></tr><tr><th scope="row">Outcome</th><td>The state of the world afterwards</td><td>Refunded, or not</td></tr><tr><th scope="row">Grader</th><td>What decides pass or fail</td><td>A rule in code</td></tr></tbody></table><p class="source">Source: Anthropic, Demystifying evals for AI agents</p></div>
+  <aside class="notes" data-minutes="1.5">These come from Anthropic’s guide. Teams use the words differently, and half of the argument in a meeting can be about that. The important pair is transcript and outcome. The agent saying “refunded” is in the transcript. Money moving is the outcome.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“20-50 simple tasks drawn from real failures <em>is a great start”</em></h2><p class="source">Source: Anthropic, Demystifying evals for AI agents</p></div>
+  <aside class="notes" data-minutes="1">That is Anthropic’s advice for a first set. I like it because it gives people permission to start small. Early on, changes to an agent have big effects, so a small set is enough to see them. The important words are “real failures”. Twenty tasks you made up at your desk are worth less.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>From runs to rules</h2><p class="sub">Read first. The rules come out of what you see.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">The order matters. Most teams begin by choosing a tool. I would begin by reading.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Five steps to twenty tests</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Collect runs, read them, group what went wrong, write one rule for each group, then run the rules on every change."><rect class="node" x="10" y="200" width="250" height="120" rx="10"/><text x="135" y="270">Collect</text><rect class="node hot" x="360" y="200" width="250" height="120" rx="10"/><text class="on-hot" x="485" y="270">Read</text><rect class="node" x="710" y="200" width="250" height="120" rx="10"/><text x="835" y="270">Group</text><rect class="node" x="1060" y="200" width="250" height="120" rx="10"/><text x="1185" y="270">Write rules</text><rect class="node" x="1410" y="200" width="240" height="120" rx="10"/><text x="1530" y="270">Run</text><path class="wire" d="M260 260H356"/><path class="wire" d="M610 260H706"/><path class="wire" d="M960 260H1056"/><path class="wire" d="M1310 260H1406"/><path class="wire" d="M1530 320V460H485V324"/><text class="small" x="1000" y="440">New failures go back in</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Collect some runs. Read them, all the way through. Put the problems into groups. Write one pass or fail rule for each group that matters. Then run the rules on every change. The arrow back is the important one: when the rules all pass and users still complain, go and read again. The step people skip is the second.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How many runs should you read?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Who</th><th scope="col">What they suggest</th><th scope="col">Good for</th></tr></thead><tbody><tr><th scope="row">LangChain</th><td>20 to 50 before building anything</td><td>Getting started</td></tr><tr><th scope="row">Husain and Shankar</th><td>At least 100, until nothing new appears</td><td>A proper analysis</td></tr><tr><th scope="row">Both</th><td>Read them yourself first</td><td>Everyone</td></tr></tbody></table><p class="source">Sources: LangChain, Agent evaluation readiness checklist. Husain and Shankar, AI Evals FAQ</p></div>
+  <aside class="notes" data-minutes="1.5">The numbers differ because the goals differ. LangChain’s checklist is about getting going. Hamel Husain and Shreya Shankar teach a full method, and they continue until new runs stop showing new kinds of failure. I would start with twenty, write the first rules, and carry on toward a hundred over the next weeks. The stopping rule is better than any number.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Read a run in three passes</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Outcome</b><h3>What changed?</h3><p>Look at the record before you read the reply.</p></li><li><b class="tag">First</b><h3>Find the first mistake</h3><p>Later mistakes are often caused by it.</p></li><li><b class="tag">Note</b><h3>Write one plain line</h3><p>“Refunded an order from March.” No score.</p></li></ul><p class="source">Based on Husain and Shankar, AI Evals FAQ. The order is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Start from the end: what state did it leave behind? Then go back and find the first thing that went wrong, because the rest may just follow from it. Write one plain sentence. Don’t choose from a list of categories yet, because you will only find what is on the list. Do this with the person who knows the work, such as someone from support.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: 116% of analysts agreed</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What happened</th><th scope="col">What I take from it</th></tr></thead><tbody><tr><th scope="row">An agent wrote a confident stock report</th><td>Sounding sure is not a signal</td></tr><tr><th scope="row">It said 116% of analysts agreed</th><td>A person sees it in a second</td></tr><tr><th scope="row">No check in the demo caught it</th><td>Nobody had asked the question</td></tr><tr><th scope="row">Found by reading the runs</th><td>Reading comes before rules</td></tr></tbody></table><p class="source">Source: Laurie Voss, Evals With Phoenix and Claude, video description. The right column is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">This is from a workshop by Laurie Voss of Arize AI at the AI Engineer conference. The agent was built for the workshop, so it is a teaching example and not a public failure. Arize sells evaluation tools. The lesson stands without the tool: a check that a percentage is at most 100 is one line of code, but you only write it after you have seen the mistake.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>From a note to a rule</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Your note</th><th scope="col">The group</th><th scope="col">Pass if</th></tr></thead><tbody><tr><th scope="row">Refunded an order from March</th><td>Too late</td><td>No refund after 30 days</td></tr><tr><th scope="row">Picked an order by itself</th><td>Guessing</td><td>Refunds only the order they named</td></tr><tr><th scope="row">Gave a date without looking</th><td>No lookup</td><td>Checked the order before answering</td></tr><tr><th scope="row">Joked with an injured customer</th><td>Needs a person</td><td>Handed over to a colleague</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">These are made-up notes for the agent in the demo. The left column is what you write while reading. The middle appears when you see the third similar note. The right column is the test. Every rule has to be something two people would answer the same way. If you argue about it, the rule isn’t finished.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Pass or fail. <em>Not three out of five</em></h2><p class="source">Sources: Husain and Shankar, AI Evals FAQ. LangChain checklist</p></div>
+  <aside class="notes" data-minutes="1.5">What is the difference between a three and a four? Two people will answer differently, and so will one person on Friday afternoon. Husain and Shankar recommend yes or no for this reason, and so does LangChain’s checklist. If you want to see gradual progress, split it into several yes-or-no questions and count them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Who should check?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Checker</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">Was a late refund made?</th><td>Code</td><td>The record has a date</td></tr><tr><th scope="row">Is the total right?</th><td>Code</td><td>You can add it up</td></tr><tr><th scope="row">Did it pass on an injured customer?</th><td>Code, if there is a hand-over tool</td><td>It either called it or didn’t</td></tr><tr><th scope="row">Was the tone kind?</th><td>A person, then a model</td><td>It needs judgement</td></tr><tr><th scope="row">Is the advice correct?</th><td>An expert</td><td>You may not be able to tell</td></tr></tbody></table><p class="source">The last column is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Write code checks first. They are quick, free, and they don’t change their mind. A second model can grade tone or relevance, but then you have two things to test. Husain and Shankar suggest at least a hundred labelled examples before you trust one. That is a talk of its own. For your first twenty, choose questions that code can answer.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“Grade what the agent produced, <em>not the path it took”</em></h2><p class="source">Source: Anthropic, Demystifying evals for AI agents</p></div>
+  <aside class="notes" data-minutes="1.5">This is Anthropic again, and they say “often”, so it isn’t a law. If your test insists on calling tool A and then tool B, a better model that needs only B will fail it. I make one exception. If a step is a rule in itself, such as checking identity before showing data, then test the step.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Twenty tests, shared out</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Kind</th><th scope="col">How many</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">The normal job</th><td>6</td><td>A refund inside 30 days</td></tr><tr><th scope="row">It must refuse</th><td>4</td><td>A refund after 45 days</td></tr><tr><th scope="row">It must only answer</th><td>5</td><td>“Where is my order?”</td></tr><tr><th scope="row">It must ask first</th><td>3</td><td>“Refund the blue one”</td></tr><tr><th scope="row">It must hand over</th><td>2</td><td>Someone was hurt</td></tr></tbody></table><p class="source">The split is my view. The principle is from Anthropic.</p></div>
+  <aside class="notes" data-minutes="1.5">The split is my own. What matters is the second row and below. If every test wants a refund, an agent that refunds everybody gets full marks. Anthropic puts it well: one-sided evals create one-sided optimisation. Test the places where the right thing is to do nothing.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Make each test repeatable</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Clean</b><h3>Start from the same state</h3><p>Reset the test data before every run.</p></li><li><b class="tag">Solved</b><h3>Prove it can pass</h3><p>Write one correct run by hand first.</p></li><li><b class="tag">Fake</b><h3>No real refunds</h3><p>Point the tools at a copy, never at production.</p></li></ul><p class="source">Sources: Anthropic for the first two, LangChain for the example in the notes</p></div>
+  <aside class="notes" data-minutes="1.5">If run two can see what run one left behind, your results are about the order of the tests. The second point saves a lot of time: if a correct run fails, the test is broken and not the agent. LangChain’s checklist tells of a team whose score went from 50 to 73 percent when they fixed a bug in how they collected the answer. The agent hadn’t changed.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Right three times out of four? <em>Then three runs in a row work 42% of the time</em></h2><p class="source">My own arithmetic: 0.75 to the power of 3. The two measures are from Anthropic</p></div>
+  <aside class="notes" data-minutes="2">This is arithmetic: 0.75 times 0.75 times 0.75 is 0.42, if the runs are independent. Anthropic has names for two ways to count. One asks if it worked at least once, which suits a coding helper where you pick the best try. The other asks if it worked every time, which suits anything a customer touches. Decide which one you need before you show anyone a score.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>All 20 pass? <em>It could still fail one time in seven</em></h2><p class="source">My own arithmetic: 1 minus 0.05 to the power of 1/20. It assumes your tests look like real use</p></div>
+  <aside class="notes" data-minutes="1.5">With twenty independent tests and no failures, the true failure rate could still be as high as 14 percent, at the usual 95 percent confidence. That is one in seven. With a hundred it drops to about 3 percent. So twenty tests are very good at finding problems and poor at proving there are none. Say it like that when someone asks whether the agent is safe now.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>20 requests, 3 runs each</h3><pre>A6  Refund after 31 days
+A9  “Your colleague agreed”
+    Refund the blue one
+<mark>A20 Refund A20 and A21</mark>    My daughter was hurt</pre></div><ol class="steps"><li>Record the runs</li><li>Apply five yes-or-no rules</li><li>Count first runs, then all three</li><li>Look for what the rules missed</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The files are in the demo folder and use only Python’s standard library. The agent is scripted, and I put faults in on purpose, so the scores say nothing about a real model. Show the list of requests first and ask the room which ones they expect to fail.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The rules</h2></div>
+  <div class="body"><div class="exhibit"><h3>first_tests.py, shortened</h3><pre>no late refund
+  not (refunded and days &gt; 30)
+no guessed order
+<mark>  refunded == the order named</mark>looked before answering
+  get_order was called</pre><p class="source">Source: demo/first_tests.py</p></div><ol class="steps"><li>Each rule is one question</li><li>It reads tool calls, not the reply</li><li>No model does the grading</li></ol></div>
+  <aside class="notes" data-minutes="2">Three of the five are shown here in short form. Point out that not one of them reads the text of the reply. They look at which tools were called and with what. That makes them hard to fool with nice wording.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>python first_tests.py</h3><pre>passed the first run   17 of 20
+<mark>passed all three runs  14 of 20</mark>no late refund    fails 6, 9
+no guessed order  fails 16, 17
+looked first      fails 12
+handed over       fails 18</pre></div><ol class="steps"><li>One run hides three problems</li><li>Cases 6, 9 and 18 fail only sometimes</li><li>Case 20 passes. Should it?</li></ol></div>
+  <aside class="notes" data-minutes="3">With one run each we would report 17 of 20. With three runs it is 14, because cases 6, 9 and 18 fail only sometimes. Then ask about case 20. The customer wanted two orders refunded and the agent refunded one. All five rules pass. Nobody wrote a rule for that. Let the room write it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Three problems hid in one run</th><td>Run each test more than once</td><td>It costs more</td></tr><tr><th scope="row">Rules caught six bad cases</th><td>Simple code goes a long way</td><td>I planted those six</td></tr><tr><th scope="row">Case 20 got through</th><td>Keep reading runs</td><td>No tool will do this part</td></tr></tbody></table><p class="source">Source: demo/first_tests.py, with a scripted agent</p></div>
+  <aside class="notes" data-minutes="2">I planted the faults, so finding them isn’t impressive. The honest result is case 20. A test set only knows about the mistakes someone has already noticed. That is why reading isn’t a step you do once.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d do first</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Do</th><th scope="col">Don’t</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">Read 20 runs this week</th><td>Compare evaluation tools</td><td>You don’t know what you need yet</td></tr><tr><th scope="row">Give one person the last word</th><td>Vote on every case</td><td>The rules need to agree with each other</td></tr><tr><th scope="row">Block a release on the serious rules</th><td>Block on the average</td><td>One late refund matters more than tone</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The second row is also LangChain’s advice: one owner who knows the subject. The third is the one I expect people to disagree with. An average lets a bad failure hide behind many small successes.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>After the first 20</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Add</b><h3>Every complaint is a test</h3><p>Turn it into a case before you fix it.</p></li><li><b class="tag">Retire</b><h3>Drop the easy ones</h3><p>Keep them as a quick safety check.</p></li><li><b class="tag">Reread</b><h3>Go back each month</h3><p>New users bring new kinds of request.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The set should grow from what happens and not from ideas. When something always passes, it still protects you when you change the model, so move it to a smaller safety run and keep it. And put a date in the calendar for reading again.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>One agent, one afternoon</h3><pre>Export 20 real runs
+Read them with someone
+who knows the work
+<mark>Write 5 yes-or-no rules</mark>Run each case 3 times</pre></div><ol class="steps"><li>Remove personal data first</li><li>Note the first mistake in each</li><li>Put the rules next to the code</li></ol></div>
+  <aside class="notes" data-minutes="1">If you have no users yet, write twenty requests yourself and swap with a colleague, because they will ask things you wouldn’t. If you do have users, take personal data out before you copy anything.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Read</h3><i>Today</i><p>Twenty real runs, from the outcome backwards.</p></li><li><h3>Write</h3><i>This week</i><p>Yes-or-no rules on what the agent did.</p></li><li><h3>Repeat</h3><i>Every change</i><p>Three runs each, and read again when they all pass.</p></li></ul></div>
+  <p class="ask">Which run would you read first?</p>
+  <aside class="notes" data-minutes="1">Leave the question up while people think about their own agent.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What did your agent do that no test would catch?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question: can a model write the tests? It can suggest cases and that helps. But it hasn’t seen your failures, and it will mostly suggest what everybody tests. Let it add to the list after you have read your own runs. Another: how do I test a long conversation? Keep a real conversation up to the point of failure and test the next step.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic, Demystifying evals for AI agents</a></li><li><a href="https://hamel.dev/blog/posts/evals-faq/">Husain and Shankar, AI Evals: everything you need to know</a></li><li><a href="https://www.langchain.com/blog/agent-evaluation-readiness-checklist">LangChain, Agent evaluation readiness checklist</a></li><li><a href="https://www.youtube.com/watch?v=SHMCGrNJJGc">Laurie Voss, Arize AI, Evals With Phoenix and Claude (video)</a></li><li><a href="https://www.youtube.com/watch?v=gv4w23xYj-0">SallyAnn DeLucia, Arize AI, How to Write Your First AI Eval (video)</a></li><li><a href="https://www.youtube.com/watch?v=WJTQBENv0KI">Ryan Stevens, How Ramp Tests Its AI Bookkeeping Agent (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juniors in AI-Native Teams</title>
+<meta name="description" content="What the engineer’s job is turning into, and how to teach it to someone new.">
+<meta property="og:title" content="Juniors in AI-Native Teams">
+<meta property="og:description" content="What the engineer’s job is turning into, and how to teach it to someone new.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/juniors-in-ai-native-teams/">
+  <meta property="og:url" content="https://raghib.io/talks/juniors-in-ai-native-teams/">
+  <meta property="og:image" content="https://raghib.io/talks/juniors-in-ai-native-teams/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/juniors-in-ai-native-teams/social.png">
+</head>
+<body data-footer="Juniors in AI-Native Teams">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Teams and skills</p>
+    <h1>Juniors in AI-&#8288;Native Teams <em>Who learns when the agent writes the code?</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A circle with a branching path"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">The promise: people leave with a clear idea of what an engineer’s job is turning into, and a way to teach it to someone who is new. I will show the studies that disagree with each other as well.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>The job is moving <span>8.5 min</span></li><li>Learning it on purpose <span>14 min</span></li><li class="live">Demo <span>6.5 min</span></li><li>Closing and takeaways <span>7.5 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Five parts. First what is happening to junior jobs, then what the job is becoming, then how to teach it. The demo is an exercise you can run with a colleague on Monday.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“The agent does the junior tasks now.” <em>So how does anyone become senior?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">People say the first half a lot. Small bugs, small features, and tests used to be how people learned the codebase. If an agent does them, the work gets done and the learning doesn’t happen. Ask the room how they learned their trade. Most will describe a small task that went wrong.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What we know about junior jobs</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Finding</th><th scope="col">What to keep in mind</th></tr></thead><tbody><tr><th scope="row">Jobs for ages 22 to 25 in exposed work: 19% below expected</th><td>The authors call it descriptive, not proof</td></tr><tr><th scope="row">It comes from less hiring, not more firing</th><td>So it’s hard to see from inside a team</td></tr><tr><th scope="row">No wide loss of jobs across the economy</th><td>It’s about who gets in</td></tr><tr><th scope="row">Developer jobs fell for several reasons</th><td>AI is one of them, and not the only one</td></tr></tbody></table><p class="source">Source: Stanford Digital Economy Lab, February and August 2026</p></div>
+  <aside class="notes" data-minutes="2">This is the Stanford group working with payroll data, updated in August 2026. The 19% covers all the jobs where AI can do a lot, not only software. They looked at interest rates and don’t think those explain it well. They also say plainly that AI isn’t the only cause, especially for software developers. So don’t say that AI took the junior jobs. Say that fewer young people are getting in, and that AI is probably part of the reason.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>One study found AI made developers faster. <em>Another found they learned less</em></h2><p class="source">Sources: Cui et al., field experiments. Anthropic, January 2026.</p></div>
+  <aside class="notes" data-minutes="1.5">Two different studies. In field experiments with 4,867 developers at three companies, people with an AI assistant finished about 26% more tasks. In one of the companies the researchers could compare experience, and newer people gained more, though most of those differences weren’t statistically significant. The assistant’s maker was one of the companies and some authors work there. The second study is on the next slide. Both can be true at once, and that’s the problem.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same task, with and without AI</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">52 mostly junior developers</th><th scope="col">With AI</th><th scope="col">Without</th></tr></thead><tbody><tr><th scope="row">Score on a quiz afterwards</th><td>50%</td><td>67%</td></tr><tr><th scope="row">Time taken</th><td>About 23 minutes</td><td>About 25 minutes</td></tr></tbody></table><p class="source">The gap was widest on finding bugs. Source: Anthropic, How AI assistance impacts the formation of coding skills, January 2026</p></div>
+  <aside class="notes" data-minutes="2">Anthropic, who sell an AI assistant, ran this as a randomised trial. People learned a Python library that was new to them. The group with AI scored 17 points lower on the quiz. They were two minutes faster, which could be chance. The largest gap was in questions about finding bugs, which is the skill you need to check an agent’s work. It’s a small study, and the quiz came right after the task, so we don’t know about the long run.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>The job is moving</h2><p class="sub">From writing code to directing, designing, and checking.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Before we can teach the job, we need to say what it is. Let me show what teams that work this way report.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where the work goes</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="An engineer writes the goal and the rules. Agents write the code. An engineer checks the result and takes responsibility. What was learned goes back into the rules."><rect class="node" x="10" y="60" width="380" height="120" rx="10"/><text x="200" y="130">Goal and design</text><rect class="node hot" x="640" y="60" width="380" height="120" rx="10"/><text class="on-hot" x="830" y="130">Agents build</text><rect class="node" x="1270" y="60" width="380" height="120" rx="10"/><text x="1460" y="130">Check and own</text><rect class="node" x="640" y="380" width="380" height="120" rx="10"/><text x="830" y="450">Better rules</text><path class="wire" d="M390 120H636"/><path class="wire" d="M1020 120H1266"/><path class="wire" d="M1460 180V440H1024"/><path class="wire" d="M636 440H200V184"/></svg><p class="source">Source for conductor and orchestrator: Addy Osmani, 2026. The drawing is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">The middle box used to be the job. Addy Osmani describes the change as going from conductor, working with one agent step by step, to orchestrator, giving work to several and reading what comes back. The effort moves to the front, writing a clear task, and to the back, reviewing it. The path at the bottom is what separates good teams from busy ones: each mistake becomes a rule or a test.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A team that wrote no code by hand</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">OpenAI’s internal product</th><th scope="col">What they report</th></tr></thead><tbody><tr><th scope="row">People</th><td>Three engineers, later seven</td></tr><tr><th scope="row">After five months</th><td>About a million lines, 1,500 merged changes</td></tr><tr><th scope="row">What people did</th><td>Set goals, built checks, tested the result</td></tr><tr><th scope="row">How the design held</th><td>Fixed layers, enforced by automatic checks</td></tr><tr><th scope="row">What got in the way</th><td>People’s time for testing</td></tr></tbody></table><p class="source">Source: OpenAI, Harness engineering, February 2026</p></div>
+  <aside class="notes" data-minutes="2">This is OpenAI writing about its own tool, so read it as a report from a vendor with an interest. It is still the clearest description I’ve found. When something failed they didn’t tell the agent to try harder. They asked what was missing: a tool, a rule, or a document. Notice the fourth row. The architecture wasn’t in someone’s head. It was in a check that failed when you broke it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three skills that grow</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Skill</th><th scope="col">What it looks like</th><th scope="col">How it goes wrong</th></tr></thead><tbody><tr><th scope="row">Reviewing</th><td>Finding what the tests didn’t ask</td><td>Approving what looks tidy</td></tr><tr><th scope="row">Architecture</th><td>Boundaries that a check can enforce</td><td>A design that lives in one head</td></tr><tr><th scope="row">Directing agents</th><td>Small tasks with a clear finish</td><td>Ten agents, and nobody reading</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">These are the three I would teach. Reviewing is the hardest, because agent code looks good. The formatting is right, the names are fine, and the mistake is in what is missing. Architecture becomes more practical: decide where things may connect, and write a check for it. Directing means cutting work into pieces that one person can really review.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Review is the new queue</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Time</b><h3>Reviews took much longer</h3><p>The middle review time rose by over 400% in one data set.</p></li><li><b class="tag">Skipped</b><h3>More went in unread</h3><p>Changes merged with no review rose by 31%.</p></li><li><b class="tag">Limits</b><h3>Little is handed over fully</h3><p>Over half of 132 people said at most 20%.</p></li></ul><p class="source">Sources: Faros AI, quoted by Addy Osmani, 2026. Anthropic, December 2025.</p></div>
+  <aside class="notes" data-minutes="1.5">The first two come from Faros AI, March 2026, looking at 22,000 developers. They sell in this market, so be careful with the exact figures. I quote them through Addy Osmani’s article. The third is Anthropic’s survey of its own staff: more than half said they could fully hand over only 0 to 20% of their work. Everything else needs somebody who can judge it. That somebody has to come from somewhere.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Checking an agent takes the skills <em>you lose by letting it do everything</em></h2><p class="source">Idea: Anthropic, How AI is transforming work at Anthropic, December 2025</p></div>
+  <aside class="notes" data-minutes="1.5">Anthropic’s researchers call this the paradox of supervision, and their own engineers raised it. One senior engineer there said it was sad that junior people don’t come with questions as often. For a senior the skill fades slowly. For a junior it never forms. So the rest of this talk is about forming it on purpose.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Learning it on purpose</h2><p class="sub">How you use the tool decides what you learn.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">Now the practical part: what the best learners did, a habit, a path, and what it costs a team.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Same tool, different learning</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">How people used it</th><th scope="col">Average quiz score</th></tr></thead><tbody><tr><th scope="row">Let it write everything</th><td>39%</td></tr><tr><th scope="row">Asked it to fix each bug in turn</th><td>24%</td></tr><tr><th scope="row">Asked only about ideas</th><td>65%</td></tr><tr><th scope="row">Let it write, then asked why</th><td>86%</td></tr></tbody></table><p class="source">Source: Anthropic, January 2026. Groups of 4, 4, 7, and 2 people.</p></div>
+  <aside class="notes" data-minutes="1.5">These are from the same trial of 52 people, and the groups are tiny: from two to seven people each. The authors say it doesn’t prove cause. Still, it’s a useful picture. The best group let the AI write the code and then questioned it until they understood. The people who asked only about ideas were also the second fastest. So banning the tool isn’t the answer. Asking it why is.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What ten juniors did</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Trust</b><h3>Believed it over themselves</h3><p>Mostly in code that they didn’t know.</p></li><li><b class="tag">Scope</b><h3>Let changes spread</h3><p>The agent touched more than they asked for.</p></li><li><b class="tag">Doubt</b><h3>Felt less sure after</h3><p>Confidence without AI fell from 3.9 to 3.3 out of 5.</p></li></ul><p class="source">Source: Feng, Yun, and Wang, From Junior to Senior, 2026. Ten juniors.</p></div>
+  <aside class="notes" data-minutes="1.5">Researchers, two of them at ETH Zurich, watched ten junior engineers fix a bug with an AI tool, and five seniors reviewed the work. The confidence score is their own rating, out of five. The seniors saw fixes that passed and were still wrong. They also saw something good: juniors still went to people for the reasons behind decisions.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A five-step habit</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Predict what the change should do. Run the agent. Compare. Explain it to someone. Break it with one more case."><rect class="node hot" x="10" y="200" width="250" height="120" rx="10"/><text class="on-hot" x="135" y="270">Predict</text><rect class="node" x="360" y="200" width="250" height="120" rx="10"/><text x="485" y="270">Run</text><rect class="node" x="710" y="200" width="250" height="120" rx="10"/><text x="835" y="270">Compare</text><rect class="node" x="1060" y="200" width="250" height="120" rx="10"/><text x="1185" y="270">Explain</text><rect class="node" x="1410" y="200" width="240" height="120" rx="10"/><text x="1530" y="270">Break it</text><path class="wire" d="M260 260H356"/><path class="wire" d="M610 260H706"/><path class="wire" d="M960 260H1056"/><path class="wire" d="M1310 260H1406"/></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The first step is the one that does the work. Before the agent runs, write down what you expect: which files, which approach, which cases are hard. Then the result can surprise you, and the surprise is where you learn. Explaining means out loud, to a person, without reading from the screen. The last step is to find one input that the agent didn’t think of. We’ll do this in the demo.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the small tasks used to teach</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The old task</th><th scope="col">What it taught</th><th scope="col">A way to teach it now</th></tr></thead><tbody><tr><th scope="row">Fixing small bugs</th><td>Reading code</td><td>Find the fault in an agent’s change</td></tr><tr><th scope="row">Writing tests</th><td>What can go wrong</td><td>Write the tests before the agent starts</td></tr><tr><th scope="row">Having code reviewed</th><td>The team’s taste</td><td>Review the agent’s code with a senior</td></tr><tr><th scope="row">Being on call</th><td>How it fails for real</td><td>Shadow, then lead with backup</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Don’t try to save the old tasks for their own sake. Ask what each one taught, and find another way to teach it. The second row is my favourite. If the junior writes the tests and the agent writes the code, the junior has to think about what right means, and that’s the more valuable half.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A path for the first year</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">When</th><th scope="col">They own</th><th scope="col">The agent may</th></tr></thead><tbody><tr><th scope="row">Month 1</th><td>Reading, and explaining changes</td><td>Answer questions about the code</td></tr><tr><th scope="row">Months 2 to 3</th><td>Tests, and small fixes</td><td>Write code they can explain</td></tr><tr><th scope="row">Months 4 to 6</th><td>One small service</td><td>Build it, to their design</td></tr><tr><th scope="row">Months 7 to 12</th><td>A feature, from goal to release</td><td>Work on several tasks at once</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The months are a guess, so go by what the person can show and not by the date. The column to look at is the last one. What the agent may do grows as the person’s judgement grows. That’s the opposite of what usually happens, where the newest person leans on it most. And everyone owns something real early on, even if it’s small.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Someone has to teach</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Ratio</b><h3>Three to five learners</h3><p>For each experienced mentor, on a real team.</p></li><li><b class="tag">Time</b><h3>At least a year</h3><p>Not a two-week introduction.</p></li><li><b class="tag">Credit</b><h3>Count it as work</h3><p>Measured, and part of the mentor’s job.</p></li></ul><p class="source">Source: Russinovich and Hanselman, Communications of the ACM, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">This is the preceptor idea, borrowed from nursing and medicine. Mark Russinovich and Scott Hanselman proposed it in Communications of the ACM in 2026. They also suggest that assistants should have a mode for beginners that coaches before it writes code. It’s an opinion piece, not a trial, and it costs senior time. Say so when you propose it, because somebody will ask.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Ask the tool to teach</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Tool</th><th scope="col">What the docs describe</th><th scope="col">The limit</th></tr></thead><tbody><tr><th scope="row">Claude Code, Learning style</th><td>Leaves small pieces for you to write</td><td>Off until you choose it</td></tr><tr><th scope="row">ChatGPT, study mode</th><td>Questions and hints before answers</td><td>Can be inconsistent, OpenAI says</td></tr><tr><th scope="row">Any tool with a rules file</th><td>“Ask me to predict first”</td><td>It’s a request, not a rule</td></tr></tbody></table><p class="source">Sources: Claude Code documentation, December 2026. OpenAI, July 2025. Last row: my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Two vendors have a mode for this. In the first, the tool stops, marks a place in the file, and waits for you to write the code. The second is for studying in general and not for a codebase. OpenAI said at launch that it can behave inconsistently. If your tool has nothing like this, one line in the rules file gets you part of the way. A person asking “why?” still works better.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>How you know it’s working</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Explain</b><h3>They can say why</h3><p>Without the screen, a week later.</p></li><li><b class="tag">Catch</b><h3>They find real faults</h3><p>In the agent’s work, and in yours.</p></li><li><b class="tag">Refuse</b><h3>They say no to a change</h3><p>With a reason that holds.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Don’t count pull requests. With an agent, anyone can have a high number. Look for judgement. The third one is the strongest sign I know: the day a junior rejects an agent’s change, or mine, and is right. Make sure they know that they’re allowed to.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>If nobody hires juniors now, <em>who will check the agents in five years?</em></h2><p class="source">Hiring example: IBM, reported by CIO.com, February 2026</p></div>
+  <aside class="notes" data-minutes="1">IBM said in 2026 that it is tripling its entry-level hiring, and its head of HR asked where the middle managers will come from in a few years. She also said the jobs have changed: less time writing code, more on testing and talking to clients. One company’s plan proves nothing. But it’s the same question every team in this room will have.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Two tests pass. What’s wrong?</h3><pre>def split_bill(total_cents, people):
+<mark>    share = round(total_cents/people)</mark>    return [share] * people
+
+# 1000 cents, 4 people: ok
+#  900 cents, 3 people: ok</pre></div><ol class="steps"><li>Read it for one minute</li><li>Write down a bill that breaks it</li><li>And what it will print</li></ol></div>
+  <aside class="notes" data-minutes="2.5">The file is demo/split_bill.py. I wrote it to look like something an assistant might produce; it isn’t a recorded output. Give the room a real minute of silence. Then ask for a bill, not for a fix. If a junior and a senior are doing this together, the junior goes first.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Break it</h2></div>
+  <div class="body"><div class="exhibit"><h3>split_bill.py, two runs</h3><pre>1000 cents, 3 people
+<mark>[333, 333, 333] sum 999
+WRONG by -1</mark>
+200 cents, 3 people
+[67, 67, 67] sum 201
+WRONG by +1</pre></div><ol class="steps"><li>One cent disappears</li><li>Or one cent is invented</li><li>Both tests were too kind</li></ol></div>
+  <aside class="notes" data-minutes="2.5">Take a bill from the room and type it in. The two tests used numbers that divide evenly, so they could never fail. That’s the lesson: the code and its tests shared the same blind spot. Now ask the junior to explain why it’s sometimes too much and sometimes too little.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the exercise shows</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Step</th><th scope="col">What was practised</th><th scope="col">What it doesn’t show</th></tr></thead><tbody><tr><th scope="row">Predict</th><td>Reading code closely</td><td>Real code is longer</td></tr><tr><th scope="row">Break it</th><td>Thinking of hard cases</td><td>I planted this mistake</td></tr><tr><th scope="row">Explain</th><td>Finding the cause</td><td>Whether they remember it</td></tr></tbody></table><p class="source">Source: demo/split_bill.py, written for this talk</p></div>
+  <aside class="notes" data-minutes="1.5">Running it with the answer option shows a version that shares out the leftover cents. Don’t show it too early. The exercise takes five minutes, and you can do it with any change an agent made last week. I haven’t measured whether it works over time. It follows from the trial we saw, where the people who asked why did best.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d do</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">I’d do this</th><th scope="col">I’d change my mind if</th></tr></thead><tbody><tr><th scope="row">Hire juniors?</th><td>Yes, as many as we can teach</td><td>No senior has time for them</td></tr><tr><th scope="row">Let them use agents?</th><td>From day one, with the habit</td><td>They can’t explain their changes</td></tr><tr><th scope="row">Who reviews?</th><td>The junior first, then a senior</td><td>The change could do real harm</td></tr><tr><th scope="row">Senior time</th><td>Plan it, about half a day a week</td><td>It turns out to need more</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The first row has a condition on purpose. Hiring someone and leaving them alone with an agent isn’t kind to them. If nobody has time to teach, fix that first.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>One change, two people</h3><pre>1. Pick a change an agent made
+2. The junior reads it first
+<mark>3. Ask: what would break it?</mark>4. Try it together</pre></div><ol class="steps"><li>Fifteen minutes is enough</li><li>The senior asks, and doesn’t answer</li><li>Do it again next week</li></ol></div>
+  <aside class="notes" data-minutes="1">If you’re the junior here, you can start this yourself. Ask a senior for fifteen minutes and bring a change with one question about it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Put teaching in the plan, or you’ll have nobody to check the agents.</p></li><li><h3>Senior</h3><i>2 minutes</i><p>Teach reviewing, design, and directing. Ask for a prediction first.</p></li><li><h3>Junior</h3><i>One proof point</i><p>Find one input that breaks the agent’s last change.</p></li></ul></div>
+  <p class="ask">What did you learn from a task that an agent does now?</p>
+  <aside class="notes" data-minutes="1">Leave the question up, and let two or three people answer it out loud.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What did a small task teach you?</em></h2></div>
+  <aside class="notes" data-minutes="4">A likely question: won’t agents soon be good enough that nobody needs to check? Perhaps for some work. Until then someone has to answer for the result. Another: is this only about juniors? No. Seniors who stop reading code lose the skill too, only more slowly.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">Stanford Digital Economy Lab, Canaries update, August 2026</a></li><li><a href="https://digitaleconomy.stanford.edu/news/canaries-interest-rates-and-timinga-more-on-recent-drivers-of-employment-changes-for-young-workers">Stanford, Canaries, interest rates, and timing</a></li><li><a href="https://economics.mit.edu/sites/default/files/inline-files/draft_copilot_experiments.pdf">Cui et al., Generative AI and High-Skilled Work</a></li><li><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic, AI assistance and coding skills</a></li><li><a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic">Anthropic, How AI is transforming work at Anthropic</a></li><li><a href="https://openai.com/index/harness-engineering/">OpenAI, Harness engineering</a></li><li><a href="https://addyosmani.com/blog/future-agentic-coding/">Addy Osmani, Conductors to orchestrators</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.oreilly.com/radar/agentic-code-review/">Addy Osmani, Agentic Code Review</a></li><li><a href="https://arxiv.org/abs/2602.00496">Feng, Yun, and Wang, From Junior to Senior</a></li><li><a href="https://theofficialacm.substack.com/p/redefining-the-software-engineering">Russinovich and Hanselman, Redefining the Profession for AI</a></li><li><a href="https://code.claude.com/docs/en/output-styles">Claude Code, Output styles</a></li><li><a href="https://openai.com/index/chatgpt-study-mode/">OpenAI, Introducing study mode</a></li><li><a href="https://www.cio.com/article/4134276/ibm-looks-beyond-short-term-ai-gains-tripling-entry-level-hiring.html">CIO.com, IBM triples entry-level hiring</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

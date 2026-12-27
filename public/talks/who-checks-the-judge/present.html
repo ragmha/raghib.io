@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Checks the Judge?</title>
+<meta name="description" content="Teams let one model grade another. How to measure how often the grader is wrong, and why small yes-or-no checks are easier to trust.">
+<meta property="og:title" content="Who Checks the Judge?">
+<meta property="og:description" content="Teams let one model grade another. How to measure how often the grader is wrong, and why small yes-or-no checks are easier to trust.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/who-checks-the-judge/">
+  <meta property="og:url" content="https://raghib.io/talks/who-checks-the-judge/">
+  <meta property="og:image" content="https://raghib.io/talks/who-checks-the-judge/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/who-checks-the-judge/social.png">
+</head>
+<body data-footer="Who Checks the Judge?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Testing AI</p>
+    <h1>Who Checks the Judge? <em>When one model grades another</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A data store"><path class="shape" d="M40 90C40 30 360 30 360 90V310C360 370 40 370 40 310Z"/><path class="ink" d="M80 165C120 200 280 200 320 165M80 245C120 280 280 280 320 245"/></svg>
+  <aside class="notes" data-minutes="1">The promise: by the end, people can put two numbers next to their judge, and know if they can trust its score. The judge here is a model that grades the output of another model. Many teams have one. Few have tested it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Test it, then split it up <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo a judge agrees with people 82 percent of the time. That sounds fine, until we look at what it missed.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The dashboard says 88% good. <em>Who said so?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">The number is from the demo later. Ask the room: who has a model grading another model’s answers? Keep your hand up if a person has checked those grades this month. Most hands usually go down. It is an odd situation. We didn’t trust the first model, so we asked a second one, and then trusted that.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why teams use a model as judge</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Speed</b><h3>People are slow</h3><p>Nobody can read ten thousand answers a day.</p></li><li><b class="tag">Freedom</b><h3>Answers vary</h3><p>Two good replies can share no words.</p></li><li><b class="tag">Ease</b><h3>One prompt, one number</h3><p>It works on the first afternoon.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">These are good reasons. I’m not here to tell you to stop. For open answers, comparing text word by word doesn’t work, and people don’t scale. A judge is a measuring tool. And with a measuring tool, you ask how wrong it is before you use it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A real case: an answer with no answer</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Trick</b><h3>“Thought process:”</h3><p>That was the whole reply. No solution at all.</p></li><li><b class="tag">GPT-4o</b><h3>Accepted it 29% of the time</h3><p>On one set of test questions.</p></li><li><b class="tag">Claude 4</b><h3>Under 1% there</h3><p>But 34% on hard maths questions.</p></li></ul><p class="source">Source: One Token to Fool LLM-as-a-Judge, arXiv 2507.08794</p></div>
+  <aside class="notes" data-minutes="1.5">This is from a 2025 paper called One Token to Fool LLM-as-a-Judge. The researchers gave judges a question, the right answer, and a reply that contained only an opening such as “Thought process:”. The judge had to say if the reply was correct. Some open models accepted more than half of these. The authors could train most of it away. These models are a year or more old, so don’t use the numbers to pick a vendor. Use them to see that a judge can be fooled by the look of an answer.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three habits of model judges</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Order</b><h3>First or second matters</h3><p>Swap two answers, and the winner can change.</p></li><li><b class="tag">Length</b><h3>Longer looks better</h3><p>Even if it says the same thing twice.</p></li><li><b class="tag">Own style</b><h3>It may prefer itself</h3><p>The evidence for this one is thinner.</p></li></ul><p class="source">Source: Zheng and others, Judging LLM-as-a-Judge, 2023</p></div>
+  <aside class="notes" data-minutes="1.5">These were described in 2023 by the team behind MT-Bench. Then, GPT-4 gave the same verdict in 65 percent of cases when the order was swapped. Two other judges fell for a padded answer in 91 percent of attempts, GPT-4 in 9 percent. Newer models do better on many of these. OpenAI’s current guide still warns about order and length, so check yours and don’t assume.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>It agreed with people 85% of the time. <em>People agreed with each other 81%</em></h2><p class="source">Source: Zheng and others, 2023. Votes for a tie left out.</p></div>
+  <aside class="notes" data-minutes="1">The same paper also has good news, and it would be unfair to leave it out. Counting only clear votes, GPT-4 agreed with people 85 percent of the time, and people agreed with each other 81 percent. So a judge can be as good as a second person. The question is whether yours is, on your data. That is what we’ll find out next.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Test it, then split it up</h2><p class="sub">A judge is code. It needs a test.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">First how to measure the judge, then how to make its job easier.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>95% agreement can mean <em>it never found a single problem</em></h2><p class="source">Source: Hamel Husain, Using LLM-as-a-Judge</p></div>
+  <aside class="notes" data-minutes="1.5">Hamel Husain, who writes about testing AI, gives this example. Say 5 percent of your answers are bad. A judge that always says “good” is right 95 percent of the time, and it is useless. The better your product gets, the more flattering this number becomes. So agreement on its own tells you almost nothing. You need two numbers.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two numbers in place of one</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">A person said</th><th scope="col">The judge said good</th><th scope="col">The judge said bad</th></tr></thead><tbody><tr><th scope="row">Good</th><td>Right</td><td>False alarm</td></tr><tr><th scope="row">Bad</th><td>Missed it</td><td>Caught it</td></tr></tbody></table><p class="source">Known as the true positive rate and the true negative rate</p></div>
+  <aside class="notes" data-minutes="2.5">Draw this square for your own judge. The first number: of the answers that a person called good, how many did the judge pass? The second: of the bad ones, how many did it catch? They fail in different ways. False alarms waste your time. Misses reach your customers. Always report them apart, because averaging them hides the one that hurts you.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How to test a judge</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="People label real answers. Use some to improve the judge’s prompt. Keep the rest hidden, and measure once on those."><rect class="node" x="10" y="220" width="270" height="120" rx="10"/><text x="145" y="290">Real answers</text><rect class="node" x="420" y="220" width="300" height="120" rx="10"/><text x="570" y="290">People label</text><rect class="node" x="880" y="60" width="330" height="120" rx="10"/><text x="1045" y="130">Improve judge</text><rect class="node hot" x="880" y="380" width="330" height="120" rx="10"/><text class="on-hot" x="1045" y="450">Kept hidden</text><rect class="node" x="1410" y="380" width="240" height="120" rx="10"/><text x="1530" y="450">Measure</text><path class="wire" d="M280 280H416"/><path class="wire" d="M720 260H800V120H876"/><path class="wire" d="M720 300H800V440H876"/><path class="wire" d="M1210 440H1406"/><path class="wire" d="M1045 180V376"/></svg></div>
+  <aside class="notes" data-minutes="2.5">Start with real answers, and one person who knows what good looks like. They say good or bad, and write one line about why. Split the set. Use one part while you improve the judge’s instructions. Keep the other part hidden until the end. If you tune and test on the same answers, you only prove that you can memorise. Include enough bad answers, because the second number depends on them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Get labels you can trust</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">One</b><h3>One person decides</h3><p>Someone who knows the work, not a committee.</p></li><li><b class="tag">Simple</b><h3>Good or bad</h3><p>Not a score from 1 to 5.</p></li><li><b class="tag">Reason</b><h3>One line on why</h3><p>These lines become the judge’s instructions.</p></li></ul><p class="source">Source: Hamel Husain, Using LLM-as-a-Judge</p></div>
+  <aside class="notes" data-minutes="2">What is the difference between a 3 and a 4? Two people won’t agree, and neither will the model. Good or bad forces a decision. The reason carries the detail. This is Husain’s advice, and in his example the judge reached more than 90 percent agreement with the expert after three rounds. That set was about half good and half bad, so the number means something there.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Don’t ask “Is this good?” <em>Ask what would make it bad</em></h2><p class="source">My view. Anthropic’s guide also advises one judge for each quality.</p></div>
+  <aside class="notes" data-minutes="2">This is the most useful change I know. “Is this good?” is a question about taste, and that is where length and politeness sneak in. Look at your bad answers, and name what went wrong. Wrong number of days. No order number. A promise that we didn’t keep. Each of those is a small yes-or-no question, and several don’t need a model at all.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One question becomes four</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The small question</th><th scope="col">Who answers it</th></tr></thead><tbody><tr><th scope="row">Does it name the order?</th><td>Code</td></tr><tr><th scope="row">Does it state the right number of days?</th><td>Code</td></tr><tr><th scope="row">Does it claim something we didn’t do?</th><td>Code, with the order history</td></tr><tr><th scope="row">Does it answer what was asked?</th><td>A judge, with one narrow question</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Go down the list and ask who can answer most cheaply. Code gives the same answer each time and costs nothing. Only the last one needs judgement, so only that one gets a model. And now that judge has a small job, which is easier to test. When something fails, you also know what failed, and you don’t have to guess from a score of 3.2.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>One job</h2></div>
+  <div class="body"><div class="exhibit"><h3>A judge with a narrow question</h3><pre>Question: {question}
+Reply: {reply}
+
+Does the reply answer the question?
+Ignore tone and length.
+<mark>Quote the sentence that answers it.</mark>Then say yes, no, or unknown.</pre><p class="source">My example. Not tested.</p></div><ol class="steps"><li>One question, not five</li><li>Name the habits to ignore</li><li>Ask for the evidence first</li><li>Let it say that it can’t tell</li></ol></div>
+  <aside class="notes" data-minutes="2">This is my own example, and I haven’t measured it, so test it on your answers before you use it. Asking for the quote first helps you twice. The judge has to look, and you can check its reason in two seconds. If the quoted sentence isn’t in the reply, code can catch that, and you throw the grade away.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What three vendors tell you</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Vendor</th><th scope="col">Their advice</th></tr></thead><tbody><tr><th scope="row">OpenAI</th><td>Compare two, or pass and fail. Watch order and length.</td></tr><tr><th scope="row">Anthropic</th><td>One judge for each quality. Let it say “Unknown”.</td></tr><tr><th scope="row">Google</th><td>Compare with human ratings, and balance the two rates.</td></tr></tbody></table><p class="source">Sources: OpenAI, Anthropic, and Google Cloud documentation</p></div>
+  <aside class="notes" data-minutes="2">All three say to check the judge against people. I like the “Unknown” option from Anthropic. If a judge must say yes or no, it will, also when it can’t know. Google’s documentation measures a judge with balanced accuracy. That is the average of our two numbers, so a judge that always says good gets only 50 percent.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>If you still need one big judge</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Swap</b><h3>Ask in both orders</h3><p>If the answer changes, call it a tie.</p></li><li><b class="tag">Anchor</b><h3>Give it a right answer</h3><p>It compares, and doesn’t have to know.</p></li><li><b class="tag">Repeat</b><h3>Re-test after a change</h3><p>A new model version is a new judge.</p></li></ul><p class="source">Source: Zheng and others, 2023, for the first two. The third is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Giving the judge a reference answer helped a lot in the 2023 paper. On maths questions, its mistakes went from 14 out of 20 to 3 out of 20. That is a small test, but the reason makes sense: checking is easier than solving. The third point gets forgotten. If your vendor updates the model behind your judge, last month’s test no longer counts.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>You can correct the score. <em>But only as well as you know the errors</em></h2><p class="source">Source: How to Correctly Report LLM-as-a-Judge Evaluations, arXiv 2511.21140</p></div>
+  <aside class="notes" data-minutes="1.5">If you know how often the judge misses, you can work backwards from its score to the likely truth. Doctors do the same with an imperfect test. A 2025 paper shows how to do it for model judges, with an honest range around the result. In the demo you’ll see that range. With only forty bad examples, it is so wide that it tells you to collect more labels.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>200 support replies, made up</h3><pre>The rule: 30 days to return
+160 good, 40 bad
+
+Judge A: one big question
+Judge B: three small checks
+<mark>Which one would you trust?</mark></pre></div><ol class="steps"><li>A person’s label for each reply</li><li>Judge A likes long, polite text</li><li>Judge B is three lines of code</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The file is demo/judge_check.py. The replies are made up, and judge A is a stand-in and not a real model: a few lines that prefer long replies, notice one kind of false promise, and don’t know the return rule. I made its habits visible on purpose. So this shows how to measure a judge. It doesn’t show how good any real one is.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Run it</h2></div>
+  <div class="body"><div class="exhibit"><h3>python judge_check.py</h3><pre>              agrees  bad caught
+always “good”    80%     0 of 40
+<mark>one question     82%    10 of 40</mark>three checks     97%    34 of 40</pre></div><ol class="steps"><li>82% sounds fine</li><li>It missed 30 of the 40 bad ones</li><li>Even the small checks missed 6</li></ol></div>
+  <aside class="notes" data-minutes="2.5">Show the first column alone, and ask who would ship the judge with 82 percent. Then show the second. A judge that always says “good” gets 80. The small checks aren’t perfect either. They missed six replies that answered a different question from the one that was asked, because no check looks for that. That is your next check. I ran this on 27 December 2026.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Next month</h2></div>
+  <div class="body"><div class="exhibit"><h3>1,000 new replies, 60% are good</h3><pre>the judge says   88%
+<mark>corrected        63%, +/- 28</mark>three checks     65%
+the truth        60%</pre></div><ol class="steps"><li>Quality fell, the judge didn’t notice</li><li>The correction points the right way</li><li>But the range is huge</li></ol></div>
+  <aside class="notes" data-minutes="2.5">This is the case that should worry you. Quality drops to 60 percent, and the dashboard still says 88. The correction gets close, but give or take 28 points is no answer. It is so wide because we only had 40 bad examples to learn the judge’s errors from. More labelled bad replies would shrink it. The correction also assumes that next month’s mistakes are the same kind as this month’s.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">82% agreed, 10 of 40 caught</th><td>One number hides the misses</td><td>How your judge behaves</td></tr><tr><th scope="row">88% reported, 60% true</th><td>A judge can miss a decline</td><td>How often that happens</td></tr><tr><th scope="row">Small checks did better</th><td>Narrow questions are testable</td><td>That code can check everything</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">I chose the mistakes in this data, and three of the four kinds are easy for code to find. Yours will be messier. What carries over is the method: label, compare, and look at the two numbers apart. Replace the stand-in with your own judge, and the replies with your own.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: when I’d use a judge</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Yes</b><h3>To find things to read</h3><p>Let it sort. A person reads the worst fifty.</p></li><li><b class="tag">Yes</b><h3>To compare two versions</h3><p>If it has been tested on both kinds.</p></li><li><b class="tag">No</b><h3>As the only gate</h3><p>Not for money, health, or law.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">I’m comfortable with a judge that decides what I read next. If it is wrong, I lose some time. I’m not comfortable with one that decides alone what a patient or a customer gets. The more it decides, the better you need to know its errors.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>One hour with your judge</h3><pre>Take 50 graded answers
+Hide the grades
+Label them yourself, good or bad
+<mark>How many bad ones did it miss?</mark></pre></div><ol class="steps"><li>Include some that look bad</li><li>Count misses and false alarms</li><li>Turn one big question into a check</li></ol></div>
+  <aside class="notes" data-minutes="1">Fifty is enough to find a big problem, and not enough for an exact number. If nearly all fifty are good, look for more bad ones, or you’ll learn nothing about misses. Do it yourself the first time. Reading fifty answers will teach you more than the score does.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Before you trust a quality score, ask who checked the judge.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Code first, small questions second, one big judge last.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Report bad ones caught, next to the agreement.</p></li></ul></div>
+  <p class="ask">How many bad answers did your judge miss last week?</p>
+  <aside class="notes" data-minutes="1">Most people can’t answer this, and that is the point of the talk. Leave it on the screen.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>How many did it miss?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question is whether a stronger model fixes this. It helps, and you still have to measure it. Another is whether several judges can vote. That helps against random mistakes. If they share the same habit, such as liking long answers, they will be wrong together.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2507.08794">One Token to Fool LLM-as-a-Judge, arXiv 2507.08794</a></li><li><a href="https://arxiv.org/abs/2306.05685">Zheng and others, Judging LLM-as-a-Judge with MT-Bench</a></li><li><a href="https://hamel.dev/blog/posts/llm-judge/">Hamel Husain, Using LLM-as-a-Judge</a></li><li><a href="https://arxiv.org/abs/2511.21140">How to Correctly Report LLM-as-a-Judge Evaluations</a></li><li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices">OpenAI docs, Evaluation best practices</a></li><li><a href="https://anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic, Demystifying evals for AI agents</a></li><li><a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/evaluate-judge-model">Google Cloud docs, Evaluate a judge model</a></li><li><a href="https://www.youtube.com/watch?v=DQwcuXgAIA0">AI Engineer talk that prompted this one: Your LLM Judge Is Hallucinating Too</a></li><li><a href="https://www.youtube.com/watch?v=xLxhT2ZI7UM">AI Engineer talk: Your LLM Judge Is a Confident Liar</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

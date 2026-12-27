@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the Number</title>
+<meta name="description" content="Five checks for any number an AI agent gives you, from ten seconds to ten minutes.">
+<meta property="og:title" content="Check the Number">
+<meta property="og:description" content="Five checks for any number an AI agent gives you, from ten seconds to ten minutes.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/check-the-number/">
+  <meta property="og:url" content="https://raghib.io/talks/check-the-number/">
+  <meta property="og:image" content="https://raghib.io/talks/check-the-number/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/check-the-number/social.png">
+</head>
+<body data-footer="Check the Number">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Enterprise data and demos</p>
+    <h1>Check the Number <em>Before you act on an AI answer</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Database cylinder"><path class="shape" d="M40 90C40 30 360 30 360 90V310C360 370 40 370 40 310Z"/><path class="ink" d="M80 165C120 200 280 200 320 165M80 245C120 280 280 280 320 245"/></svg>
+  <aside class="notes" data-minutes="1">Set the promise. By the end, people have five checks they can run on any number an agent gives them, and they know which of those checks a product can do for them. The examples come from several vendors. The checks don’t depend on any of them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Five checks before you act <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes. In the demo, three queries answer the same question, and all three run without an error. Keep that in mind while we go through the checks.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The query ran. <em>That does not make it right.</em></h2></div>
+  <aside class="notes" data-minutes="1">A failed query is easy. Everyone sees the error. A query that runs and answers a slightly different question is the hard case, because nothing on the screen looks wrong.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three ways to be wrong</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Meaning</b><h3>Another definition</h3><p>Revenue with returns, when finance leaves them out.</p></li><li><b class="tag">Logic</b><h3>A valid, wrong query</h3><p>A join counts some orders twice.</p></li><li><b class="tag">Data</b><h3>Rows are missing</h3><p>The load stopped early and nobody noticed.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">These are the three failures I plan for. The first two come from the question and the query. The third has nothing to do with AI at all, and it’s older than AI. Each needs its own check, so one confidence score can’t cover them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>21.3% <em>of real enterprise SQL tasks solved, against 91.2% on an older test</em></h2><p class="source">Source: Lei et al., Spider 2.0, 2024. The model tested was o1-preview.</p></div>
+  <aside class="notes" data-minutes="2">Spider 2.0 is a benchmark built from 632 real enterprise workflow problems. Some of the databases have more than a thousand columns. In the original paper, an agent built on o1-preview solved about one in five. The same setup solved nine in ten on the older, tidier test. Newer models score higher, so don’t quote this as today’s number. Quote the gap between a clean test and a real company.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: the rows that went missing</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Lab results go into a load process with a size limit. Files over the limit are dropped, so the dashboard and the contact tracing system receive too few cases."><rect class="node" x="10" y="200" width="260" height="120" rx="10"/><text x="140" y="270">Lab results</text><rect class="node hot" x="420" y="200" width="300" height="120" rx="10"/><text class="on-hot" x="570" y="270">Load process</text><rect class="node" x="1000" y="60" width="300" height="120" rx="10"/><text x="1150" y="130">Dashboard</text><rect class="node" x="1000" y="340" width="340" height="120" rx="10"/><text x="1170" y="410">Contact tracing</text><path class="wire" d="M270 260H416"/><path class="wire" d="M720 230H860V120H996"/><path class="wire" d="M720 290H860V400H996"/><path class="wire stop" d="M570 320V440"/><text class="small" x="570" y="485">Files over the size limit</text></svg><p class="source">Source: Public Health England, Statement on delayed reporting of COVID-19 cases, 2020</p></div>
+  <aside class="notes" data-minutes="2">In autumn 2020, Public Health England left 15,841 positive COVID-19 cases out of its daily figures. Some result files were larger than the loading process could take. Every chart still worked and every query still ran. A simple comparison of rows sent and rows loaded would have shown it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Verification is a feature. <em>Design it like one.</em></h2></div>
+  <aside class="notes" data-minutes="1">If checking takes ten minutes, people will do it once and then stop. So the aim is a check that takes ten seconds. The next part goes through five of them.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Five checks before you act</h2><p class="sub">From ten seconds to ten minutes</p></div>  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">They are ordered by cost. Most answers need only the first two. Money, people, and anything you can’t undo need all five.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The path from question to action</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A question becomes a restated question, then a query, then a result, then a check against a known total, and then an action."><rect class="node" x="10" y="210" width="230" height="120" rx="10"/><text x="125" y="280">Question</text><rect class="node" x="360" y="210" width="250" height="120" rx="10"/><text x="485" y="280">Restated</text><rect class="node" x="730" y="210" width="210" height="120" rx="10"/><text x="835" y="280">Query</text><rect class="node hot" x="1060" y="210" width="250" height="120" rx="10"/><text class="on-hot" x="1185" y="280">Known total</text><rect class="node" x="1430" y="210" width="224" height="120" rx="10"/><text x="1542" y="280">Action</text><path class="wire" d="M240 270H356"/><path class="wire" d="M610 270H726"/><path class="wire" d="M940 270H1056"/><path class="wire" d="M1310 270H1426"/><path class="wire stop" d="M1185 330V440"/><text class="small" x="485" y="175">Is that what I meant?</text><text class="small" x="835" y="175">Right tables?</text><text class="small" x="1185" y="485">Doesn’t match: stop</text></svg></div>
+  <aside class="notes" data-minutes="2">Each arrow is a place where the meaning can change. The restated question catches the first kind of error. The query catches the second. The known total catches all three, which is why it’s the coloured box.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Check 1</h2></div>  <div class="body"><div class="exhibit"><h3>Read the question back</h3><pre>You asked:
+  What was revenue in Q3?
+
+I understood:
+  Sum of order amount
+  1 July to 30 September 2026
+<mark>Returns are included</mark></pre></div><ol class="steps"><li>Say the measure in plain words</li><li>Say the dates in full</li><li>Say what was left in or out</li></ol></div>
+  <aside class="notes" data-minutes="2">This costs almost nothing. The person who asked can spot the wrong definition at once, because they know what they meant. The model can write this from the query, not from the question. If it writes it from the question, it only repeats what you said.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Check 2: open the query</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Tables</b><h3>Is it the right source?</h3><p>The certified table, or a copy someone made in March?</p></li><li><b class="tag">Filters</b><h3>Is anything dropped?</h3><p>Status, region, test accounts, and time zone.</p></li><li><b class="tag">Joins</b><h3>Can rows repeat?</h3><p>One order with two payments counts twice.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">You don’t need to be fluent in SQL to use this. Look for three words: from, where, and join. If the person can’t read it, they should be able to send it in one click to somebody who can.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Check 3: a known total</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Pick</b><h3>One trusted number</h3><p>Last closed quarter, from the finance system.</p></li><li><b class="tag">Ask</b><h3>The same question</h3><p>Use a period where you know the answer.</p></li><li><b class="tag">Compare</b><h3>Before the new period</h3><p>If the old one is off, the new one is too.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This is the strongest check on the list, and it needs no AI. Accountants have done it for centuries. Ask the agent for the last closed quarter first. If it matches finance, ask about this month. If it doesn’t, stop there.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Check 4: is it all there?</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Count</b><h3>Rows in and rows out</h3><p>The number loaded should match the number sent.</p></li><li><b class="tag">Fresh</b><h3>When did it load?</h3><p>Yesterday’s total can look like a bad today.</p></li><li><b class="tag">Cut</b><h3>Was the answer trimmed?</h3><p>Some tools return only the first rows.</p></li></ul><p class="source">Source: Microsoft Fabric docs, Data agent concepts, read December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">The third one surprises people. Microsoft Fabric’s data agent, for example, caps a response at 25 rows and 25 columns. That is fine for a chat, and wrong if someone adds up the visible rows. Whatever tool you use, find its cap and show it next to the answer.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Check 5: ask it again</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Rephrase</b><h3>Same question, new words</h3><p>The number should not move.</p></li><li><b class="tag">Split</b><h3>Ask for the parts</h3><p>Regions should add up to the total.</p></li><li><b class="tag">Turn</b><h3>Ask for the opposite</h3><p>Returns plus kept orders should equal all orders.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Splitting is the best of the three. If four regions add up to more than the total, something was counted twice. An agent can run this by itself and show the result, so the person sees only whether the parts add up.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What products already give you</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Product</th><th scope="col">What it shows</th><th scope="col">What it leaves to you</th></tr></thead><tbody><tr><th scope="row">Power BI Copilot</th><td>A mark on human-approved answers</td><td>Every question without the mark</td></tr><tr><th scope="row">Snowflake Cortex Analyst</th><td>Which verified query it reused</td><td>Showing that in your own screen</td></tr><tr><th scope="row">Databricks Genie</th><td>The generated SQL</td><td>Reading it</td></tr><tr><th scope="row">Microsoft Fabric agent</th><td>Run steps and the generated query</td><td>Comparing with a known total</td></tr></tbody></table><p class="source">Source: Power BI, Snowflake, Databricks, and Microsoft Fabric docs, read December 2026</p></div>
+  <aside class="notes" data-minutes="2">The products agree on two ideas: a set of human-approved answers, and a visible query. None of these rows compares the answer with your finance system. That part is yours. Features move quickly, so check the docs before you rely on this slide.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Match the check to the risk</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Look</b><h3>Curious</h3><p>Check 1. A wrong answer costs a minute.</p></li><li><b class="tag">Share</b><h3>Going in a slide deck</h3><p>Checks 1 to 3. Other people will repeat it.</p></li><li><b class="tag">Act</b><h3>Money or people</h3><p>All five, and a second person signs.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Without this, teams either check nothing or check everything and give up. Ask the room for a number someone acted on last week, and which row it belongs in. The second row matters more than it seems, because a number in a slide loses its query and its caveats.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Measure</h2></div>  <div class="body"><div class="exhibit"><h3>A small test set</h3><pre>question,expected
+Revenue Q2 2026,41250
+Orders in May,100
+Returned orders in Q2,25
+
+<mark>Run it on every change to the
+model, the prompt, or the schema</mark></pre></div><ol class="steps"><li>Collect 30 questions people ask</li><li>Get answers from the data owner</li><li>Keep the failures, not the average</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The numbers on the slide are examples. A test set like this is worth more than any benchmark, because it uses your tables and your words. Several vendors ship a tool to run one. A spreadsheet and a short script also work.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: what I’d rely on</h2></div>  <div class="body"><ul class="points"><li><b class="tag">First</b><h3>The known total</h3><p>If I could add only one check, it would be this.</p></li><li><b class="tag">Not alone</b><h3>A confidence score</h3><p>Meaning, logic, and data fail in different ways.</p></li><li><b class="tag">In place</b><h3>On the answer screen</h3><p>A check in a training course is a check nobody does.</p></li></ul><p class="source">My view, not a measured result.</p></div>
+  <aside class="notes" data-minutes="1.5">The strongest counter-argument is that a known total covers only the periods you’ve closed. That’s true. It still catches a wrong definition and a bad join, which are the two you can fix today.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What this will not catch</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Shared error</b><h3>The source is wrong</h3><p>Finance and the agent can both read the same bad table.</p></li><li><b class="tag">Wrong question</b><h3>The number is fine</h3><p>It answers something that doesn’t matter.</p></li><li><b class="tag">Habit</b><h3>People stop looking</h3><p>A green mark invites trust it hasn’t earned.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Be honest about the limits. The third one worries me most. After fifty correct answers nobody opens the query, and that is just when a schema change breaks something. That’s why the test set runs on every change, and not only at launch.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>How would a business user verify the answer? <em>Compare it with one number they already trust.</em></h2></div>
+  <aside class="notes" data-minutes="1.5">That’s the question this talk started from. A business user won’t read SQL. They do know last quarter’s revenue. Give them that comparison on the screen, and they can judge the answer themselves.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>  <div class="body"><div class="exhibit"><h3>What is in the script</h3><pre>1,200 made-up orders in SQLite
+One order in 12 is returned
+One in 5 is paid in two parts
+<mark>python3 three_answers.py</mark></pre></div><ol class="steps"><li>One question: revenue in Q3?</li><li>Three queries, each plausible</li><li>One total from finance</li></ol></div>
+  <aside class="notes" data-minutes="1">The script is in the demo folder and needs only Python. The three queries are written by hand, so the result is the same every time. They are the kinds of mistake a person or a model can make. Ask the room to guess how far apart the answers will be.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Queries</h2></div>  <div class="body"><div class="exhibit"><h3>The two that are wrong</h3><pre>A: SELECT SUM(amount) FROM orders
+   WHERE day BETWEEN ... 
+B: SELECT SUM(o.amount)
+   FROM orders o
+<mark>   JOIN payments p
+   ON p.order_id = o.id</mark></pre></div><ol class="steps"><li>A forgets to leave out returns</li><li>B repeats orders paid in two parts</li><li>Neither gives an error</li></ol></div>
+  <aside class="notes" data-minutes="2">Show both on screen and ask what is wrong before you run them. Most people find A quickly. B takes longer, because the join looks reasonable. This is what reviewing a query feels like for your users.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three answers to one question</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Query</th><th scope="col">Answer</th><th scope="col">Off by</th></tr></thead><tbody><tr><th scope="row">A: forgot returns</th><td>43,290</td><td>8.5% too high</td></tr><tr><th scope="row">B: joined payments</th><td>47,940</td><td>20.2% too high</td></tr><tr><th scope="row">C: as finance does</th><td>39,890</td><td>Matches</td></tr><tr><th scope="row">Finance closed at</th><td>39,890</td><td></td></tr></tbody></table><p class="source">Source: demo/three_answers.py in this deck, made-up data</p></div>
+  <aside class="notes" data-minutes="3">Run it live. Eight percent too high looks like a good quarter, so nobody questions it. Twenty percent might get a raised eyebrow. The query text didn’t settle it, and the finance total did, in one line.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What it showed</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Silent</b><h3>No errors at all</h3><p>Three clean results, two of them wrong.</p></li><li><b class="tag">Plausible</b><h3>The size looks fine</h3><p>8.5% is inside what people expect to see.</p></li><li><b class="tag">Cheap</b><h3>One line settles it</h3><p>The known total found both mistakes.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This is a small, made-up data set, so the percentages mean nothing for your company. The pattern does carry over. Change the share of returned orders in the script and watch the error grow without any warning.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>  <div class="body"><div class="exhibit"><h3>A line under every number</h3><pre>Revenue Q3: 39,890
+1 July to 30 September
+Returns left out
+Loaded today 06:00, all files in
+<mark>Q2 by the same query: matches
+finance</mark></pre></div><ol class="steps"><li>Pick one question people act on</li><li>Find its trusted total</li><li>Show both on the same screen</li><li>Start a test set with ten rows</li></ol></div>
+  <aside class="notes" data-minutes="1">Start with one question, not with a framework. If you can add only the last line, add that one.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>  <div class="body"><ul class="levels"><li><h3>In the hallway</h3><i>30 seconds</i><p>Before you act, compare the answer with one number you trust.</p></li><li><h3>At a whiteboard</h3><i>2 minutes</i><p>Meaning, logic, and data fail separately, so check them separately.</p></li><li><h3>At a keyboard</h3><i>One proof point</i><p>Run the three queries. All work. Two are wrong.</p></li></ul></div>  <p class="ask">Which number did you last act on without checking?</p>
+  <aside class="notes" data-minutes="1">Leave the question on screen. It’s a little uncomfortable, and that’s the point. Most people can think of one.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which check would your users really do?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. If nobody starts, ask which of the five checks people think their users would skip. A common question is whether a second model can do the checking. It can catch logic errors. It can’t know that finance leaves out returns unless someone wrote that down.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>  <div class="body"><ul class="sources"><li><a href="https://www.youtube.com/watch?v=k3ubIn_RF-4">Reactor recording, Fabric IQ in Action</a></li><li><a href="https://arxiv.org/abs/2411.07763">Lei et al., Spider 2.0</a></li><li><a href="https://gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases">Public Health England, Statement on delayed reporting of COVID-19 cases</a></li><li><a href="https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent">Microsoft Fabric docs, Data agent concepts</a></li><li><a href="https://learn.microsoft.com/power-bi/create-reports/copilot-prepare-data-ai-verified-answers">Power BI docs, Verified answers</a></li><li><a href="https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository">Snowflake, Verified Query Repository</a></li><li><a href="https://docs.databricks.com/aws/en/genie-agents/concepts">Databricks, Genie concepts</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

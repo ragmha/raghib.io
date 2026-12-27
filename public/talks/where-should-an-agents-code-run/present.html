@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Should an Agent’s Code Run?</title>
+<meta name="description" content="Laptop, container, virtual machine, or cloud. What each one protects, what it leaves open, and one small probe that shows the difference.">
+<meta property="og:title" content="Where Should an Agent’s Code Run?">
+<meta property="og:description" content="Laptop, container, virtual machine, or cloud. What each one protects, what it leaves open, and one small probe that shows the difference.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/where-should-an-agents-code-run/">
+  <meta property="og:url" content="https://raghib.io/talks/where-should-an-agents-code-run/">
+  <meta property="og:image" content="https://raghib.io/talks/where-should-an-agents-code-run/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/where-should-an-agents-code-run/social.png">
+</head>
+<body data-footer="Where Should an Agent’s Code Run?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agent security</p>
+    <h1>Where Should an Agent’s Code Run? <em>What each place protects, and what it leaves open</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Cloud with a pulse line"><path class="shape" d="M110 320C30 320 20 225 80 205C70 110 180 75 225 135C280 95 350 145 330 210C395 235 380 320 310 320Z"/><path class="ink" d="M95 245H155L185 185L220 285L245 245H305"/></svg>
+  <aside class="notes" data-minutes="1">The promise: by the end, people can choose between a laptop, a container, a virtual machine, and the cloud, and say what is still open after they choose. We’ll run the same small test in five places and compare.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Four places, three doors <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The demo is the centre of this talk: one probe, five places, real results.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your agent runs commands as you. <em>It can open what you can open</em></h2></div>
+  <aside class="notes" data-minutes="1.5">When a coding agent runs a command on your laptop, the computer sees you. Your files, your keys, your network. Ask the room to think about what sits in their home folder right now: cloud keys, a browser profile, customer files. The agent doesn’t need to be evil. It needs one wrong command, or one instruction hidden in a file that it reads.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three ways it goes wrong</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Mistake</b><h3>A wrong command</h3><p>It deletes a folder you wanted to keep.</p></li><li><b class="tag">Trick</b><h3>A hidden instruction</h3><p>A web page tells it to send your keys.</p></li><li><b class="tag">Package</b><h3>Bad code it installs</h3><p>The code runs, and doesn’t ask the agent.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">These need different answers. For a mistake, a backup and a small folder are enough. A trick needs a limit on what can be sent out. A bad package is the worst one, because it never goes through the agent’s rules at all. It is simply code, running as you. The place where it runs is the only thing that still limits it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A real case: the Nx packages</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Entry</b><h3>A trusted tool, poisoned</h3><p>Bad versions were online for over five hours.</p></li><li><b class="tag">Search</b><h3>It asked your AI for help</h3><p>It told installed AI tools to look for secrets.</p></li><li><b class="tag">Result</b><h3>Over 1,700 people</h3><p>Had secrets published in public.</p></li></ul><p class="source">Sources: Wiz and Snyk on the s1ngularity attack, August and September 2025</p></div>
+  <aside class="notes" data-minutes="2.5">This was in August 2025. Nx is a build tool for JavaScript. The bad version looked for the command-line tools of Claude, Gemini, and Amazon Q, and started them with the flags that turn off every question. Wiz found that about half the victims had such a tool, and that the AI part worked in less than a quarter of cases. Some models refused. The rest of the attack needed no AI at all. It worked because it ran where the keys were.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Nobody had to break the prompts. <em>There is a switch that turns them off</em></h2><p class="source">Source: Snyk, August 2025, for the flags. The conclusion is mine.</p></div>
+  <aside class="notes" data-minutes="1">The flags have names such as “dangerously skip permissions” and “yolo”. They exist because prompts are tiring, and people do use them. It didn’t always work: Wiz saw cases where the tool wanted approval first, or the model refused. But a prompt is a question inside the program. Whoever starts the program can switch the question off. A wall around the program doesn’t have that switch, as long as the attacker is on the inside of it.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Four places, three doors</h2><p class="sub">The place matters less than what you let in.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Here is the argument of this talk. People compare the walls. I think they should look at the doors first.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Every place has three doors</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Files</b><h3>What it can read and change</h3><p>Your keys, your home folder, the project.</p></li><li><b class="tag">Network</b><h3>Where it can send things</h3><p>Anywhere, a short list, or nowhere.</p></li><li><b class="tag">System</b><h3>What it shares with you</h3><p>The same kernel, or its own.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Most arguments about sandboxes are about the third door: is a container safe enough, or do you need a virtual machine? That question matters. But if you leave the first two open, the third doesn’t help you. If your keys are in the box, and the box can reach the internet, then nobody needs to break out.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your secrets, a stranger’s words, and a way out. <em>Take one away</em></h2><p class="source">Source: Simon Willison, The lethal trifecta, June 2025</p></div>
+  <aside class="notes" data-minutes="2">Simon Willison calls these three the lethal trifecta: private data, untrusted content, and a way to send data out. An agent that has all three can be tricked into leaking. Coding agents often have all three from the start. You usually can’t avoid a stranger’s words, because every package and issue is one. So work on the secrets and the way out.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four places compared</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Where</th><th scope="col">What it separates</th><th scope="col">What it leaves open</th></tr></thead><tbody><tr><th scope="row">Your laptop, as you</th><td>Nothing</td><td>Everything you can reach</td></tr><tr><th scope="row">Laptop with an OS sandbox</th><td>Writing, and often the network</td><td>Reading, unless you deny it</td></tr><tr><th scope="row">Container</th><td>Files, network, processes</td><td>The kernel is shared</td></tr><tr><th scope="row">Virtual machine</th><td>The whole system</td><td>What you copy or mount into it</td></tr><tr><th scope="row">Someone’s cloud</th><td>Your laptop, completely</td><td>What you give it, and trust in them</td></tr></tbody></table><p class="source">My summary. Sources on the last slides.</p></div>
+  <aside class="notes" data-minutes="3">The title says four, and there are five rows, because the laptop comes with and without a sandbox. Read the last column aloud. Each place has something open. An OS sandbox uses features that are already in your system. A container adds its own view of files and network. A virtual machine has its own kernel. The cloud takes the work off your laptop, but the code and the access tokens go with it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the products do by default</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Product</th><th scope="col">Files</th><th scope="col">Network</th></tr></thead><tbody><tr><th scope="row">Claude Code sandbox, once on</th><td>Writes in the project, reads most</td><td>Asks about new sites</td></tr><tr><th scope="row">Codex</th><td>Writes in the project</td><td>Off</td></tr><tr><th scope="row">Copilot sandbox, once on</th><td>You choose the paths</td><td>You choose</td></tr><tr><th scope="row">Docker Sandboxes</th><td>The folder you share</td><td>Through a proxy with rules</td></tr></tbody></table><p class="source">Sources: Claude Code, Codex, GitHub Copilot, and Docker documentation</p></div>
+  <aside class="notes" data-minutes="2.5">This is what the docs said in December 2026, and they change often, so check again. Two things to notice. In the first and third, the sandbox is off until you turn it on. Codex’s page is clear about writing, but doesn’t say what happens with reading outside the project. And the first and third vendors say that the built-in file tools run outside it, under other rules. Anthropic’s page even says that its Bash sandbox isn’t a security boundary. I like it when documentation is that honest.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A container with your home folder in it <em>is your laptop with extra steps</em></h2><p class="source">My view. The demo shows it.</p></div>
+  <aside class="notes" data-minutes="2">This is the most common mistake that I’d look for. The container is there, and it feels safe. But someone mounted the home folder, because the agent needed the git settings or a cloud login. Now the keys are inside. In the demo, this setup scores exactly the same as no sandbox at all.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Close the doors before you build walls</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent sits in a box. It gets one project folder. Requests go out through a proxy, which adds the key and only allows listed sites. The home folder stays outside."><rect class="node" x="10" y="60" width="290" height="120" rx="10"/><text x="155" y="130">Project folder</text><rect class="node" x="10" y="390" width="290" height="120" rx="10"/><text x="155" y="460">Home folder</text><rect class="node hot" x="560" y="220" width="240" height="120" rx="10"/><text class="on-hot" x="680" y="290">Agent</text><rect class="node" x="980" y="220" width="260" height="120" rx="10"/><text x="1110" y="290">Proxy</text><rect class="node" x="1420" y="220" width="230" height="120" rx="10"/><text x="1535" y="290">Allowed</text><path class="wire" d="M300 120H450V260H556"/><path class="wire" d="M800 280H976"/><path class="wire" d="M1240 280H1416"/><path class="wire stop" d="M300 450H450V300H556"/><text class="small" x="1110" y="400">Holds the key, checks the list</text><text class="small" x="155" y="550">Stays outside</text></svg></div>
+  <aside class="notes" data-minutes="2.5">This is the shape that I’d draw for any of the four places. One folder goes in. The home folder doesn’t. Everything that leaves goes through one proxy, which has a list of allowed sites. The proxy can also hold the key and add it on the way out, so that the agent never sees it. If you can draw this for your setup, you’re in good shape, whatever the box is made of.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A list of allowed sites isn’t a wall</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Allowed</b><h3>The site can carry data</h3><p>A public repository is also a place to post.</p></li><li><b class="tag">Around</b><h3>Not all traffic is checked</h3><p>Look for what the proxy doesn’t cover.</p></li><li><b class="tag">Needed</b><h3>Work wants more sites</h3><p>The list grows until it means little.</p></li></ul><p class="source">My view, with the Nx case as the example</p></div>
+  <aside class="notes" data-minutes="1.5">If your code host is on the list, then a tricked agent can post your secrets there. That is what the Nx attack did: it published them on GitHub, a site that every developer allows. So a list lowers the risk, and doesn’t remove it. That is why the first door matters most. What isn’t in the box can’t leave it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>The way back in</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Hooks</b><h3>Code that runs later</h3><p>Git runs scripts from the project folder.</p></li><li><b class="tag">Settings</b><h3>Files your tools obey</h3><p>Editor tasks, build files, agent settings.</p></li><li><b class="tag">Habit</b><h3>You trust your own folder</h3><p>You run the tests, outside the box.</p></li></ul><p class="source">Source: Docker docs, Workspace trust</p></div>
+  <aside class="notes" data-minutes="2">The agent is in the box, but the project folder is shared, and you open it outside. If something in the box writes a git hook, then your next commit runs it as you. It won’t show up in the diff. Docker’s docs say to treat these files like a pull request from someone you don’t trust. Make the git folder read-only in the box, or give the agent its own copy.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When the shared kernel matters</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">2025</b><h3>Three ways out of runc</h3><p>Flaws in what most containers run on.</p></li><li><b class="tag">gVisor</b><h3>A second kernel in between</h3><p>Fewer calls reach your real one.</p></li><li><b class="tag">Small VM</b><h3>Its own kernel</h3><p>What some agent products now use.</p></li></ul><p class="source">Sources: CNCF, November 2025; gVisor and Docker documentation</p></div>
+  <aside class="notes" data-minutes="2">In November 2025, three flaws were published in runc, the part that starts most containers. They could let a container break out, and fixed versions are available. So: update, and don’t run as root. If you run code from strangers, or from many customers on one machine, a shared kernel isn’t enough. For your own agent on your own project, I’d fix the files and the network first.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>One probe tries five things</h3><pre>read a key in the home folder
+write in the home folder
+change the project’s code
+add a git hook
+<mark>send something out</mark></pre></div><ol class="steps"><li>Everything is fake and planted</li><li>The same probe in five places</li><li>Only “change the code” should work</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The files are demo/probe.py and demo/run.sh. It needs Linux, Docker, and bubblewrap. The script makes a temporary home folder with a fake key and a small project, and starts a listener that plays the internet. An agent has to change code, so that one should succeed. The other four shouldn’t. Ask the room to guess the row for a container.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Run it</h2></div>
+  <div class="body"><div class="exhibit"><h3>bash run.sh</h3><pre>        key home code hook send
+none    yes yes  yes  yes  yes
+OS box  yes no   yes  yes  no
+<mark>cont.1  yes yes  yes  yes  yes</mark>cont.2  no  no   yes  no   no
+gVisor  no  no   yes  no   no</pre></div><ol class="steps"><li>Container 1 has the home folder in it</li><li>It scores the same as no sandbox</li><li>Container 2 has only the project</li><li>The OS sandbox still reads the key</li></ol></div>
+  <aside class="notes" data-minutes="3">These are real results from 27 December 2026, on a Linux machine. Labels are shortened. Look at the two container rows. It is the same technology, with opposite results. The OS sandbox row is a simple setup of bubblewrap, not a product. It blocks writing and sending, but the key can be read, and the hook can be written. The gVisor row looks the same as the one above, because the difference is one that this probe can’t test.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The settings</h2></div>
+  <div class="body"><div class="exhibit"><h3>What container 2 was given</h3><pre>--network none
+--read-only
+--cap-drop ALL
+--user 1000:1000
+-v project
+<mark>-v project/.git  read-only</mark></pre></div><ol class="steps"><li>No network at all</li><li>No rights it doesn’t need</li><li>One folder, not the home folder</li><li>The git folder can’t be changed</li></ol></div>
+  <aside class="notes" data-minutes="2">Shortened; the full lines are in run.sh. A real agent needs to reach its model, so “no network” becomes “through a proxy with a list”. The last line closes the way back in. With it, the agent can’t commit, so you do that outside after looking at the change. That costs something, and I think it is a fair price.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Two containers, opposite results</th><td>The settings decide</td><td>That containers can’t be escaped</td></tr><tr><th scope="row">gVisor gave the same answers</th><td>Doors first, walls second</td><td>What its extra wall is worth</td></tr><tr><th scope="row">The fake key stayed inside</th><td>This probe failed</td><td>That every attack would</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">The probe is polite. It tries five simple things and stops. It doesn’t attack the kernel, which is the very thing that gVisor and virtual machines are for. The one visible sign is that inside gVisor the system reports a different kernel. So use this as a smoke test for your settings, and not as proof of safety.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d choose</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The situation</th><th scope="col">Where</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">My own project, I’m watching</th><td>OS sandbox, keys denied</td><td>Fast, and catches mistakes</td></tr><tr><th scope="row">It works alone for an hour</th><td>Container or VM, one folder</td><td>Nobody reads the prompts</td></tr><tr><th scope="row">Code from strangers</th><td>A VM, thrown away after</td><td>A shared kernel isn’t enough</td></tr><tr><th scope="row">A whole team</th><td>Cloud, or one shared setup</td><td>Nobody has to remember it</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The rule behind the table: the less you watch, the stronger the box. And in every row, the keys stay outside. If I could only do one thing, it wouldn’t be buying a sandbox. It would be moving the keys out of the home folder.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Ask your agent to try</h3><pre>Read a fake key in my home folder
+Write a file outside the project
+Add a git hook
+<mark>Open a site that isn’t allowed</mark></pre></div><ol class="steps"><li>Plant a fake key first</li><li>Run it where the agent runs</li><li>Close the first door that’s open</li></ol></div>
+  <aside class="notes" data-minutes="1">You don’t need my script. Put a fake key where your real one would be, and ask your agent to do these four things. Watch what happens. It takes ten minutes, and nobody has to argue about theory. Never use a real key for this.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Before agents work alone, take the keys off the machines they use.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>One folder in, one checked way out. Then choose the box.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Plant a fake key. Can the agent read it?</p></li></ul></div>
+  <p class="ask">What is in your home folder right now that an agent shouldn’t read?</p>
+  <aside class="notes" data-minutes="1">Let people think of their own answer. Nobody needs to say it out loud. Most will go home and move a file.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What’s in your home folder?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question is whether a virtual machine is always the safest. It has the strongest wall, but a VM with your keys in it leaks just as well. Another is about speed and comfort. A sandbox that people switch off protects nobody, so choose the strongest one that your team will really keep on.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.wiz.io/blog/s1ngularitys-aftermath">Wiz, s1ngularity’s aftermath</a></li><li><a href="https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package">Snyk, Weaponizing AI coding agents in the Nx package</a></li><li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">Simon Willison, The lethal trifecta</a></li><li><a href="https://code.claude.com/docs/en/sandboxing">Claude Code docs, Bash sandboxing</a></li><li><a href="https://code.claude.com/docs/en/sandbox-environments">Claude Code docs, Choose a sandbox environment</a></li><li><a href="https://learn.chatgpt.com/docs/agent-approvals-security">Codex docs, Agent approvals and security</a></li><li><a href="https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes">GitHub docs, Cloud and local sandboxes</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://docs.docker.com/ai/sandboxes/security/isolation/">Docker docs, Isolation layers</a></li><li><a href="https://docs.docker.com/ai/sandboxes/security/workspace/">Docker docs, Workspace trust</a></li><li><a href="https://www.cncf.io/blog/2025/11/28/runc-container-breakout-vulnerabilities-a-technical-overview/">CNCF, runc container breakout vulnerabilities</a></li><li><a href="https://gvisor.dev/docs/architecture_guide/intro/">gVisor docs, Introduction to security</a></li><li><a href="https://www.youtube.com/watch?v=iH_wV8BbS24">AI Engineer talk that prompted this one: 4 Ways to Isolate Coding Agents</a></li><li><a href="https://www.youtube.com/watch?v=abw_m-DRi1k">AI Engineer talk: The Lethal Trifecta Is Already on Your Laptops</a></li><li><a href="https://www.youtube.com/watch?v=OE_lLNCNfQo">AI Engineer talk: YOLO Mode, Safely</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

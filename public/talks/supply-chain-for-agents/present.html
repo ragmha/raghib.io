@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Supply Chain in the Agent Era</title>
+<meta name="description" content="What changes when a coding agent picks your packages, and four doors to close before it installs one.">
+<meta property="og:title" content="The Supply Chain in the Agent Era">
+<meta property="og:description" content="What changes when a coding agent picks your packages, and four doors to close before it installs one.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/supply-chain-for-agents/">
+  <meta property="og:url" content="https://raghib.io/talks/supply-chain-for-agents/">
+  <meta property="og:image" content="https://raghib.io/talks/supply-chain-for-agents/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/supply-chain-for-agents/social.png">
+</head>
+<body data-footer="Supply chain for agents">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Security</p><h1>The Supply Chain in the Agent Era <em>What your agent installs, and what comes with it</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Shield with a tick"><path class="shape" d="M200 20L370 70V200C370 300 290 360 200 390C110 360 30 300 30 200V70Z"/><path class="ink" d="M120 200L180 260L290 140"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: four doors you can close this month, each with a setting you can look up today, and an honest account of what stays open. It works for any coding agent. The examples are mostly JavaScript and Python, because that’s where most of the public incidents are.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Four doors to close <span>22 min</span></li><li class="live">Demo <span>7 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo asks the real npm registry four questions about five packages, and it also runs offline.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your agent just added a package. <em>Who decided that was a good idea?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask people when they last read the lockfile changes in a pull request. Then ask who chose the last new package in their project. With an agent, the honest answer is often that nobody did. It needed something, it knew a name, and it ran the install command.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Agents picked a version with a known hole 2.5% of the time. <em>People, 1.6%.</em></h2><p class="source">Source: arXiv 2601.00205, public pull requests from five coding agents</p></div>
+  <aside class="notes" data-minutes="2">This study looked at 117,000 dependency changes in public pull requests. The gap is real and it isn’t huge. The follow-up is worse: fixing the agents’ choices needed a major upgrade in 37% of cases, against 13% for people. And people’s work removed more known holes than it added, while the agents’ work added slightly more than it removed. It’s observational, so it doesn’t prove why.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same chain, with less time to think</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Step</th><th scope="col">A person</th><th scope="col">An agent</th></tr></thead><tbody><tr><th scope="row">Choose</th><td>Searches, asks, compares</td><td>Remembers a name</td></tr><tr><th scope="row">Install</th><td>A few times a week</td><td>Many times in one task</td></tr><tr><th scope="row">Read the result</th><td>Sometimes</td><td>Only if told to</td></tr><tr><th scope="row">What it runs with</th><td>Your account</td><td>Your account, and its own tokens</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">None of these problems is new. People also install things without looking. What disappears is the pause between wanting a package and running its code. Every defence in this talk puts a small pause back, and a machine does the waiting. The table is a description, not a measurement.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three ways in</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Name</b><h3>It doesn’t exist, yet</h3><p>The model invents a name, and someone registers it.</p></li><li><b class="tag">Version</b><h3>It was fine yesterday</h3><p>A trusted package gets a poisoned release.</p></li><li><b class="tag">Folder</b><h3>You only opened it</h3><p>A file in the repository runs a command.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The main part takes these in turn. The first is new with language models. The second is old, and agents reach it faster. The third may surprise people: with some tools, opening the project is enough.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The agent isn’t careless. <em>It’s fast, and it has your keys.</em></h2></div>
+  <aside class="notes" data-minutes="1">Keep this in mind for the rest of the talk. We’re not trying to make the agent wiser. We’re changing what happens when it asks for a package, so that a bad choice costs little.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Four doors to close</h2><p class="sub">Names, fresh releases, install scripts, and opened folders.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. For each door: what happened, what to set, and what it doesn’t stop.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Door one: names that don’t exist</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Still</b><h3>4 to 5 in every 100</h3><p>Newer models still invent 3.6% to 5.0% of the packages they mention.</p></li><li><b class="tag">Shared</b><h3>104 names in common</h3><p>All five models invented these.</p></li><li><b class="tag">Used</b><h3>23 had held malware</h3><p>The registries had already removed them.</p></li></ul><p class="source">Source: Aleksandr Churilov, arXiv 2605.17062, one independent researcher</p></div>
+  <aside class="notes" data-minutes="2">This is a 2026 repeat of a well-known study, with 200,000 answers from five current models. The shared names matter: an attacker can ask the same models that you use, and register what comes back. The author found that only about 1% had been registered so far. An agent that searches the registry first should do better, and this study didn’t test that. A name that resolves proves only that somebody registered it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Put the pause back, by machine</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="An agent asks for a package. Its name is checked, then its age, then its scripts are held back, and the lockfile records the exact result."><rect class="node" x="10" y="190" width="220" height="120" rx="10"/><text x="120" y="260">Agent asks</text><text class="small" x="120" y="365">For a package</text><rect class="node" x="366" y="190" width="220" height="120" rx="10"/><text x="476" y="260">Real name?</text><path class="wire stop" d="M476 310V430"/><text class="small" x="476" y="475">No: stop</text><rect class="node hot" x="722" y="190" width="237" height="120" rx="10"/><text class="on-hot" x="840" y="260">Old enough?</text><path class="wire stop" d="M840 310V430"/><text class="small" x="840" y="475">No: wait</text><rect class="node" x="1095" y="190" width="237" height="120" rx="10"/><text x="1214" y="260">Scripts off</text><path class="wire stop" d="M1214 310V430"/><text class="small" x="1214" y="475">Ask a person first</text><rect class="node" x="1468" y="190" width="186" height="120" rx="10"/><text x="1561" y="260">Lockfile</text><text class="small" x="1548" y="365">The exact version</text><path class="wire" d="M230 250H362"/><path class="wire" d="M586 250H718"/><path class="wire" d="M959 250H1091"/><path class="wire" d="M1332 250H1464"/></svg></div>
+  <aside class="notes" data-minutes="2">Each box is a yes or no that needs no judgement, so a machine can do it in seconds. A person is needed only when a box says no. Where you put it matters as well. A setting in the project covers people and agents alike. A sentence in the agent’s instructions covers the agent on a good day.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Door two: poisoned releases don’t last long</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Release in 2026</th><th scope="col">How they got in</th><th scope="col">Time until removed</th></tr></thead><tbody><tr><th scope="row">cline 2.3.0</th><td>A stolen publishing token</td><td>About 8 hours</td></tr><tr><th scope="row">TanStack, 42 packages</th><td>A pull request from a fork</td><td>About 4.5 hours, from first to last</td></tr><tr><th scope="row">axios 1.14.1</th><td>Malware on a maintainer’s computer</td><td>About 3 hours</td></tr><tr><th scope="row">LiteLLM 1.107.0</th><td>A leaked key, never cancelled</td><td>About 2 hours</td></tr></tbody></table><p class="source">Source: each project’s own report. The TanStack time is worked out from its timeline</p></div>
+  <aside class="notes" data-minutes="2">All four are popular, and all four were caught the same day, mostly by outsiders. The cline case is close to our subject: it’s a coding agent, and the bad release installed a different agent on people’s computers. The LiteLLM key was public for almost five months. The file with the key was deleted after three hours, but the history kept it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Waiting three days <em>would have skipped all four.</em></h2></div>
+  <aside class="notes" data-minutes="1">It’s almost embarrassing how simple this is. You let others go first. Security companies scan new releases within minutes, so a short wait gives them time. It isn’t proof: an attack that stays quiet for a month gets through. It does stop the kind we keep seeing.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The setting has a name in every tool</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Tool</th><th scope="col">Setting</th><th scope="col">If you do nothing</th></tr></thead><tbody><tr><th scope="row">npm</th><td>min-release-age, in days</td><td>No wait</td></tr><tr><th scope="row">pnpm</th><td>minimumReleaseAge, in minutes</td><td>1 day, since version 11</td></tr><tr><th scope="row">Yarn</th><td>npmMinimalAgeGate</td><td>1 day</td></tr><tr><th scope="row">uv</th><td>exclude-newer</td><td>No wait</td></tr><tr><th scope="row">pip</th><td>--uploaded-prior-to</td><td>No wait</td></tr><tr><th scope="row">Dependabot</th><td>cooldown</td><td>3 days, not for security fixes</td></tr></tbody></table><p class="source">Source: the tools’ documentation, December 2026, and <a href="https://hidekazu-konishi.com/entry/dependency_cooldowns_by_package_manager.html">Hidekazu Konishi’s comparison</a></p></div>
+  <aside class="notes" data-minutes="2">Look up your own tool and your own version, because these arrived recently and old versions ignore them without saying so. Notice the units: days in one, minutes in another. The bot row matters too. A bot that opens an upgrade within an hour undoes the wait, unless it has its own setting. This is from December 2026.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What waiting costs</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Fixes</b><h3>They wait too</h3><p>Let security fixes skip the queue, with a person looking.</p></li><li><b class="tag">Free ride</b><h3>Somebody goes first</h3><p>If everyone waits, only the scanners look.</p></li><li><b class="tag">Quiet</b><h3>Slow attacks pass</h3><p>Waiting beats noise, not patience.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">Be fair about this one. The first is the real cost: on the day of an urgent fix, your own rule is in the way. So decide now who can make an exception, and how it’s recorded. Most tools let you exclude one package by name.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Door three: code that runs during install</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Tool</th><th scope="col">Runs a package’s scripts by default?</th></tr></thead><tbody><tr><th scope="row">npm</th><td>No, since version 12 in July 2026</td></tr><tr><th scope="row">pnpm</th><td>No, since version 10</td></tr><tr><th scope="row">Yarn</th><td>No, since version 4.14</td></tr><tr><th scope="row">pip and uv</th><td>They build source packages, which runs code</td></tr></tbody></table><p class="source">Source: <a href="https://github.blog/changelog/2026-07-08-npm-install-time-security-and-gat-bypass2fa-deprecation">npm version 12 changelog</a>, and <a href="https://hidekazu-konishi.com/entry/install_time_scripts_by_package_manager.html">Hidekazu Konishi’s comparison</a>, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">This is good news. The big JavaScript tools have closed this door by default, and it was how most of these attacks started. Check your version: an older npm still runs everything. For Python, you can refuse source packages and accept only ready-made ones. One limit applies to all of them: the code still runs when your program imports it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Door four: opening the folder</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">What</b><h3>A worm in August 2026</h3><p>2,234 poisoned versions, under 444 package names.</p></li><li><b class="tag">How</b><h3>Settings in the repository</h3><p>One file for Claude Code, one for VS Code.</p></li><li><b class="tag">When</b><h3>On opening</h3><p>In the project’s source, no install was needed.</p></li></ul><p class="source">Source: SafeDep, keyv npm supply chain compromise, August 2026</p></div>
+  <aside class="notes" data-minutes="2">SafeDep described this after the keyv package was taken over. The two files were .claude/settings.json and .vscode/tasks.json, and both ran a script when the project was opened. So a repository can carry instructions for your tools. Treat those files like code: review changes to them, and open unknown repositories in a container. Tools ask whether you trust a folder. That question is worth a real answer.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What a signature can’t tell you</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Provenance does say</th><th scope="col">It doesn’t say</th></tr></thead><tbody><tr><th scope="row">Which repository it was built from</th><td>That the source was safe</td></tr><tr><th scope="row">Which build system made it</th><td>That the build system wasn’t taken over</td></tr><tr><th scope="row">That the file hasn’t changed since</th><td>That someone meant to release it</td></tr></tbody></table><p class="source">Source: SLSA project blog, May 2026, and SafeDep, August 2026</p></div>
+  <aside class="notes" data-minutes="2">The poisoned TanStack packages and keyv 6.0.0 both had valid provenance. The attackers used the projects’ own release process. The team behind the standard wrote about it plainly: the signatures were right, and they described a build that had been taken over. So check provenance, because it stops packages built somewhere else. Just don’t read it as “safe”.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>In 107 of 124 failed upgrades, <em>the scanner still found the hole.</em></h2><p class="source">Source: VulnBump, arXiv 2610.17374, Claude Code without a scanner</p></div>
+  <aside class="notes" data-minutes="1.5">Now the other direction: asking an agent to fix a vulnerable package. This benchmark gave 307 real upgrades to several setups. The numbers here are Claude Code without a scanner. Its builds and tests nearly always passed, and that’s what makes it risky: it looks finished. In 70 of those failures it also said that it had fixed the problem. With a scanner to run, its success went from 60% to 78%.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Proof</h2></div>
+  <div class="body"><div class="exhibit"><h3>What a fix has to bring with it</h3><pre>Advisory:
+Version before:
+Version after, in the lockfile:
+<mark>Scanner, run after the fix:</mark>Tests run, before and after:
+Does our code use that part?</pre></div><ol class="steps"><li>Read the lockfile, not the request</li><li>Rescan from a clean install</li><li>Same number of tests, all run</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Put this in your pull request template. A package can be in the tree twice, once fixed and once not, so the version you asked for isn’t the version you got. The clean install matters: in that benchmark, 19 attempts failed only because the fix worked in the agent’s session and was never saved. An agent can fill in every line here. It’s asked for output, not for a promise.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Then give it less to steal</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The agent has</th><th scope="col">Give it instead</th></tr></thead><tbody><tr><th scope="row">Your publishing token</th><td>Nothing. Only the release job can publish</td></tr><tr><th scope="row">Your cloud login</th><td>A short-lived key for a test account</td></tr><tr><th scope="row">The whole internet</th><td>A list of hosts it needs</td></tr><tr><th scope="row">Your home folder</th><td>A container with one repository</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">The four doors lower the odds. This lowers the damage when one fails. In most of these cases the malware looked for tokens first, and used them to reach the next project. If the agent’s environment has no valuable tokens, the chain ends there. And when a key leaks, cancel it. Deleting the file isn’t enough.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d rely on</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Control</th><th scope="col">How I see it</th><th scope="col">What weakens it</th></tr></thead><tbody><tr><th scope="row">A few days’ wait</th><td>The best value on this list</td><td>Bots and tools with their own rules</td></tr><tr><th scope="row">Scripts off</th><td>Leave it on the default</td><td>A long list of exceptions</td></tr><tr><th scope="row">“Please check packages first”</th><td>Useful, and not a control</td><td>A long task, a full context</td></tr><tr><th scope="row">A person approving new packages</th><td>Yes for new names, no for upgrades</td><td>Forty requests a day</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">If I could change one setting today, it would be the wait. I’d ask a person only about names the project has never used, because that’s rare enough for them to look properly.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">Five packages, four questions.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">A short script stands between the agent and the install command. It asks the npm registry and says yes or no.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the agent would like to add</h3><pre>axios@1.22.0
+vite@8.4.6
+axios@1.14.1
+esbuild@0.28.2
+talk-demo-no-such-package@1.0.0
+
+<mark>python3 check_new.py</mark></pre></div><ol class="steps"><li>Does the package exist?</li><li>Is that version still there?</li><li>Is it at least 7 days old?</li><li>Does it run a script on install?</li></ol></div>
+  <aside class="notes" data-minutes="2">Ask the room to guess which ones pass before you run it. I picked npm because its registry answers all four questions without an account. PyPI and others have the same kind of address. The script uses only Python’s standard library. By default it reads answers saved on 27 December 2026, so it works without a network. Add --live to ask again, and expect the ages to be different.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>Answers saved on 27 December 2026</h3><pre>axios@1.22.0      ok
+vite@8.4.6        refuse: 3 days old
+<mark>axios@1.14.1      refuse: was removed</mark>esbuild@0.28.2    refuse: postinstall
+talk-demo-no-…   refuse: no such name</pre></div><ol class="steps"><li>One of five goes through</li><li>The third is the poisoned release</li><li>Two refusals are false alarms</li></ol></div>
+  <aside class="notes" data-minutes="3">The slide shortens the lines. The third is the poisoned axios from earlier. The registry still remembers that it existed. On the day it came out, the age rule alone would’ve refused it. Now the honest part: as far as I know, nothing is wrong with vite or esbuild. One is new, and the other has a normal install script. A refusal means that a person should look, or that you wait. It isn’t an accusation.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Four cheap questions stop a lot</th><td>Whether a package is safe</td></tr><tr><th scope="row">An agent can’t argue with an exit code</th><td>What its own dependencies bring in</td></tr><tr><th scope="row">Rules refuse good packages too</th><td>A patient attacker</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">The middle row on the right is the biggest gap. The script checks the packages you name, and not the hundreds that come with them. The built-in settings from earlier do cover those, so use them. This script is for explaining the idea, and for tools that don’t have the setting yet.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Find out where you stand</h3><pre>Our package tool, and its version:
+Its waiting time today:
+Our update bot’s waiting time:
+Install scripts on or off:
+<mark>Tokens the agent can read:</mark></pre></div><ol class="steps"><li>Fill it in for one repository</li><li>Set the wait to a few days</li><li>Take away one token</li></ol></div>
+  <aside class="notes" data-minutes="1">Fifteen minutes for the first four lines. The last line usually takes longer, and it’s the one people are surprised by.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Wait</h3><i>Today</i><p>Refuse releases younger than a few days.</p></li><li><h3>Prove</h3><i>Every fix</i><p>Scan again after the upgrade, from a clean install.</p></li><li><h3>Remove</h3><i>This month</i><p>Take away the tokens an agent doesn’t need.</p></li></ul></div>
+  <p class="ask">What could your agent install right now without anyone noticing?</p>
+  <aside class="notes" data-minutes="1">Three things to take away. If people remember one, make it the first, because it takes five minutes.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Who approved the last new package in your project?</em></h2></div>
+  <aside class="notes" data-minutes="5">If nobody starts, ask the question on the slide. Likely questions: what about urgent fixes (exceptions by name, with a person), do private registries help (yes, they can apply the wait for everyone), should agents add packages at all (yes, with the doors closed), and what about model and skill files (the same idea applies: they’re code from strangers).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2601.00205">Security risks of AI agents’ dependency updates</a></li><li><a href="https://arxiv.org/abs/2605.17062">Package hallucinations in 2026 models</a></li><li><a href="https://arxiv.org/abs/2610.17374">VulnBump, fixing vulnerable dependencies</a></li><li><a href="https://github.com/cline/cline/security/advisories/GHSA-9ppg-jx86-fqw7">Cline, advisory for version 2.3.0</a></li><li><a href="https://tanstack.com/blog/npm-supply-chain-compromise-postmortem">TanStack, npm compromise postmortem</a></li><li><a href="https://github.com/axios/axios/issues/10636">axios, post mortem</a></li><li><a href="https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain">LiteLLM, October 2026 attack chain</a></li><li><a href="https://safedep.io/keyv-npm-supply-chain-compromise/">SafeDep, keyv compromise</a></li><li><a href="https://slsa.dev/blog/2026/05/mini-shai-hulud-what-slsa-can-and-cannot-do">SLSA, what it can and cannot do</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

@@ -86,7 +86,7 @@ Check both destinations and reciprocal declarations when updating either side.
 
 `/talks/` lists talks and workshops written as [Marp](https://marp.app) decks
 in `src/content/talks/*.md` (frontmatter: `title`, `description`, `date`,
-`kind: talk | workshop`, optional `locked`). Each public deck has an embedded
+`kind: talk | workshop`, `topic`, optional `locked`). Each public deck has an embedded
 slideshow and an **Open presentation** link to `/talks/<slug>/present.html`,
 with arrow-key navigation, fullscreen (`F`), and presenter notes (`P`).
 The standalone presentation's light/dark toggle shares the site's saved preference.
@@ -100,10 +100,13 @@ After `astro build`,
 `scripts/export-talks.mjs` writes `<slug>.pdf` and an image-only `<slug>.pptx`
 next to each public deck for the Download menu.
 
+`topic` places a talk in a section of the talks page. The topics are in
+`src/lib/talk-topics.mjs`.
+
 Optional frontmatter adds to a talk's entry and page:
 
 ```yaml
-featured: true # listed first; three to five talks at most
+featured: true # listed first in its topic; three to five talks at most
 events: # only where the talk was given
   - name: Example Conf
     location: Helsinki
@@ -134,7 +137,7 @@ a `new Reveal()` instance, set `window.Reveal = deck` yourself. To add or update
 one:
 
 ```bash
-bun run talk:add ../decks/my-talk --date 2027-01-05   # add --kind workshop, or --slug
+bun run talk:add ../decks/my-talk --topic agents --date 2027-01-05   # add --kind workshop, or --slug
 ```
 
 This copies the folder, without hidden files, to `public/talks/<slug>/`, captures the first slide as
@@ -143,7 +146,7 @@ in `src/content/talks/<slug>.md`. Commit both. The deck opens at
 `/talks/<slug>/present.html`, and `/talks/<slug>/` embeds it with a PDF
 download. A deck that fails to start or has missing files is rejected, and the
 published copy is left alone. Run the command again to update a talk; its date,
-kind, and any fields you added are kept.
+kind, topic, and any fields you added are kept.
 
 HTML decks can't be `locked`, because everything in `public/` is served.
 They have no PowerPoint export.

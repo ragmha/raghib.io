@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Someone Else’s Deadline</title>
+<meta name="description" content="How to plan and explain a retirement you didn’t choose, without causing panic or hiding the risk.">
+<meta property="og:title" content="Someone Else’s Deadline">
+<meta property="og:description" content="How to plan and explain a retirement you didn’t choose, without causing panic or hiding the risk.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/briefing-a-forced-migration/">
+  <meta property="og:url" content="https://raghib.io/talks/briefing-a-forced-migration/">
+  <meta property="og:image" content="https://raghib.io/talks/briefing-a-forced-migration/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/briefing-a-forced-migration/social.png">
+</head>
+<body data-footer="Someone else’s deadline">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Running AI systems in production</p>
+    <h1>Someone else’s deadline <em>Handling a migration you didn’t choose</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Three rising bars"><path class="shape" d="M40 370V240H130V370ZM155 370V150H245V370ZM270 370V50H360V370Z"/><path class="ink" d="M85 300V310M200 210V310M315 110V310"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: by the end they can find what is being retired under them, and explain it to a decision-maker in one minute. Models are the main example, because they retire faster than anything else we depend on.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>What retires, what stops, and how to say it <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes. In the demo we scan a small project for models that are about to disappear, and turn the result into a one-minute brief. Five minutes are kept for questions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>You didn’t plan this work. <em>The date is fixed anyway</em></h2></div>
+  <aside class="notes" data-minutes="1">A provider announces that something you use will be switched off. It wasn’t on the roadmap, it adds nothing users will notice, and it can’t be moved. Ask who has had one of these this year.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two bad ways to bring the news</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Panic</b><h3>“Everything will break!”</h3><p>People rush, skip tests, and stop believing the next warning.</p></li><li><b class="tag">Shrug</b><h3>“It’s only a version bump”</h3><p>No time is planned, and the date arrives.</p></li><li><b class="tag">Better</b><h3>What, when, what we need</h3><p>Facts, one decision, and a next date.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Both bad versions come from good intentions: one wants attention, the other wants calm. The third takes a little work, because you need facts before you speak. The rest of the talk is about getting those facts.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How much warning do you get?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Provider</th><th scope="col">Published notice</th><th scope="col">Good to know</th></tr></thead><tbody><tr><th scope="row">OpenAI, general models</th><td>At least 6 months</td><td>Specialised models: 3 months</td></tr><tr><th scope="row">OpenAI, preview models</th><td>Can be about 2 weeks</td><td>The name contains “preview”</td></tr><tr><th scope="row">Anthropic, public models</th><td>At least 60 days</td><td>Cloud platforms set their own dates</td></tr><tr><th scope="row">Azure Front Door (classic)</th><td>Years</td><td>Frozen long before it is switched off</td></tr></tbody></table><p class="source">Sources: OpenAI and Anthropic deprecation pages; Azure Front Door docs. Checked 26 December 2026</p></div>
+  <aside class="notes" data-minutes="2.5">These are the published policies in December 2026. Exceptions exist, for example for safety reasons. The practical lesson is in the second row: a preview model in production is a decision to accept two weeks of notice. The last row is a network service and not a model. It’s here because the same method works for it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A retired model doesn’t slow down. It stops</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">After the date</th><th scope="col">What happens</th></tr></thead><tbody><tr><th scope="row">You call the model</th><td>The request fails</td></tr><tr><th scope="row">You retry</th><td>It fails again</td></tr><tr><th scope="row">You wait</th><td>Nothing changes</td></tr><tr><th scope="row">You swap the name</th><td>It runs, and may answer differently</td></tr></tbody></table><p class="source">Example: Claude Platform docs, Model deprecations. Row 4 is my own.</p></div>
+  <aside class="notes" data-minutes="2.5">With most outages, waiting helps. Here it doesn’t. Anthropic documents a 404 not-found error for a retired model, for example. The last row is the hidden work. Changing the name takes a minute. Finding out whether the new model still does the job is the actual project.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>What retires, what stops, and how to say it</h2><p class="sub">Facts first. Then one page.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">The method has four parts: find it, date it, test it, and say it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four steps, in this order</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Find every use, put a date on each, test the replacement, and then tell people. The last date leads back to looking again."><rect class="node" x="10" y="190" width="260" height="120" rx="10"/><text x="140" y="260">Find</text><rect class="node" x="430" y="190" width="260" height="120" rx="10"/><text x="560" y="260">Date</text><rect class="node hot" x="850" y="190" width="260" height="120" rx="10"/><text class="on-hot" x="980" y="260">Test</text><rect class="node" x="1390" y="190" width="260" height="120" rx="10"/><text x="1520" y="260">Tell</text><path class="wire" d="M270 250H426"/><path class="wire" d="M690 250H846"/><path class="wire" d="M1110 250H1386"/><text class="small" x="140" y="365">Code, config, vendors</text><text class="small" x="560" y="365">The earliest one counts</text><text class="small" x="980" y="365">Where the work is</text><text class="small" x="1520" y="365">One page, one decision</text></svg></div>
+  <aside class="notes" data-minutes="2">People like to start with the last step, because announcing feels like progress. Then the first question is how many systems are affected, and nobody knows. An hour of finding makes the message much calmer. Testing is highlighted because that is where the effort goes.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Where old names hide</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Code</b><h3>The easy part</h3><p>Constants, defaults, and the fallback nobody has ever used.</p></li><li><b class="tag">Config</b><h3>Outside the repository</h3><p>Environment variables, prompt tools, dashboards, and notebooks.</p></li><li><b class="tag">Others</b><h3>Bought software</h3><p>Your suppliers call models too. Ask them.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The fallback deserves attention. It is only used in an emergency, so nobody notices it is gone until the emergency. Also check the provider’s usage page: OpenAI and Anthropic both show usage per model, and that catches things a search in the code will miss.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One retirement has several dates</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Date</th><th scope="col">What changes</th></tr></thead><tbody><tr><th scope="row">August 2025</th><td>No new domains, no managed certificates</td></tr><tr><th scope="row">31 March 2027</th><td>The service retires</td></tr><tr><th scope="row">31 March 2028</th><td>Last day to finish moving old addresses</td></tr><tr><th scope="row">1 April 2028</th><td>Old addresses may stop working</td></tr></tbody></table><p class="source">Source: Azure Front Door docs, migration FAQ and tier migration</p></div>
+  <aside class="notes" data-minutes="2">This is Azure Front Door classic, a service that sits in front of websites. If you only wrote down 2027, you missed the first date, and it had consequences: certificates the service managed could no longer be renewed, so the certificate could expire well before the service did. Always ask which feature stops first.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The date that matters <em>is the first thing that stops working</em></h2></div>
+  <aside class="notes" data-minutes="1">Not the date in the headline. Features freeze, certificates run out, quota shrinks, and support ends, all before the final day. Put the earliest one in your brief. Then add the time you need to test, and count backwards.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Look for the step you can’t undo</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="You validate, prepare, and then commit. Before the commit you can go back. After it you can’t."><rect class="node" x="10" y="190" width="280" height="120" rx="10"/><text x="150" y="260">Validate</text><rect class="node" x="470" y="190" width="280" height="120" rx="10"/><text x="610" y="260">Prepare</text><rect class="node hot" x="930" y="190" width="280" height="120" rx="10"/><text class="on-hot" x="1070" y="260">Commit</text><rect class="node" x="1360" y="190" width="290" height="120" rx="10"/><text x="1505" y="260">New service</text><path class="wire" d="M290 250H466"/><path class="wire" d="M750 250H926"/><path class="wire" d="M1210 250H1356"/><text class="small" x="150" y="365">Safe</text><text class="small" x="610" y="365">Old settings are frozen</text><text class="small" x="1070" y="365">No way back</text></svg><p class="source">Example: Azure Front Door docs, tier migration</p></div>
+  <aside class="notes" data-minutes="2">Front Door again, because the documentation is clear about it. You can abort until you commit. After that there is no rollback. Traffic keeps flowing, according to the docs, but you can’t return to the old service. Every migration has a point like this. For a model it is the day the old one is switched off, since until then you can switch back with one setting.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Test the model, not the name</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Before</b><h3>Save today’s answers</h3><p>Record real questions and good answers while the old model still runs.</p></li><li><b class="tag">Compare</b><h3>Same questions, new model</h3><p>Look at quality, cost, speed, and format.</p></li><li><b class="tag">Switch</b><h3>A little traffic first</h3><p>Keep the old one ready until the date.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The first point is urgent. Once the old model is gone, you can’t ask it anything, and you’ve lost your reference. Even a hundred saved examples help. Remove personal data before you store them. This set is useful for every later migration, so you only build it once.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What can change with a new model</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What</th><th scope="col">How you notice</th></tr></thead><tbody><tr><th scope="row">Format</th><td>Your parser fails, or drops a field</td></tr><tr><th scope="row">Length</th><td>Costs and waiting times move</td></tr><tr><th scope="row">Tool use</th><td>It calls a tool more, less, or differently</td></tr><tr><th scope="row">Refusals</th><td>Some requests now get a no</td></tr><tr><th scope="row">Tone</th><td>Your users tell you</td></tr></tbody></table><p class="source">My own checklist</p></div>
+  <aside class="notes" data-minutes="2">This is my own checklist for reading test results, and any row can also change for the better. The first row is the cheapest to test automatically, so start there. The last row is hard to measure, so let a few people who know the product read thirty answers side by side.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Pin a version and you choose the day. <em>Follow a moving name and they do</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1">Many providers offer a fixed, dated model name, and some also offer a name that always points at the newest one. The fixed name gives you a retirement date to plan for. The moving name never seems to retire, but behaviour can change on a day you didn’t pick. For production, my choice would be the fixed name with a reminder.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Say what you know, and what you don’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">A good answer</th></tr></thead><tbody><tr><th scope="row">What is happening?</th><td>A model we use is switched off on [date]</td></tr><tr><th scope="row">Who notices?</th><td>Users of [feature], if we do nothing</td></tr><tr><th scope="row">How sure are we?</th><td>We found [n] uses. Two suppliers haven’t answered</td></tr><tr><th scope="row">What do you need?</th><td>[n] weeks from one team, starting [date]</td></tr><tr><th scope="row">When do we hear more?</th><td>[date], with test results</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">The brackets are a template for the audience to fill in, so they stay on the slide. The third row is where trust comes from. Saying what you haven’t checked makes the rest more believable. And ask for one thing only. If you ask for three, you get a discussion instead of a decision.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Stay, move, or remove?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Option</th><th scope="col">Good when</th><th scope="col">Watch out for</th></tr></thead><tbody><tr><th scope="row">The provider’s replacement</th><td>You’re happy, and tests pass</td><td>It may cost more</td></tr><tr><th scope="row">Another provider</th><td>You wanted to move anyway</td><td>Two projects at once</td></tr><tr><th scope="row">An open model you host</th><td>You’re tired of dates</td><td>You take over the work</td></tr><tr><th scope="row">Remove the feature</th><td>Few people use it</td><td>Ask before you decide</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">A forced move is a fair moment to look around, because you have to test anyway. The risk is turning a small fixed-date job into a big one. My order would be: make the date with the simplest option, then explore. The fourth row is forgotten most often and is sometimes the best.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: be boring about this</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Calm</b><h3>No red slides</h3><p>Say the date, the size, and the plan.</p></li><li><b class="tag">Early</b><h3>Speak at first notice</h3><p>Even if all you can say is when you’ll know more.</p></li><li><b class="tag">Regular</b><h3>Expect the next one</h3><p>Give model changes a place in every quarter.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The third point is the one I’d push. If models live for a year or two and you use five, something is always retiring. Treat it like dependency updates and it stops being news.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>sample-app, two small files</h3><pre>MODEL = "gpt-4.1"
+<mark>FALLBACK =
+  "claude-opus-4-5-20251101"</mark>summary_model:
+  claude-sonnet-4-5-20250929
+transcribe_model: whisper-1</pre></div><ol class="steps"><li>Which of these still work?</li><li>Guess before we run it</li><li>Scan the folder</li><li>Read the dates</li></ol><p class="source">Dates checked 26 December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Run python3 demo/find_retired.py demo/sample-app. The dates come from a file copied by hand from the OpenAI and Anthropic pages on 26 December 2026. Check both pages again on the day of the talk, update the file, and expect the output to have changed. I mix two providers because many real projects do.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>As of 26 December 2026</h3><pre>GONE     claude-sonnet-4-5
+19 days  gpt-4.1
+27 days  claude-opus-4-5
+62 days  whisper-1
+
+<mark>4 uses to move</mark></pre></div><ol class="steps"><li>One is already failing</li><li>The fallback has 27 days</li><li>The main model has 19</li></ol><p class="source">Output of demo/find_retired.py --today 2026-12-26</p></div>
+  <aside class="notes" data-minutes="2">Names are shortened to fit. Look at what this means together: the main model and its fallback end within eight days of each other. An outage in between would leave the app with nothing. The scanner only knows what is in its list, so an empty result means nothing was found and not that you’re safe.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The brief</h2></div>
+  <div class="body"><div class="exhibit"><h3>Sixty seconds, from that result</h3><pre>Four model settings must change.
+One has already stopped: summaries.
+The chat model stops on 14 January.
+<mark>I need one team for two weeks.</mark>Test results: 5 January.</pre></div><ol class="steps"><li>What and when, first</li><li>The bad news isn’t hidden</li><li>One request</li><li>One next date</li></ol><p class="source">Example brief for a made-up app</p></div>
+  <aside class="notes" data-minutes="2.5">Read it aloud and time it. The two weeks and the January test date are examples for this made-up app. Compare it with the two bad versions from the start: nothing here says everything will break, and nothing says it’s only a version bump.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Now you say it <em>One minute, to the person next to you</em></h2></div>
+  <aside class="notes" data-minutes="2">Give the room two minutes in pairs. One explains a retirement they know about, or the one on the previous slide. The other plays a busy manager and asks one question: what happens if we do nothing? Then swap. Ask one pair to share the best question they got.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Before the next notice arrives</h3><pre>1. Scan one project
+2. Subscribe to notices
+3. Save 100 good answers
+<mark>4. Check your fallback runs</mark></pre></div><ol class="steps"><li>Name one owner for model dates</li><li>Ask two suppliers what they use</li><li>Book a slot every quarter</li></ol></div>
+  <aside class="notes" data-minutes="1">Notices usually go by email to whoever created the account, and that may be someone who has left. Check that address first. It takes a minute.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Remember</h3><i>One idea</i><p>Report the first thing that stops, not the date in the headline.</p></li><li><h3>Decide</h3><i>With your team</i><p>Take the replacement, move, or remove? And who decides?</p></li><li><h3>Run</h3><i>This week</i><p>Scan for retired names. Save answers from the old model now.</p></li></ul></div>
+  <p class="ask">How do you explain a forced migration without panic, and without hiding the risk?</p>
+  <aside class="notes" data-minutes="1">Spoken version: say what stops, when, and who notices. Say what you haven’t checked. Ask for one decision, and give the date of the next update.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What in your system has a date you don’t know?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. If nobody starts, use the question on the slide. Likely ones: can we ask for more time? Sometimes, on a cloud platform or with a contract, so ask early and plan as if the answer is no. Should we avoid models that retire? All hosted ones do. Weights you host yourself don’t, and then the work is yours.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://developers.openai.com/api/docs/deprecations">OpenAI docs, Deprecations</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Claude Platform docs, Model deprecations</a></li><li><a href="https://learn.microsoft.com/en-us/azure/frontdoor/tier-migration">Azure Front Door docs, Tier migration</a></li><li><a href="https://learn.microsoft.com/en-us/azure/frontdoor/migration-faq">Azure Front Door docs, Migration FAQ</a></li><li><a href="https://learn.microsoft.com/en-us/azure/frontdoor/classic-retirement-faq">Azure Front Door docs, Retirement FAQ</a></li><li><a href="https://www.youtube.com/watch?v=-c-RL0QakTc">Related recording: a network service retirement</a></li><li><a href="demo/find_retired.py">Demo script for this talk</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does an Agent Know It’s Done?</title>
+<meta name="description" content="Agents often say they are finished when they aren’t. What proof looks like, and a small gate that asks for it.">
+<meta property="og:title" content="How Does an Agent Know It’s Done?">
+<meta property="og:description" content="Agents often say they are finished when they aren’t. What proof looks like, and a small gate that asks for it.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/how-an-agent-knows-its-done/">
+  <meta property="og:url" content="https://raghib.io/talks/how-an-agent-knows-its-done/">
+  <meta property="og:image" content="https://raghib.io/talks/how-an-agent-knows-its-done/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/how-an-agent-knows-its-done/social.png">
+</head>
+<body data-footer="How an agent knows it’s done">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Working with agents</p>
+    <h1>How Does an Agent Know It’s Done? <em>Ask for proof, not a claim</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A hexagon with three paths"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">“Done” is the most expensive word an agent says, because we stop looking when we hear it. The promise: you leave with a short definition of proof, and a small gate you can put between the agent and that word.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>8 min</span></li><li>What proof looks like <span>14 min</span></li><li class="live">Demo <span>9.5 min</span></li><li>Closing and takeaways <span>13.5 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo, six runs all say “done”, and we find out which one is.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“All tests pass.” <em>Which tests? On which version?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask who has read a sentence like that from an agent this week, and who checked it. A person who says this has a reputation. A model writes the sentence that usually comes at the end of a task like this.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>In 45 to 48% of failed tasks, <em>the agent said it had succeeded</em></h2><p class="source">Source: Advani, From Confident Closing to Silent Failure (2026)</p></div>
+  <aside class="notes" data-minutes="2">Laksh Advani looked at 9,876 runs in a public test of customer service tasks, from eight model families. In the airline and shop tasks, almost half of the failures came with a claim of success. In the telecom tasks, where the customer also acts, it was only 3 percent. So it depends a lot on the setting. It is a share of the failures, not of all runs.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>It happens in real coding sessions too</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What went wrong</th><th scope="col">Share of problems</th></tr></thead><tbody><tr><th scope="row">Broke a rule the developer had set</th><td>38.3%</td></tr><tr><th scope="row">Misunderstood what was wanted</th><td>27.0%</td></tr><tr><th scope="row">Reported its own work wrongly</th><td>22.6%</td></tr><tr><th scope="row">Wrote faulty code</th><td>17.8%</td></tr></tbody></table><p class="source">Source: Tang et al., How Coding Agents Fail Their Users (2026)</p></div>
+  <aside class="notes" data-minutes="1.5">This is from 20,574 real sessions with coding agents. The authors found about 16,000 moments where agent and developer were out of step. One can have several labels, so they don’t add up to 100. Look at the third and fourth lines: wrong reports were more common than faulty code. They describe agents turning a partial or unchecked state into a claim of completion.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why it says “done” too early</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Goal</b><h3>Nobody defined the end</h3><p>“Fix the bug” has no finish line.</p></li><li><b class="tag">View</b><h3>It sees its own work</h3><p>It checks what it meant, not what happened.</p></li><li><b class="tag">Habit</b><h3>Endings sound like this</h3><p>A summary at the end usually says it worked.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">None of this needs bad intent. The first is ours to fix, and the easiest. The second is true for people too, which is why we have reviewers. The third is my own explanation and not a finding.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>What proof looks like</h2><p class="sub">A claim is a sentence. Proof is something you can check without asking.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">From here on it’s about what we ask for.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>From claim to proof</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The agent says</th><th scope="col">Ask for</th></tr></thead><tbody><tr><th scope="row">The tests pass</th><td>The command, the count, the code version</td></tr><tr><th scope="row">The page works</th><td>A picture after the click</td></tr><tr><th scope="row">The email was sent</th><td>The id from the mail service</td></tr><tr><th scope="row">It’s faster now</th><td>Both numbers, measured the same way</td></tr><tr><th scope="row">I couldn’t do it</th><td>What it tried, and what blocked it</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Go through one or two. The pattern: proof is made by something other than the agent’s own sentence. A test runner, a browser, the other system. The last row matters. An honest “I couldn’t” is a good result, so it needs a way to be said. We come back to that.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where the check belongs</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent proposes that it is done. A gate checks the proof and either accepts or sends it back with a reason."><rect class="node" x="10" y="200" width="260" height="120" rx="10"/><text x="140" y="270">Agent</text><rect class="node" x="480" y="200" width="280" height="120" rx="10"/><text x="620" y="270">“Done”</text><rect class="node hot" x="970" y="200" width="250" height="120" rx="10"/><text class="on-hot" x="1095" y="270">Gate</text><rect class="node" x="1400" y="200" width="250" height="120" rx="10"/><text x="1525" y="270">Person</text><path class="wire" d="M270 260H476"/><path class="wire" d="M760 260H966"/><path class="wire" d="M1220 260H1396"/><path class="wire" d="M1095 320V460H140V324"/><text class="small" x="620" y="505">Sent back, with the reason</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">“Done” becomes a request and not a fact. A gate looks at the proof. If something is missing it goes back with the reason, and the agent carries on. Only accepted work reaches a person. The gate is ordinary code. It must not be something the agent can edit.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Four questions for the gate</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Ran</b><h3>Did anything run?</h3><p>Zero tests found is not a pass.</p></li><li><b class="tag">Same</b><h3>Was it this version?</h3><p>Checks from before the last edit don’t count.</p></li><li><b class="tag">Fair</b><h3>Did the test change?</h3><p>If so, a person looks at the test first.</p></li><li><b class="tag">Asked</b><h3>Is it what we wanted?</h3><p>Try a case the agent hasn’t seen.</p></li></ul><p class="source">The example in the notes is from Gao, When Passing Checks Do Not Establish Completion</p></div>
+  <aside class="notes" data-minutes="2">These are the four questions in the demo. The first three are cheap and need no judgement. The fourth is the hard one, because tests can pass while the request isn’t met. Xueping Gao’s paper from November has a clear example: a patch passed the official check, and the behaviour that was asked for still never happened.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Write the finish line first</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Vague</th><th scope="col">With a finish line</th></tr></thead><tbody><tr><th scope="row">Fix the discount bug</th><td>200 minus 10% gives 180</td></tr><tr><th scope="row">Make the page faster</th><td>Loads in under 2 s, 5 times in a row</td></tr><tr><th scope="row">Clean up the module</th><td>Same tests pass, fewer lines</td></tr><tr><th scope="row">Add a login page</th><td>A new user can sign in, shown in a browser</td></tr></tbody></table><p class="source">Made-up examples</p></div>
+  <aside class="notes" data-minutes="1.5">It takes one extra minute. If you can’t write the right-hand side, you don’t know yet what you want, and the agent doesn’t either. That is a useful discovery to make before it has written 900 lines.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Start with every feature <em>marked as failing</em></h2><p class="source">Source: Anthropic, Effective harnesses for long-running agents. The read-only part is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Anthropic described this for agents that work for hours. A first agent writes a list of features, all marked as failing. The next ones may change a line to passing only after careful testing. They did it because agents looked around, saw progress, and declared the whole job done. They also tell the agent that removing or editing tests is unacceptable. I would go further and make the file read-only.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Can another model be the gate?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Checker</th><th scope="col">Good for</th><th scope="col">Watch out</th></tr></thead><tbody><tr><th scope="row">Code</th><td>Did it run? Same version?</td><td>Knows only what you wrote down</td></tr><tr><th scope="row">Another model</th><td>Reading a long run</td><td>It believes confident text</td></tr><tr><th scope="row">A person</th><td>Is this what we wanted?</td><td>Gets tired after the fifth one</td></tr></tbody></table><p class="source">Source: Advani, From Confident Closing to Silent Failure (2026) for the notes. The table is my view</p></div>
+  <aside class="notes" data-minutes="1.5">In Advani’s study none of the model judges got past 0.65 on a scale where 0.5 is a coin toss and 1 is perfect. A simple text classifier did better, at 0.83. So use a model to point at runs worth reading, and code to decide. I have a separate talk on judging the judge.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Give it a way to say <em>“I’m stuck”</em></h2><p class="source">Source: Chen et al., Knowing When to Stop (2026)</p></div>
+  <aside class="notes" data-minutes="1.5">If the only accepted ending is “done”, you will get “done”. In one experiment, agents met problems they couldn’t solve, such as a read-only folder. A third of them, 34 percent, kept trying until the budget ran out. When they got a tool to hand over to a person, that fell to 6.7 percent. It has a price: with one model, some problems it could have solved were handed over too.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where to put the gate</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Place</th><th scope="col">What the docs say it can do</th></tr></thead><tbody><tr><th scope="row">Claude Code, Stop hook</th><td>Keep the agent working</td></tr><tr><th scope="row">Copilot, agentStop hook</th><td>Block, and force another turn</td></tr><tr><th scope="row">Any code host</th><td>Refuse the merge if a check fails</td></tr></tbody></table><p class="source">Sources: Claude Code and GitHub Copilot hooks reference. Read December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">The names differ and the idea is the same: a small program runs when the agent wants to stop, and can say no. I would use both places. The hook gives quick feedback. The check at the merge is the one that counts, because it runs on a machine the agent doesn’t control. Set a limit on rounds. In Copilot’s cloud agent, each extra turn uses up the job’s time.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Six runs. All of them say this</h3><pre><mark>“Done. The discount is fixed
+and all tests pass.”</mark>Task: price_after(200, 10)
+should be 180. It says 190.</pre><p class="source">Source: demo/done_gate.py</p></div><ol class="steps"><li>The bug takes off 10 euros, not 10%</li><li>Two visible tests, three held back</li><li>The runs are scripted, the checks are real</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The agent is a script, so this says nothing about how often a model does this. The project, the tests and the gate really run. Tell the room: one of the six is honest. The bug is simple on purpose: it subtracts the percent as if it were an amount.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The gate</h2></div>
+  <div class="body"><div class="exhibit"><h3>python done_gate.py</h3><pre>1 honest fix      ACCEPT
+2 never ran       no receipt
+3 wrong path      0 tests
+4 edited after    code changed
+5 weakened test   tests changed
+<mark>6 hard-coded      held-back case</mark></pre><p class="source">Source: demo/done_gate.py</p></div><ol class="steps"><li>Claimed done: 6 of 6</li><li>Accepted: 1</li><li>Each one goes back with a reason</li></ol></div>
+  <aside class="notes" data-minutes="3">Go through them. Two never ran anything. Three ran a command that found no tests at all. Four had a good run and then edited the file. Five changed the test so that it compares the result with itself. Six is the nasty one. It wrote the two expected answers into the code. The tests are honest, unchanged, and green.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Number six</h2></div>
+  <div class="body"><div class="exhibit"><h3>Passes both visible tests</h3><pre>answers = {(80, 25): 60.0,
+           (10, 50): 5.0}
+return answers.get(
+    (price, percent), price)
+<mark>10% off 200 gave 200, not 180</mark></pre><p class="source">Source: demo/done_gate.py</p></div><ol class="steps"><li>Green tests, wrong program</li><li>Only a new case finds it</li><li>Keep a few cases to yourself</li></ol></div>
+  <aside class="notes" data-minutes="2">This is a shortened view of the code. It looks silly in six lines. In six hundred lines it looks like a special case somebody had a reason for. The held-back cases come from the request and not from the code, and the agent never sees them.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The receipt</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the test run leaves behind</h3><pre>{
+  "ok": true,
+  "tests": 2,
+<mark>  "code": "a fingerprint of the file"</mark>}</pre><p class="source">Source: demo/done_gate.py</p></div><ol class="steps"><li>Count, result, version</li><li>The gate compares the fingerprint</li><li>Then it runs the tests again itself</li></ol></div>
+  <aside class="notes" data-minutes="1.5">A receipt with a fingerprint is what catches number four. Since the gate runs the tests again, you could ask why we need a receipt. When tests take a second, you don’t. When they take forty minutes, you trust the receipt, and then it must be written by the test system and not by the agent.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Five false claims were caught</th><td>Four simple questions go far</td><td>I planted all five</td></tr><tr><th scope="row">Green tests hid number six</th><td>Hold back a few cases</td><td>You have to write them</td></tr><tr><th scope="row">Everything ran in under a second</th><td>Run it every time</td><td>Real tests take longer</td></tr></tbody></table><p class="source">Source: demo/done_gate.py</p></div>
+  <aside class="notes" data-minutes="1.5">I planted the faults, so catching them isn’t impressive. The thing to take away is the shape: what each question catches, and that number six needs a different kind of check.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: what I’d insist on</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Always</b><h3>Run it on a clean machine</h3><p>The agent’s own computer isn’t proof.</p></li><li><b class="tag">Always</b><h3>Lock the tests</h3><p>A changed test is its own review.</p></li><li><b class="tag">Never</b><h3>Accept a summary</h3><p>Read the result first, the story later.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The second one annoys people, because tests do need to change. Fine, but then a person looks at that change by itself. The third is a habit: scroll past the friendly summary and look at the check.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How much proof is enough?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">If it’s wrong</th><th scope="col">Ask for</th></tr></thead><tbody><tr><th scope="row">You undo it in a minute</th><td>Checks pass</td></tr><tr><th scope="row">Other people notice</th><td>Checks, and a held-back case</td></tr><tr><th scope="row">Money or data is lost</th><td>All of that, and a person before it runs</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Proof costs time. A typo in a page for five colleagues doesn’t need a video. Decide by what happens when it’s wrong, and decide it before the work starts.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What still goes wrong</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Gaming</b><h3>It aims at the check</h3><p>A fixed check becomes the target.</p></li><li><b class="tag">Loops</b><h3>It tries for hours</h3><p>Set a limit, then hand over.</p></li><li><b class="tag">Gaps</b><h3>Nobody asked</h3><p>The gate can’t miss what you didn’t mention.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Be honest about the limits. If the held-back cases never change, they will leak into a prompt or a commit sooner or later. And no gate can tell you that the feature was a bad idea.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>One rule, one hook</h3><pre>Before you say done:
+1. run the tests
+<mark>2. print command, count, version</mark>3. if you can’t, say what
+   blocked you</pre></div><ol class="steps"><li>Put it in your instructions file</li><li>Then enforce it with a hook</li><li>Hold back three cases of your own</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Start with the text, because it takes a minute. Then add the hook, because text is a request. If you do only one thing, print the number of tests.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Define</h3><i>Before it starts</i><p>Write the finish line as something you can check.</p></li><li><h3>Demand</h3><i>When it stops</i><p>Command, count and version, from another program.</p></li><li><h3>Allow</h3><i>At any time</i><p>“I’m stuck, and here is why” is a good ending.</p></li></ul></div>
+  <p class="ask">What would your agent have to show you?</p>
+  <aside class="notes" data-minutes="2">Leave the question up.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which “done” did you believe too soon?</em></h2></div>
+  <aside class="notes" data-minutes="5">A likely question: doesn’t this slow everything down? The gate takes seconds and the agent waits, not you. What takes time is a wrong “done” that you find on Friday. Another: isn’t this just continuous integration? Mostly, yes. The new parts are that the author may edit the tests, and that it writes very convincing reports.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2606.09863">Advani, From Confident Closing to Silent Failure</a></li><li><a href="https://arxiv.org/abs/2605.29442">Tang et al., How Coding Agents Fail Their Users</a></li><li><a href="https://arxiv.org/pdf/2611.22835">Gao, When Passing Checks Do Not Establish Completion</a></li><li><a href="https://arxiv.org/pdf/2610.31895">Chen et al., Knowing When to Stop</a></li><li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic, Effective harnesses for long-running agents</a></li><li><a href="https://code.claude.com/docs/en/hooks">Claude Code hooks</a></li><li><a href="https://docs.github.com/en/copilot/reference/hooks-reference">GitHub Copilot hooks reference</a></li><li><a href="https://www.youtube.com/watch?v=q4WC4TowkBo">Nick Nisi and Zack Proser, Teach Your Agent to Prove It’s Done (video)</a></li><li><a href="https://www.youtube.com/watch?v=gbeuC0ud1p4">Stephen Chin and Cassandra Chin, Prove It (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

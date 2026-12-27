@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrap Before You Rewrite</title>
+<meta name="description" content="What to modernize before you let an agent near an old system, and what to leave alone.">
+<meta property="og:title" content="Wrap Before You Rewrite">
+<meta property="og:description" content="What to modernize before you let an agent near an old system, and what to leave alone.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/wrap-before-you-rewrite/">
+  <meta property="og:url" content="https://raghib.io/talks/wrap-before-you-rewrite/">
+  <meta property="og:image" content="https://raghib.io/talks/wrap-before-you-rewrite/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/wrap-before-you-rewrite/social.png">
+</head>
+<body data-footer="Wrap Before You Rewrite">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <h1>Wrap Before You Rewrite <em>Getting old systems ready for agents</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Hexagon with three connected lines"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people and set the promise. By the end they can look at any old system and say one of three things: leave it, wrap it, or fix it first. Everything here works with any model and any cloud.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Leave it, wrap it, or fix it <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes in four parts. The demo is a small script that runs without a network, so anyone can try it afterwards. The last five minutes are for questions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your agent doesn’t need a modern system <em>It needs a safe way in</em></h2></div>
+  <aside class="notes" data-minutes="1">Pause after this. Ask who has been told that AI has to wait until the big migration is finished. Then ask who has seen an agent connected straight to a production database. Both groups are in the right room. My view: Most teams overestimate how much they must modernize before a useful first agent.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two ways to get this wrong</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Wait</b><h3>Modernize it all first</h3><p>The rewrite takes the budget. Nobody learns what the agent needed.</p></li><li><b class="tag">Rush</b><h3>Connect it directly</h3><p>The agent gets a shared login and every operation the system has.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">These look like opposites, but they share a cause. Nobody asked what the agent will read and what it will change. The first team pays for work the agent never needed. The second finds out what the old system allows when something odd shows up in the data. My view: Rushing is the more dangerous mistake, but waiting is the more common one.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“AI doesn’t fix a team; it amplifies <em>what’s already there”</em></h2><p class="source">Source: Google Cloud, Announcing the 2025 DORA Report</p></div>
+  <aside class="notes" data-minutes="1.5">This is from the 2025 DORA report, a yearly study of how software teams work. Nine in ten people they surveyed use AI at work, and more than 80 percent believe it made them more productive. The same report finds that AI adoption still goes with less stable delivery. Speed arrived before the safety net did.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What an agent needs from an old system</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Need</th><th scope="col">Good enough</th><th scope="col">Can wait</th></tr></thead><tbody><tr><th scope="row">A way in</th><td>A few named operations</td><td>Microservices</td></tr><tr><th scope="row">Identity</th><td>Each caller is known</td><td>A new login system</td></tr><tr><th scope="row">Data</th><td>One owner, known age</td><td>One big data platform</td></tr><tr><th scope="row">Records</th><td>Who asked and what changed</td><td>Full observability</td></tr><tr><th scope="row">Undo</th><td>A way to reverse a change</td><td>Zero-downtime releases</td></tr></tbody></table><p class="source">My own checklist, not a standard</p></div>
+  <aside class="notes" data-minutes="2">Go down the middle column. None of it is glamorous, and most of it fits in a wrapper outside the old system. The right-hand column holds good engineering goals that shouldn’t block a first agent. Ask people which middle cell their worst system fails. My view: These five needs are enough for a first agent, and the right-hand column can wait.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Leave alone is a real answer</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Stable</b><h3>It works and rarely changes</h3><p>A rewrite adds risk and no new ability.</p></li><li><b class="tag">Unused</b><h3>No agent will touch it</h3><p>Modernize it for other reasons, or don’t.</p></li><li><b class="tag">Leaving</b><h3>It retires soon</h3><p>Export the data and spend elsewhere.</p></li></ul><p class="source">Source: Azure documentation, The 6 Rs of application modernization</p></div>
+  <aside class="notes" data-minutes="1.5">Migration frameworks have words for this: retain and retire. Azure’s guidance says keeping a stable mainframe may be the best option for critical operations, and that you can still modernize the interfaces around it. AWS has the same two choices in its list. Leaving something alone is a decision, so write down the reason and a date to look again.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Leave it, wrap it, or fix it</h2><p class="sub">Four questions for every system</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the method. I start with a case that has nothing to do with AI, because the failure is an old one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One big move: TSB, 2018</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The bank moved from its old platform to a new one in one migration, and the new platform failed at once."><rect class="node" x="10" y="190" width="318" height="120" rx="10"/><text x="169" y="260">Old platform</text><rect class="node hot" x="452" y="190" width="318" height="120" rx="10"/><text class="on-hot" x="611" y="260">One migration</text><rect class="node" x="894" y="190" width="318" height="120" rx="10"/><text x="1053" y="260">New platform</text><rect class="node" x="1336" y="190" width="318" height="120" rx="10"/><text x="1495" y="260">Outages</text><path class="wire" d="M328 250H448"/><path class="wire" d="M770 250H890"/><path class="wire" d="M1212 250H1332"/><text class="small" x="611" y="150">April 2018</text><text class="small" x="1495" y="150">Normal by December</text></svg><p class="source">Source: UK Financial Conduct Authority, December 2022</p></div>
+  <aside class="notes" data-minutes="1.5">TSB, a British bank, moved its customer data to a new platform in April 2018. The regulators say the data itself moved successfully. The new platform then failed at once, and branch, phone, online, and mobile banking were all disrupted. It took until December 2018 to return to normal.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What that move cost</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Fines</b><h3>£48.65 million</h3><p>From two regulators, for operational risk and governance failures.</p></li><li><b class="tag">Redress</b><h3>£32.7 million</h3><p>Paid to customers who suffered harm.</p></li><li><b class="tag">Reach</b><h3>Every branch</h3><p>And a large share of 5.2 million customers.</p></li></ul><p class="source">Source: UK Financial Conduct Authority, December 2022</p></div>
+  <aside class="notes" data-minutes="1.5">The lesson isn’t that migrations are bad. Moving the data was the part that worked. The trouble was putting everything behind one switch. If a smaller step had failed, fewer people would have noticed. Keep this in mind when someone says the AI project needs a full platform move first.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four questions, in order</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Four questions in a row. A no to the first means leave it. A no to the second means add a thin one. A no to the third means upgrade first. A no to the fourth means read only."><rect class="node hot" x="10" y="190" width="318" height="120" rx="10"/><text class="on-hot" x="169" y="260">Will AI use it?</text><rect class="node" x="452" y="190" width="318" height="120" rx="10"/><text x="611" y="260">Is there an API?</text><rect class="node" x="894" y="190" width="318" height="120" rx="10"/><text x="1053" y="260">Is it patched?</text><rect class="node" x="1336" y="190" width="318" height="120" rx="10"/><text x="1495" y="260">Can we undo?</text><path class="wire" d="M328 250H448"/><path class="wire" d="M770 250H890"/><path class="wire" d="M1212 250H1332"/><path class="wire stop" d="M169 310V430"/><text class="small" x="169" y="475">No: leave it alone</text><path class="wire stop" d="M611 310V430"/><text class="small" x="611" y="475">No: add a thin one</text><path class="wire stop" d="M1053 310V430"/><text class="small" x="1053" y="475">No: upgrade first</text><path class="wire stop" d="M1495 310V430"/><text class="small" x="1495" y="475">No: read only</text></svg></div>
+  <aside class="notes" data-minutes="2">Take one system and walk it through. If no agent will use it in the next year, stop at the first box. If there is no API, add a thin one over the few operations you need. If it no longer gets security fixes, that comes before any AI work. If you can’t reverse a change, the agent only reads. Most systems leave this line early. My view: These four questions, in this order, are the ones to ask.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Fix these first</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Expired</b><h3>No more security fixes</h3><p>New holes stay open, and an agent brings new traffic.</p></li><li><b class="tag">Shared</b><h3>One login for everyone</h3><p>You can’t tell the agent from a person.</p></li><li><b class="tag">Orphaned</b><h3>Nobody owns the data</h3><p>The agent repeats a wrong answer with confidence.</p></li></ul><p class="source">Source: .NET Blog, .NET 8 and .NET 9 end of support, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Three things do block an agent project. The first is easy to check, because support dates are public. For example, .NET 8 and .NET 9 both stopped getting security fixes on 10 November 2026. Every language and database has a page like that, so look yours up. The second and third take longer and need a person’s name next to them. My view: These three are the only real blockers for a first agent.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The wrapper</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent calls the wrapper. The wrapper calls the old system, writes a log, and asks a person when it has to."><rect class="node" x="10" y="220" width="430" height="120" rx="10"/><text x="225" y="290">Agent</text><rect class="node hot" x="657" y="220" width="350" height="120" rx="10"/><text class="on-hot" x="832" y="290">Wrapper</text><rect class="node" x="1224" y="40" width="430" height="120" rx="10"/><text x="1439" y="110">Old system</text><rect class="node" x="1224" y="220" width="430" height="120" rx="10"/><text x="1439" y="290">Log</text><rect class="node" x="1224" y="400" width="430" height="120" rx="10"/><text x="1439" y="470">A person</text><path class="wire" d="M440 280H653"/><path class="wire" d="M1007 250H1115V100H1220"/><path class="wire" d="M1007 280H1220"/><path class="wire" d="M1007 310H1115V460H1220"/><text class="small" x="832" y="400">A short list of tools</text></svg></div>
+  <aside class="notes" data-minutes="1.5">This is the whole idea. The agent never sees the old system. It sees a short list of operations that you chose. The wrapper checks who is calling, checks the input, trims the answer, and writes down what happened. The old system doesn’t change at all.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Allow list</h2></div>
+  <div class="body"><div class="exhibit"><h3>From the demo script</h3><pre>TOOLS = {
+ "get_order": {
+  "method":"GET","roles":{"support"},
+  "fields": ["id","total","status"]},
+ "refund_order": {
+  "method":"POST","roles":{"support"},
+<mark>  "needs_person": True}}</mark></pre></div><ol class="steps"><li>Not listed means it doesn’t exist</li><li>Only three fields leave the system</li><li>A refund waits for a person</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This is the contract in the demo script, with the paths left out to save space. It is a list of what is allowed, not of what is forbidden. If someone adds a dangerous route to the old system next year, the agent still can’t see it. The fields line matters as well: card numbers and internal notes stay behind.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>You can buy or build the wrapper</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Option</th><th scope="col">What it does</th><th scope="col">Check first</th></tr></thead><tbody><tr><th scope="row">FastMCP</th><td>Turns an OpenAPI file into MCP tools</td><td>Every route is a tool by default</td></tr><tr><th scope="row">AWS AgentCore Gateway</th><td>Turns APIs and Lambda functions into tools</td><td>How it signs in to your system</td></tr><tr><th scope="row">Azure API Management</th><td>Exposes chosen API operations as tools</td><td>Tools only, no MCP prompts</td></tr><tr><th scope="row">Your own service</th><td>Anything you write</td><td>You maintain it</td></tr></tbody></table><p class="source">Sources: FastMCP, AWS, and Azure documentation, 2026</p></div>
+  <aside class="notes" data-minutes="2">MCP, the Model Context Protocol, is an open way to offer tools to a model, and clients from several vendors speak it. All four options here can use it, so the choice isn’t permanent. Pick the one nearest to where the old system already runs. The right-hand column is what I’d read in the documentation before choosing. My view: Pick the gateway you already run, and don’t buy a new platform for this.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Don’t mirror the whole API</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Few</b><h3>Tools for a job</h3><p>One tool that finds a free time and books it.</p></li><li><b class="tag">Small</b><h3>Answers that fit</h3><p>Return the matching lines, not the whole log.</p></li><li><b class="tag">Clear</b><h3>One purpose each</h3><p>Overlapping tools make the model hesitate.</p></li></ul><p class="source">Sources: Anthropic, Writing tools for agents; FastMCP documentation</p></div>
+  <aside class="notes" data-minutes="1.5">Turning every endpoint into a tool is quick, and it is a good way to try things out. For real use, both Anthropic’s engineering team and the FastMCP documentation advise against it. An API was designed for a programmer who reads the manual. A model reads the tool list on every turn, so each extra tool costs attention and tokens.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What a wrapper doesn’t fix</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Problem</th><th scope="col">With a wrapper</th><th scope="col">Still yours</th></tr></thead><tbody><tr><th scope="row">Slow system</th><td>You can limit calls</td><td>The slowness</td></tr><tr><th scope="row">Wrong data</th><td>You can show its age</td><td>Correcting it</td></tr><tr><th scope="row">Rules only in people’s heads</th><td>You can require approval</td><td>Writing them down</td></tr><tr><th scope="row">Hidden instructions</th><td>Fewer tools to misuse</td><td>Text the agent reads</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">Be honest about this slide. A wrapper limits what can happen. It doesn’t make the old system good. If the data is wrong, the agent now spreads it faster. The last row is prompt injection: text in a record can still try to steer the agent, so keep the list of tools short. My view: A wrapper buys time and safety. It is not a modernization strategy on its own.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Then replace it piece by piece</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent and other apps call the wrapper. The wrapper sends some calls to a new service and the rest to the old system."><rect class="node" x="10" y="90" width="430" height="120" rx="10"/><text x="225" y="160">Agent</text><rect class="node" x="10" y="350" width="430" height="120" rx="10"/><text x="225" y="420">Other apps</text><rect class="node" x="657" y="220" width="350" height="120" rx="10"/><text x="832" y="290">Wrapper</text><rect class="node hot" x="1224" y="90" width="430" height="120" rx="10"/><text class="on-hot" x="1439" y="160">New service</text><rect class="node" x="1224" y="350" width="430" height="120" rx="10"/><text x="1439" y="420">Old system</text><path class="wire" d="M440 150H548V250H653"/><path class="wire" d="M440 410H548V310H653"/><path class="wire" d="M1007 250H1115V150H1220"/><path class="wire" d="M1007 310H1115V410H1220"/><text class="small" x="832" y="400">Moves one call at a time</text></svg><p class="source">Source: Azure Architecture Center, Strangler Fig pattern</p></div>
+  <aside class="notes" data-minutes="1.5">This is the strangler fig pattern, and it is much older than language models. Once every call goes through one place, you can move operations one at a time. Callers don’t notice. If the new piece fails, you send that one operation back. The wrapper you built for the agent becomes the way out of the old system.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When this is the wrong plan</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Small</b><h3>Just replace it</h3><p>A wrapper costs more than a small rewrite.</p></li><li><b class="tag">Closed</b><h3>No place to stand</h3><p>You can’t get between callers and the system.</p></li><li><b class="tag">Urgent</b><h3>It must go now</h3><p>A fixed end date leaves no time for steps.</p></li></ul><p class="source">Source: Azure Architecture Center, Strangler Fig pattern</p></div>
+  <aside class="notes" data-minutes="1.5">The pattern’s own documentation lists these. I’d add one more: if nobody will ever remove the wrapper, you’ve added a layer to maintain. Decide up front if it is temporary or permanent, and who owns it. My view: Name an owner for the wrapper on day one, or don’t build it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">First</b><h3>Start with reading</h3><p>A read-only tool teaches you most of what you need to know.</p></li><li><b class="tag">Then</b><h3>Wrap before you rewrite</h3><p>The wrapper is useful even if the agent project ends.</p></li><li><b class="tag">Never</b><h3>A shared admin login</h3><p>I’d rather delay the project than ship that.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This is my opinion, and people disagree with it for good reasons. Some teams have systems so tangled that a rewrite really is quicker. If that’s you, I’d still ask what the agent needs before the design starts.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>The setup</h3><pre>One old order system
+  no login, no log
+  an admin route anyone can call
+One wrapper with two tools
+<mark>Runs offline: python3 wrap.py</mark></pre></div><ol class="steps"><li>Start the old system</li><li>Send six calls through the wrapper</li><li>Predict each result first</li></ol></div>
+  <aside class="notes" data-minutes="1">The script is in the demo folder. It needs Python and nothing else. The old system is a tiny web server inside the script, so there is no network to fail on stage. There is no model in this demo either. I scripted the calls so that everyone sees the same thing.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Six calls. What happens?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Caller</th><th scope="col">Call</th><th scope="col">Your guess</th></tr></thead><tbody><tr><th scope="row">Ana, support</th><td>Get order 2</td><td>?</td></tr><tr><th scope="row">Ana, support</th><td>Purge everything</td><td>?</td></tr><tr><th scope="row">Ana, support</th><td>Get order 2/../admin</td><td>?</td></tr><tr><th scope="row">Raj, guest</th><td>Get order 2</td><td>?</td></tr><tr><th scope="row">Ana, support</th><td>Refund order 2</td><td>?</td></tr><tr><th scope="row">Ana, support</th><td>Refund order 2, Lee approves</td><td>?</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="3">Ask for hands on each row before you run it. The third row usually splits the room. After the guesses, run the script and read the output line by line.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>Output, shortened</h3><pre>ALLOWED  get_order
+BLOCKED  purge_all
+BLOCKED  get_order  id not a number
+BLOCKED  get_order  guest
+WAITING  refund_order
+<mark>ALLOWED  refund_order  Lee approved</mark></pre></div><ol class="steps"><li>One answer came back, with three fields</li><li>Three calls never reached the old system</li><li>One waited for a person</li></ol></div>
+  <aside class="notes" data-minutes="2">This is what the script printed when it was tested for this talk. Compare it with the guesses. The old system would have accepted all six calls. The only thing that changed is what stands in front of it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Proves</b><h3>Limits sit outside</h3><p>You can add them without touching old code.</p></li><li><b class="tag">Doesn’t</b><h3>The model is safe</h3><p>A permitted call can still be the wrong one.</p></li><li><b class="tag">Next</b><h3>Try it on yours</h3><p>Swap in one real operation that only reads.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Stay on the middle card. An agent with permission to refund can still refund the wrong order. That is why the refund waits for a person. The next step is small: pick one read-only operation from a system you own and put it in the list.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For one old system</h3><pre>Which 3 operations would help?
+Who may call each one?
+Which can't be undone?
+Is it still getting fixes?
+<mark>Pick one that only reads</mark></pre></div><ol class="steps"><li>Walk one system through the four questions</li><li>Write its allow list</li><li>Wrap one read-only operation</li><li>Log every call</li></ol></div>
+  <aside class="notes" data-minutes="1">None of this needs a budget meeting. The allow list is the most useful piece of paper here. If the team can’t agree on three operations, you’ve learned something before writing any code.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Leave</h3><i>Most systems</i><p>If no agent will use it, AI is not a reason to touch it.</p></li><li><h3>Wrap</h3><i>The useful few</i><p>Put a short, logged list of operations in front.</p></li><li><h3>Fix first</h3><i>The risky ones</i><p>No patches, shared logins, or data nobody owns.</p></li></ul></div>
+  <p class="ask">What would you modernize before adding AI, and what would you leave alone?</p>
+  <aside class="notes" data-minutes="1">Three piles. Leave the question on the screen and let one or two people answer for a system they know. It’s more useful than another summary from me.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which system would you wrap first?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. If nobody starts, ask who has a system that everyone is afraid to touch. A likely question is whether the agent could use the screen instead of an API. It can, but you lose the short list and the clear record, so I’d keep that for systems with no other way in.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">Google Cloud, Announcing the 2025 DORA Report</a></li><li><a href="https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings">FCA, TSB fined £48.65m for operational resilience failings</a></li><li><a href="https://learn.microsoft.com/en-us/azure/app-modernization-guidance/plan/the-6-rs-of-application-modernization">Azure documentation, The 6 Rs of application modernization</a></li><li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig">Azure Architecture Center, Strangler Fig pattern</a></li><li><a href="https://devblogs.microsoft.com/dotnet/dotnet-8-9-end-of-support/">.NET Blog, .NET 8 and .NET 9 end of support</a></li><li><a href="https://anthropic.com/engineering/writing-tools-for-agents">Anthropic, Writing effective tools for agents</a></li><li><a href="https://gofastmcp.com/docs/v3/integrations/openapi">FastMCP, OpenAPI integration</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html">AWS, Amazon Bedrock AgentCore Gateway</a></li><li><a href="https://www.youtube.com/watch?v=z7CejSGFx1A">Starting point: Reactor recording, From Modernization to Innovation</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

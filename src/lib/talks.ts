@@ -4,6 +4,7 @@ import { getCollection, type CollectionEntry } from 'astro:content'
 import { Marp } from '@marp-team/marp-core'
 import { getPostSlug, getPublishedPosts } from './posts'
 import { extractCoverSlide } from './talk-preview'
+import { TALK_TOPICS } from './talk-topics.mjs'
 import { renderTalkWriteup, type TalkWriteup } from './talk-writeup'
 import theme from '../styles/talk-theme.css?raw'
 
@@ -13,9 +14,16 @@ export async function getTalks(): Promise<Talk[]> {
   return (await getCollection('talks')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 }
 
-// Featured talks lead the list, newest first within each group.
+// Featured talks lead each topic, newest first within each group.
 export function byFeatured(talks: Talk[]): Talk[] {
   return [...talks].sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+}
+
+export function byTopic(talks: Talk[]): Array<{ topic: string; name: string; talks: Talk[] }> {
+  return Object.entries(TALK_TOPICS).flatMap(([topic, name]) => {
+    const group = byFeatured(talks.filter((talk) => talk.data.topic === topic))
+    return group.length ? [{ topic, name, talks: group }] : []
+  })
 }
 
 export function talkEvents(talk: Talk): Talk['data']['events'] {

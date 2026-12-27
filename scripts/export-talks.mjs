@@ -23,6 +23,9 @@ const exportOptions = [
   chromium.executablePath(),
 ]
 
+// Started for the first HTML deck and shared by the rest.
+let browser
+
 for (const file of (await readdir(source)).filter((name) => name.endsWith('.md'))) {
   const markdown = await readFile(`${source}/${file}`, 'utf8')
   const slug = file.replace(/\.md$/, '')
@@ -32,7 +35,8 @@ for (const file of (await readdir(source)).filter((name) => name.endsWith('.md')
   const { deck: format, locked } = talkFrontmatter(markdown)
 
   if (format === 'html') {
-    await exportDeckPdf(`dist/talks/${slug}`, slug, `dist/talks/${slug}/${slug}.pdf`)
+    browser ??= await chromium.launch()
+    await exportDeckPdf(`dist/talks/${slug}`, slug, `dist/talks/${slug}/${slug}.pdf`, browser)
     continue
   }
 
@@ -52,3 +56,5 @@ for (const file of (await readdir(source)).filter((name) => name.endsWith('.md')
   }
   await rm(deck)
 }
+
+await browser?.close()

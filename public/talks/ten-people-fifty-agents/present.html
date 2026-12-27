@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten People, Fifty Agents, One Codebase</title>
+<meta name="description" content="How a team shares out work between people and agents, and the clashes that git doesn’t show.">
+<meta property="og:title" content="Ten People, Fifty Agents, One Codebase">
+<meta property="og:description" content="How a team shares out work between people and agents, and the clashes that git doesn’t show.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/ten-people-fifty-agents/">
+  <meta property="og:url" content="https://raghib.io/talks/ten-people-fifty-agents/">
+  <meta property="og:image" content="https://raghib.io/talks/ten-people-fifty-agents/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/ten-people-fifty-agents/social.png">
+</head>
+<body data-footer="Ten People, Fifty Agents">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Working with agents</p>
+    <h1>Ten People, Fifty Agents, One Codebase <em>Agree first, then go fast</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A circle with a branching path"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">The promise: you leave with a way to share out work so that fast agents don’t undo each other, and a list of the clashes that git won’t show you. The numbers in the title are an example, not a case. It is about teams, because one person with many agents can keep the plan in their head and a team can’t.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>8 min</span></li><li>Sharing out the work <span>22 min</span></li><li class="live">Demo <span>6.5 min</span></li><li>Closing and takeaways <span>8.5 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo two agents both do good work, git merges it without a complaint, and the result is broken.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Everyone was twice as fast. <em>Two of them built the same thing</em></h2></div>
+  <aside class="notes" data-minutes="1">This is a made-up line, but I doubt you need to imagine it. Agents make the building part quick. They don’t make the agreeing part quick, and so the disagreement arrives as finished code.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three ways work collides</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Text</b><h3>The same lines</h3><p>Git tells you. This is the easy one.</p></li><li><b class="tag">Meaning</b><h3>Different files, same idea</h3><p>Git is happy and the program breaks.</p></li><li><b class="tag">Intent</b><h3>Two answers to one need</h3><p>Both work. The product makes no sense.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Each one is harder to see than the one before. A text conflict stops you. A conflict of meaning is found by a test, if there is one. A conflict of intent is found by a customer, or by the colleague who built the other version. Most tools for parallel agents only deal with the first.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>20 agents did the work <em>of two or three</em></h2><p class="source">Source: Cursor, Scaling long-running autonomous coding, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Cursor wrote about this in January 2026. Their agents shared one file and took locks, so that two wouldn’t take the same task. Agents held the locks too long or forgot to release them, and most of the time was spent waiting. This is the company that sells the tool, so I give them credit for publishing what failed. They fixed it by changing who decides, and we’ll get to that.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>More agents on one job, less success</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Agents on one job</th><th scope="col">Success</th></tr></thead><tbody><tr><th scope="row">Two</th><td>68.6%</td></tr><tr><th scope="row">Three</th><td>46.5%</td></tr><tr><th scope="row">Four</th><td>30.0%</td></tr></tbody></table><p class="source">Source: CooperBench, 2026, a subset of 46 tasks</p></div>
+  <aside class="notes" data-minutes="2">CooperBench gives agents features that touch the same code and lets them talk. This table is a small part of it, with 46 tasks. In the full benchmark, two agents sharing the work did about 30 percent worse on average than one agent doing both parts. The tasks were chosen because they overlap. So this isn’t a verdict on all parallel work. It is a warning about overlapping work.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Sharing out the work</h2><p class="sub">Split by what changes together, and say it before you start.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now what to do. A real case, then the plan, then the limits.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: 16 agents, one compiler</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Stage</th><th scope="col">What happened</th></tr></thead><tbody><tr><th scope="row">Many small failing tests</th><td>Each agent took one. It went well</td></tr><tr><th scope="row">One big job, the Linux kernel</th><td>All of them hit the same bug</td></tr><tr><th scope="row">Then</th><td>They overwrote each other’s fixes</td></tr><tr><th scope="row">The change that helped</th><td>A way to give each a different part</td></tr></tbody></table><p class="source">Source: Anthropic, Building a C compiler with a team of parallel Claudes, 2026</p></div>
+  <aside class="notes" data-minutes="2">Anthropic had 16 agents write a C compiler in early 2026, for just under 20,000 dollars. To claim a task, an agent wrote a small file with its name. That worked while there were many separate tests. The kernel was one big task, so everybody worked on the same bug. They fixed it by compiling most files with a known good compiler, so each agent got its own files to debug. More agents didn’t help until the work could be split.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Ask “what can be done separately?” <em>before “how many agents?”</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1">That is my reading of the case. The number of agents is the easy thing to change, so people change it first. The shape of the work sets the limit. If you can only find three separate pieces, then three is your number, whatever the tool allows.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One plan, then many hands</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="People agree on a plan. The plan gives each agent its own part. The parts go through one queue into main."><rect class="node" x="10" y="200" width="250" height="120" rx="10"/><text x="135" y="270">People</text><rect class="node hot" x="370" y="200" width="250" height="120" rx="10"/><text class="on-hot" x="495" y="270">The plan</text><rect class="node" x="750" y="30" width="250" height="120" rx="10"/><text x="875" y="100">Agent</text><rect class="node" x="750" y="200" width="250" height="120" rx="10"/><text x="875" y="270">Agent</text><rect class="node" x="750" y="370" width="250" height="120" rx="10"/><text x="875" y="440">Agent</text><rect class="node" x="1130" y="200" width="220" height="120" rx="10"/><text x="1240" y="270">Queue</text><path class="wire" d="M260 260H366"/><path class="wire" d="M620 240H685V90H746"/><path class="wire" d="M620 260H746"/><path class="wire" d="M620 280H685V430H746"/><path class="wire" d="M1000 90H1065V240H1126"/><path class="wire" d="M1000 260H1126"/><path class="wire" d="M1000 430H1065V280H1126"/><path class="wire" d="M1350 260H1480"/><text class="small" x="1560" y="268">main</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">On the left, people talk. That is slow, and it’s where the disagreement belongs. The plan says who owns which part. The agents don’t negotiate with each other: they each do their part. On the right, one queue tests each change together with everything before it. The two narrow points, the plan and the queue, are there on purpose.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What goes in the plan</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Line</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">What we want, in one sentence</th><td>Customers can pay in dollars</td></tr><tr><th scope="row">Who owns which part</th><td>Ana: prices. Ben: checkout</td></tr><tr><th scope="row">What is shared, and frozen</th><td>price() takes an item and a currency</td></tr><tr><th scope="row">What we are not doing</th><td>No new payment provider</td></tr><tr><th scope="row">Where to ask</th><td>This page, before you change a shared part</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Half a page. The third line is the most valuable one. Find the function, table, or format that two parts both use, decide on it first, and freeze it for the week. The fourth line stops the helpful extra features, which agents love to add. Names are examples. Give the same page to every agent as part of its instructions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Three hours of agreeing <em>can be cheaper than three days of merging</em></h2><p class="source">The numbers are only an example. The argument: Maggie Appleton, One Dev, Two Dozen Agents, Zero Alignment</p></div>
+  <aside class="notes" data-minutes="1">I made up those numbers, and you know your own. The point is that the cost of writing code fell and the cost of agreeing didn’t. Maggie Appleton makes this argument in her talk: speed without alignment gives you duplicate work, clashes, and features nobody agreed to. She calls the result coordination debt.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How to split</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Split by</th><th scope="col">Works when</th><th scope="col">Breaks when</th></tr></thead><tbody><tr><th scope="row">Feature, from screen to data</th><td>Features rarely share code</td><td>Two need the same table</td></tr><tr><th scope="row">Part of the system</th><td>Borders are clear and stable</td><td>The change crosses a border</td></tr><tr><th scope="row">Kind of work</th><td>One writes, others review</td><td>Two people both write</td></tr><tr><th scope="row">File</th><td>Files are independent</td><td>One file is used everywhere</td></tr></tbody></table><p class="source">My view. The advice in the notes is from Claude Code’s agent teams page</p></div>
+  <aside class="notes" data-minutes="2">My first choice is by feature, with one owner from end to end. By part of the system works if the borders really hold. The third row is underrated: reading is easy to do in parallel, so several agents can review or research while one writes. Claude Code’s own documentation gives similar advice: each agent owns different files, and start with research and review.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What a separate copy protects</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Clash</th><th scope="col">Separate copies</th><th scope="col">What does help</th></tr></thead><tbody><tr><th scope="row">Two agents edit one file at once</th><td>Yes</td><td>Nothing more needed</td></tr><tr><th scope="row">Both change the same lines</th><td>Later, at the merge</td><td>Small changes, merged often</td></tr><tr><th scope="row">One changes what the other uses</th><td>No</td><td>Say it early, test together</td></tr><tr><th scope="row">Both build the same feature</th><td>No</td><td>A plan</td></tr></tbody></table><p class="source">Sources: Claude Code and Codex documentation on worktrees. The right column is my view.</p></div>
+  <aside class="notes" data-minutes="2">Git worktrees give each agent its own copy of the files. Claude Code and Codex both support them, and I would use them always. But look at the middle column. A separate copy delays the clash until the merge, and it does nothing for the last two rows. Feeling safe is a risk here, because nobody sees anything until everything is finished.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Tests passed alone and failed together <em>in 105 of 108 runs</em></h2><p class="source">Source: Xia, Wu and Park, Passes Alone, Fails Together, 2026</p></div>
+  <aside class="notes" data-minutes="2">This is from a benchmark called stale, by Xia, Wu and Park. They changed real Django helper functions in one branch while an agent worked in another without knowing. Almost every pair broke. The other half of their result matters just as much: they also took 417 pairs of real merged pull requests, and only one run in 834 broke. So it is rare in ordinary work that people have reviewed, and nearly certain when a shared function changes.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>With one short message, 82% passed: <em>“this function now needs a currency”</em></h2><p class="source">Source: Xia, Wu and Park, 2026. The wording is my own example</p></div>
+  <aside class="notes" data-minutes="1.5">Same study. The agent that didn’t know was given a short message about what the other one had changed. In the simple version of the test it was about 130 tokens. 89 of 108 runs then passed. The message was written after the change was complete, so real life will be messier. The currency is my example, the same as in the demo. Even so: a sentence at the right time is the cheapest tool we have.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Say it when it counts</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Before</b><h3>“I’ll change price()”</h3><p>One line where everyone looks.</p></li><li><b class="tag">During</b><h3>Only the shared parts</h3><p>Nobody needs to hear the rest.</p></li><li><b class="tag">After</b><h3>“It’s in, and here’s how”</h3><p>What changed, and what to do about it.</p></li></ul><p class="source">Source: CooperBench for the evidence in the notes. The three moments are my view.</p></div>
+  <aside class="notes" data-minutes="2">More talking isn’t the answer. In CooperBench, agents spent up to 20 percent of their steps on messages, there were fewer merge conflicts, and the success rate didn’t clearly improve. What went with fewer conflicts was a plan in the first message and exact file names and line numbers. So say less, say it early, and be exact.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Who decides who does what?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Way</th><th scope="col">What was tried</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Agents agree among themselves</th><td>Cursor’s shared file and locks</td><td>Mostly waiting</td></tr><tr><th scope="row">An agent plans, others do</th><td>Cursor’s planners and workers</td><td>Ran for weeks</td></tr><tr><th scope="row">People plan, agents do</th><td>The plan in this talk</td><td>No study found</td></tr></tbody></table><p class="source">Source: Cursor, 2026. The third row is my view.</p></div>
+  <aside class="notes" data-minutes="2">Cursor’s second design has agents that plan and agents that only do the work, and the workers don’t talk to each other. They also dropped the role that merged everything, because it caused more delays than it solved. The third row is what I recommend for a team with a product, since people have to agree on what to build. I looked for a study that tests it and didn’t find one.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>One way into main</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Queue</b><h3>One at a time</h3><p>Each change is tested on top of the last.</p></li><li><b class="tag">Small</b><h3>Merge every day</h3><p>A week apart means a week of surprises.</p></li><li><b class="tag">Stop</b><h3>Fix main first</h3><p>No new work goes in while it’s red.</p></li></ul><p class="source">Source for the figures in the notes: Xu and others, AI Agent Pull Requests on GitHub, 2026</p></div>
+  <aside class="notes" data-minutes="2">A merge queue is the technical half of the answer. The tests run on the combined result and not on each branch by itself. In one study of 747 pairs of agent pull requests, 20 percent had a text conflict when they came from the same agent product, and 42 percent when they came from different ones. The authors don’t prove why. I would still expect a queue to earn its place.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Two agents, one function</h3><pre>Agent one: price() now needs
+           a currency
+<mark>Agent two: a new file that
+           uses price()</mark>They never touch the same file</pre></div><ol class="steps"><li>Each runs its own tests</li><li>Git merges both</li><li>Will there be a conflict?</li><li>Will main work?</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Run python collide.py. The two agents are scripted, and the git merges and the tests are real. Ask for two votes: will git complain, and will main work? Keep the two apart, because that is the whole lesson.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>python collide.py</h3><pre>Nobody told anybody
+  agent one alone  pass
+  agent two alone  pass
+  git merge        no conflict
+<mark>  tests on main    FAIL</mark>Agent two was told
+  tests on main    pass</pre></div><ol class="steps"><li>Two green branches</li><li>A clean merge</li><li>A broken main</li><li>One sentence fixes it</li></ol></div>
+  <aside class="notes" data-minutes="3">Both agents did their job, and each could show you a green test run. Git found nothing, because they changed different files. Only a test on the combined code finds it. In the second half, agent two was told about the change before it wrote its file. In that half its branch can’t pass alone until agent one’s change is in, so the script doesn’t run it alone.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Green plus green made red</th><td>Test the combination</td><td>You need a test that covers it</td></tr><tr><th scope="row">Git had no complaint</th><td>A clean merge proves little</td><td>It is still good news</td></tr><tr><th scope="row">One sentence fixed it</th><td>Announce shared changes</td><td>You must notice that it is shared</td></tr></tbody></table><p class="source">Source: demo/collide.py. The agents are scripted</p></div>
+  <aside class="notes" data-minutes="2">I built this to fail, so it doesn’t tell you how often it happens. The Django result does, a little: rare in reviewed work, common when a shared function moves. Look at the first “but”. If agent two hadn’t written a test for its file, main would be green and broken.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d ask of a team</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Rule</th><th scope="col">Why</th><th scope="col">I’d drop it if</th></tr></thead><tbody><tr><th scope="row">Half a page before the agents start</th><td>Disagree while it’s cheap</td><td>One person does the whole job</td></tr><tr><th scope="row">One owner for each shared part</th><td>Someone has to say no</td><td>The part never changes</td></tr><tr><th scope="row">No more agents than you can review</th><td>Unread code is a cost</td><td>You really trust the tests</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The third one is the unpopular one. If ten people run fifty agents, each person has five agents’ work to read. I can’t do that well for a whole day, and I would be surprised if you can. So the number of agents is limited by reading, not by the price of tokens.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For your next feature</h3><pre>Write the half page together
+Find the one shared function
+and freeze it
+<mark>Turn on tests for the
+combined result</mark></pre></div><ol class="steps"><li>One owner for each part</li><li>Announce changes to shared parts</li><li>Count what you had to redo</li></ol></div>
+  <aside class="notes" data-minutes="1">The last line gives you a number to compare. Count the hours spent redoing or throwing away work this week, and again after a month.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Agents made building faster. Put some of that time into agreeing.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Split by what changes together. Freeze the shared parts.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Two green branches can make a red main. Test them together.</p></li></ul></div>
+  <p class="ask">What are two people on your team building twice?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. Someone usually laughs, and someone usually writes a message.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which shared part would you freeze first?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question: won’t better models sort this out among themselves? They may get better at fixing clashes. They still can’t know what your team hasn’t decided. Another: isn’t this just good engineering from before? Yes. The difference is speed: a clash that took a month to build now takes an afternoon.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://cursor.com/blog/scaling-agents">Cursor, Scaling long-running autonomous coding</a></li><li><a href="https://www.anthropic.com/engineering/building-c-compiler">Anthropic, Building a C compiler with parallel Claudes</a></li><li><a href="https://arxiv.org/abs/2601.13295">CooperBench: Why Coding Agents Cannot be Your Teammates Yet</a></li><li><a href="https://arxiv.org/abs/2609.25396">Xia, Wu and Park, Passes Alone, Fails Together</a></li><li><a href="https://arxiv.org/abs/2607.04697">Xu and others, AI Agent Pull Requests on GitHub</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://code.claude.com/docs/en/agent-teams">Claude Code documentation, Agent teams</a></li><li><a href="https://code.claude.com/docs/en/worktrees">Claude Code documentation, Worktrees</a></li><li><a href="https://developers.openai.com/codex/app/worktrees">Codex documentation, Worktrees</a></li><li><a href="https://www.youtube.com/watch?v=ClWD8OEYgp8">Maggie Appleton, One Dev, Two Dozen Agents, Zero Alignment (video)</a></li><li><a href="https://www.youtube.com/watch?v=fTUinMqA1XQ">Patrick Debois, Your Team’s Agents Are All Shipping to the Same Code (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

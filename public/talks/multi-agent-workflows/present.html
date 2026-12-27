@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agent Workflows</title>
+<meta name="description" content="How to give every step in an agent system an owner: code, a model, or a person.">
+<meta property="og:title" content="Multi-Agent Workflows">
+<meta property="og:description" content="How to give every step in an agent system an owner: code, a model, or a person.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/multi-agent-workflows/">
+  <meta property="og:url" content="https://raghib.io/talks/multi-agent-workflows/">
+  <meta property="og:image" content="https://raghib.io/talks/multi-agent-workflows/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/multi-agent-workflows/social.png">
+</head>
+<body data-footer="Multi-Agent Workflows">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agent architecture</p>
+    <h1>Multi-Agent Workflows <em>What code decides, what the agent decides</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A hexagon with three connected arms"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">Set the promise. By the end, people can take any step in an agent system and say who should decide it: code, a model, or a person. The examples come from several vendors on purpose. The decision is the same whichever one you use.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Splitting the decisions <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The demo is a refund that stops for a person, exits, and continues in a new process. The last minutes are for questions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Every step has an owner. <em>Is it your code, or the model?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask people to think of one agent system they run. Pick one step in it. Who decided that this step comes next: a line of code, or a model reading a prompt? Many teams never chose. This talk is about choosing on purpose.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two ways to decide what happens next</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Workflow</b><h3>Code picks the path</h3><p>Models and tools run through paths you wrote in advance.</p></li><li><b class="tag">Agent</b><h3>The model picks the path</h3><p>The model directs its own steps and chooses its own tools.</p></li></ul><p class="source">Source: Anthropic, Building effective agents, 2024</p></div>
+  <aside class="notes" data-minutes="1.5">This is the distinction Anthropic drew in 2024, and it has held up well. In a workflow the path is in the code, so you can read it. In an agent the path appears at run time, so you can only trace it. Most real systems contain both, which is why the useful question is about each step and not about the whole system.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One refund holds four decisions</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Decision</th><th scope="col">Who decides</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">What is this message about?</th><td>Model</td><td>Customers write it in a thousand ways</td></tr><tr><th scope="row">Is 900 over the limit?</th><td>Code</td><td>The rule is one line and must never vary</td></tr><tr><th scope="row">Is this case fair?</th><td>Person</td><td>Somebody has to answer for it</td></tr><tr><th scope="row">Has it been paid already?</th><td>Code</td><td>It is a lookup, not an opinion</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">This example runs through the whole talk. A customer writes that a blender arrived broken and wants 900 back. Walk down the rows. If you hand the whole refund to one agent, you have given it all four decisions, including the two that a line of code gets right every time.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Multi-agent systems used about 15 times <em>the tokens of a chat</em></h2><p class="source">Source: Anthropic, How we built our multi-agent research system, 2025</p></div>
+  <aside class="notes" data-minutes="1">This is from Anthropic, describing their own research system. Single agents used about four times as many tokens as a chat. The same article says the multi-agent version beat a single agent by 90 percent on their internal research test. So it can be worth it. But it is a price, and you should know what you are buying.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Where multi-agent systems break</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">44%</b><h3>The design</h3><p>Unclear roles, repeated steps, no idea when to stop.</p></li><li><b class="tag">32%</b><h3>The coordination</h3><p>Agents misread, ignore, or contradict each other.</p></li><li><b class="tag">24%</b><h3>The checking</h3><p>Nobody verified the result, or verified it badly.</p></li></ul><p class="source">Source: Cemri et al., Why Do Multi-Agent LLM Systems Fail?, 2025. Shares added up from its failure types.</p></div>
+  <aside class="notes" data-minutes="1.5">Researchers labelled over 1,600 runs from seven multi-agent frameworks. The figures are shares of the failures they found, added up from the 14 failure types in the paper. The models were from 2024 and 2025, so expect the shares to move. What I take from it is that the largest group is about how the system was put together.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Splitting the decisions</h2><p class="sub">Give each step to the cheapest owner that gets it right.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the method. First the whole picture, then a test for each step, then the patterns.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The refund, with an owner for each step</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A message goes to a model that reads it. Code applies the limit. Small amounts go straight to payment. Large amounts go to a person first."><rect class="node" x="10" y="190" width="240" height="120" rx="10"/><text x="130" y="260">Message</text><rect class="node hot" x="370" y="190" width="300" height="120" rx="10"/><text class="on-hot" x="520" y="260">Model reads</text><rect class="node" x="790" y="190" width="300" height="120" rx="10"/><text x="940" y="260">Code: limit</text><rect class="node" x="1210" y="40" width="320" height="120" rx="10"/><text x="1370" y="110">Code: pay</text><rect class="node" x="1210" y="350" width="320" height="120" rx="10"/><text x="1370" y="420">Person</text><path class="wire" d="M250 250H366"/><path class="wire" d="M670 250H786"/><path class="wire" d="M1090 230H1150V100H1206"/><path class="wire" d="M1090 270H1150V410H1206"/><path class="wire" d="M1370 350V164"/><text class="small" x="520" y="160">What is it about?</text><text class="small" x="1150" y="530">Over the limit</text></svg></div>
+  <aside class="notes" data-minutes="2">Follow the dots. The model appears once, at the step where the input is messy. After that, code owns the path. The person sees only the large amounts, and the payment step is the same step for both routes. If the model misreads the message, the worst case is that a person looks at it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three questions for each step</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Ask</th><th scope="col">If yes</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Can I write the rule down?</th><td>Code</td><td>Amount over 500</td></tr><tr><th scope="row">Is the input messy but the answer checkable?</th><td>Model</td><td>Which product is this about?</td></tr><tr><th scope="row">Would someone have to explain it later?</th><td>Person</td><td>Refusing a claim</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Ask them in this order. The first yes wins. If you can write the rule, write it, even when a model could also do it. The middle question has two halves, and the second half matters: if you can’t check the answer, you won’t know when it goes wrong.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Give to code</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Order</b><h3>What comes next</h3><p>Steps that always follow each other don’t need a decision.</p></li><li><b class="tag">Limits</b><h3>Amounts and counts</h3><p>Money, retries, time, and number of turns.</p></li><li><b class="tag">Access</b><h3>Who may do what</h3><p>Permissions should not depend on wording.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A prompt that says “never refund more than 500” is a request. An if statement is a rule. Code also gives you something to test before release and something to show an auditor. The boring steps are where I would remove the model first.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Give to the model</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Read</b><h3>Messy input</h3><p>Emails, call notes, screenshots, and logs.</p></li><li><b class="tag">Choose</b><h3>An open search</h3><p>Which source to look at next, when you can’t list them.</p></li><li><b class="tag">Write</b><h3>A first draft</h3><p>Text that a person or a check will see before it counts.</p></li></ul><p class="source">Source: Anthropic, Building effective agents, 2024</p></div>
+  <aside class="notes" data-minutes="1.5">These steps share one thing: you can’t list the cases in advance. That is Anthropic’s advice too. Agents fit open-ended problems where you can’t predict the number of steps. Notice that each one is followed by something that can catch a mistake.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Give to a person</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Money</b><h3>Hard to undo</h3><p>Payments, deletions, and messages to customers.</p></li><li><b class="tag">Doubt</b><h3>The model is unsure</h3><p>It failed twice, or two sources disagree.</p></li><li><b class="tag">Blame</b><h3>Someone must answer</h3><p>Hiring, credit, health, and complaints.</p></li></ul><p class="source">Source: OpenAI, A practical guide to building agents, for the first two. The third is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">OpenAI’s guide names two triggers for a person: too many failures, and high-risk actions. I would add the third one here. Some decisions need a person because the affected customer is owed an explanation from someone. The third column is my addition, so challenge it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Five patterns, sorted by who picks the next step</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Pattern</th><th scope="col">Who picks</th><th scope="col">Skip it when</th></tr></thead><tbody><tr><th scope="row">Sequential</th><td>Code</td><td>Steps could run side by side</td></tr><tr><th scope="row">Concurrent</th><td>Code</td><td>Agents need each other’s results</td></tr><tr><th scope="row">Group chat</th><td>A chat manager</td><td>You can’t tell when it is finished</td></tr><tr><th scope="row">Handoff</th><td>The current agent</td><td>The first message already tells you who</td></tr><tr><th scope="row">Magentic (planner)</th><td>A manager agent</td><td>The path is already known</td></tr></tbody></table><p class="source">Source: Azure Architecture Center, AI agent orchestration patterns</p></div>
+  <aside class="notes" data-minutes="2">The names come from the Azure Architecture Center, and most frameworks have versions of them. Read the middle column from top to bottom: control moves from your code to the model. Their advice is to use the lowest level of complexity that works. For group chat they suggest three agents or fewer.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Many can read at once. <em>Let one write</em></h2><p class="source">Source: LangChain, How and when to build multi-agent systems, 2025</p></div>
+  <aside class="notes" data-minutes="1">LangChain put this well: reading is easier to run in parallel than writing. Two agents reading different sources can’t hurt each other. Two agents editing the same document make choices that conflict, and somebody has to merge them. When people ask how many agents they need, I would start by counting the writers.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Read in parallel, write once</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A plan step sends work to three readers. Their findings go to a single writer, then to a check."><rect class="node" x="10" y="220" width="240" height="120" rx="10"/><text x="130" y="290">Plan</text><rect class="node" x="400" y="30" width="320" height="120" rx="10"/><text x="560" y="100">Reader: policy</text><rect class="node" x="400" y="220" width="320" height="120" rx="10"/><text x="560" y="290">Reader: orders</text><rect class="node" x="400" y="410" width="320" height="120" rx="10"/><text x="560" y="480">Reader: history</text><rect class="node hot" x="890" y="220" width="280" height="120" rx="10"/><text class="on-hot" x="1030" y="290">One writer</text><rect class="node" x="1340" y="220" width="280" height="120" rx="10"/><text x="1480" y="290">Check</text><path class="wire" d="M250 260H320V90H396"/><path class="wire" d="M250 280H396"/><path class="wire" d="M250 300H320V470H396"/><path class="wire" d="M720 90H800V260H886"/><path class="wire" d="M720 280H886"/><path class="wire" d="M720 470H800V300H886"/><path class="wire" d="M1170 280H1336"/></svg></div>
+  <aside class="notes" data-minutes="1.5">The plan and the fan-out are code. Each reader can be a small agent with read-only access to one source. Only the writer changes anything, so there is a single place where a wrong decision can enter, and a single place to look for it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Check at every border</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Shape</b><h3>Does it parse?</h3><p>A fixed schema, with unknown values refused.</p></li><li><b class="tag">Sense</b><h3>Is it possible?</h3><p>The order exists and the amount matches it.</p></li><li><b class="tag">Stop</b><h3>What if not?</h3><p>Retry once, then a person. Never pass it on.</p></li></ul><p class="source">Source: Azure Architecture Center, for validating output between agents. The three checks are my grouping.</p></div>
+  <aside class="notes" data-minutes="1.5">When one agent hands its output to the next, treat it like input from outside. A malformed answer early on gets built on by everyone after it. Shape checks are cheap and catch a lot. Sense checks need your own data, so they are worth more. The retry limit belongs in code.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Waiting for a person means saving your place</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The workflow saves its state and the process ends. Later a person answers, a new process loads the state and continues to payment."><rect class="node" x="10" y="200" width="280" height="120" rx="10"/><text x="150" y="270">Steps 1 and 2</text><rect class="node hot" x="410" y="200" width="280" height="120" rx="10"/><text class="on-hot" x="550" y="270">Saved state</text><rect class="node" x="810" y="200" width="280" height="120" rx="10"/><text x="950" y="270">New process</text><rect class="node" x="1290" y="200" width="280" height="120" rx="10"/><text x="1430" y="270">Payment</text><rect class="node" x="810" y="420" width="280" height="120" rx="10"/><text x="950" y="490">Person says yes</text><path class="wire" d="M290 260H406"/><path class="wire" d="M690 260H806"/><path class="wire" d="M1090 260H1286"/><path class="wire" d="M950 420V324"/><text class="small" x="550" y="165">The process ends here</text></svg></div>
+  <aside class="notes" data-minutes="2">People answer in minutes, or on Monday. You can’t hold a process open for that long, because it will be restarted by a deployment. So save the state, let the process end, and load it again when the answer comes. The work that is already done is not repeated, which also means you don’t pay for the same model calls twice.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same pause in four tools</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Tool</th><th scope="col">How you pause</th><th scope="col">What keeps the state</th></tr></thead><tbody><tr><th scope="row">LangGraph</th><td>interrupt()</td><td>A checkpointer you choose</td></tr><tr><th scope="row">OpenAI Agents SDK</th><td>needs_approval on a tool</td><td>RunState, saved as JSON</td></tr><tr><th scope="row">Agent Framework</th><td>request_info()</td><td>Checkpoint storage</td></tr><tr><th scope="row">Temporal</th><td>Wait for a message</td><td>The workflow’s event history</td></tr></tbody></table><p class="source">Sources: LangGraph, OpenAI Agents SDK, Agent Framework, and Temporal docs</p></div>
+  <aside class="notes" data-minutes="1.5">Don’t memorise the names. The point is that all four have the same two parts: a way to stop, and a place to keep the state. If you know the pattern you can move between them. When you compare tools, ask where the state lives and who can read it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What saving your place doesn’t fix</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Twice</b><h3>Repeated actions</h3><p>A crash after paying, but before saving, pays again.</p></li><li><b class="tag">Trust</b><h3>Edited state</h3><p>Whoever can change the saved state can change the outcome.</p></li><li><b class="tag">Drift</b><h3>New code, old state</h3><p>A version released while someone was deciding.</p></li></ul><p class="source">Sources: Temporal, Activity definition; LangGraph, Interrupts; OpenAI Agents SDK, Human in the loop</p></div>
+  <aside class="notes" data-minutes="1.5">The first one costs real money. Temporal’s docs give exactly this case and recommend an idempotency key: the payment service recognises the same request and ignores the second one. LangGraph warns that code before an interrupt runs again on resume. On the second point, both OpenAI and Agent Framework say to load saved state only from storage you trust.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>A refund in one Python file</h3><pre>read_message   the model decides
+LIMIT = 500    the code decides
+approve        a person decides
+<mark>claim.json     the saved state</mark>payments.json  what was paid</pre></div><ol class="steps"><li>Start a claim for 900</li><li>See the process end</li><li>Approve it from a new process</li><li>Approve it again by mistake</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The file is demo/refund_workflow.py in this deck’s folder. It uses only the Python standard library. The model call is replaced by a stand-in, so it works without a network and gives the same result each time. Swap in any provider at that one function.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The rule</h2></div>
+  <div class="body"><div class="exhibit"><h3>Only code decides the path</h3><pre>if claim["next"] == "rule":
+  over = claim["amount"] &gt; LIMIT
+<mark>  save(claim,
+    "person" if over else "pay")</mark>if claim["next"] == "person":
+  return  # the process ends</pre></div><ol class="steps"><li>One comparison, no prompt</li><li>The next step is saved before it runs</li><li>Waiting means ending</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This is lightly shortened from the file. Point at the highlighted line. The decision about who may approve the money is one comparison. The next step is written to disk before anything else happens, so a restart always knows where it was.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Run it</h2></div>
+  <div class="body"><div class="exhibit"><h3>What you should see</h3><pre>$ start "...arrived broken" 900
+  model    reason = damaged
+  code     900 is over the limit
+  waiting  for a person
+$ approve
+  payment  900 EUR sent
+$ approve
+<mark>  payment  already done, skipped</mark></pre></div><ol class="steps"><li>Run start, then open claim.json</li><li>Run approve in another terminal</li><li>Run approve once more</li></ol></div>
+  <aside class="notes" data-minutes="3">Between the first two commands, open claim.json and show that the whole wait is a small file. The output on the slide is shortened from a run on 26 December 2026. Then approve from a different terminal, to prove that nothing was running. Ask the room what will happen on the second approve before you press enter. If there is time, reset and try an amount of 80, which goes straight through.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">900 stopped, 80 went through</th><td>The limit holds every time</td><td>That 500 is the right limit</td></tr><tr><th scope="row">Approved from a new process</th><td>Waiting costs nothing</td><td>That the right person approved</td></tr><tr><th scope="row">Second approve skipped</th><td>No double payment</td><td>That your payment service does this</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Be plain about the limits. The model is a stand-in, so this says nothing about how well a real one reads messages. Anyone who can run the command can approve, so a real system needs to know who is answering. The last row is the one to check at work: ask whether your payment service accepts a key.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: when I’d skip all of this</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">One call</b><h3>A single model call</h3><p>No steps, so nothing to coordinate.</p></li><li><b class="tag">No harm</b><h3>Nothing to undo</h3><p>A wrong answer costs a second try.</p></li><li><b class="tag">Unknown</b><h3>You are still exploring</h3><p>Let an agent roam, then write down the path it takes.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A workflow has a cost: more code, more states, and more to explain. For a prototype I would rather let one agent wander with read-only tools and watch which path it takes. The path that keeps showing up is the workflow you should write.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Take one agent you run</h3><pre>List every step it takes
+Write down who decides each one
+Move one decision to code
+<mark>Kill it halfway and restart it</mark></pre></div><ol class="steps"><li>Mark steps that change something</li><li>Ask what happens if each one runs twice</li><li>Put a person before the worst one</li></ol></div>
+  <aside class="notes" data-minutes="1">The last line of the box is the best test I know for this topic. Stop the process in the middle of a run and start it again. Whatever goes wrong is your list of work.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Pay for a model only where the input is messy. Rules stay in code.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Give each step an owner, and save state before every wait.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Approve the same action twice. It should happen once.</p></li></ul></div>
+  <p class="ask">Which decision would you take away from your agent first?</p>
+  <aside class="notes" data-minutes="1">Leave the question on the screen for a moment. Ask one person to answer it for a system they run.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which step in your system has no clear owner?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">If nobody starts, ask the question on the slide. A common one is whether better models remove the need for this. A better model reads the message better. It still shouldn’t own the 500 limit, because that isn’t a question of ability.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents</a></li><li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, How we built our multi-agent research system</a></li><li><a href="https://arxiv.org/abs/2503.13657">Cemri et al., Why Do Multi-Agent LLM Systems Fail?</a></li><li><a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns">Azure Architecture Center, AI agent orchestration patterns</a></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI, A practical guide to building agents</a></li><li><a href="https://www.langchain.com/blog/how-and-when-to-build-multi-agent-systems">LangChain, How and when to build multi-agent systems</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph docs, Interrupts</a></li><li><a href="https://openai.github.io/openai-agents-python/human_in_the_loop">OpenAI Agents SDK docs, Human in the loop</a></li><li><a href="https://learn.microsoft.com/agent-framework/workflows/human-in-the-loop">Agent Framework docs, Human in the loop</a></li><li><a href="https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints">Agent Framework docs, Checkpoints</a></li><li><a href="https://docs.temporal.io/activity-definition">Temporal docs, Activity definition</a></li><li><a href="https://www.youtube.com/watch?v=te_Fnm5JCUc">Reactor recording that prompted this talk, Building Multi-Agent Workflows</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

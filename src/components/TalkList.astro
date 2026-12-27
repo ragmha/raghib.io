@@ -16,9 +16,9 @@ const ICONS: Record<TalkLinkLabel, string> = {
 
 const items = await Promise.all(Astro.props.talks.map(async (talk) => {
   const format = {
-    name: talk.data.kind === 'workshop' ? 'Workshop' : 'Talk',
+    name: undefined,
     url: undefined,
-    detail: `${await countSlides(talk)} slides${talk.data.locked ? ' · on request' : ''}`,
+    detail: `${talk.data.kind === 'workshop' ? 'Workshop · ' : ''}${await countSlides(talk)} slides${talk.data.locked ? ' · on request' : ''}`,
     links: await talkLinks(talk),
   }
   // One row per event. The talk's own links go on the latest one.
@@ -37,7 +37,7 @@ const items = await Promise.all(Astro.props.talks.map(async (talk) => {
 
 {items.map(({ talk, rows }) => (
   <article class="talk">
-    <h2><a href={`/talks/${talk.id}/`}>{talk.data.title}</a></h2>
+    <h3><a href={`/talks/${talk.id}/`}>{talk.data.title}</a></h3>
     <p class="talk-description">{talk.data.description}</p>
     {rows.map(({ name, url, detail, links }) => (
       <div class="talk-row">
@@ -62,28 +62,32 @@ const items = await Promise.all(Astro.props.talks.map(async (talk) => {
 
 <style>
   .talk {
-    padding-block: 2.75rem;
+    padding-block: 1.25rem 0.75rem;
     border-bottom: 1px solid var(--rule);
   }
 
-  .talk h2 {
+  .talk h3 {
     margin: 0;
-    font-size: 1.2rem;
+    color: var(--ink);
+    font-size: 1.05rem;
+    letter-spacing: normal;
+    text-transform: none;
     line-height: 1.4;
     text-wrap: balance;
   }
 
-  .talk h2 a {
+  .talk h3 a {
     border-bottom: none;
   }
 
-  .talk h2 a:hover {
+  .talk h3 a:hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
 
   .talk .talk-description {
-    margin: 0.5rem 0 0;
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
     color: var(--ink-muted);
   }
 
@@ -93,7 +97,7 @@ const items = await Promise.all(Astro.props.talks.map(async (talk) => {
     align-items: center;
     justify-content: space-between;
     gap: 0.25rem 1.5rem;
-    margin-top: 1.25rem;
+    margin-top: 0.15rem;
   }
 
   .talk-detail {

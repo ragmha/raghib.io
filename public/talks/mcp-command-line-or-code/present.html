@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP, Command Line, or Code?</title>
+<meta name="description" content="The same tasks through a tool server, a command line and generated code: what each costs, and what each can reach.">
+<meta property="og:title" content="MCP, Command Line, or Code?">
+<meta property="og:description" content="The same tasks through a tool server, a command line and generated code: what each costs, and what each can reach.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/mcp-command-line-or-code/">
+  <meta property="og:url" content="https://raghib.io/talks/mcp-command-line-or-code/">
+  <meta property="og:image" content="https://raghib.io/talks/mcp-command-line-or-code/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/mcp-command-line-or-code/social.png">
+</head>
+<body data-footer="MCP, command line, or code?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Building agents</p>
+    <h1>MCP, Command Line, or Code? <em>Three ways to give an agent a tool</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A hexagon with three paths"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">Every few months someone announces that one of these is dead. The promise for today: what each one is good at, what the tests found, and a rule for choosing that still works when the products change.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>6.5 min</span></li><li>What the tests found <span>12.5 min</span></li><li class="live">Demo <span>11.5 min</span></li><li>Closing and takeaways <span>14.5 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo the same two tasks go through all three, against the same data.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Same system, same data. <em>Three doors</em></h2></div>
+  <aside class="notes" data-minutes="1">Your orders are in one system. The agent has to get to them. You can hand it a menu, a terminal, or a programming language. The system behind doesn’t change. What changes is how much the agent reads, how much it can do, and who can stop it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three doors in one minute</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">The agent sends</th><th scope="col">What comes back</th></tr></thead><tbody><tr><th scope="row">MCP</th><td>A named tool with fields</td><td>The whole result, to the model</td></tr><tr><th scope="row">Command line</th><td>A line of text for the terminal</td><td>What the command prints</td></tr><tr><th scope="row">Code</th><td>A small program</td><td>What the program prints</td></tr></tbody></table><p class="source">A general description</p></div>
+  <aside class="notes" data-minutes="2">MCP is an open protocol: a server says which tools it has, and any client can call them. A command line tool is what you would type yourself. With code, the agent writes a short program that calls the system, and only the last print goes back to the model. Remember the right column. Most of the difference comes from there.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What the argument is about</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Reading</b><h3>Text costs money</h3><p>And it pushes other things out of view.</p></li><li><b class="tag">Trips</b><h3>Each step takes time</h3><p>One call, or one call for each item.</p></li><li><b class="tag">Reach</b><h3>What else can it touch?</h3><p>The part that comparisons often forget.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Most blog posts compare the first. Some compare the second. The third decides whether your security team lets you do it. We will look at all three.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>What the tests found</h2><p class="sub">Three comparisons from this year, and two fixes that changed the answer.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">All from public posts. I say who made each one, because several of them sell something.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>50 long tasks, two strong models</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Model</th><th scope="col">Way in</th><th scope="col">Steps</th><th scope="col">Cost per solved task</th></tr></thead><tbody><tr><th scope="row">Opus 4.8</th><td>MCP</td><td>16</td><td>$18.9</td></tr><tr><th scope="row">Opus 4.8</th><td>Command line</td><td>42</td><td>$25.1</td></tr><tr><th scope="row">GPT-5.5</th><td>MCP</td><td>22</td><td>$25.2</td></tr><tr><th scope="row">GPT-5.5</th><td>Command line</td><td>45</td><td>$12.8</td></tr></tbody></table><p class="source">Source: Scale Labs, MCP vs. CLI (July 2026)</p></div>
+  <aside class="notes" data-minutes="2">Scale built the command line from the same tool descriptions, so both could do the same things. For the strong models the success was similar. The cost pointed in opposite directions. For one, MCP was cheaper, and for the other it was the command line. Part of the reason is the program around the model: one saves big results to a file, the other sends them again and again. The command line was also slower for both.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>No overall winner. <em>It depends on the task and the model</em></h2><p class="source">Source: Scale Labs, MCP vs. CLI (July 2026), Opus 4.6 in the notes</p></div>
+  <aside class="notes" data-minutes="1.5">With an older model the picture was clearer, and it still split. On tasks with a lot of data, the command line doubled success, from about 8.5 to 17.7 percent. On lighter tasks, MCP was ahead, about 11.8 to 7.3. The same model, the same test. So when someone tells you the winner, ask which tasks.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>When does code pay off?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Task</th><th scope="col">Tool calls</th><th scope="col">Code</th></tr></thead><tbody><tr><th scope="row">One lookup, 5 tools offered</th><td>1,558</td><td>6,264</td></tr><tr><th scope="row">One lookup, 100 tools offered</th><td>16,653</td><td>3,754</td></tr><tr><th scope="row">Work through 10 items</th><td>22,532</td><td>6,136</td></tr><tr><th scope="row">Work through 100 items</th><td>698,242</td><td>5,802</td></tr></tbody></table><p class="source">Source: Chien Vu Minh, Code Mode vs. Tool Calling (November 2026)</p></div>
+  <aside class="notes" data-minutes="2">The numbers are tokens, the pieces of text a model reads and writes. Look at the first line: for one lookup with few tools, code costs four times more. Look at the last: for a hundred items, it is 120 times less, because a loop in a program doesn’t come back to the model each time. The writer puts the turning point at about 16 tools in these tests and calls it soft. One person, one machine, five runs each.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Code has its own costs</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Box</b><h3>It needs a safe place</h3><p>You run what the model wrote.</p></li><li><b class="tag">Skill</b><h3>Small models fail</h3><p>Two small ones got none right in one test.</p></li><li><b class="tag">Detour</b><h3>It can overdo it</h3><p>One simple task took 13 calls and failed 2 times in 5.</p></li></ul><p class="source">Sources: Anthropic, Code execution with MCP, for the first. Chien Vu Minh for the others</p></div>
+  <aside class="notes" data-minutes="1.5">Anthropic says it plainly in the post that made this popular: running code written by an agent needs a sandbox, limits, and monitoring, and direct tool calls avoid that. The small models are from the same test as the last slide. So is the detour: code was right on 60 percent of that task, and plain tool calls on all of them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Fix one: don’t load the whole menu</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent searches a catalogue, loads only the tools it needs, then calls one."><rect class="node" x="10" y="200" width="220" height="120" rx="10"/><text x="120" y="270">Agent</text><rect class="node hot" x="430" y="200" width="300" height="120" rx="10"/><text class="on-hot" x="580" y="270">Search tools</text><rect class="node" x="930" y="200" width="280" height="120" rx="10"/><text x="1070" y="270">3 to 5 tools</text><rect class="node" x="1410" y="200" width="240" height="120" rx="10"/><text x="1530" y="270">Call</text><path class="wire" d="M230 260H426"/><path class="wire" d="M730 260H926"/><path class="wire" d="M1210 260H1406"/><path class="wire stop" d="M120 200V80H1060V196"/><text class="small" x="590" y="60">Not this: all of them, every time</text></svg><p class="source">Sources: Anthropic and OpenAI docs on tool search. Read December 2026</p></div>
+  <aside class="notes" data-minutes="2">The loudest complaint about MCP was that the descriptions of every tool fill up the model’s memory. Now the programs load them when needed. Anthropic says a setup with five servers can use 55,000 tokens before any work, and that searching for tools usually cuts it by over 85 percent. OpenAI has the same idea and advises fewer than ten functions in a group.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Fix two: smaller results</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Return 600 rows</th><td>Return a count and the first 20</td></tr><tr><th scope="row">Return the page as text</th><td>Save a file, return its name</td></tr><tr><th scope="row">One tool for each address of the API</th><td>Two tools: search, then run</td></tr></tbody></table><p class="source">Source for the last row: Cloudflare, Code Mode. The others are common patterns</p></div>
+  <aside class="notes" data-minutes="1.5">The last row is what Cloudflare did: over 2,500 addresses behind two tools, in about a thousand tokens. The agent writes a bit of code, and it runs in a closed box on their side. So that is MCP and code together. The labels start to blur, and that is good news.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>After the fixes: the same browser task</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Way in</th><th scope="col">Text used</th></tr></thead><tbody><tr><th scope="row">MCP server</th><td>48,000 to 50,000</td></tr><tr><th scope="row">Command line</th><td>45,000 to 48,000</td></tr></tbody></table><p class="source">Source: Checkly, CLIs are more token-efficient than MCP. Or are they? (July 2026). In tokens</p></div>
+  <aside class="notes" data-minutes="1.5">Stefan Judis at Checkly had the same browser tool in both forms and gave both the same shopping task, three times. More or less the same. The post says that the advice against MCP for using too much text is outdated. Checkly sells both kinds. It is a very small test, and it shows how fast this advice gets old.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>600 orders, two tasks</h3><pre>get_order(id)
+list_orders(status, customer,
+            offset)
+1. What’s the status of 417?
+<mark>2. Who owes us the most?</mark></pre><p class="source">Source: demo/three_ways.py</p></div><ol class="steps"><li>One backend behind all three</li><li>A real MCP server, a real command</li><li>The agent is a script, so no luck involved</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Everything is in the demo folder and needs only Python. Because the agent is a script that makes sensible moves, this measures text and trips. It says nothing about how often a model gets it right. For that, look at the studies.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>One lookup</h2></div>
+  <div class="body"><div class="exhibit"><h3>Characters the model would read</h3><pre>MCP            701   1 call
+command line   318   2 calls
+<mark>code           196   1 call</mark></pre><p class="source">Source: demo/three_ways.py</p></div><ol class="steps"><li>All three are small</li><li>MCP pays for its menu once</li><li>Don’t choose on this</li></ol></div>
+  <aside class="notes" data-minutes="1.5">For a single lookup nobody should care. The MCP number is mostly the description of the two tools, and that is also what makes it easy to use without reading any help. With two hundred tools it would be another story, unless they are loaded when needed.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Many rows</h2></div>
+  <div class="body"><div class="exhibit"><h3>Who owes us the most?</h3><pre>MCP          19,208   3 calls
+command line    670   3 calls
+<mark>code            348   1 call</mark></pre><p class="source">Source: demo/three_ways.py</p></div><ol class="steps"><li>MCP returned every unpaid order</li><li>The others added up outside the model</li><li>All three gave the same answer</li></ol></div>
+  <aside class="notes" data-minutes="3.5">Three pages of orders go into the model, which then has to add them up in its head. My script did the sum, so in real life this is also where mistakes come from. But be fair: this is my server’s fault. Add one tool that returns the totals, and MCP is small again. The lesson is to do the sum where the data is.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The other test</h2></div>
+  <div class="body"><div class="exhibit"><h3>Read a file nobody offered</h3><pre>MCP          Unknown tool
+<mark>command line pretend password
+code         pretend password</mark></pre><p class="source">Source: demo/three_ways.py</p></div><ol class="steps"><li>The menu has no such item</li><li>A terminal can open any file</li><li>So can code, unless it’s in a box</li></ol></div>
+  <aside class="notes" data-minutes="3.5">This is the slide I would show to anyone who picks by text alone. I put a file next to the program. MCP can’t reach it, because nobody made a tool for it. The terminal and the code can. That isn’t a flaw in them, it is what they are. If you use them, the walls must come from somewhere else: a container, a separate user, no network.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">55 times less text with code</th><td>Add up where the data is</td><td>A better MCP tool fixes it too</td></tr><tr><th scope="row">A lookup was cheap for all</th><td>Few small tasks? Any will do</td><td>No model was used</td></tr><tr><th scope="row">Two of three read the file</th><td>Pick the walls with the door</td><td>My MCP server itself isn’t boxed in</td></tr></tbody></table><p class="source">Source: demo/three_ways.py. The hint in the notes is from the MCP blog, March 2026</p></div>
+  <aside class="notes" data-minutes="1.5">19,208 against 348 is about 55 times. The last cell is a fair warning: the server is a program on your machine and can do what it likes. MCP limits the agent. It doesn’t limit the server. The protocol’s own blog says that a server’s promise to be read-only is a hint, and an untrusted server can lie.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: how I’d choose</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Choose</th><th scope="col">When</th><th scope="col">And add</th></tr></thead><tbody><tr><th scope="row">MCP</th><td>Many people, many clients, sign-in</td><td>Few tools, small results</td></tr><tr><th scope="row">Command line</th><td>Your own machine, tools you know</td><td>A user with few rights</td></tr><tr><th scope="row">Code</th><td>Many items, sums, long chains</td><td>A closed box, always</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="3">Pedro Lopez of Airbyte, who built both a server and a command line, lands close to this: MCP for people who aren’t technical, the command line for long tasks and large results. Jan Čurn of Apify says MCP for remote access and the command line for local. Both sell tools, and I still agree.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What stays when products change</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">First</b><h3>Do the work near the data</h3><p>Send answers to the model, not rows.</p></li><li><b class="tag">Then</b><h3>Offer less</h3><p>Ten good tools beat a hundred.</p></li><li><b class="tag">Always</b><h3>Know the reach</h3><p>Ask what else this door opens.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">If you remember only this slide, you can judge the next way in too, whatever it is called. The three questions are about text, choice, and reach.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Make any of them easier to use</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Plain</b><h3>Clear names, one pattern</h3><p>orders list, orders get, orders refund.</p></li><li><b class="tag">Quiet</b><h3>No questions back</h3><p>A prompt that waits for a key will hang it.</p></li><li><b class="tag">Honest</b><h3>Errors that help</h3><p>“Unknown status. Use paid or unpaid.”</p></li></ul><p class="source">Ideas: Pedro Lopez, Designing CLIs for Agents, Not Humans. The third is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Pedro Lopez’s advice for the command line works for all three: data in and out in one format, one pattern for commands, and never stop to ask. Good errors save the most, because the agent reads them and tries again.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Look at one real run</h3><pre>Take one task your agent does
+Count:
+  text read before any work
+<mark>  text in the largest result</mark>  trips there and back
+Then fix the biggest number</pre></div><ol class="steps"><li>Often it’s one huge result</li><li>Fix that before you switch</li><li>Then ask what else it can reach</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Before you move everything to another way in, look at one run. If one result is most of the text, make that result smaller, and you may be done. “Often” is my expectation, not a measurement.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Decide</h3><i>By the task</i><p>A lookup, a long list, or a sign-in?</p></li><li><h3>Shrink</h3><i>Before you switch</i><p>Fewer tools and smaller results fix a lot.</p></li><li><h3>Fence</h3><i>Before you open</i><p>Terminal and code need walls around them.</p></li></ul></div>
+  <p class="ask">What else does your agent’s door open?</p>
+  <aside class="notes" data-minutes="2">Leave the question up.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which door would you close first?</em></h2></div>
+  <aside class="notes" data-minutes="5">A likely question: is MCP dead? No. In these tests it kept up or won on many tasks, and it is the only one of the three with a standard way to sign in to someone else’s system. Another: can I mix them? Yes, but choose for the agent. In Scale’s test, models that had both mostly used MCP and ignored the command line.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://labs.scale.com/blog/mcp-vs-cli">Scale Labs, MCP vs. CLI</a></li><li><a href="https://towardsdatascience.com/code-mode-vs-tool-calling-benchmarks-find-a-16-tool-crossover/">Chien Vu Minh, Code Mode vs. Tool Calling</a></li><li><a href="https://www.checklyhq.com/blog/mcp-vs-cli-token-efficiency/">Checkly, CLIs are more token-efficient than MCP. Or are they?</a></li><li><a href="https://www.anthropic.com/engineering/code-execution-with-mcp">Anthropic, Code execution with MCP</a></li><li><a href="https://blog.cloudflare.com/code-mode-mcp/">Cloudflare, Code Mode</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool">Anthropic, Tool search tool</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://developers.openai.com/api/docs/guides/tools-tool-search">OpenAI, Tool search</a></li><li><a href="https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/">MCP blog, Tool annotations</a></li><li><a href="https://www.youtube.com/watch?v=pAnLpiAG6Es">Jan Čurn, MCP Doesn’t Suck. Your Agent Does (video)</a></li><li><a href="https://www.youtube.com/watch?v=3wj6sgbi1YA">Pedro Lopez, Designing CLIs for Agents, Not Humans (video)</a></li><li><a href="https://www.youtube.com/watch?v=8txf05vVVl4">Sunil Pai, Code Mode (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

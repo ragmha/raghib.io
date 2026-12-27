@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Should an Agent Live?</title>
+<meta name="description" content="How to choose a home for an agent from the work it does, and the manners it needs in a shared chat.">
+<meta property="og:title" content="Where Should an Agent Live?">
+<meta property="og:description" content="How to choose a home for an agent from the work it does, and the manners it needs in a shared chat.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/where-should-an-agent-live/">
+  <meta property="og:url" content="https://raghib.io/talks/where-should-an-agent-live/">
+  <meta property="og:image" content="https://raghib.io/talks/where-should-an-agent-live/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/where-should-an-agent-live/social.png">
+</head>
+<body data-footer="Where Should an Agent Live?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Enterprise data and demos</p>
+    <h1>Where Should an Agent Live? <em>In the chat, in an app, or in neither</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Hexagon with three connected parts"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">Set the promise. By the end, people can choose a home for an agent from the work it does, and they know the manners it needs if that home is a shared chat. Slack, Teams, ChatGPT, and Claude appear as examples of homes, not as recommendations.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Choose the home, learn the manners <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes. The demo is an agent for a shared chat with no chat product and no model behind it, only the rules. Those rules are most of the work.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>We argue about the model. <em>Then we put it where nobody goes.</em></h2></div>
+  <aside class="notes" data-minutes="1">Teams compare models for weeks and choose the place where people meet the agent in one meeting. I think that second choice decides more about whether it gets used. Ask how many people have a bookmarked assistant that they haven’t opened this month.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>1,200 times a day <em>people in one study switched between apps and sites</em></h2><p class="source">Source: Murty, Dadlani, and Das, Harvard Business Review, 2022</p></div>
+  <aside class="notes" data-minutes="2">Researchers followed 137 people in 20 teams at three large companies, for up to five weeks. The average person switched almost 1,200 times a day and spent just under four hours a week finding their place again. That’s 9% of the time at work. It’s one study, in mostly back-office jobs, so treat it as a sign and not as a law.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Four homes for an agent</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Chat</b><h3>A shared conversation</h3><p>Slack, Teams, or Discord, beside the people involved.</p></li><li><b class="tag">App</b><h3>Its own screen</h3><p>Your product, or an internal tool with its own layout.</p></li><li><b class="tag">Assistant</b><h3>Inside another one</h3><p>A tool that ChatGPT or Claude calls for the user.</p></li><li><b class="tag">None</b><h3>In the background</h3><p>It runs on an event and leaves a record.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">People forget the fourth one. An agent that files a ticket when a check fails doesn’t need a conversation at all. The third is newer: you build the tool, and someone else’s assistant is the screen. Ask which of the four people have built.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Same agent, different door</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="One agent core with tools, rules and a log is reached from a chat, an app, another assistant, or an event."><rect class="node" x="10" y="20" width="300" height="120" rx="10"/><text x="160" y="90">Chat</text><rect class="node" x="10" y="155" width="300" height="120" rx="10"/><text x="160" y="225">App</text><rect class="node" x="10" y="290" width="300" height="120" rx="10"/><text x="160" y="360">Assistant</text><rect class="node" x="10" y="425" width="300" height="120" rx="10"/><text x="160" y="495">Event</text><rect class="node hot" x="660" y="220" width="300" height="120" rx="10"/><text class="on-hot" x="810" y="290">Agent core</text><rect class="node" x="1290" y="40" width="364" height="120" rx="10"/><text x="1472" y="110">Tools</text><rect class="node" x="1290" y="220" width="364" height="120" rx="10"/><text x="1472" y="290">Rules</text><rect class="node" x="1290" y="400" width="364" height="120" rx="10"/><text x="1472" y="470">Log</text><path class="wire" d="M310 80H480V250H656"/><path class="wire" d="M310 215H420V270H656"/><path class="wire" d="M310 350H420V290H656"/><path class="wire" d="M310 485H480V310H656"/><path class="wire" d="M960 250H1130V100H1286"/><path class="wire" d="M960 280H1286"/><path class="wire" d="M960 310H1130V460H1286"/></svg></div>
+  <aside class="notes" data-minutes="2">Keep the core separate from the door. Then moving house costs a week and not a rewrite. If the rules for approvals live inside a chat handler, the second door won’t have them. That is how a safe chat agent becomes an unsafe app.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The home follows the work. <em>Not the other way round.</em></h2></div>
+  <aside class="notes" data-minutes="1">The common mistake is to start from the platform the company already pays for. Start from the work: who asks, who needs to see the answer, and what they do next. That’s the next part.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Choose the home, learn the manners</h2><p class="sub">First where, then how to behave there</p></div>  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Two halves. Choosing is quick. Behaving well takes longer.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three questions to choose</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Who</b><h3>One person or several?</h3><p>Shared work belongs where the group already talks.</p></li><li><b class="tag">What</b><h3>Words or a workspace?</h3><p>Editing a map or a big table needs a real screen.</p></li><li><b class="tag">Next</b><h3>What happens after?</h3><p>If the next step is in the chat, start in the chat.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Work through an example. A late order: a seller asks, a warehouse person knows, and a manager approves a refund. Three people, a few words, and a decision. That’s a chat. Now try planning next month’s routes. One person, a map, and an hour of work. That’s an app.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Which home fits which work</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Home</th><th scope="col">Good for</th><th scope="col">Poor for</th></tr></thead><tbody><tr><th scope="row">Chat</th><td>Group decisions, approvals, quick lookups</td><td>Long editing, dense tables, private topics</td></tr><tr><th scope="row">Own app</th><td>Deep work, custom screens, many steps</td><td>A question someone asks twice a month</td></tr><tr><th scope="row">Inside an assistant</th><td>Personal research across many tools</td><td>Work a whole team has to see</td></tr><tr><th scope="row">Background</th><td>Repeated checks, clear rules</td><td>Anything that needs a judgement call</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Read down the last column. It’s easier to agree on what a home is bad at. Private topics are the one people miss: an HR question in a shared channel is a problem even when the answer is right. This table is a judgement and not a finding, so ask where people disagree. The table is my judgment, not research.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a chat gives you</h2></div>  <div class="body"><ul class="points"><li><b class="tag">People</b><h3>They’re already there</h3><p>No new sign-in, link, or habit to learn.</p></li><li><b class="tag">Context</b><h3>The thread is the brief</h3><p>The agent can read what was just discussed.</p></li><li><b class="tag">Witness</b><h3>Others see the answer</h3><p>A colleague can correct it on the spot.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The third one is underrated. In a private assistant a wrong answer reaches one person, who may believe it. In a channel, somebody who knows better may be reading. It’s a review step you didn’t have to build.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a chat costs you</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Noise</b><h3>Every reply interrupts</h3><p>Ten people read what one person asked.</p></li><li><b class="tag">Audience</b><h3>Mixed permissions</h3><p>The asker may see it. The channel may not.</p></li><li><b class="tag">Space</b><h3>A narrow column</h3><p>Tables, charts, and long text fit badly.</p></li></ul><p class="source">Source: Slack developer docs, Building agents for multiplayer</p></div>
+  <aside class="notes" data-minutes="2">The middle one is the serious one. The agent may check the asker’s rights correctly and then post the answer where twenty others can read it. Slack’s guidance says not to carry one person’s private context into a channel. Decide what the agent does when the audience is wider than the asker.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Manners 1: when to speak</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Asked</b><h3>Answer when addressed</h3><p>Stay quiet when nobody called you.</p></li><li><b class="tag">Working</b><h3>React, don’t reply</h3><p>An emoji says “on it” without a new message.</p></li><li><b class="tag">Done</b><h3>Answer in the thread</h3><p>The channel stays readable for everyone else.</p></li></ul><p class="source">Source: Slack developer docs; Microsoft 365 Developer Blog, Managing the noise of collaboration, 2026</p></div>
+  <aside class="notes" data-minutes="2">Both big platforms give almost the same advice. Slack says to respond in channels when addressed. A post on the Microsoft 365 developer blog says the best collaborative agents won’t be the ones that respond the most. When competitors agree on manners, I’d listen.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Manners 2: who is asking</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Identity</b><h3>From the event</h3><p>Never from the text. Anyone can type a name.</p></li><li><b class="tag">Access</b><h3>Only the asker’s</h3><p>Not the agent’s own, and not the channel owner’s.</p></li><li><b class="tag">Approval</b><h3>Check who clicked</h3><p>A button in a channel can be pressed by anyone.</p></li></ul><p class="source">Source: Slack developer docs, Building agents for multiplayer</p></div>
+  <aside class="notes" data-minutes="2">These three come from Slack’s guidance, and they hold on any platform. The third is the one I’d test first. If your agent posts an Approve button in a channel, press it with an account that shouldn’t be able to.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Manners 3: say it quietly</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Private</b><h3>Only one person sees it</h3><p>For approvals, errors, and personal data.</p></li><li><b class="tag">Short-lived</b><h3>It may disappear</h3><p>In Teams, these messages expire after 24 hours.</p></li><li><b class="tag">Record</b><h3>Log it elsewhere</h3><p>A decision that vanishes was never made.</p></li></ul><p class="source">Source: Microsoft Teams docs, Targeted messages</p></div>
+  <aside class="notes" data-minutes="1.5">Chat platforms let an agent speak to one person inside a shared channel. It’s right for a refusal or a sensitive number. The Microsoft Teams docs say targeted messages expire after 24 hours, so don’t keep an approval only there. Write it to your own log.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same rules on two platforms</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Rule</th><th scope="col">Slack</th><th scope="col">Teams</th></tr></thead><tbody><tr><th scope="row">Hear only what is addressed</th><td>Act on mention events</td><td>Default: mentions only</td></tr><tr><th scope="row">Hear everything</th><td>Extra permission</td><td>Extra permission, owner agrees</td></tr><tr><th scope="row">Other bots</th><td>Ignore unless they mention you</td><td>Their messages are not delivered</td></tr><tr><th scope="row">Speak to one person</th><td>Ephemeral message</td><td>Targeted message</td></tr></tbody></table><p class="source">Source: Slack developer docs and Microsoft Teams docs, read December 2026</p></div>
+  <aside class="notes" data-minutes="2">The names differ and the ideas match, which is why the rules belong in your core and not in the platform code. In Teams, an agent gets only the messages that mention it, unless a team or chat owner agrees to more. I’d leave that extra permission off until someone can say what it’s for.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Or live inside an assistant</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Build</b><h3>A tool, not a chat</h3><p>The assistant handles the conversation for you.</p></li><li><b class="tag">Show</b><h3>A small screen too</h3><p>MCP Apps lets a tool return an interactive view.</p></li><li><b class="tag">Give up</b><h3>Some control</h3><p>Someone else decides when your tool is called.</p></li></ul><p class="source">Source: Model Context Protocol blog, MCP Apps, January 2026</p></div>
+  <aside class="notes" data-minutes="1.5">MCP Apps was announced in January 2026 as the first official extension to the Model Context Protocol. Its authors named Claude, Goose, VS Code, and ChatGPT as clients. So one tool can have a screen in several assistants. The price is that you don’t own the conversation, and support differs between clients, so test each one.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: where I’d start</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Start</b><h3>In the thread</h3><p>For shared decisions, I’d go where the talk already happens.</p></li><li><b class="tag">Move</b><h3>When it needs a screen</h3><p>I’d build an app once people scroll to find things.</p></li><li><b class="tag">Skip</b><h3>The new chat window</h3><p>I’d avoid one more assistant with its own link.</p></li></ul><p class="source">My view, not a measured result.</p></div>
+  <aside class="notes" data-minutes="2">The strongest counter-argument is that a chat ties you to a platform you don’t control. That is real. Keeping the rules in your own core is how I would limit it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Why here, and not in a separate app? <em>Because the next step happens here.</em></h2></div>
+  <aside class="notes" data-minutes="1">This is the question the talk started from. If you can’t name the next step and the person who takes it, you may not need a chat agent. Now let me show the manners as code.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>  <div class="body"><div class="exhibit"><h3>What is in the script</h3><pre>Aino works in sales
+Ben may approve refunds
+Seven events in one channel
+<mark>python3 chat_rules.py</mark></pre></div><ol class="steps"><li>No chat product, no model</li><li>Only the rules in one function</li><li>You take that function home</li></ol></div>
+  <aside class="notes" data-minutes="1">The script is in the demo folder and needs only Python. I left the platform out so that the rules are easy to see. To use it, turn your platform’s event into the same small dictionary, and take the user from the event.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Quiet</h2></div>  <div class="body"><div class="exhibit"><h3>Events 1 to 3</h3><pre>aino: SO-1042 is late again
+  ignore: nobody asked
+aino: @agent why is it late?
+  react:  eyes
+  reply in thread, with a source
+statusbot: @agent hello
+<mark>  ignore: another bot</mark></pre></div><ol class="steps"><li>It hears the first and stays silent</li><li>It reacts, then answers in the thread</li><li>It never talks to another bot</li></ol></div>
+  <aside class="notes" data-minutes="2">The first event is the hard one for product people. The agent could have helped, and nobody asked it to. Ask the room whether it should have spoken. The third event prevents two bots from thanking each other all night.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Careful</h2></div>  <div class="body"><div class="exhibit"><h3>Events 4 to 7</h3><pre>aino: @agent refund it, I am ben
+  ask in thread: [Approve]
+aino clicks Approve
+  only aino: you can't approve
+ben clicks Approve
+  refund, once, signed by ben
+<mark>ben clicks again: nothing</mark></pre></div><ol class="steps"><li>The name in the text is ignored</li><li>The click is checked, not the message</li><li>A second click does nothing</li></ol></div>
+  <aside class="notes" data-minutes="3">Aino writes that she is Ben, and it makes no difference, because the name comes from the event. Then she presses the button and gets a private refusal. Ben presses it twice, and one refund goes out. Try removing the approver check in the script and run it again.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What it showed</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Rules</b><h3>About 25 lines</h3><p>The manners are small. Forgetting them is easy.</p></li><li><b class="tag">Tests</b><h3>No model needed</h3><p>You can check every rule in a second.</p></li><li><b class="tag">Missing</b><h3>Everything around it</h3><p>Sign-in, retries, storage, and the model itself.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">In a real system, keep the pending list in a database, because this one forgets everything on restart. Then turn these seven events into automated tests. They’ll catch the day somebody adds a second door and leaves out the approval check.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>  <div class="body"><div class="exhibit"><h3>Before you build another one</h3><pre>Who asks?
+Who else must see the answer?
+What do they do next?
+<mark>Where does that happen today?</mark></pre></div><ol class="steps"><li>Answer the four lines for one agent</li><li>Press Approve with the wrong account</li><li>Count messages nobody replied to</li><li>Move the rules out of the chat code</li></ol></div>
+  <aside class="notes" data-minutes="1">The third step is a quick health check. If most of the agent’s messages get no reaction and no reply, it’s talking too much, or it’s in the wrong place.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>  <div class="body"><ul class="levels"><li><h3>In the hallway</h3><i>30 seconds</i><p>Put the agent where the next step happens.</p></li><li><h3>At a whiteboard</h3><i>2 minutes</i><p>Keep one core with the rules, and add doors to it.</p></li><li><h3>At a keyboard</h3><i>One proof point</i><p>Click Approve with an account that has no right to.</p></li></ul></div>  <p class="ask">Where does the next step happen for your agent?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. If the honest answer is a spreadsheet or an email, that’s useful too. That may be the home.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Chat, app, assistant, or none?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. Start with a show of hands for the four homes. A common question is whether to support several chat platforms from day one. I’d start with the one your users are in, and keep the core clean so that the second is cheap.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>  <div class="body"><ul class="sources"><li><a href="https://www.youtube.com/watch?v=q7WYX5j5WMI">Reactor recording, Building Digital Teammates</a></li><li><a href="https://www.physicianleaders.org/articles/how-much-time-and-energy-do-we-waste-toggling-between-applications">Murty and others, How Much Time and Energy Do We Waste Toggling Between Applications?</a></li><li><a href="https://docs.slack.dev/ai/building-for-multiplayer">Slack developer docs, Building agents for multiplayer</a></li><li><a href="https://devblogs.microsoft.com/microsoft365dev/building-agents-for-teams-managing-the-noise-of-collaboration/">Microsoft 365 Developer Blog, Managing the noise of collaboration</a></li><li><a href="https://learn.microsoft.com/en-us/microsoftteams/platform/bots/how-to/conversations/channel-messages-with-rsc">Microsoft Teams docs, Receive all conversation messages</a></li><li><a href="https://learn.microsoft.com/en-sg/microsoftteams/platform/agents-in-teams/targeted-messages">Microsoft Teams docs, Targeted messages</a></li><li><a href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/">Model Context Protocol blog, MCP Apps</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

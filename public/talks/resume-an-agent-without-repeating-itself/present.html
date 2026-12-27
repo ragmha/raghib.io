@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume, Don’t Repeat</title>
+<meta name="description" content="How to resume an agent halfway through its work without paying, sending, or deleting twice.">
+<meta property="og:title" content="Resume, Don’t Repeat">
+<meta property="og:description" content="How to resume an agent halfway through its work without paying, sending, or deleting twice.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/resume-an-agent-without-repeating-itself/">
+  <meta property="og:url" content="https://raghib.io/talks/resume-an-agent-without-repeating-itself/">
+  <meta property="og:image" content="https://raghib.io/talks/resume-an-agent-without-repeating-itself/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/resume-an-agent-without-repeating-itself/social.png">
+</head>
+<body data-footer="Resume, don’t repeat">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Running AI systems in production</p>
+    <h1>Resume, don’t repeat <em>Agents that survive a crash</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Hexagon with three connected lines"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: by the end they can say what happens if their agent dies between any two steps, and how to stop it paying twice. The idea holds for every framework, and I compare several.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Checkpoints, and the gap they leave <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes. In the demo a worker process is killed for real, halfway through a refund. Five minutes are kept for questions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your agent crashed halfway through. <em>Did it already send the money?</em></h2></div>
+  <aside class="notes" data-minutes="1">That is the real question behind long-running agents. Starting again is easy. Knowing what has already happened is hard. Ask who has an agent that writes to something outside its own database.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why agents crash more than APIs do</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Long</b><h3>Minutes, hours, or days</h3><p>More time means more deployments, evictions, and timeouts on the way.</p></li><li><b class="tag">Many</b><h3>Dozens of steps</h3><p>Each model or tool call is another thing that can fail.</p></li><li><b class="tag">Waiting</b><h3>People are slow</h3><p>An approval can arrive tomorrow, after two releases.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">A web request lives for a fraction of a second, so a restart rarely hits it. An agent that waits a day for approval will meet a restart, because you deploy more often than that. Treat the crash as part of normal operation.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One agent, four steps</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent reads an order, decides, refunds the money, and sends an email. The refund changes the outside world."><rect class="node" x="10" y="190" width="290" height="120" rx="10"/><text x="155" y="260">Read order</text><rect class="node" x="470" y="190" width="250" height="120" rx="10"/><text x="595" y="260">Decide</text><rect class="node hot" x="890" y="190" width="250" height="120" rx="10"/><text class="on-hot" x="1015" y="260">Refund</text><rect class="node" x="1330" y="190" width="310" height="120" rx="10"/><text x="1485" y="260">Send email</text><path class="wire" d="M300 250H466"/><path class="wire" d="M720 250H886"/><path class="wire" d="M1140 250H1326"/><text class="small" x="155" y="365">Safe to repeat</text><text class="small" x="595" y="365">Costs tokens</text><text class="small" x="1015" y="365">Costs money</text><text class="small" x="1485" y="365">Annoys people</text></svg></div>
+  <aside class="notes" data-minutes="2">We use this example all the way through: an agent that handles a refund. Look at the labels under the boxes. Repeating the first step is harmless. Repeating the second costs tokens and may give a different answer. Repeating the third pays the customer twice.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three ways to restart</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Approach</th><th scope="col">What happens</th><th scope="col">Problem</th></tr></thead><tbody><tr><th scope="row">Start over</th><td>Every step runs again</td><td>Pays twice</td></tr><tr><th scope="row">Give up</th><td>A person cleans up</td><td>Nobody knows how far it got</td></tr><tr><th scope="row">Resume</th><td>Finished steps are skipped</td><td>One step is always in doubt</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Most first versions do row one, because a retry is a single line in a queue setting. Row two is common in practice and rarely admitted. Row three is what the rest of this talk is about, including the honest part in the last cell.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A retry repeats the work. <em>A resume continues it</em></h2></div>
+  <aside class="notes" data-minutes="1">The difference matters because most queues, schedulers, and container platforms only offer the first. Kubernetes will restart your container for you. It has no idea that the money has already moved.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Checkpoints, and the gap they leave</h2><p class="sub">Write down what finished. Assume the last line is missing.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the technique, which is usually called durable execution.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Durable execution in one picture</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A worker runs a step and writes the result to a journal. After a crash, a new worker reads the journal, skips finished steps, and continues."><rect class="node" x="10" y="60" width="250" height="120" rx="10"/><text x="135" y="130">Worker</text><rect class="node" x="520" y="60" width="280" height="120" rx="10"/><text x="660" y="130">Run a step</text><rect class="node hot" x="1080" y="60" width="280" height="120" rx="10"/><text class="on-hot" x="1220" y="130">Journal</text><rect class="node" x="520" y="360" width="280" height="120" rx="10"/><text x="660" y="430">New worker</text><path class="wire" d="M260 120H516"/><path class="wire" d="M800 120H1076"/><path class="wire" d="M1220 180V420H804"/><path class="wire" d="M660 360V184"/><text class="small" x="940" y="45">Result is saved</text><text class="small" x="1010" y="475">Reads what finished</text></svg></div>
+  <aside class="notes" data-minutes="2">The worker runs a step and saves its result in a journal that outlives the process. If the worker dies, another one reads the journal, takes the saved results instead of running those steps again, and carries on. The model’s decision comes from the journal too, so it can’t change its mind after a restart.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The gap that never closes</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The refund service is called, then the result is written to the journal. A crash between the two means the refund happened but the journal does not know."><rect class="node" x="10" y="190" width="340" height="120" rx="10"/><text x="180" y="260">Call the bank</text><rect class="node hot" x="660" y="190" width="300" height="120" rx="10"/><text class="on-hot" x="810" y="260">Crash here</text><rect class="node" x="1300" y="190" width="340" height="120" rx="10"/><text x="1470" y="260">Write journal</text><path class="wire" d="M350 250H656"/><path class="wire stop" d="M960 250H1296"/><text class="small" x="180" y="365">Money has moved</text><text class="small" x="1470" y="365">Never happens</text></svg></div>
+  <aside class="notes" data-minutes="2">No framework can remove this gap. The bank and your journal are two systems, and something always happens first. If the process dies in between, the money moved and the journal doesn’t know. So the next worker runs the step again.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The promise is “at least once” <em>Exactly once is your job</em></h2><p class="source">Sources: Temporal, Durable Task, and Dapr documentation</p></div>
+  <aside class="notes" data-minutes="1">Temporal, Durable Task, and Dapr all document some version of this. An activity can run more than once if the worker dies after the work and before the report. Marketing pages sometimes say exactly once, and mean that the result is recorded once. Read the documentation page, not the landing page.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three ways to make a step repeatable</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Key</b><h3>Send an idempotency key</h3><p>The other side recognises the repeat and ignores it.</p></li><li><b class="tag">Check</b><h3>Look before you act</h3><p>Ask whether the refund exists. Weaker, because two workers can both look.</p></li><li><b class="tag">Undo</b><h3>Plan a reversal</h3><p>For systems with neither, record a way to undo it.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Prefer them in this order. A key is best because the service that owns the money makes the decision. Checking first leaves a small window. Undoing needs somebody to notice. If none of the three is possible, that step needs a person.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A good key comes from the work</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Key</th><th scope="col">After a crash</th><th scope="col">Verdict</th></tr></thead><tbody><tr><th scope="row">A new random value</th><td>Different every time</td><td>Useless here</td></tr><tr><th scope="row">The time of the call</th><td>Different every time</td><td>Useless here</td></tr><tr><th scope="row">Order number and step</th><td>The same</td><td>Good</td></tr><tr><th scope="row">Workflow run and step ID</th><td>The same, in one run</td><td>Good, unless you start a new run</td></tr></tbody></table><p class="source">Sources: Temporal docs, Activity Definition; Stripe docs, Idempotent requests</p></div>
+  <aside class="notes" data-minutes="2">The key has to come from the work, not from the attempt. Generate it before the crash or derive it from something stable. Temporal’s docs suggest combining the run and activity identifiers. In Stripe’s version one API, keys can be removed once they are at least 24 hours old, so a run that sleeps for two days can still pay twice.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Your choices for the journal</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Option</th><th scope="col">How agents plug in</th><th scope="col">You run</th></tr></thead><tbody><tr><th scope="row">Temporal</th><td>OpenAI, Claude, and other agent kits</td><td>Its server, or their cloud</td></tr><tr><th scope="row">Durable Task (Azure)</th><td>Agent Framework extension</td><td>A worker. Backend is managed</td></tr><tr><th scope="row">Dapr Workflow</th><td>Integrations made by Diagrid</td><td>A sidecar and a state store</td></tr><tr><th scope="row">LangGraph checkpointer</th><td>Built in</td><td>A database</td></tr><tr><th scope="row">A table of your own</th><td>You write it</td><td>Everything, forever</td></tr></tbody></table><p class="source">Sources: each project’s own documentation, read December 2026</p></div>
+  <aside class="notes" data-minutes="2.5">These solve the same problem at different sizes. I don’t rank them. Start from what your team already runs. The last row is fine for one short workflow, and the demo is exactly that. DBOS and Restate are two more worth reading about. The related recording is presented by people from Diagrid, so compare it with the others’ docs.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Same crash, different fine print</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Project</th><th scope="col">What its docs say</th><th scope="col">So you must</th></tr></thead><tbody><tr><th scope="row">Temporal</th><td>An activity may run more than once</td><td>Use a key</td></tr><tr><th scope="row">Durable Task</th><td>Tool side effects aren’t exactly once</td><td>Use a key</td></tr><tr><th scope="row">Dapr</th><td>Activities run at least once</td><td>Use a key</td></tr><tr><th scope="row">LangGraph</th><td>Saves between steps, in three modes</td><td>Pick “sync” to save before moving on</td></tr></tbody></table><p class="source">Sources: Temporal, Durable Task, Dapr, and LangGraph documentation</p></div>
+  <aside class="notes" data-minutes="2">Four projects, one lesson. LangGraph is a little different: it saves at step boundaries, and its fastest mode only saves when the run ends, so a crash in the middle leaves no record. Whatever you use, find the page that describes this and read it before choosing.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>The code around the steps has rules</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Replay</b><h3>It runs again and again</h3><p>The outer function is replayed from the journal after a restart.</p></li><li><b class="tag">So</b><h3>No clocks, no random</h3><p>Those give a new answer each time. Do them inside a step.</p></li><li><b class="tag">Deploy</b><h3>Old runs, new code</h3><p>Changing the order of steps can break runs that are still waiting.</p></li></ul><p class="source">Sources: Durable Task code constraints; Dapr workflow concepts</p></div>
+  <aside class="notes" data-minutes="1.5">This surprises people in week two. In replay-based systems such as Temporal, Durable Task, and Dapr, the workflow function is re-executed to rebuild its state. If it reads the clock or calls a model directly, it can take a different path. The deployment point is the harder one: decide how old runs finish before you ship new code.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Waiting for a person is a long crash</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent asks for approval and stops. Hours later the answer arrives, a different worker reads the journal, and the agent carries on."><rect class="node" x="10" y="60" width="320" height="120" rx="10"/><text x="170" y="130">Ask for approval</text><rect class="node hot" x="620" y="60" width="280" height="120" rx="10"/><text class="on-hot" x="760" y="130">Journal</text><rect class="node" x="620" y="360" width="280" height="120" rx="10"/><text x="760" y="430">Person</text><rect class="node" x="1300" y="60" width="320" height="120" rx="10"/><text x="1460" y="130">Another worker</text><path class="wire" d="M330 120H616"/><path class="wire" d="M900 120H1296"/><path class="wire" d="M760 360V184"/><text class="small" x="170" y="225">Worker stops</text><text class="small" x="1460" y="225">Continues hours later</text><text class="small" x="760" y="525">Answers tomorrow</text></svg></div>
+  <aside class="notes" data-minutes="2">An approval that takes a day looks the same as a crash that takes a day. The process goes away and something has to continue later. So once you can resume, human approval costs almost nothing extra. Add a time limit, and decide what happens when nobody answers. Check that the answer comes from someone who is allowed to give it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Mind what the journal keeps</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Secrets</b><h3>It can be read later</h3><p>Inputs are stored, and may show in a dashboard.</p></li><li><b class="tag">Size</b><h3>There are limits</h3><p>One example: 1 MB of state per agent session in Azure’s scheduler.</p></li><li><b class="tag">Time</b><h3>Decide when to delete</h3><p>Prompts and customer data stay until you remove them.</p></li></ul><p class="source">Sources: Temporal docs; Durable Task extension docs</p></div>
+  <aside class="notes" data-minutes="1">The journal holds what your agent saw and said, so treat it as customer data. Temporal’s docs warn against passing secrets as arguments because they are stored in the history. Large documents should go to storage, with only a reference in the journal.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: when I’d skip all this</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Short</b><h3>It takes seconds</h3><p>Let it fail and start again.</p></li><li><b class="tag">Read-only</b><h3>It changes nothing</h3><p>Repeating costs tokens, and no harm is done.</p></li><li><b class="tag">Always</b><h3>But keep the keys</h3><p>Any step that spends, sends, or deletes gets a key.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A durable engine is another system to run, upgrade, and explain. For a thirty-second agent that only reads, I’d leave it out. Idempotency keys are worth it even with no engine, because plain retries cause the same double payment.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>crash.py: a real kill</h3><pre>read_order
+decide
+<mark>refund      &lt;- killed right here</mark>send_email</pre></div><ol class="steps"><li>Run the agent and kill it</li><li>Start it again</li><li>Count the refunds</li><li>Add a key and repeat</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The script uses standard Python and SQLite: one file as the journal, one as the bank. The worker is a separate process and is killed with SIGKILL, so nothing gets to clean up. It is a small model of the idea and doesn’t imitate any product. Run python3 demo/crash.py. Ask for predictions first: how many refunds?</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>No key</h2></div>
+  <div class="body"><div class="exhibit"><h3>The second run</h3><pre>read_order  skipped, in journal
+decide      skipped, in journal
+<mark>refund      money sent</mark>send_email  ran
+
+refunds paid: 2</pre></div><ol class="steps"><li>The journal did its job</li><li>Two steps were skipped</li><li>The refund ran twice</li></ol></div>
+  <aside class="notes" data-minutes="2">This is the moment to slow down. The checkpointing worked perfectly. It skipped what it knew about. It didn’t know about the refund, because the process died before writing it down. A durable engine without a key gives you this result.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>With a key</h2></div>
+  <div class="body"><div class="exhibit"><h3>python3 crash.py --key</h3><pre>read_order  skipped, in journal
+decide      skipped, in journal
+<mark>refund      same key, ignored</mark>send_email  ran
+
+refunds paid: 1</pre></div><ol class="steps"><li>The step still ran twice</li><li>The bank saw the same key</li><li>The customer was paid once</li></ol></div>
+  <aside class="notes" data-minutes="2.5">Point out that our side behaved exactly as before. The step ran twice again. The difference is a unique column in the bank’s table. Notice the email step as well: it has no key. If the crash came one step later, the customer would get two emails. Ask whether that matters.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Move the crash <em>and see what breaks</em></h2></div>
+  <aside class="notes" data-minutes="2">Try the variations people ask for. Crash before the refund: nothing is lost. Crash after the journal write: the step is skipped. Crash during the email: two emails. Going through every gap like this is the review I would do on any agent before it goes live.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Go through one agent</h3><pre>For every step, ask:
+1. Does it change the outside?
+2. Can it run twice?
+<mark>3. If not, where is the key?</mark></pre></div><ol class="steps"><li>List the steps of one agent</li><li>Mark those that spend, send, delete</li><li>Kill it between two of them</li><li>Count what happened</li></ol></div>
+  <aside class="notes" data-minutes="1">Do the kill test in a test environment, with the payment provider’s test mode. A container restart in the middle of a run is enough. You don’t need an engine to start.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Remember</h3><i>One idea</i><p>Checkpoints skip finished work. Keys protect the step in doubt.</p></li><li><h3>Decide</h3><i>With your team</i><p>Which steps may repeat, and which journal do you already run?</p></li><li><h3>Run</h3><i>This week</i><p>Kill the worker between the action and the save. Count.</p></li></ul></div>
+  <p class="ask">If your agent crashes halfway, how do you resume without repeating a side effect?</p>
+  <aside class="notes" data-minutes="1">Spoken version: save every finished step, so a restart skips it. Then assume the last action may run twice, and give it a key made from the work itself. The proof is a kill between the action and the save, followed by a count of one.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which step in your agent must never run twice?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. If nobody starts, use the question on the slide. Likely ones: can’t the model check whether it already paid? It can look, but two workers can look at the same time, so let the payment service decide. Does Kubernetes solve this? It restarts the process. It doesn’t know what the process had already done.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://docs.temporal.io/activity-definition">Temporal docs, Activity Definition</a></li><li><a href="https://docs.temporal.io/develop/python/integrations/openai-agents-sdk">Temporal docs, OpenAI Agents SDK integration</a></li><li><a href="https://learn.microsoft.com/en-us/agent-framework/integrations/durable-extension">Durable extension for Agent Framework</a></li><li><a href="https://docs.dapr.io/developing-applications/building-blocks/workflow/workflow-features-concepts/">Dapr docs, Workflow features and concepts</a></li><li><a href="https://dev.to/diagrid/understanding-at-least-once-execution-and-why-it-matters-for-workflow-developers-3nen">Diagrid, Understanding at-least-once execution</a></li><li><a href="https://docs.langchain.com/oss/langgraph/checkpointers">LangGraph docs, Checkpointers</a></li><li><a href="https://docs.stripe.com/api/idempotent_requests">Stripe docs, Idempotent requests</a></li><li><a href="https://www.youtube.com/watch?v=QqsvqfN2fYE">Related recording: Durable execution on Kubernetes</a></li><li><a href="demo/crash.py">Demo script for this talk</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

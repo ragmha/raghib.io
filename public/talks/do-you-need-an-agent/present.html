@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do You Need an Agent?</title>
+<meta name="description" content="Four questions that tell you whether a use case needs an agent, a workflow, one model call, or plain code.">
+<meta property="og:title" content="Do You Need an Agent?">
+<meta property="og:description" content="Four questions that tell you whether a use case needs an agent, a workflow, one model call, or plain code.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/do-you-need-an-agent/">
+  <meta property="og:url" content="https://raghib.io/talks/do-you-need-an-agent/">
+  <meta property="og:image" content="https://raghib.io/talks/do-you-need-an-agent/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/do-you-need-an-agent/social.png">
+</head>
+<body data-footer="Do You Need an Agent?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agent architecture</p>
+    <h1>Do You Need an Agent? <em>A model call and a workflow might do</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A circle with a branching path"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">The promise: a short test people can use on Monday to decide whether a use case needs an agent, and the arguments to defend the answer. I am not against agents. I want them where they earn their cost.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Choosing the simplest thing that works <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo I build the same job three ways and count what each one needs.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“We need an agent” <em>is a solution. What was the problem?</em></h2></div>
+  <aside class="notes" data-minutes="1">When a request arrives with the word agent already in it, the design has been chosen before the problem was described. Ask the person to say it again without that word. “Customers wait two days for an order status” is a problem. It may not need a model at all.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Five levels, from simple to complex</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Level</th><th scope="col">Who picks the steps</th><th scope="col">What you must be able to test</th></tr></thead><tbody><tr><th scope="row">Code</th><td>You</td><td>Known inputs and outputs</td></tr><tr><th scope="row">One model call</th><td>You, there is only one</td><td>The answer</td></tr><tr><th scope="row">Workflow</th><td>You</td><td>Each step</td></tr><tr><th scope="row">One agent with tools</th><td>The model</td><td>The result and the path</td></tr><tr><th scope="row">Several agents</th><td>Several models</td><td>All that, and how they talk</td></tr></tbody></table><p class="source">Sources: Azure Architecture Center and Anthropic for the levels. The last column is my view.</p></div>
+  <aside class="notes" data-minutes="2">The Azure Architecture Center lists three of these levels: a direct model call, a single agent with tools, and several agents. I added plain code at the bottom and workflows in the middle, which is Anthropic’s distinction. Go down the right-hand column. Each step up gives you more to test.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“Use the lowest level of complexity <em>that reliably meets your requirements”</em></h2><p class="source">Source: Azure Architecture Center, AI agent orchestration patterns</p></div>
+  <aside class="notes" data-minutes="1">That line is from the Azure Architecture Center. Anthropic’s guide says the same: find the simplest solution possible. OpenAI’s guide says to check that your case clearly meets their criteria before you commit to an agent. Three companies that sell models are telling you to start small. I find that worth listening to.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Ten steps, each right 95% of the time: <em>the whole job is right 60% of the time</em></h2><p class="source">My own arithmetic: 0.95 to the power of 10, with independent steps and no recovery</p></div>
+  <aside class="notes" data-minutes="1.5">This is plain arithmetic: 0.95 multiplied by itself ten times is 0.599. It assumes the steps fail independently and that nobody catches a mistake along the way. Real systems can recover, so treat it as a warning and not a prediction. Every step the model adds is another chance to be wrong. A shorter path is the cheapest way to be more reliable.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What an agent costs you</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Calls</b><h3>More of them</h3><p>It pays for each decision, including the obvious ones.</p></li><li><b class="tag">Testing</b><h3>A path that varies</h3><p>Two good runs can take different routes.</p></li><li><b class="tag">Surprises</b><h3>Errors that add up</h3><p>A wrong early step shapes the later ones.</p></li></ul><p class="source">Sources: Anthropic, Building effective agents, 2024, and multi-agent research system, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">Anthropic says it plainly: agents mean higher costs and the potential for compounding errors. In their own numbers, agents used about four times the tokens of a chat, and systems with several agents about fifteen times. Testing is the cost people forget. You can’t compare a run with the expected steps if there are no expected steps.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Choosing the simplest thing that works</h2><p class="sub">Start at the bottom, and move up only with evidence.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the method. A ladder of questions, a real case, and the signs for each level.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four questions, in order</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Can you write the rule? Then use code. Does one answer finish it? Then use a model call. Do you know the steps? Then use a workflow. Otherwise, consider an agent."><rect class="node" x="10" y="60" width="330" height="120" rx="10"/><text x="175" y="130">Write the rule?</text><rect class="node" x="450" y="60" width="330" height="120" rx="10"/><text x="615" y="130">One answer?</text><rect class="node" x="890" y="60" width="330" height="120" rx="10"/><text x="1055" y="130">Know the steps?</text><rect class="node hot" x="1330" y="60" width="320" height="120" rx="10"/><text class="on-hot" x="1490" y="130">Agent</text><rect class="node" x="10" y="370" width="330" height="120" rx="10"/><text x="175" y="440">Code</text><rect class="node" x="450" y="370" width="330" height="120" rx="10"/><text x="615" y="440">Model call</text><rect class="node" x="890" y="370" width="330" height="120" rx="10"/><text x="1055" y="440">Workflow</text><path class="wire" d="M340 120H446"/><path class="wire" d="M780 120H886"/><path class="wire" d="M1220 120H1326"/><path class="wire" d="M175 180V366"/><path class="wire" d="M615 180V366"/><path class="wire" d="M1055 180V366"/><text class="small" x="393" y="95">No</text><text class="small" x="833" y="95">No</text><text class="small" x="1273" y="95">No</text><text class="small" x="215" y="285">Yes</text><text class="small" x="655" y="285">Yes</text><text class="small" x="1095" y="285">Yes</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">Start at the left. If you can write the rule down, write it as code. If one good answer finishes the job, make one model call. If you know the steps, write them as a workflow and use a model inside the ones that need it. Only when all three answers are no do you reach the agent. The order matters, because each box is cheaper to run and test than the one after it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>One model call is enough when</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">One pass</b><h3>You need one answer</h3><p>Classify, summarise, translate, or extract.</p></li><li><b class="tag">Checkable</b><h3>You can judge the result</h3><p>Compare it with a record, or show it to the user.</p></li><li><b class="tag">Known</b><h3>You have the input ready</h3><p>The model doesn’t have to go looking for it.</p></li></ul><p class="source">Source: Azure Architecture Center for the first. The other two are my view.</p></div>
+  <aside class="notes" data-minutes="1.5">The third one is the most useful question. If your code can fetch everything the model needs before the call, you don’t need tools. A surprising number of assistants are a lookup, a prompt, and an answer. That is a good design, not a poor one.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A workflow is enough when</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Order</b><h3>You can draw it</h3><p>The steps fit on a whiteboard, with few branches.</p></li><li><b class="tag">Rules</b><h3>Some steps can’t vary</h3><p>Limits, approvals, and records.</p></li><li><b class="tag">Exits</b><h3>A person takes the rest</h3><p>Odd cases go to someone, and that is fine.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Drawing is a real test. Give someone a pen. If the drawing settles after ten minutes, you have a workflow. The third point matters too: you don’t need to automate every case. If a person handles the odd ones, the system can stay simple. Count how many odd ones there are before you build for them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>An agent earns its place when</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Judgement</b><h3>Decisions depend on context</h3><p>Such as whether a refund is reasonable.</p></li><li><b class="tag">Rules</b><h3>The rulebook got too big</h3><p>Every change breaks another rule.</p></li><li><b class="tag">Text</b><h3>The input is messy</h3><p>Documents, emails, and conversations.</p></li></ul><p class="source">Source: OpenAI, A practical guide to building agents</p></div>
+  <aside class="notes" data-minutes="1.5">These three are from OpenAI’s guide: complex decisions, rules that are hard to maintain, and heavy use of unstructured data. I would add one condition from Anthropic: you can’t predict how many steps it takes. If a case has messy text but known steps, it is still a workflow with a model in it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four requests, sorted</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Request</th><th scope="col">I would start with</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">Tell customers where their order is</th><td>Code, or one call to read the question</td><td>It is a lookup</td></tr><tr><th scope="row">Sort 5,000 support emails</th><td>One model call each</td><td>One label per email</td></tr><tr><th scope="row">Process an expense claim</th><td>A workflow</td><td>Policy fixes the steps</td></tr><tr><th scope="row">Find out why sales fell in one region</th><td>An agent, read-only</td><td>The next question depends on the last answer</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">Read each request and ask the room for the level before you reveal your answer. The last one is the only agent. You can’t list the steps, because each answer raises the next question, and if it only reads data then a mistake costs little. These are made-up examples.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: a chatbot and a refund</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What happened</th><th scope="col">Detail</th></tr></thead><tbody><tr><th scope="row">What the bot said</th><td>You can apply for the discount after your trip</td></tr><tr><th scope="row">What the policy said</th><td>You can’t</td></tr><tr><th scope="row">The airline’s defence</th><td>The bot was responsible for its own actions</td></tr><tr><th scope="row">The ruling</th><td>The bot is part of the website, and the airline pays</td></tr></tbody></table><p class="source">Source: Moffatt v. Air Canada, 2024 BCCRT 149</p></div>
+  <aside class="notes" data-minutes="2">This is Moffatt v. Air Canada, decided in British Columbia in February 2024. A man asked a chatbot about bereavement fares after his grandmother died. It told him he could claim the discount afterwards, within 90 days. The policy said the opposite. The tribunal awarded him 650.88 Canadian dollars in damages, and a total of 812.02 with interest and fees. The ruling doesn’t say what technology the bot used, so don’t claim it was a language model.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The refund policy was already written down. <em>Nobody needed a model to decide it</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1">This is my reading, not the tribunal’s. The question had one correct answer, and it was on a page of the same website. A lookup would have been right each time. Use the model to understand the question. Take the answer from the record, and link to it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Often the answer is a mix</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A message goes to a model call that reads it. Common cases go to code. Rare cases go to an agent that can only read. A person approves what the agent proposes."><rect class="node" x="10" y="200" width="260" height="120" rx="10"/><text x="140" y="270">Message</text><rect class="node" x="390" y="200" width="290" height="120" rx="10"/><text x="535" y="270">One model call</text><rect class="node" x="850" y="40" width="330" height="120" rx="10"/><text x="1015" y="110">Code: common</text><rect class="node hot" x="850" y="360" width="330" height="120" rx="10"/><text class="on-hot" x="1015" y="430">Agent: rare</text><rect class="node" x="1350" y="360" width="300" height="120" rx="10"/><text x="1500" y="430">Person</text><rect class="node" x="1350" y="40" width="300" height="120" rx="10"/><text x="1500" y="110">Answer</text><path class="wire" d="M270 260H386"/><path class="wire" d="M680 240H760V100H846"/><path class="wire" d="M680 280H760V420H846"/><path class="wire" d="M1180 100H1346"/><path class="wire" d="M1180 420H1346"/><path class="wire" d="M1500 360V164"/></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">You don’t have to choose one level for the whole system. One model call sorts the messages. The common cases are answered by code. The rare ones go to an agent that can look around but not change anything, and a person approves what it suggests. If the agent is switched off tomorrow, most customers don’t notice. That is a nice property to have.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A team of agents beat a single one by 90% <em>on a research test</em></h2><p class="source">Source: Anthropic, How we built our multi-agent research system, 2025</p></div>
+  <aside class="notes" data-minutes="1">I should give you the other side. Anthropic reported this for their research system on their own internal test. Research suits agents well: it is open, it mostly reads, and parts can run at the same time. They also say that most coding work has fewer parts that can run side by side. So the answer is not that agents are bad. It depends on the shape of the work.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What production needs, at every level</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Need</th><th scope="col">One model call</th><th scope="col">An agent</th></tr></thead><tbody><tr><th scope="row">Identity</th><td>The app’s own access</td><td>Its own, as narrow as you can make it</td></tr><tr><th scope="row">State</th><td>None</td><td>History, progress, and a way to resume</td></tr><tr><th scope="row">Failure</th><td>Retry, then a fallback</td><td>Stop, undo, or hand over</td></tr><tr><th scope="row">Testing</th><td>A list of inputs and answers</td><td>Repeated runs, and a look at the path</td></tr><tr><th scope="row">Limits</th><td>A timeout</td><td>Turns, time, and money</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">People compare the first demo of each and conclude that the agent isn’t much more work. This table is the part that comes after the demo. Everything on the right has to be designed, tested, and looked after by someone. Ask who that will be before you start.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Move up only with evidence</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Measure</b><h3>Collect 50 real cases</h3><p>Run the simple version on all of them.</p></li><li><b class="tag">Look</b><h3>Read the failures</h3><p>Is the prompt bad, or are steps missing?</p></li><li><b class="tag">Compare</b><h3>Run both versions</h3><p>Keep the bigger one only if it wins by enough.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Fifty is a starting number, not a statistical claim. Read each failure yourself. Most of the time you will find missing data or an unclear instruction, and neither is fixed by an agent. If the failures really are cases where the next step depends on the last one, you have your evidence. Agree on what “enough” means before you run the comparison.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Three customer messages</h3><pre>Where is order A17?
+my parcel A17 never showed up??
+<mark>B42 is lost. Can you send
+another blender?</mark></pre></div><ol class="steps"><li>Handle them with code</li><li>Then with one model call</li><li>Then with an agent</li><li>Count the model calls</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The file is demo/three_ways.py, using only the standard library. The model is replaced by simple stand-ins, so it runs offline. It shows the shape of each solution and the number of calls. Ask the room which version will manage which message.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Results</h2></div>
+  <div class="body"><div class="exhibit"><h3>python three_ways.py</h3><pre>Where is order A17?
+ code 0   workflow 1   agent 2
+my parcel A17 never showed up??
+ code -   workflow 1   agent 2
+B42 is lost. Another blender?
+<mark> code -   workflow -   agent 3</mark></pre></div><ol class="steps"><li>The number is model calls</li><li>A dash means it went to a person</li><li>Only the agent finishes the third</li></ol></div>
+  <aside class="notes" data-minutes="3">The slide shows the results in short form, and the script prints the answers as well. Go row by row. The first message needs no model. The second needs a model to read it, and nothing more. The third needs two lookups, and the second one only makes sense after the first. That is where the agent earns its three calls.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Code handled one of three</th><td>Cheapest, and very narrow</td><td>It only knows one exact wording</td></tr><tr><th scope="row">One call handled two</th><td>Good value for most messages</td><td>You need an exit for the rest</td></tr><tr><th scope="row">The agent handled all three</th><td>It copes with a new combination</td><td>It paid double on the easy ones</td></tr></tbody></table><p class="source">Source: demo/three_ways.py. The model is replaced by stand-ins.</p></div>
+  <aside class="notes" data-minutes="2">The stand-ins always answer correctly, so this says nothing about quality. With a real model all three versions will make mistakes, and the agent has more chances to. The question for your own case is how often the third kind of message turns up. If it is one in a hundred, a person may be the better answer.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Your turn</h2></div>
+  <div class="body"><div class="exhibit"><h3>Change one thing</h3><pre><mark>Add a fourth message that breaks
+the workflow</mark>
+Can you fix it with one more
+step, or do you need the agent?</pre></div><ol class="steps"><li>Take a suggestion from the room</li><li>Try the workflow first</li><li>Say which level you’d pick</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Ask for a message, such as “cancel A17 and refund me”. Usually one more labelled branch handles it. The agent becomes the better choice when you can no longer list the branches. If you are short of time, talk it through without typing.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: where I’d start</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Situation</th><th scope="col">I’d start with</th><th scope="col">I’d change my mind if</th></tr></thead><tbody><tr><th scope="row">A new idea</th><td>One model call</td><td>Reading the failures shows missing steps</td></tr><tr><th scope="row">A regulated process</th><td>A workflow</td><td>Never fully: rules stay in code</td></tr><tr><th scope="row">Research and investigation</th><td>A read-only agent</td><td>It asks for write access</td></tr><tr><th scope="row">Several agents</th><td>I wouldn’t start here</td><td>One agent has clearly hit its limit</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The third column is the honest part. An opinion about architecture should come with the thing that would change it. Invite people to disagree with one row.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For one agent idea</h3><pre>Say the problem without “agent”
+Draw the steps in ten minutes
+Collect 50 real cases
+<mark>Try one model call first</mark></pre></div><ol class="steps"><li>Write down what “good enough” is</li><li>Read every failure yourself</li><li>Then decide on the level</li></ol></div>
+  <aside class="notes" data-minutes="1">None of this needs a platform or a budget. The drawing is the fastest of the four, and it settles a lot of arguments.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Ask what the simplest version got wrong before you fund a bigger one.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Code, a call, a workflow, then an agent. Each step up is more to test.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Run one model call on 50 real cases, and read the failures.</p></li></ul></div>
+  <p class="ask">Which of your agents could be a workflow?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. It is a friendlier question than “which of your agents was a mistake”.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What did the simplest version get wrong?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question: won’t better models make agents the default? They lower the error in each step, so agents will be right for more cases. But the lookup will still be cheaper, faster, and easier to test. The order of the questions doesn’t change.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns">Azure Architecture Center, AI agent orchestration patterns</a></li><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents</a></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI, A practical guide to building agents</a></li><li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic, How we built our multi-agent research system</a></li><li><a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do">Moffatt v. Air Canada, 2024 BCCRT 149</a></li><li><a href="https://www.youtube.com/watch?v=ExJXHCkeO4A">Reactor recording that prompted this talk, Beyond Chatbots</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

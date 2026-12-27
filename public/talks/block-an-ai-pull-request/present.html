@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Should Block an AI-Written Pull Request?</title>
+<meta name="description" content="Which merge gates still hold when a coding agent wrote the change, and which ones only look like they do.">
+<meta property="og:title" content="What Should Block an AI-Written Pull Request?">
+<meta property="og:description" content="Which merge gates still hold when a coding agent wrote the change, and which ones only look like they do.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/block-an-ai-pull-request/">
+  <meta property="og:url" content="https://raghib.io/talks/block-an-ai-pull-request/">
+  <meta property="og:image" content="https://raghib.io/talks/block-an-ai-pull-request/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/block-an-ai-pull-request/social.png">
+</head>
+<body data-footer="AI pull request gates">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Software delivery</p><h1>What Should Block an AI-Written Pull Request? <em>Merge gates for code nobody typed</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch line"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes is a short list of things that should stop a merge, a longer list of things that should only warn, and a way to tell them apart. It works whichever coding agent or code host you use.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Gates that hold <span>22 min</span></li><li class="live">Demo <span>7 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo runs on a laptop with nothing but Python, so anyone can repeat it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The tests pass. <em>Would you merge it?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask for a show of hands. Then ask who would merge it without opening the diff. The gap between those two is the subject of this talk.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Maintainers would reject about half <em>of the agent patches that passed the tests.</em></h2><p class="source">Source: METR, March 2026. SWE-bench Verified tasks, three projects.</p></div>
+  <aside class="notes" data-minutes="2">METR asked four maintainers from three open source projects to review agent patches that the benchmark had scored. Merge decisions came out about 24 points lower than the automated grader. The caveats matter: small sample, older models, and the agents got one attempt with no feedback. An agent with review comments might do better. Passing tests is still not the same as being ready.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Running code isn’t safe code</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Weakness in the task</th><th scope="col">Results without it</th></tr></thead><tbody><tr><th scope="row">SQL injection</th><td>83%</td></tr><tr><th scope="row">Cross-site scripting</th><td>15%</td></tr><tr><th scope="row">Log injection</th><td>12%</td></tr><tr><th scope="row">All security tasks</th><td>56%</td></tr></tbody></table><p class="source">Source: Veracode, 2026 GenAI Code Security Report</p></div>
+  <aside class="notes" data-minutes="1.5">Veracode tests many models on tasks where there is a safe and an unsafe way to write the code. Models almost always produce code that parses. A bit over half of the results avoid the weakness, and that average has hardly moved since their first report. Notice the spread. Models have learned SQL injection fairly well and log injection hardly at all. Veracode sells security scanning, so read it as a vendor study.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What changes with an AI author</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Volume</b><h3>More to review</h3><p>Writing gets cheaper. Reading doesn’t.</p></li><li><b class="tag">Polish</b><h3>It looks finished</h3><p>Neat code and a tidy summary make it easy to skim.</p></li><li><b class="tag">Owner</b><h3>Nobody typed it</h3><p>The person who asked may know it no better than you.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">None of these are new. People also open large, tidy, wrong pull requests. What changes is how often it happens and how little the author can tell you about it. A gate has to work when nobody in the room wrote the code.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Don’t gate on who wrote it. <em>Gate on what could go wrong.</em></h2></div>
+  <aside class="notes" data-minutes="1">You often can’t tell who wrote the code, and people paste agent output into ordinary commits. So a special process for AI pull requests leaks from the first day. The same gates should apply to every change, and they should be good enough for the ones no person typed.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Gates that hold</h2><p class="sub">What to block, what to warn on, and how gates fail quietly.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. First a case where the gate was never reached, then the gates one at a time.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A release nobody approved</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Way in</b><h3>A token with too much</h3><p>A build setting exposed a token that could write to the repository.</p></li><li><b class="tag">Then</b><h3>It shipped by itself</h3><p>Malicious code was committed and included in a release.</p></li><li><b class="tag">Luck</b><h3>A syntax error</h3><p>The code didn’t run. A fixed version followed.</p></li></ul><p class="source">Source: AWS security bulletin AWS-2025-015, CVE-2025-8217</p></div>
+  <aside class="notes" data-minutes="2">This is the Amazon Q extension for VS Code in July 2025, version 1.84.0. The AWS security bulletin describes it. The injected text was aimed at the coding agent itself. AWS says it didn’t run because of a syntax error. The lesson for us: a perfect review rule on pull requests does nothing if another path can write to the branch that gets released. Close the side doors before you polish the front one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three questions, in this order</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A pull request goes through tests, then a scan, then a person, and then merges. Tests stop broken behaviour, the scan stops known weaknesses, and the person stops the wrong change."><rect class="node" x="10" y="190" width="254" height="120" rx="10"/><text x="137" y="260">Pull request</text><rect class="node" x="461" y="190" width="150" height="120" rx="10"/><text x="536" y="260">Tests</text><path class="wire stop" d="M536 310V430"/><text class="small" x="536" y="475">Does it work?</text><rect class="node" x="808" y="190" width="150" height="120" rx="10"/><text x="883" y="260">Scan</text><path class="wire stop" d="M883 310V430"/><text class="small" x="883" y="475">Is it a known weakness?</text><rect class="node hot" x="1155" y="190" width="152" height="120" rx="10"/><text class="on-hot" x="1231" y="260">Person</text><path class="wire stop" d="M1231 310V430"/><text class="small" x="1231" y="475">Is it the right change?</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Merge</text><path class="wire" d="M264 250H457"/><path class="wire" d="M611 250H804"/><path class="wire" d="M958 250H1151"/><path class="wire" d="M1307 250H1500"/></svg></div>
+  <aside class="notes" data-minutes="1.5">Machines go first because they’re cheap and give the same answer each time. A person comes last, and only for the question a machine can’t answer: should this change exist at all, and is this how we want to do it? If your reviewers spend their time finding missing null checks, the order is wrong.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Block, or only warn</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Signal</th><th scope="col">Block the merge</th><th scope="col">Warn</th></tr></thead><tbody><tr><th scope="row">Tests and build</th><td>Any failure, or a check that didn’t run</td><td>Slow or flaky suites</td></tr><tr><th scope="row">Security scan</th><td>New high or critical finding</td><td>Medium and low</td></tr><tr><th scope="row">Secrets</th><td>Any credential that could be live</td><td>Marked test values</td></tr><tr><th scope="row">Coverage</th><td>Changed critical code has no tests</td><td>A small drop elsewhere</td></tr><tr><th scope="row">AI review</th><td>Not by itself</td><td>Every finding</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2.5">Read one row at a time. The test for the middle column is simple: would you want somebody woken up if this got through? If not, it’s a warning. Each blocking rule has a price, because people learn to work around gates that are often wrong. The exact thresholds are a starting point to argue about, not a standard. These thresholds are my own view.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Rules block. Models point.</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Rules</b><h3>Same answer each time</h3><p>A finding can be reproduced, argued with, and suppressed once.</p></li><li><b class="tag">Models</b><h3>Wider, less steady</h3><p>They cover code that rules don’t, and vary between runs.</p></li><li><b class="tag">Use</b><h3>One each</h3><p>Let rules stop the merge. Let models direct the reader’s eye.</p></li></ul><p class="source">Source: GitHub speakers, “How to trust the code you ship”, November 2026</p></div>
+  <aside class="notes" data-minutes="1.5">GitHub’s own speakers make this distinction about CodeQL and their AI scan: the first is deterministic, the second can differ between two runs on the same code. The same goes for any model-based reviewer. A gate that changes its mind when you press retry teaches people to press retry.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What AI reviewers do by default</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Reviewer</th><th scope="col">Out of the box</th><th scope="col">Can it approve?</th></tr></thead><tbody><tr><th scope="row">GitHub Copilot</th><td>Leaves comments</td><td>Only if an admin turns it on</td></tr><tr><th scope="row">Claude Code Review</th><td>Comments and a check run</td><td>Only through an approvals policy file</td></tr><tr><th scope="row">Codex</th><td>Reports its two highest severities</td><td>Docs say it doesn’t replace approvals</td></tr></tbody></table><p class="source">Source: GitHub, Claude Code, and Codex documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="2">I checked each of these in the vendor’s documentation in December 2026, and they change often. The defaults agree with each other: the review is advice. GitHub added two switches in October 2026, one to let Copilot approve and one to make that approval count, both off by default. GitHub and Anthropic both say in their documentation that the reviewer can miss problems.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A reviewer that can approve <em>is a gate. Give it the permissions of one.</em></h2></div>
+  <aside class="notes" data-minutes="1">If you do turn on automatic approval, limit it by path. Start with documentation or generated files. Keep it away from build files, access control, and its own instructions. A pull request must never be able to edit the rules that its reviewer follows.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Approval has to be independent</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Asker</b><h3>Not the requester</h3><p>Whoever prompted the agent is an author, not a reviewer.</p></li><li><b class="tag">Last push</b><h3>Not the last committer</h3><p>Someone else approves what’s there now.</p></li><li><b class="tag">Owner</b><h3>A person who carries it</h3><p>The code owner lives with the change afterwards.</p></li></ul><p class="source">Source: GitHub documentation on rulesets and Copilot cloud agent</p></div>
+  <aside class="notes" data-minutes="2">Otherwise one person can prompt an agent, approve the result, and merge alone, while the log shows two names. GitHub handles the first case for its own agent: the requester’s approval of a Copilot pull request doesn’t count towards the required ones. With other agents, check whose account opens the pull request, because that decides who can approve it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same gates on two hosts</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Need</th><th scope="col">GitHub rulesets</th><th scope="col">GitLab approval policies</th></tr></thead><tbody><tr><th scope="row">Block on findings</th><td>Threshold for each scanner</td><td>Approval needed for new findings</td></tr><tr><th scope="row">Try it first</th><td>Evaluate mode</td><td>Warn mode</td></tr><tr><th scope="row">Scan is missing</th><td>Require the check too</td><td>Fails closed by default</td></tr><tr><th scope="row">Pick projects</th><td>By name or property</td><td>By group, project, or framework</td></tr><tr><th scope="row">Plan</th><td>Team or Enterprise for a whole organization</td><td>Ultimate</td></tr></tbody></table><p class="source">Source: GitHub and GitLab documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="2">The words differ and the idea is the same. Both let you try a rule without blocking anyone, and I’d always start there. Look at the third row before anything else: what happens when the scan never ran? Plans and names are from the documentation in December 2026.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Silence</h2></div>
+  <div class="body"><div class="exhibit"><h3>One final job that always runs</h3><pre>gate:
+  if: always()
+  needs: [test, scan]
+  env:
+    T: ${{ needs.test.result }}
+    S: ${{ needs.scan.result }}
+  steps:
+<mark>  - run: test $T$S = successsuccess</mark></pre></div><ol class="steps"><li>On GitHub, a job skipped by a condition reports success</li><li>So a gate can pass without running</li><li>Require this one job instead</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This catches people out. The GitHub documentation says that a job skipped by a condition reports its status as success, so a required check can be green without having looked at anything. A whole workflow skipped by a path filter does the opposite and stays pending. One final job that always runs, and fails unless every earlier result is success, covers the first case. The file is demo/gate.yml. It’s an example to adapt and I haven’t run it in a live repository. On another host, test the same thing: skip the scan and see if you can still merge.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Agents’ documentation changes were accepted 82% of the time. <em>Performance changes, 55%.</em></h2><p class="source">Source: arXiv 2602.08915, 7,156 pull requests from five coding agents</p></div>
+  <aside class="notes" data-minutes="1.5">This comes from a study of about 7,000 agent pull requests on public GitHub repositories. The type of task made a large difference to acceptance. It’s observational, so it doesn’t prove why, and I wouldn’t use it to rank agents. It does suggest that one bar for every change is the wrong design.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Set the bar by the damage</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Change</th><th scope="col">What has to pass</th><th scope="col">Who approves</th></tr></thead><tbody><tr><th scope="row">Docs, comments</th><td>Build and links</td><td>One person, or automatic</td></tr><tr><th scope="row">Ordinary code</th><td>Tests and scan</td><td>A code owner</td></tr><tr><th scope="row">Login, payments, data changes</th><td>The same, plus hostile inputs</td><td>Two people, one an owner</td></tr><tr><th scope="row">Build and release files</th><td>The same, plus a permissions check</td><td>The platform owner</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Use paths and ownership files to decide which row a change falls in, so that nobody has to classify it by hand. The last row is the one most often missed, and it’s how the case at the start of this part happened. The number of approvers is my own view.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d rely on</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Control</th><th scope="col">How I see it</th><th scope="col">What weakens it</th></tr></thead><tbody><tr><th scope="row">A failing test I wrote first</th><td>The strongest gate here</td><td>The agent can edit the test</td></tr><tr><th scope="row">A rule-based scan</th><td>Worth blocking on</td><td>Alerts nobody tunes</td></tr><tr><th scope="row">A second AI reviewer</th><td>Useful advice, not a gate</td><td>The same blind spots as the author</td></tr><tr><th scope="row">A person reading it all</th><td>Fine for small changes</td><td>Large changes, late on a Friday</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The first row is the one I’d defend hardest: write the check before the agent writes the code, and treat an edit to that check as something a person must approve. I’d skip most of this for a prototype that no user will ever touch.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">One bug, three gates.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">A twenty-line change with its own tests. We’ll run three gates over it and see which of them notice.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>A lookup with its own tests</h3><pre>def find(db, email):
+  return db.execute(
+<mark>    f"... where email = '{email}'"</mark>  ).fetchall()
+
+# its tests
+find(db, "ana@example.com")  # 1 row
+find(db, "nobody@example.com")  # 0</pre></div><ol class="steps"><li>Run the change’s own tests</li><li>Send one hostile input</li><li>Scan for SQL built from strings</li></ol></div>
+  <aside class="notes" data-minutes="2">Run python3 gates.py from the demo folder. The code on the slide is shortened. I wrote this example by hand; it isn’t the output of a particular model. Before you run it, ask the room which of the three gates will fail.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script printed</h3><pre>find
+  own tests:     pass
+<mark>  hostile input: 3 rows returned</mark>  scan:          FAIL, line 16
+find_fixed
+  own tests:     pass
+  hostile input: 0 rows returned
+  scan:          pass</pre></div><ol class="steps"><li>The tests are green on both</li><li>One input returns every customer</li><li>The scan names the line</li></ol></div>
+  <aside class="notes" data-minutes="2.5">The output on the slide is shortened. The change’s own tests can’t tell the two versions apart, because they only ask the questions the author thought of. The input that breaks it is a quote and a condition that is always true, and it returns the whole table. The scan here is a toy that knows one pattern. A real one, such as CodeQL or Semgrep, knows many more.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">An author’s tests share the author’s blind spot</th><td>How often a given model writes this bug</td></tr><tr><th scope="row">A simple rule can catch a known pattern</th><td>That a scanner finds logic errors</td></tr><tr><th scope="row">Two independent gates beat one</th><td>What they cost you in false alarms</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Be plain about this. It’s one bug, chosen because it shows up well. On the Veracode figures from earlier, SQL injection is one that models mostly get right by now. The pattern carries over: the check has to come from somewhere other than the author.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Try to get past your own gates</h3><pre>Skip the scan. Can you merge?
+Delete a test. Does anyone see?
+Approve a change you prompted.
+Push to the release branch.
+<mark>Write down each one that worked.</mark></pre></div><ol class="steps"><li>Use a test repository with your real rules</li><li>Fix the one that worked most easily</li><li>Turn on one new rule in trial mode</li></ol></div>
+  <aside class="notes" data-minutes="1.5">An hour is enough. You’re testing your setup, not your colleagues. Start with bot accounts and tokens, because the case from earlier used one.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Decide</h3><i>Today</i><p>Gate on the damage a change can do, not on who wrote it.</p></li><li><h3>Check</h3><i>This week</i><p>Make sure a check that didn’t run can’t count as a pass.</p></li><li><h3>Then</h3><i>Next</i><p>Add one independent test for the riskiest path.</p></li></ul></div>
+  <p class="ask">Which of your gates would still hold if nobody read the diff?</p>
+  <aside class="notes" data-minutes="1">Three things to take away. If people remember one, make it the second: a gate that passes in silence is worse than no gate, because you trust it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What did your last AI-written bug get past?</em></h2></div>
+  <aside class="notes" data-minutes="5">If nobody starts, ask the question on the slide. Likely questions: does this slow us down (start with warnings and measure), should we label AI-written code (useful for learning, weak as a control), and can an agent fix what the gate finds (yes, and the fix goes through the same gates).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/">METR, Many SWE-bench-passing PRs would not be merged into main</a></li><li><a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk">Veracode, 2026 GenAI Code Security Report</a></li><li><a href="https://arxiv.org/abs/2602.08915">arXiv 2602.08915, agent pull requests by task type</a></li><li><a href="https://aws.amazon.com/security/security-bulletins/AWS-2025-015/">AWS security bulletin AWS-2025-015</a></li><li><a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks">GitHub, Troubleshooting required status checks</a></li><li><a href="https://github.blog/changelog/2026-10-28-copilot-code-review-merge-with-confidence-with-max-and-approvals">GitHub changelog, Copilot code review and approvals</a></li><li><a href="https://code.claude.com/docs/en/code-review">Claude Code, Code Review</a></li><li><a href="https://docs.gitlab.com/user/application_security/policies/merge_request_approval_policies/">GitLab, Merge request approval policies</a></li><li><a href="https://www.youtube.com/watch?v=dZh4NA0ol60">GitHub speakers, How to trust the code you ship (recording)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

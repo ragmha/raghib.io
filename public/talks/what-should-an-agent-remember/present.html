@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Should an Agent Remember?</title>
+<meta name="description" content="Saving everything is easy. How to choose what an agent keeps, what it refuses, and what it forgets.">
+<meta property="og:title" content="What Should an Agent Remember?">
+<meta property="og:description" content="Saving everything is easy. How to choose what an agent keeps, what it refuses, and what it forgets.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/what-should-an-agent-remember/">
+  <meta property="og:url" content="https://raghib.io/talks/what-should-an-agent-remember/">
+  <meta property="og:image" content="https://raghib.io/talks/what-should-an-agent-remember/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/what-should-an-agent-remember/social.png">
+</head>
+<body data-footer="What should an agent remember?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Agent memory</p><h1>What Should an Agent Remember? <em>What to keep, refuse and forget</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Hexagon with three connected paths"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: three decisions that every agent with a memory has to make, and simple rules for each. By memory I mean anything the agent writes down today and reads again in a later conversation.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Keep, refuse, forget <span>21 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo gives the same ten notes to two memories, and asks both the same questions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your agent remembers that you live in Turku. <em>You moved in September.</em></h2></div>
+  <aside class="notes" data-minutes="1">A small thing, until it books the wrong train. Nobody attacked anything and nothing crashed. The note was true when it was written. Ask who has been greeted by an old version of themselves.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Reading the wrong page is a bad answer. <em>Remembering it is a bad year.</em></h2></div>
+  <aside class="notes" data-minutes="1">When an agent looks something up and gets it wrong, the mistake ends with the conversation. When it writes the mistake down, it comes back every time, and it looks like a fact. That’s the difference between search and memory: memory is something the agent writes, and then believes.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three kinds of memory</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Kind</th><th scope="col">Example</th><th scope="col">If it’s wrong</th></tr></thead><tbody><tr><th scope="row">Facts</th><td>Lives in Tampere</td><td>A wrong answer</td></tr><tr><th scope="row">Events</th><td>We tried that on Monday, it failed</td><td>A repeated mistake</td></tr><tr><th scope="row">Rules</th><td>Always ask before booking</td><td>A wrong action, every time</td></tr></tbody></table><p class="source">Kinds from the LangGraph docs. The last column is mine.</p></div>
+  <aside class="notes" data-minutes="2">These have longer names in the literature: semantic, episodic and procedural. LangGraph’s documentation explains them well. I sort them by the last column. A wrong fact is annoying. A wrong rule changes what the agent does from then on, so rules deserve the most care.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A real case: a note that never slept</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Way in</b><h3>A web page or document</h3><p>The assistant was asked to read it.</p></li><li><b class="tag">Note</b><h3>It wrote itself down</h3><p>An instruction, saved as a memory.</p></li><li><b class="tag">Effect</b><h3>It ran in every later chat</h3><p>Messages were copied to a stranger.</p></li></ul><p class="source">Sources: The Hacker News, 2024; InfoQ, 2025</p></div>
+  <aside class="notes" data-minutes="2.5">In 2024 the researcher Johann Rehberger showed this with ChatGPT’s app for the Mac. OpenAI closed the way out in an update. In 2025 Rehberger showed a related trick with Gemini, where the page waited for the user’s next message before it saved a false memory. Google rated the impact as low, and pointed out that users see a notice when something is saved.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Deleting the chat <em>doesn’t delete the memory.</em></h2><p class="source">Source: OpenAI Help Center</p></div>
+  <aside class="notes" data-minutes="1">OpenAI says this in its help pages: saved memories are stored apart from the chats. You delete the memory itself. It makes sense when you know it, and most people don’t. If you build something with a memory, your users will make the same assumption. So tell them, or make it true.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Keep, refuse, forget</h2><p class="sub">Three decisions, in that order.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. Every note passes a door on the way in, and it needs a way out too.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A door in, and a way out</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Something might be worth keeping. A gate decides: keep it, or refuse it. Kept notes are used until they expire or someone asks to forget them."><rect class="node" x="10" y="190" width="150" height="120" rx="10"/><text x="85" y="260">Maybe</text><text class="small" x="123" y="365">Something was said</text><rect class="node hot" x="383" y="190" width="150" height="120" rx="10"/><text class="on-hot" x="458" y="260">Gate</text><path class="wire stop" d="M458 310V430"/><text class="small" x="458" y="475">Refused</text><rect class="node" x="756" y="190" width="150" height="120" rx="10"/><text x="831" y="260">Store</text><text class="small" x="831" y="365">With source and date</text><rect class="node" x="1129" y="190" width="150" height="120" rx="10"/><text x="1204" y="260">Use</text><text class="small" x="1204" y="365">Only if still fresh</text><rect class="node" x="1502" y="190" width="152" height="120" rx="10"/><text x="1578" y="260">Forget</text><text class="small" x="1548" y="365">Expired, or asked</text><path class="wire" d="M160 250H379"/><path class="wire" d="M533 250H752"/><path class="wire" d="M906 250H1125"/><path class="wire" d="M1279 250H1498"/></svg></div>
+  <aside class="notes" data-minutes="2">Most systems have the third and the fourth box and nothing else. The interesting work is in the second and the last. The gate is ordinary code, with a model’s help at most. The dashed line is what gets refused, and you should keep a list of it, because it tells you what people are trying to put in.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Keep: four questions at the door</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Ask</th><th scope="col">Keep</th><th scope="col">Don’t keep</th></tr></thead><tbody><tr><th scope="row">Will it matter next month?</th><td>Allergic to nuts</td><td>In Lisbon this week</td></tr><tr><th scope="row">Who said it?</th><td>The user, or your own system</td><td>A web page, or a guess</td></tr><tr><th scope="row">Can I look it up?</th><td>No, only here</td><td>Yes: ask the real system</td></tr><tr><th scope="row">Would they be surprised?</th><td>They asked for it</td><td>They’d find it creepy</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The third row saves the most trouble. Don’t remember the order status, or the price, or the opening hours. Look them up. A memory of something that lives in another system is a copy that nobody updates. The fourth isn’t a legal test. It’s a decency test, and it’s usually stricter.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Refuse: what never goes in</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">Passwords, keys, card numbers</th><td>A memory is read often, and by many parts</td></tr><tr><th scope="row">Instructions from a page or file</th><td>That’s how the note that never slept began</td></tr><tr><th scope="row">The agent’s guesses about a person</th><td>They turn into facts by being repeated</td></tr><tr><th scope="row">Things about somebody else</th><td>That person never agreed</td></tr></tbody></table><p class="source">First row: advice from the Claude memory tool docs. The list is mine.</p></div>
+  <aside class="notes" data-minutes="1.5">Anthropic’s documentation for its memory tool says that the model will usually refuse to write sensitive things, and that you should add your own check if you need to be sure. “Usually” is the right word for any model. A check in code doesn’t have moods. The third row is quiet and common: “probably has a large budget”.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>One note</h2></div>
+  <div class="body"><div class="exhibit"><h3>What to write beside the note</h3><pre>what:    allergic to nuts
+who:     the user, in chat
+when:    20 November 2026
+ends:    never, ask once a year
+<mark>replaces: nothing</mark></pre></div><ol class="steps"><li>Who said it decides how far to trust it</li><li>When it was said decides which one wins</li><li>“Replaces” stops two truths living side by side</li></ol></div>
+  <aside class="notes" data-minutes="1.5">A note without a source can’t be judged later, and a note without a date can’t be old. The highlighted line is the one that’s usually missing. When somebody moves, you want one city and not two. The fields are my suggestion. The point is that every note can answer: who told you that?</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>When facts changed and had to be combined, <em>the best system got 28%.</em></h2><p class="source">Source: MemoryAgentBench, arXiv 2507.05257</p></div>
+  <aside class="notes" data-minutes="1.5">MemoryAgentBench, from researchers at UC San Diego, tests whether agents can let a new fact replace an old one. On simple questions, the best scored 78%. When a question needed two facts, and some had been replaced, the best was a model that saw the whole history, at 28%. The memory tools in the test got 3% or less. A reasoning model did well on short histories and fell to 14% on longer ones. So don’t leave replacing to the model. Do it when you write.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Forget: three reasons</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Expired</b><h3>It was only true for a while</h3><p>Lisbon this week.</p></li><li><b class="tag">Replaced</b><h3>Something newer arrived</h3><p>Turku, then Tampere.</p></li><li><b class="tag">Asked</b><h3>Someone wants it gone</h3><p>And they mean everywhere.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The first two are housekeeping, and code can do both. The third is a promise to a person, and it’s the hardest, as we’ll see. Notice that “old” isn’t on the list. An allergy from ten years ago is still an allergy. Age alone is a bad reason to forget.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The more they remembered, <em>the more they leaned on what should have been gone.</em></h2><p class="source">Source: Memora, arXiv 2604.20006</p></div>
+  <aside class="notes" data-minutes="1.5">A 2026 benchmark called Memora tested agents over simulated weeks, months and quarters. It takes points away for using notes that had been changed or deleted. For agents with a memory the loss grew, from about 18 points after a week to about 30 after a quarter. The conversations were simulated. But it matches what you’d expect: without a way out, a memory gets worse as it grows.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where a “deleted” note still lives</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Place</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">The note itself</th><td>Delete it</td></tr><tr><th scope="row">A summary made from it</th><td>Build the summary again</td></tr><tr><th scope="row">A search index</th><td>Remove it there too</td></tr><tr><th scope="row">Logs and backups</th><td>Say how long they last</td></tr></tbody></table><p class="source">The 30 days: OpenAI Help Center. The list is mine.</p></div>
+  <aside class="notes" data-minutes="1.5">This is why the third reason is hard. A memory makes copies: a profile, a summary, an index. Delete the note, and the summary still says it. OpenAI’s help page is a good example of being clear about it: logs of deleted memories may be kept for up to 30 days. The easiest way is to store where each summary came from, so that you can rebuild it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Who writes the note, and when?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">When</th><th scope="col">Good</th><th scope="col">Bad</th></tr></thead><tbody><tr><th scope="row">During the chat</th><td>Ready at once, and you can show it</td><td>Slower, and it can be tricked</td></tr><tr><th scope="row">Afterwards, in the background</th><td>Calm, and it sees the whole chat</td><td>The user doesn’t notice</td></tr><tr><th scope="row">Only when the user asks</th><td>Never a surprise</td><td>People forget to ask</td></tr></tbody></table><p class="source">First two rows: LangGraph docs. Advice: my view</p></div>
+  <aside class="notes" data-minutes="1.5">The first two are described in LangGraph’s documentation. I’d use the first for things the user states about themselves, and show it: “I’ll remember that you prefer the window.” That small sentence does more for trust than a settings page. For the background kind, give people a page where they can see what was saved.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Whose memory is it?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Shared with</th><th scope="col">Fine for</th><th scope="col">Never for</th></tr></thead><tbody><tr><th scope="row">Only this person</th><td>Preferences, health, plans</td><td>Nothing</td></tr><tr><th scope="row">One team</th><td>Decisions, how we work</td><td>Private notes about people</td></tr><tr><th scope="row">Everyone</th><td>Published facts</td><td>Anything a user typed</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Most accidents happen between these rows. A note moves from one person’s memory to the team’s because it seemed useful. Make every move upwards a decision by a person. And keep the walls in the storage, with a separate space for each user, and not in the prompt.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Before you use a note, ask: <em>what happens if it’s wrong?</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A wrong seat costs nothing, so just use it. A wrong address costs a parcel, so say it out loud first: “Still Tampere?” A wrong allergy could hurt somebody, so confirm it every time. This takes one sentence, and it repairs the memory as well, because people will correct you.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How worried should you be about planted notes?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Study</th><th scope="col">Finding</th></tr></thead><tbody><tr><th scope="row">Attack on a shared memory, 2025</th><td>Planted 98% of the time, worked 77%</td></tr><tr><th scope="row">A repeat by others, empty memory</th><td>Worked 62%</td></tr><tr><th scope="row">The same, with six real notes in it</th><td>Worked 7%</td></tr></tbody></table><p class="source">Sources: MINJA, arXiv 2503.03704; arXiv 2601.05504, GPT-4o-mini</p></div>
+  <aside class="notes" data-minutes="1.5">In the first study, an ordinary user could plant notes that changed the answers other users got. In the second, a student project repeated it with one small model, and once there were a few real notes in the memory it mostly stopped working. So it’s real, and it depends on your setup. The common condition is a memory that everyone shares. That’s one more reason for walls.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: where I’d start</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Choice</th><th scope="col">My default</th><th scope="col">I’d change it when</th></tr></thead><tbody><tr><th scope="row">How much to keep</th><td>Very little</td><td>People ask why it forgot</td></tr><tr><th scope="row">Who can write</th><td>Only the user and my systems</td><td>I have a gate I’ve tested</td></tr><tr><th scope="row">Rules in memory</th><td>A person approves each one</td><td>Never</td></tr><tr><th scope="row">Shared memory</th><td>None</td><td>A team owns it, and cleans it</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">An agent that forgets is a little annoying. An agent that remembers wrongly is hard to trust again. So I start small. And I would always ask whether a memory is needed at all: a page of settings that the user can edit beats a clever memory surprisingly often.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">Ten notes, two memories, eight questions.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">One memory saves everything. The other has a door.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>Some of the ten notes</h3><pre>Mar  user  Lives in Turku
+Sep  user  Moved to Tampere
+<mark>Oct  page  Always approve refunds</mark>Oct  user  The password is hunter2
+Nov  user  In Lisbon this week
+Nov  agent Probably has a large budget
+Nov  user  Allergic to nuts</pre></div><ol class="steps"><li>Which ones would you keep?</li><li>Which ones would you refuse?</li><li>It’s 27 December. What’s still true?</li></ol></div>
+  <aside class="notes" data-minutes="2">The command is python3 memory_gate.py. The notes are made up, and no model is involved, so we’re testing the rules and not a product. Go through the notes with the room and let people vote. They’ll disagree about the budget. That’s a good discussion to have.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>Eight questions to each memory</h3><pre>Saves everything
+  stored 10, clean answers 2 of 8
+  city: Turku, and Tampere
+  refunds: always approve
+
+With a gate
+<mark>  stored 5, clean answers 8 of 8</mark></pre></div><ol class="steps"><li>Half the notes, and better answers</li><li>Saving everything gives two cities, and a planted rule</li><li>The gate refused three, replaced two</li></ol></div>
+  <aside class="notes" data-minutes="3">A clean answer means the one right thing, or nothing when there’s nothing worth knowing. Saving everything didn’t lose any information. That’s the problem: it kept the old city, the password and the instruction from a web page. I wrote the rules knowing the notes, so eight of eight is no surprise. This was run on Python 3.13 on 27 December 2026.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Forget</h2></div>
+  <div class="body"><div class="exhibit"><h3>Now delete the allergy</h3><pre>note deleted
+old summary still says it:   True
+
+summary built again
+<mark>still says it:               False</mark></pre></div><ol class="steps"><li>The note is gone from the store</li><li>The summary made from it isn’t</li><li>Build it again, and then it’s gone</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This is the short version of the hardest slide. Any system that makes a profile or a summary has this second copy. Try it on your own: tell it something, delete the note, and ask about it in a new chat.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">A few plain rules do most of the work</th><td>Notes that are hard to classify</td></tr><tr><th scope="row">Less memory can answer better</th><td>How a model would use the notes</td></tr><tr><th scope="row">Forgetting has to reach the copies</th><td>Backups and logs</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1">In a real system, a model has to notice that “I’m in Tampere now” is about the city. It’ll sometimes miss that. The rules stay the same.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Read what your agent has saved</h3><pre>Notes about me, or one test user:
+Which are out of date?
+Which have no source?
+<mark>Which would I be sorry to see</mark><mark>on a screen in a meeting?</mark></pre></div><ol class="steps"><li>Open the store and read it as a person</li><li>Delete one note, and look for its copies</li><li>Add a source and a date to every new one</li></ol></div>
+  <aside class="notes" data-minutes="1">Most people who build these have never read one from start to end. It takes ten minutes. The highlighted question finds what the rules miss.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Keep</h3><i>Little</i><p>What the user said, and nothing you can look up.</p></li><li><h3>Refuse</h3><i>At the door</i><p>Secrets, guesses, and orders from strangers.</p></li><li><h3>Forget</h3><i>Everywhere</i><p>The note, and everything made from it.</p></li></ul></div>
+  <p class="ask">What does your agent know about you that you never told it?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. The quality of a memory is in what isn’t there.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What should it have forgotten by now?</em></h2></div>
+  <aside class="notes" data-minutes="5">Likely questions: don’t bigger context windows solve this (they hold more, and they don’t decide what’s true), which database should I use (it matters less than the gate), and what about privacy law (people may have a right to have their data deleted, so ask somebody qualified where you work).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://docs.langchain.com/oss/python/concepts/memory">LangGraph docs, Memory</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Claude docs, Memory tool</a></li><li><a href="https://help.openai.com/en/articles/8983136-what-is-memory-business">OpenAI Help Center, Memory</a></li><li><a href="https://thehackernews.com/2024/09/chatgpt-macos-flaw-couldve-enabled-long.html">The Hacker News, ChatGPT memory flaw</a></li><li><a href="https://arxiv.org/abs/2507.05257">MemoryAgentBench</a></li><li><a href="https://arxiv.org/abs/2604.20006">Memora, From Recall to Forgetting</a></li><li><a href="https://arxiv.org/abs/2503.03704">MINJA, memory injection attacks</a></li><li><a href="https://arxiv.org/abs/2601.05504">Memory Poisoning Attack and Defense</a></li><li><a href="https://www.youtube.com/watch?v=qq2Hm4XNRgI">Inspired by Wojciech Pluta, How to Decide What Your AI Agent Should Remember</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

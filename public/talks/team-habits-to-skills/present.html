@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Team Habits Should an Agent Learn?</title>
+<meta name="description" content="How to pick the conventions worth writing down as agent skills, and how to test that they help.">
+<meta property="og:title" content="Which Team Habits Should an Agent Learn?">
+<meta property="og:description" content="How to pick the conventions worth writing down as agent skills, and how to test that they help.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/team-habits-to-skills/">
+  <meta property="og:url" content="https://raghib.io/talks/team-habits-to-skills/">
+  <meta property="og:image" content="https://raghib.io/talks/team-habits-to-skills/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/team-habits-to-skills/social.png">
+</head>
+<body data-footer="Team habits as skills">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Software delivery</p><h1>Which Team Habits Should an Agent Learn? <em>Turn review comments into skills you can test</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Hexagon with three connected paths"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: a test for which habits are worth writing down, a format that many coding agents read, and a way to find out whether it helped. It isn’t about collecting as many skills as you can.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>From habit to skill <span>23 min</span></li><li class="live">Demo <span>7 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo is a small migration that a quick search and replace gets wrong, and a check that notices.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“That works, but that’s not how <em>we do it here.”</em></h2><p class="source">Bruno Capuano, From Tribal Knowledge to Code, September 2026 livestream</p></div>
+  <aside class="notes" data-minutes="1">Bruno Capuano uses this line in a livestream on the subject, and most of us have written some version of it in a review. The code was fine. It broke a rule that isn’t written anywhere. An agent will break that rule every time, because it never hears the conversation afterwards.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Where the rules live today</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Reviews</b><h3>Comments, again</h3><p>The same correction on every tenth pull request.</p></li><li><b class="tag">Heads</b><h3>Ask the one who knows</h3><p>It works until they’re on holiday.</p></li><li><b class="tag">History</b><h3>An old pull request</h3><p>Somebody solved it once and nobody wrote it down.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Ask the room for a rule that a new colleague learns in the first month and that isn’t in any document. Those are the candidates for the rest of the talk.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Good skills raised success from 34% to 51%. <em>Not every skill was good.</em></h2><p class="source">Source: SkillsBench, arXiv 2602.12670</p></div>
+  <aside class="notes" data-minutes="2">This is SkillsBench: 87 tasks, tried with and without skills that people had written with care. That’s a large gain. In 13 of the 87 tasks, the skill made things worse. So the question isn’t whether to write things down, it’s which things.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>More wasn’t better</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What the agent was given</th><th scope="col">Change in success</th></tr></thead><tbody><tr><th scope="row">Two or three focused skills</th><td>About 19 points higher</td></tr><tr><th scope="row">Four or more skills</th><td>About 10 points higher</td></tr><tr><th scope="row">One very long, complete skill</th><td>No real change</td></tr><tr><th scope="row">A skill the model wrote for itself</th><td>About 8 to 12 points lower</td></tr></tbody></table><p class="source">Source: SkillsBench, arXiv 2602.12670, version 4, June 2026</p></div>
+  <aside class="notes" data-minutes="2">These come from the fourth version of the same paper. Read the last two rows together. A skill that covers everything did nothing useful, though only five tasks tested that, and asking the model to write its own from what it already knew did harm. The value was in what people knew and the model didn’t.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Write down what the agent can’t work out. <em>Leave out what it can.</em></h2><p class="source">See also: arXiv 2602.11988, a study of AGENTS.md files</p></div>
+  <aside class="notes" data-minutes="1">A separate study of instruction files in repositories points the same way. Overviews of the codebase didn’t help, and the extra text raised the cost by more than a fifth. Unusual practices were the useful part. If a competent stranger would do it right anyway, delete the line.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>From habit to skill</h2><p class="sub">What to encode, where to put it, and how to tell if it works.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. First the filter, then the file, then the test, then how to keep it alive.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Four questions for a habit</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Repeats</b><h3>Does it come up often?</h3><p>Once a year isn’t worth a file.</p></li><li><b class="tag">Surprises</b><h3>Would a good stranger miss it?</h3><p>If not, the agent won’t either.</p></li><li><b class="tag">Settled</b><h3>Does the team agree?</h3><p>Don’t encode an argument.</p></li><li><b class="tag">Testable</b><h3>Could you show it was broken?</h3><p>If so, you can check it.</p></li></ul></div>
+  <aside class="notes" data-minutes="2.5">The third is the uncomfortable one. Writing a skill often shows that the team never agreed, and that’s worth finding out before an agent applies one person’s taste to forty repositories. The fourth decides how much you can rely on it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Five habits, five places</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The habit</th><th scope="col">Where it belongs</th></tr></thead><tbody><tr><th scope="row">Two spaces, not four</th><td>A formatter</td></tr><tr><th scope="row">Never commit a password</th><td>A rule that blocks it</td></tr><tr><th scope="row">Run the tests with this command</th><td>Standing instructions</td></tr><tr><th scope="row">Leave these packages alone when upgrading</th><td>A skill, with a check</td></tr><tr><th scope="row">Write clean code</th><td>Nowhere</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Only one of the five is a skill. If a tool can enforce it, use the tool, because it doesn’t forget. The last row sounds harmless, but it costs space on every run and it decides nothing. The placement is my own view.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four ways to tell an agent something</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Place</th><th scope="col">When it applies</th><th scope="col">Good for</th></tr></thead><tbody><tr><th scope="row">Prompt</th><td>Now</td><td>This one task</td></tr><tr><th scope="row">Standing instructions</th><td>Every task</td><td>Commands, and a few firm rules</td></tr><tr><th scope="row">Skill</th><td>When the task matches</td><td>A procedure with traps</td></tr><tr><th scope="row">Test</th><td>After the work</td><td>Proof</td></tr></tbody></table><p class="source">Adapted from: From Tribal Knowledge to Code, September 2026</p></div>
+  <aside class="notes" data-minutes="1.5">The split comes from the same livestream, and it holds for any agent that has these. Standing instructions are read each time, so each line there costs you on every task. A skill waits until it’s needed. And only the last row tells you whether any of it was followed.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How a skill gets used</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A request is matched against skill descriptions, which loads the skill. The agent does the work and a check runs. If the check fails, it goes back to the work."><rect class="node" x="10" y="190" width="169" height="120" rx="10"/><text x="94" y="260">Request</text><rect class="node" x="376" y="190" width="237" height="120" rx="10"/><text x="494" y="260">Description</text><text class="small" x="494" y="365">Always visible, short</text><rect class="node hot" x="810" y="190" width="150" height="120" rx="10"/><text class="on-hot" x="885" y="260">Skill</text><text class="small" x="885" y="365">Loaded if it matches</text><rect class="node" x="1157" y="190" width="150" height="120" rx="10"/><text x="1232" y="260">Work</text><text class="small" x="1232" y="365">The agent’s attempt</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Check</text><text class="small" x="1579" y="365">Did it hold?</text><path class="wire" d="M179 250H372"/><path class="wire" d="M613 250H806"/><path class="wire" d="M960 250H1153"/><path class="wire" d="M1307 250H1500"/><path class="wire" d="M1579 190V90H1232V186"/><text class="small" x="1405" y="65">Failed? Fix it</text></svg></div>
+  <aside class="notes" data-minutes="1.5">At the start the agent sees only names and descriptions. The body loads if the description fits the task. So there are three places to fail: the description didn’t match, the skill was loaded and not followed, or it was followed and wrong. When a skill seems not to work, find out which of those it is before you rewrite it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Skill</h2></div>
+  <div class="body"><div class="exhibit"><h3>SKILL.md, shortened</h3><pre>name: jakarta-migration
+description: Move Java imports from
+  javax to jakarta. Use for a Spring
+  Boot 3 upgrade.
+javax.servlet  change to jakarta
+<mark>javax.sql      leave alone</mark>Not listed?    stop and ask
+Then run check.py</pre></div><ol class="steps"><li>Say when to use it, and when not to</li><li>List the traps, not the basics</li><li>End with something that can fail</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The full file is in the demo folder and it’s about a page. The highlighted line is the reason it exists. Most of the packages move and some don’t, and nothing in the names tells you which. The line after it matters too: it gives the agent permission to stop.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One format, several agents</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Agent</th><th scope="col">Folder in the repository</th></tr></thead><tbody><tr><th scope="row">GitHub Copilot</th><td>.github/skills, and the two below</td></tr><tr><th scope="row">Claude Code</th><td>.claude/skills</td></tr><tr><th scope="row">Codex</th><td>.agents/skills</td></tr></tbody></table><p class="source">Source: GitHub, Claude Code, and Codex documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">The format began at Anthropic and is now an open specification, donated to a foundation in October 2026. So the file moves between tools, although the folder differs. Extra fields that one vendor adds may be ignored by the others. Keep the important parts in the plain text, and test in each agent that your team uses.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>The description does the choosing</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">When</b><h3>Name the task</h3><p>Use words that people type, not your project’s code name.</p></li><li><b class="tag">Not when</b><h3>Name the near miss</h3><p>It stops the skill loading for similar work.</p></li><li><b class="tag">Short</b><h3>First words count</h3><p>Put the main use at the start.</p></li></ul><p class="source">Source: Agent Skills specification, and the vendors’ documentation</p></div>
+  <aside class="notes" data-minutes="1.5">If a skill never loads, this is usually why. Try it: ask for the task in five different ways, and see how many times it’s picked. Then ask for two similar tasks where it shouldn’t be. Changing one sentence here can do more than rewriting the whole body.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Four lines make a usable rule</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Rule</b><h3>What to do</h3><p>One sentence, with no “consider”.</p></li><li><b class="tag">Good</b><h3>An example to copy</h3><p>From your own code.</p></li><li><b class="tag">Bad</b><h3>The usual mistake</h3><p>So it’s recognized.</p></li><li><b class="tag">Why</b><h3>The reason</h3><p>It helps with cases you didn’t list.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The bad example is the one people leave out, and it’s often the most useful. It’s also how you check yourself. If you can’t think of a real mistake that this rule prevents, you may not need the rule.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A skill is advice. <em>The check is what makes it hold.</em></h2></div>
+  <aside class="notes" data-minutes="1">An agent can load the skill, agree with it, and still do something else. The livestream made that point as well. So if a rule matters, put a script beside it that fails when the rule is broken, and run the same script in your pipeline. Then it doesn’t matter who or what wrote the code.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Find out if it helped</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Run</th><th scope="col">What it tells you</th></tr></thead><tbody><tr><th scope="row">Real tasks, without the skill</th><td>Whether you need it at all</td></tr><tr><th scope="row">The same tasks, with it</th><td>How much it changed</td></tr><tr><th scope="row">A similar task it isn’t for</th><td>Whether it gets in the way</td></tr><tr><th scope="row">Each of them several times</th><td>Whether you’re looking at luck</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Three real tasks and five runs of each is a good start. The first row surprises people. Often the current model already gets it right, and you can throw the skill away. Keep the runs that fail, because they become the next line in the file. The numbers three and five are my own view.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>How skills go wrong</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Old</b><h3>The rule changed</h3><p>The skill still teaches last year’s way, with confidence.</p></li><li><b class="tag">Crowded</b><h3>Too many match</h3><p>The agent loads the wrong one, or four at once.</p></li><li><b class="tag">Unsafe</b><h3>It can hold scripts</h3><p>A skill from a stranger is code from a stranger.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">On the third: a skill can include commands and ask for tools to be approved in advance. GitHub’s documentation says to pre-approve a shell only for skills that you trust. Read one from the internet the way you’d read an install script. Changes to your own skills deserve a review too, because one edit changes how every agent works.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Keep it alive, or delete it</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">When</th><th scope="col">Do</th></tr></thead><tbody><tr><th scope="row">The team changes a rule</th><td>Change the skill in the same pull request</td></tr><tr><th scope="row">A new model arrives</th><td>Run your tasks again without the skill</td></tr><tr><th scope="row">Nobody can name its owner</th><td>Find one, or remove it</td></tr><tr><th scope="row">The migration is finished</th><td>Delete it</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">The last row is the easiest to forget. A migration skill has an end. If it stays after the last service has moved, it’s one more thing that can match by mistake. The second row is a small gift: some skills stop being needed.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Find your first one in an hour</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Collect</b><h3>The last 50 comments</h3><p>Review comments that asked for a change.</p></li><li><b class="tag">Group</b><h3>What repeats?</h3><p>Look for the same correction from the same people.</p></li><li><b class="tag">Choose</b><h3>Take one</h3><p>The one that cost the most, and that you can check.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">An agent is good at the first two steps, if your policy lets it read the reviews. The choice should be made by people. Don’t start with ten skills. One that works will teach you how to write the second.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d encode</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Choice</th><th scope="col">How I see it</th><th scope="col">What weakens it</th></tr></thead><tbody><tr><th scope="row">Traps in a migration</th><td>The best first skill</td><td>No check at the end</td></tr><tr><th scope="row">House style</th><td>Leave it to a formatter</td><td>Rules that no tool can express</td></tr><tr><th scope="row">An architecture overview</th><td>Skip it</td><td>A layout that misleads people</td></tr><tr><th scope="row">One owner for each skill</th><td>Not optional</td><td>An owner who’s left</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">For a single small repository, I’d write no skills at all. A few lines of standing instructions and good tests go a long way.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">A migration that looks finished.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">Five imports in one file. A quick replace, then the rule the team wrote down, then the same check on both.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>Five imports, one migration</h3><pre>import javax.servlet.http.…
+<mark>import javax.sql.DataSource;</mark>import javax.validation.Valid;
+import javax.annotation.PostConstruct;
+import javax.crypto.Cipher;</pre></div><ol class="steps"><li>Which of these should change?</li><li>Try the quick replace first</li><li>Then the rule from the skill</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Ask the room to vote on each line. The first, third, and fourth move to jakarta. The second and the last belong to Java itself and stay. Run python3 demo.py from the demo folder. It uses no model, so it doesn’t prove that an agent will follow the skill.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script printed, shortened</h3><pre>quick replace: exit 1
+  line 4 should stay javax.sql
+<mark>  line 7 should stay javax.crypto</mark>written rule: exit 0
+  ok</pre></div><ol class="steps"><li>The quick version broke two lines</li><li>The message says what to do</li><li>The same check fits in a pipeline</li></ol></div>
+  <aside class="notes" data-minutes="2.5">The quick replace looks finished, and a reviewer who’s tired could miss it. In a real project, the compiler would catch these two as well. I chose them because they’re easy to see. The check earns its place with rules that compile perfectly well, which is most of a team’s habits.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">A short rule can hold a trap</th><td>That an agent will load the skill</td></tr><tr><th scope="row">A check can explain the fix</th><td>That it helps your model</td></tr><tr><th scope="row">One script serves people and agents</th><td>That five imports are a real migration</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">To fill in the right-hand column, use the table from earlier: real tasks, with and without, several times each. It’s an afternoon’s work, and it’s the only way to know. Nobody else’s benchmark covers your team’s habits.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>One habit, five lines</h3><pre>Use this when:
+Don’t use it when:
+The mistake people make:
+What to do instead:
+<mark>How a script would notice:</mark></pre></div><ol class="steps"><li>Pick a comment you’ve written twice</li><li>Fill it in with the person who knows</li><li>Try it on one real task, with and without</li></ol></div>
+  <aside class="notes" data-minutes="1">If you can’t fill in the last line, you may still want the skill. Just know that you’re relying on advice.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Decide</h3><i>Today</i><p>Encode the surprises. Leave out what a good stranger would do.</p></li><li><h3>Check</h3><i>This week</i><p>Try a real task with the skill and without it.</p></li><li><h3>Then</h3><i>Always</i><p>Give it an owner, and delete it when the job is done.</p></li></ul></div>
+  <p class="ask">Which review comment are you tired of writing?</p>
+  <aside class="notes" data-minutes="1">Three things to take away. If people remember one, make it the second. A skill that nobody has tested is an opinion with a file name.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What does a new colleague learn in month one that nobody wrote down?</em></h2></div>
+  <aside class="notes" data-minutes="5">If nobody starts, ask the question on the slide. Likely questions: how long should a skill be (as short as the traps allow, and the specification suggests under 500 lines), can the model write it (it can draft from your review comments, and you cut), and who owns it (one named person, not a team).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2602.12670">SkillsBench, arXiv 2602.12670</a></li><li><a href="https://arxiv.org/abs/2602.11988">Study of AGENTS.md files, arXiv 2602.11988</a></li><li><a href="https://agentskills.io/specification">Agent Skills specification</a></li><li><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation">Anthropic, Donating Agent Skills</a></li><li><a href="https://code.claude.com/docs/en/skills">Claude Code, Skills</a></li><li><a href="https://learn.chatgpt.com/docs/build-skills">Codex, Build skills</a></li><li><a href="https://www.youtube.com/watch?v=qm-VbLDoMFU">Bruno Capuano, From Tribal Knowledge to Code (recording)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

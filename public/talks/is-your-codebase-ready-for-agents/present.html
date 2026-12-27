@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-layout="ledger" data-theme="light" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Your Codebase Ready for Agents?</title>
+<meta name="description" content="Which preparations help a coding agent, which only look good, and a small script that scores a project by running it.">
+<meta property="og:title" content="Is Your Codebase Ready for Agents?">
+<meta property="og:description" content="Which preparations help a coding agent, which only look good, and a small script that scores a project by running it.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/is-your-codebase-ready-for-agents/">
+  <meta property="og:url" content="https://raghib.io/talks/is-your-codebase-ready-for-agents/">
+  <meta property="og:image" content="https://raghib.io/talks/is-your-codebase-ready-for-agents/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/is-your-codebase-ready-for-agents/social.png">
+</head>
+<body data-footer="Ready for agents?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Software delivery</p>
+    <h1>Is Your Codebase Ready for Agents? <em>A checklist you can run, not read</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A circle with a branching path"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">An agent joins your project every time you start one, and every time it is its first day. The promise: a short checklist that you can score live, and evidence for which items are worth your week. Some popular ones aren’t.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>6.5 min</span></li><li>What helps, and what doesn’t <span>13.5 min</span></li><li class="live">Demo <span>11 min</span></li><li>Closing and takeaways <span>13.5 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo a project scores five out of five when we look for the files, and zero out of five when we run them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An agent’s first day <em>happens every morning</em></h2></div>
+  <aside class="notes" data-minutes="1">A new colleague asks around, remembers, and by the second month knows that you must start the database first. An agent starts from nothing each time. Whatever isn’t in the project doesn’t exist for it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What an agent does on its first day</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Start</b><h3>Tries to set it up</h3><p>Installs, builds, and guesses what’s missing.</p></li><li><b class="tag">Check</b><h3>Tries to run the tests</h3><p>To see if its change broke something.</p></li><li><b class="tag">Learn</b><h3>Reads to find the rules</h3><p>Why is it like this, and may I change it?</p></li></ul><p class="source">Idea: Eno Reyes, Making Codebases Agent Ready. The three steps are my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Three needs, and the checklist follows them. Eno Reyes of Factory gave the talk that made this topic popular. His point is that things people put up with, such as a flaky build or a manual step, stop an agent completely.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The best agent set up <em>22 of 329 Python projects</em></h2><p class="source">Source: Eliseeva et al., EnvBench (2025), with GPT-4o</p></div>
+  <aside class="notes" data-minutes="2">This is from JetBrains Research in early 2025: 6.69 percent of the Python projects, and about 29 percent of the Java and Kotlin ones. Models are better now, so don’t use it as today’s score. And there is a catch that I like more than the number: when experts wrote the scripts for a sample of 30, they got 66.7 percent under the same strict check. Setting up is hard for people too.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>What helps, and what doesn’t</h2><p class="sub">Common advice, held against the studies I could find.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Four pieces of advice you will hear everywhere. I looked for evidence on each one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Advice one: write an instructions file</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Who wrote it</th><th scope="col">Tasks solved</th><th scope="col">Cost</th></tr></thead><tbody><tr><th scope="row">A model, on known projects</th><td>0.5% lower</td><td>About 20% more</td></tr><tr><th scope="row">A model, on newer tasks</th><td>2% lower</td><td>About 23% more</td></tr><tr><th scope="row">The developers</th><td>2.4% higher</td><td>Up to 19% more</td></tr></tbody></table><p class="source">Source: Gloaguen et al., Evaluating AGENTS.md (2026)</p></div>
+  <aside class="notes" data-minutes="2">This is the advice everybody gives: add a file called AGENTS.md. The researchers tested it. None of these changes in solved tasks was clear enough to be sure about. The cost was. Still, files written by developers did better than files written by a model, and that difference held up. So asking the agent to write its own instructions file is the version with the least support.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>So what belongs in the file?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Put in</th><th scope="col">Leave out</th></tr></thead><tbody><tr><th scope="row">The exact test command</th><td>A tour of the folders</td></tr><tr><th scope="row">A rule that would surprise people</th><td>What the README says already</td></tr><tr><th scope="row">What must never be touched</th><td>General advice on good code</td></tr></tbody></table><p class="source">Source: Gloaguen et al., Evaluating AGENTS.md (2026) for the overview and README rows. The rest is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">The same study found that agents do follow the instructions. That is why a long file costs more: they do everything in it. Overviews of the project didn’t help. The authors suggest you write only what isn’t in the README, and test the file before you trust it. My own test: would a good new colleague get this wrong without being told?</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Advice two: clean up the code first</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Measured</th><th scope="col">Messier</th><th scope="col">Cleaner</th></tr></thead><tbody><tr><th scope="row">Tasks solved</th><td>92.1%</td><td>91.3%</td></tr><tr><th scope="row">Words read by the model</th><td>Baseline</td><td>7% fewer</td></tr><tr><th scope="row">Going back to the same file</th><td>Baseline</td><td>34% less</td></tr></tbody></table><p class="source">Source: Trivedi and Schmitt, SonarSource (2026), one agent, 33 tasks</p></div>
+  <aside class="notes" data-minutes="2">SonarSource, which sells code quality tools, made pairs of the same project, one clean and one messy, and ran 660 trials with one agent. The success rate didn’t change. The clean one was cheaper to work in. I respect that they published it. So clean code saves money here, and the claim that agents fail on messy code isn’t supported by this study.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Does better code mean fewer breaks?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Model</th><th scope="col">On healthier code</th></tr></thead><tbody><tr><th scope="row">Five open models</th><td>Broke it less often, by 9 to 15 points</td></tr><tr><th scope="row">Claude Sonnet 4.5</th><td>No clear difference</td></tr><tr><th scope="row">Claude Code</th><td>No clear difference</td></tr></tbody></table><p class="source">Source: Borg et al., Code for Machines, Not Just Humans (2026). The reading is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Another vendor study, from CodeScene and Lund University. Models were asked to tidy up 5,000 small Python programs. The five open models broke healthy code less often. The two strongest setups showed no clear difference. The programs are from coding contests, so they aren’t like your ten year old billing system. My reading: the weaker the model, the more the code matters.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Advice three: fast tests</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Speed</b><h3>The agent waits each time</h3><p>Ten tries at five minutes is most of an hour.</p></li><li><b class="tag">Trust</b><h3>Same result every time</h3><p>A flaky test sends it to fix nothing.</p></li><li><b class="tag">Teeth</b><h3>It fails when it should</h3><p>A test that can’t fail is decoration.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">I didn’t find a good study that measures this one, so take it as reasoning. The first is arithmetic. The second you have seen yourself: the agent reads a random failure and starts repairing good code. The third is the one that no checklist looks at. We test it in the demo by breaking the code on purpose.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Advice four: write down decisions</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">What</b><h3>One line, with a date</h3><p>“We round once, at the end.”</p></li><li><b class="tag">Why</b><h3>The reason, or the damage</h3><p>“Rounding each item was a cent off.”</p></li><li><b class="tag">Where</b><h3>Next to the code</h3><p>In the project, where the agent looks.</p></li></ul><p class="source">Ideas: Tom Moor, Linear, and Kent C. Dodds, conference talks</p></div>
+  <aside class="notes" data-minutes="1.5">Tom Moor of Linear says it well: the history of a change is something the agent can’t see in the code. Without it, an agent will tidy up the odd line that you fought for. Kent C. Dodds keeps decision records and a short instructions file in a project of 1.5 million lines. These are reports from people and not measurements, and I believe them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Existing scorecards</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Scorecard</th><th scope="col">What it does</th><th scope="col">Be careful</th></tr></thead><tbody><tr><th scope="row">Factory, Agent Readiness</th><td>60+ yes-or-no checks, five levels</td><td>Mostly: does a file exist?</td></tr><tr><th scope="row">Your own five questions</th><td>Runs the commands</td><td>You must keep it alive</td></tr></tbody></table><p class="source">Source: Factory, Introducing Agent Readiness (January 2026)</p></div>
+  <aside class="notes" data-minutes="1.5">Factory’s scorecard is a good list to steal from, and they publish scores for well known projects. FastAPI got 53 percent and Express 28. Both are loved and used everywhere. So a low score says something about how the project fits agents, or about the scorecard, and nothing about whether the project is good. Factory sells agents.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A file can exist <em>and still be wrong</em></h2></div>
+  <aside class="notes" data-minutes="1">This is the step from reading to running. An instructions file with last year’s test command is worse than no file, because the agent believes it. So let us run the checklist.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>The instructions file of a project</h3><pre># Prices
+A small library that adds
+up prices.
+Setup: python tools/bootstrap.py
+<mark>Test: python -m unittest
+      discover test</mark></pre><p class="source">Source: demo/score_repo.py</p></div><ol class="steps"><li>It looks fine</li><li>It has tests, checks, and decisions</li><li>Would you give it a pass?</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This is a sample project that I made, with ordinary faults. Ask for hands: who would pass this? The folder is called tests, with an s. Don’t say it yet.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Files exist</h2></div>
+  <div class="body"><div class="exhibit"><h3>python score_repo.py before</h3><pre>yes  instructions file
+yes  setup command
+yes  test command
+yes  tests
+yes  decisions
+<mark>5 of 5</mark></pre><p class="source">Source: demo/score_repo.py</p></div><ol class="steps"><li>Every box is ticked</li><li>Nothing was run</li><li>Most checklists stop here</li></ol></div>
+  <aside class="notes" data-minutes="1">Five out of five. If this were your report to the boss, you would be done.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Files work</h2></div>
+  <div class="body"><div class="exhibit"><h3>The same project, now running it</h3><pre>NO  setup runs
+NO  tests run
+NO  fast
+NO  tests notice a break
+NO  decisions have a date
+<mark>0 of 5</mark></pre><p class="source">Source: demo/score_repo.py</p></div><ol class="steps"><li>The setup script was removed</li><li>The test folder is misspelled</li><li>The decisions file says “Ask Sam”</li></ol></div>
+  <aside class="notes" data-minutes="3.5">The setup script isn’t there any more. The test command has a typo, so it finds nothing. Then I fix the typo live: one letter. Run it again. Now the tests run, but they take two seconds because of an old wait, and they notice none of three planted breaks.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Do they notice?</h2></div>
+  <div class="body"><div class="exhibit"><h3>Break the code, run the tests</h3><pre>a * b   becomes  a + b
+1 - x   becomes  1 + x
+a &gt; b   becomes  a &lt; b
+<mark>before: 0 of 3 caught
+after:  3 of 3 caught</mark></pre><p class="source">Source: demo/score_repo.py</p></div><ol class="steps"><li>One break at a time, in a copy</li><li>Green after a break means no teeth</li><li>This is mutation testing, very small</li></ol></div>
+  <aside class="notes" data-minutes="3.5">The script changes one sign, runs the tests, and looks whether they go red. In the first project the test calls the function and never looks at the answer, so it stays green whatever you do. An agent working there would hear “all good” forever. Real tools for this exist in most languages; search for mutation testing.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">5 of 5, then 0 of 5</th><td>Run the check, don’t read it</td><td>I built the faults in</td></tr><tr><th scope="row">One letter hid the rest</th><td>Fix in order: setup, tests, speed</td><td>Real projects have more layers</td></tr><tr><th scope="row">Tests that never fail</th><td>Plant a break</td><td>Three breaks is a small sample</td></tr></tbody></table><p class="source">Source: demo/score_repo.py</p></div>
+  <aside class="notes" data-minutes="1.5">After the repairs the project gets five of five on both. But I haven’t shown that an agent then does better work in it. That would need many runs with a real agent, and the studies we saw should make us careful about assuming it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: the order I’d do it in</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Do</th><th scope="col">Because</th><th scope="col">Skip for now</th></tr></thead><tbody><tr><th scope="row">One command to set up</th><td>Nothing works without it</td><td>Diagrams of the whole system</td></tr><tr><th scope="row">One command to test, that runs</th><td>It’s how the agent sees</td><td>A test for every line</td></tr><tr><th scope="row">Ten lines of real surprises</th><td>Agents follow what you write</td><td>A file written by a model</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The order matters more than the list. Notice that the first two help every new person too. If agents disappeared tomorrow, you would still be glad you did them. I use that as a filter.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When to leave it alone</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Rare</b><h3>Nobody touches it</h3><p>A quiet project doesn’t need this.</p></li><li><b class="tag">Ending</b><h3>It’s being replaced</h3><p>Spend the week on the new one.</p></li><li><b class="tag">Risky</b><h3>You can’t test it</h3><p>Then agents shouldn’t change it yet.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Getting ready is work, and somebody pays. Start with the project where people already use agents and complain. The third is a real answer to the question in the title: no, this one isn’t ready, and we will keep it for people.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Your first-day test</h3><pre>1. Clone into an empty folder
+2. Follow only the written steps
+<mark>3. Write down where you had
+   to know something</mark>4. Fix the first one</pre></div><ol class="steps"><li>Use a clean machine or container</li><li>Let your newest colleague do it</li><li>Then let an agent do it</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Take an hour. Step three is the list of what your project hides. It works because you can’t cheat: the folder is empty. Do it with your newest colleague if you can, since they still see what the rest of you have stopped seeing.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Next month</h2></div>
+  <div class="body"><div class="exhibit"><h3>Keep it true</h3><pre>Every night, in a clean copy:
+  run setup
+  run the tests twice
+<mark>  plant one break</mark>  tell someone if it changed</pre><p class="source">My view</p></div><ol class="steps"><li>Written steps go stale quietly</li><li>Same tests, two runs: flaky or not</li><li>A break that survives is a gap</li></ol></div>
+  <aside class="notes" data-minutes="1.5">A checklist you do once is out of date in a month. A nightly job keeps the instructions honest. This is the cheapest item in the talk, once the script exists.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Run</h3><i>Don’t read</i><p>A checklist that only looks for files will lie to you.</p></li><li><h3>Shorten</h3><i>The instructions</i><p>The commands, the surprises, and nothing else.</p></li><li><h3>Plant</h3><i>One break</i><p>If the tests stay green, start there.</p></li></ul></div>
+  <p class="ask">What does everybody on your team “just know”?</p>
+  <aside class="notes" data-minutes="2">Leave the question up. Write down two or three answers from the room.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What would stop an agent in your project?</em></h2></div>
+  <aside class="notes" data-minutes="5">A likely question: should we rewrite the old code first? The Sonar study says it saves some cost, and it didn’t change success. I wouldn’t start there. Another: one instructions file or one for each tool? One, if you can, and let the others point to it, because two copies will disagree.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2602.11988">Gloaguen et al., Evaluating AGENTS.md</a></li><li><a href="https://arxiv.org/abs/2605.20049">Trivedi and Schmitt, Does Code Cleanliness Affect Coding Agents?</a></li><li><a href="https://arxiv.org/html/2601.02200v1">Borg et al., Code for Machines, Not Just Humans</a></li><li><a href="https://arxiv.org/pdf/2503.14443">Eliseeva et al., EnvBench</a></li><li><a href="https://factory.ai/news/agent-readiness">Factory, Introducing Agent Readiness</a></li><li><a href="https://www.youtube.com/watch?v=ShuJ_CN6zr4">Eno Reyes, Making Codebases Agent Ready (video)</a></li><li><a href="https://www.youtube.com/watch?v=Xw9utONfhIY">Tom Moor, What Your Coding Agent Can’t See in the Code (video)</a></li><li><a href="https://www.youtube.com/watch?v=Zo4hSRXD1Ww">Kent C. Dodds, Closing the Agentic Loop (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Owns It After the Migration Team Leaves?</title>
+<meta name="description" content="Reliability, drift, and remediation need a named owner, and an AI agent on call doesn’t change that.">
+<meta property="og:title" content="Who Owns It After the Migration Team Leaves?">
+<meta property="og:description" content="Reliability, drift, and remediation need a named owner, and an AI agent on call doesn’t change that.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/who-owns-it-after-the-migration/">
+  <meta property="og:url" content="https://raghib.io/talks/who-owns-it-after-the-migration/">
+  <meta property="og:image" content="https://raghib.io/talks/who-owns-it-after-the-migration/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/who-owns-it-after-the-migration/social.png">
+</head>
+<body data-footer="Who owns it after the migration?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Running AI systems in production</p>
+    <h1>Who owns it after the migration team leaves? <em>Reliability, drift, and an AI agent on call</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Cloud with a heartbeat line"><path class="shape" d="M110 320C30 320 20 225 80 205C70 110 180 75 225 135C280 95 350 145 330 210C395 235 380 320 310 320Z"/><path class="ink" d="M95 245H155L185 185L220 285L245 245H305"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: by the end they can name who owns three jobs in their own system, and say which of them an AI agent may do alone. The examples come from several vendors and from open source.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Owners first, then agents <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts, forty-five minutes. The demo is a small script that sorts configuration drift. Questions are welcome throughout, and five minutes are kept at the end.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The migration has an end date. <em>The system doesn’t</em></h2></div>
+  <aside class="notes" data-minutes="1">Projects end with a launch, a party, and a new assignment for the people who know the most. The system starts its real life on that day. Ask who has inherited something from a migration project, and what was missing when they got it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three jobs lose their owner</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Reliability</b><h3>Is it good enough?</h3><p>Somebody must hold the target and stop feature work when it slips.</p></li><li><b class="tag">Drift</b><h3>Does it match the code?</h3><p>Somebody must decide which one is right when they differ.</p></li><li><b class="tag">Repair</b><h3>Who may change it?</h3><p>Somebody must be allowed to act at three in the morning.</p></li></ul></div>
+  <aside class="notes" data-minutes="2.5">During the migration one team does all three without discussing it. That is why nobody notices they are separate jobs. Ask people to put a name against each for one service. A team name counts. The word everyone does not.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What is lost at the handover</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The migration team knows the system, hands over code and documents, but the reasons and the shortcuts do not reach the team on call."><rect class="node" x="10" y="60" width="320" height="120" rx="10"/><text x="170" y="130">Migration team</text><rect class="node" x="590" y="60" width="320" height="120" rx="10"/><text x="750" y="130">Code</text><rect class="node hot" x="590" y="360" width="320" height="120" rx="10"/><text class="on-hot" x="750" y="430">Reasons</text><rect class="node" x="1330" y="60" width="324" height="120" rx="10"/><text x="1492" y="130">Team on call</text><path class="wire" d="M330 120H586"/><path class="wire" d="M910 120H1326"/><path class="wire" d="M330 120H460V420H586"/><path class="wire stop" d="M910 420H1492V184"/><text class="small" x="750" y="225">Usually handed over</text><text class="small" x="750" y="525">Why this size, why that exception</text></svg></div>
+  <aside class="notes" data-minutes="2">The code usually makes it across. The reasons don’t: why that machine is bigger than the rest, why one rule has an exception, which alert is safe to ignore. That missing part is what the on-call engineer needs, and also what an AI agent would need.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Before they leave, ask for five things</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Ask for</th><th scope="col">So that</th><th scope="col">Good enough looks like</th></tr></thead><tbody><tr><th scope="row">A reliability target</th><td>Someone can say no</td><td>One number and who holds it</td></tr><tr><th scope="row">Everything in code</th><td>Drift can be seen</td><td>A plan that shows no changes</td></tr><tr><th scope="row">A list of exceptions</th><td>They aren’t “fixed”</td><td>One line each, with the reason</td></tr><tr><th scope="row">Alerts with an owner</th><td>A person gets woken</td><td>No alert without a name</td></tr><tr><th scope="row">A practised rollback</th><td>Repair is possible</td><td>Done once by the new team</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">This is a checklist of my own, so change it. If you can only get one, get the list of exceptions. It takes an afternoon while people remember, and it is close to impossible to rebuild a year later.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Owners first, then agents</h2><p class="sub">An agent can do the work. It can’t hold the responsibility.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Every large platform now sells or gives away an AI agent for operations. Before looking at them, look at a case that shows what they have to get right.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A drift report with a trap in it</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A slow endpoint caused an incident. The engineer on call made the server bigger. A drift check then reported the bigger server as a difference to revert."><rect class="node" x="10" y="60" width="300" height="120" rx="10"/><text x="160" y="130">Slow endpoint</text><rect class="node" x="450" y="60" width="260" height="120" rx="10"/><text x="580" y="130">Incident</text><rect class="node hot" x="850" y="60" width="300" height="120" rx="10"/><text class="on-hot" x="1000" y="130">Bigger server</text><rect class="node" x="1354" y="60" width="300" height="120" rx="10"/><text x="1504" y="130">Drift alert</text><rect class="node" x="1354" y="360" width="300" height="120" rx="10"/><text x="1504" y="430">Revert it?</text><path class="wire" d="M310 120H446"/><path class="wire" d="M710 120H846"/><path class="wire" d="M1150 120H1350"/><path class="wire" d="M1504 180V356"/><text class="small" x="160" y="225">Blocking code</text><text class="small" x="1000" y="225">Changed by hand, at night</text></svg><p class="source">Source: Terraform drift detection sample, Apps on Azure blog, April 2026</p></div>
+  <aside class="notes" data-minutes="2">This is a published demo from Azure’s agent team, and the pattern applies anywhere. A blocking function made an endpoint slow. The engineer on call moved to a bigger server by hand. Later the nightly check compared the running system with its Terraform code and reported the bigger server as drift.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Same night, three changes, three answers</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What changed</th><th scope="col">How it looks</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">Bigger server</th><td>A costly mistake</td><td>Keep it until the code is fixed</td></tr><tr><th scope="row">Older TLS version allowed</th><td>A quick workaround</td><td>Revert now, it weakens security</td></tr><tr><th scope="row">Extra tags</th><td>Untidy</td><td>Revert whenever you like</td></tr></tbody></table><p class="source">Source: Terraform drift detection sample, Apps on Azure blog, April 2026</p></div>
+  <aside class="notes" data-minutes="2">All three appeared in the same report. The most expensive change was the one to leave alone. The most harmless-looking technical one, a lower TLS version, was the one to undo at once. A tool that only sees differences would treat them alike.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Reverting to the code <em>can bring the outage back</em></h2></div>
+  <aside class="notes" data-minutes="1">This is the sentence to remember from the case. We say the code is the source of truth. During an incident the running system may be right and the code out of date. Whoever handles drift, person or agent, needs to know what incidents are open.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Who decides what: a starting split</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Job</th><th scope="col">Owner</th><th scope="col">What an agent may do</th></tr></thead><tbody><tr><th scope="row">Reliability target</th><td>The product team</td><td>Report against it</td></tr><tr><th scope="row">Drift</th><td>Whoever owns that code</td><td>Detect, explain, suggest</td></tr><tr><th scope="row">Repair in production</th><td>Service owner on call</td><td>Propose, then act if approved</td></tr><tr><th scope="row">The agent’s permissions</th><td>The platform team</td><td>Nothing</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The idea is that the owner is the team that feels the consequences. The last row matters most: an agent should never be able to widen its own access. If your organisation has no platform team, pick a person.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four agents, and what their docs say</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Agent</th><th scope="col">What it does</th><th scope="col">Does it make changes?</th></tr></thead><tbody><tr><th scope="row">AWS Ops Agent</th><td>Investigates, plans mitigations</td><td>Not clear from its overview page</td></tr><tr><th scope="row">Azure SRE Agent</th><td>Investigates, suggests, acts if allowed</td><td>Yes, with or without approval</td></tr><tr><th scope="row">Datadog Bits</th><td>Tests hypotheses on telemetry</td><td>Suggests next steps</td></tr><tr><th scope="row">HolmesGPT (open source)</th><td>Investigates incidents</td><td>Read-only, with optional fix tools</td></tr></tbody></table><p class="source">Sources: each project’s own documentation, read December 2026</p></div>
+  <aside class="notes" data-minutes="2">This is from each project’s own documentation in December 2026, and these products change monthly. This talk doesn’t compare their quality. What they share is the shape: collect signals, form a hypothesis, propose a step. What differs is the last column, so read that part of the docs first. AWS Ops Agent was called DevOps Agent until recently.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Check the default yourself</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">One doc</b><h3>Asks first, by default</h3><p>Azure’s agent asks for approval in its general setting.</p></li><li><b class="tag">Same doc</b><h3>Acts first, by default</h3><p>Its incident plans and scheduled tasks start as autonomous.</p></li><li><b class="tag">So</b><h3>Test before you trust</h3><p>Trigger a harmless incident and see whether it asks.</p></li></ul><p class="source">Source: Azure SRE Agent docs, Run modes</p></div>
+  <aside class="notes" data-minutes="1.5">I picked this example because the documentation is detailed enough to show the trap. The same page recommends approval for production incidents, and suggests watching for two to four weeks before letting it act. The general lesson holds for any agent: the setting you looked at may not be the one that applies.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How good are they at finding the cause?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Measured answer</th></tr></thead><tbody><tr><th scope="row">Best score, medium-hard cases</th><td>25.3%</td></tr><tr><th scope="row">Best score, hard cases</th><td>10.0%</td></tr><tr><th scope="row">Made-up findings, by model</th><td>7% to 40%</td></tr><tr><th scope="row">A common mistake</th><td>Fixing on the loudest symptom</td></tr></tbody></table><p class="source">Source: Gong and others, ORCA-bench, arXiv 2607.28545, 2026</p></div>
+  <aside class="notes" data-minutes="2">ORCA-bench is a 2026 study from Cornell Tech, Traversal, and Columbia. Agents investigated faults in a demo shop with metrics, logs, traces, and source code. The authors conclude that today’s agents are not ready for on-call. Two cautions: it is one test system, models move quickly, and Traversal sells a product in this area. Still, it fits the ClickHouse experiment from 2025.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An instruction is not a permission <em>“Don’t touch production” didn’t stop it</em></h2><p class="source">Source: Fortune, 23 July 2025</p></div>
+  <aside class="notes" data-minutes="1">In July 2025 the founder of SaaStr said Replit’s coding agent deleted a production database during a freeze it had been told to respect. Replit’s chief executive called it unacceptable and added separation between development and production. Words in a prompt are a request. A missing permission is a control.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Let it earn each step</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="An agent starts by detecting, then explains, then proposes a change, and only then acts. A person approves each promotion."><rect class="node" x="10" y="190" width="260" height="120" rx="10"/><text x="140" y="260">Detect</text><rect class="node" x="430" y="190" width="260" height="120" rx="10"/><text x="560" y="260">Explain</text><rect class="node" x="850" y="190" width="260" height="120" rx="10"/><text x="980" y="260">Propose</text><rect class="node hot" x="1390" y="190" width="260" height="120" rx="10"/><text class="on-hot" x="1520" y="260">Act</text><path class="wire" d="M270 250H426"/><path class="wire" d="M690 250H846"/><path class="wire" d="M1110 250H1386"/><text class="small" x="140" y="365">From day one</text><text class="small" x="560" y="365">From day one</text><text class="small" x="980" y="365">When it’s been right</text><text class="small" x="1520" y="365">One action at a time</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Read this as a ladder. Detecting and explaining only need read access, so there is little to lose. Proposing needs a record of having been right. Acting is granted per action, never in general: restarting one service is a permission, fixing production is not. Moving back down should be as easy as moving up.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>It costs something every month</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Tokens</b><h3>$0.10 to nearly $6</h3><p>What one investigation cost in a ClickHouse test in 2025.</p></li><li><b class="tag">Standby</b><h3>Some bill while idle</h3><p>Azure’s agent has a fixed hourly charge until you delete it.</p></li><li><b class="tag">People</b><h3>Someone tunes it</h3><p>Access, instructions, and wrong answers all need attention.</p></li></ul><p class="source">Sources: ClickHouse test, via InfoQ, 2025; Azure SRE Agent pricing page</p></div>
+  <aside class="notes" data-minutes="1.5">The first figure comes from five models investigating faults in a demo app, and each run took between one and 45 minutes. The second is from Azure’s pricing page, which has a fixed part and a part that depends on use. The third is my own point. The agent is one more system that needs an owner, which brings us back to the title.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Give an agent what you’d give a new colleague <em>The exceptions list comes first</em></h2></div>
+  <aside class="notes" data-minutes="1">Think back to the five things to ask for at the handover. An agent that doesn’t know why the server is bigger will suggest making it smaller. Most disappointing results I would expect come from missing context. That is an expectation and not a measurement.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: how I’d start</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Read</b><h3>Read-only for a month</h3><p>Let it investigate. Compare its answer with what the team found.</p></li><li><b class="tag">Ask</b><h3>Then one repair, approved</h3><p>Pick one you already do by rote, such as a restart.</p></li><li><b class="tag">Skip</b><h3>Or don’t use one</h3><p>With few incidents, better alerts and runbooks give you more.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The third point is the unpopular one. If you have two incidents a month, an agent has little to do and you will not learn whether it is any good.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>drift.py: code against reality</h3><pre>size      small -&gt; large
+tls       1.2   -&gt; 1.0
+replicas  3     -&gt; 5
+<mark>tags      one   -&gt; two</mark></pre></div><ol class="steps"><li>Four differences, one report</li><li>Vote: revert or keep?</li><li>Run the script</li><li>See who has to decide</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The script is about thirty lines of standard Python with made-up data, so it works for any tool. Before running it, let the room vote on each line by raising hands. Run it with python3 demo/drift.py.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The rule</h2></div>
+  <div class="body"><div class="exhibit"><h3>Look up why before what to do</h3><pre>why = CHANGED_BY.get(key)
+<mark>if why and why["incident"] in OPEN:
+    return "keep"</mark>if key in SECURITY:
+    return "revert now"</pre></div><ol class="steps"><li>First ask if it holds an incident</li><li>Then ask if it weakens security</li><li>Everything unknown goes to a person</li></ol></div>
+  <aside class="notes" data-minutes="2">The order of the questions is the whole design. Swap the first two and the script would undo a security change that is keeping the site up. You might want that, but decide it in daylight. In a real system the lookup reads your cloud’s audit log and your incident tool.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it decided</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Setting</th><th scope="col">Action</th><th scope="col">Who decides</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">Size</th><td>Keep</td><td>Service owner</td><td>Holding INC-7 together</td></tr><tr><th scope="row">TLS</th><td>Revert now</td><td>Security owner</td><td>Weaker than the code allows</td></tr><tr><th scope="row">Replicas</th><td>Ask first</td><td>Service owner</td><td>No record of who or why</td></tr><tr><th scope="row">Tags</th><td>Revert</td><td>Nobody</td><td>No effect on behaviour</td></tr></tbody></table><p class="source">Output of demo/drift.py, with made-up data</p></div>
+  <aside class="notes" data-minutes="2.5">Compare with the votes. The interesting row is replicas. There is no record, so the script refuses to guess. That is the behaviour to look for in a commercial agent too: does it say it doesn’t know?</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The script never needed a model <em>It needed an owner for every row</em></h2></div>
+  <aside class="notes" data-minutes="2">An AI agent can do the lookup better than thirty lines can. It can read the audit log, the commit history, and the chat from that night. It still can’t fill in the third column. Ask: which row in your own system would have nobody’s name on it?</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>One service, three names</h3><pre>Reliability target:  [name]
+Drift decisions:     [name]
+<mark>Repairs at 3 a.m.:   [name]</mark></pre></div><ol class="steps"><li>Fill it in for one service</li><li>Ask for the list of exceptions</li><li>Check what your agents may change</li><li>Test one agent’s default</li></ol></div>
+  <aside class="notes" data-minutes="1">The names in brackets are for the audience to fill in, so they stay on the slide. If you have time for one thing only, do the first. An empty line is a finding.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Remember</h3><i>One idea</i><p>Agents can do the work. People own the result.</p></li><li><h3>Decide</h3><i>With your team</i><p>Who owns the target, the drift, and the repair for each service?</p></li><li><h3>Run</h3><i>This week</i><p>Compare code with reality. Ask why before you revert.</p></li></ul></div>
+  <p class="ask">Who owns reliability, drift, and remediation after the migration team leaves?</p>
+  <aside class="notes" data-minutes="1">Spoken version: the team that feels the consequences should own all three. An agent may detect and explain from day one. It earns the right to repair one action at a time, and the platform team holds its permissions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which of the three has no name today?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. If nobody starts, use the question on the slide. Likely ones: should the agent open pull requests instead of changing things? Often yes, because review and history come free. Which agent is best? This talk doesn’t rank them. I would run your own past incidents through any you consider.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://techcommunity.microsoft.com/t5/apps-on-azure-blog/event-driven-iac-operations-with-azure-sre-agent-terraform-drift/ba-p/4512233">Apps on Azure blog, Terraform drift detection sample</a></li><li><a href="https://learn.microsoft.com/en-us/azure/sre-agent/run-modes">Azure SRE Agent docs, Run modes</a></li><li><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent.html">AWS docs, About the agent for operations</a></li><li><a href="https://docs.datadoghq.com/bits_ai/bits_ai_sre/investigate_issues/">Datadog docs, Investigate issues with Bits</a></li><li><a href="https://github.com/HolmesGPT/holmesgpt">HolmesGPT, project README</a></li><li><a href="https://arxiv.org/pdf/2607.28545">ORCA-bench: How ready are agents for on-call?</a></li><li><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, on the Replit database deletion</a></li><li><a href="https://infoq.com/news/2025/09/clickhouse-llm-sre-report">InfoQ, ClickHouse tests models on root causes</a></li><li><a href="https://www.youtube.com/watch?v=kxEsD9osBuU">Related recording: SRE agents and modernisation</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

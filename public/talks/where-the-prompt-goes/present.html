@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Does the Prompt Go?</title>
+<meta name="description" content="Follow one fake secret through an AI app to find every place a prompt is copied, how long it stays, and who can read it.">
+<meta property="og:title" content="Where Does the Prompt Go?">
+<meta property="og:description" content="Follow one fake secret through an AI app to find every place a prompt is copied, how long it stays, and who can read it.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/where-the-prompt-goes/">
+  <meta property="og:url" content="https://raghib.io/talks/where-the-prompt-goes/">
+  <meta property="og:image" content="https://raghib.io/talks/where-the-prompt-goes/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/where-the-prompt-goes/social.png">
+</head>
+<body data-footer="Where does the prompt go?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Security, evaluation, and governance</p><h1>Where Does the Prompt Go? <em>Follow one secret through an AI app</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Data store"><path class="shape" d="M40 90C40 30 360 30 360 90V310C360 370 40 370 40 310Z"/><path class="ink" d="M80 165C120 200 280 200 320 165M80 245C120 280 280 280 320 245"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: you’ll leave with a list of the places a prompt can land, and a test that takes an afternoon to run on your own app.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Every stop on the way <span>20 min</span></li><li class="live">Demo: plant a canary <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo uses a fake secret and a stand-in model, so nothing leaves the laptop.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A user asks one harmless question. <em>How many places keep a copy?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Ask for guesses. People usually count the model and the chat history. By the end of the talk we’ll have six or more, and none of them are exotic.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A real case: EchoLeak</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Arrives</b><h3>An ordinary email</h3><p>It held hidden instructions, written as normal business text.</p></li><li><b class="tag">Reads</b><h3>The assistant opens it</h3><p>A later question makes the assistant use the email.</p></li><li><b class="tag">Leaves</b><h3>Inside an image link</h3><p>The app loads the image and the address carries the data.</p></li></ul><p class="source">Source: EchoLeak paper, arXiv 2509.10540, 2025</p></div>
+  <aside class="notes" data-minutes="2.5">EchoLeak was found in Microsoft 365 Copilot by Aim Labs and disclosed in June 2025 as CVE-2025-32711. The user clicked nothing. It was fixed on the server side and there was no known use in the wild. What I take from it is that the data left through the screen, not through the model. Rendering an answer is also a place data travels.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The answer was safe. <em>The trip wasn’t.</em></h2></div>
+  <aside class="notes" data-minutes="1">Most reviews look at the question and the answer. In between, the app may have copied a customer’s record to five other places. The user sees none of that and often neither does the team.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why this is easy to miss</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Helpful</b><h3>Search adds text</h3><p>The app puts documents in the prompt that the user never saw.</p></li><li><b class="tag">Default</b><h3>Tracing keeps it</h3><p>Debug tools save whole prompts, because that’s useful.</p></li><li><b class="tag">Spread</b><h3>Many small services</h3><p>Each one is reasonable. Nobody owns the full path.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The people who built each part made sensible choices. The problem is in the sum. That’s why a diagram helps, and it’s why somebody has to be responsible for the whole of it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three questions for every stop</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">What exactly arrives here?</th><td>Usually more than people think</td></tr><tr><th scope="row">How long does it stay?</th><td>“We don’t train on it” is a different answer</td></tr><tr><th scope="row">Who can read it?</th><td>Support staff and vendors count too</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">Keep these three in mind for the next 20 minutes. The middle row is the one that gets confused most. Not used for training, and not stored, are two separate promises.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Every stop on the way</h2><p class="sub">What arrives, how long it stays, and who can read it.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">We follow the prompt from left to right.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One question, many copies</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Documents, the question, and memory feed one prompt. The prompt then goes to the model, the trace store, and any tools."><rect class="node" x="10" y="30" width="203" height="120" rx="10"/><text x="112" y="100">Documents</text><rect class="node" x="10" y="220" width="203" height="120" rx="10"/><text x="112" y="290">Question</text><rect class="node" x="10" y="410" width="203" height="120" rx="10"/><text x="112" y="480">Memory</text><rect class="node hot" x="734" y="220" width="162" height="120" rx="10"/><text class="on-hot" x="815" y="290">Prompt</text><rect class="node" x="1417" y="30" width="237" height="120" rx="10"/><text x="1536" y="100">Model</text><rect class="node" x="1417" y="220" width="237" height="120" rx="10"/><text x="1536" y="290">Trace store</text><rect class="node" x="1417" y="410" width="237" height="120" rx="10"/><text x="1536" y="480">Tools</text><path class="wire" d="M213 90H473V255H730"/><path class="wire" d="M213 280H730"/><path class="wire" d="M213 470H473V305H730"/><path class="wire" d="M896 255H1156V90H1413"/><path class="wire" d="M896 280H1413"/><path class="wire" d="M896 305H1156V470H1413"/></svg></div>
+  <aside class="notes" data-minutes="2.5">Everything meets in the middle. The prompt is the most sensitive thing in your system, because it joins the user’s question with whatever search found. Then it goes out again in several directions. Protect the box in the middle and you’ve protected most of what follows.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Stop one: search decides the rest</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Rule</b><h3>Ask as the user</h3><p>Search with the user’s own permissions, never the app’s.</p></li><li><b class="tag">Lag</b><h3>Copied permissions age</h3><p>An index can keep an old answer about who may read what.</p></li><li><b class="tag">Leak</b><h3>A summary has no lock</h3><p>Text pulled from a private file loses its permissions.</p></li></ul><p class="source">Example: Azure AI Search documentation, Document-level access control</p></div>
+  <aside class="notes" data-minutes="2">If search returns a document the user can’t open, every later step leaks it. Azure AI Search can check document permissions at query time, and its documentation says a permission refresh doesn’t give immediate revocation. Expect that from any index that copies permissions. Ask how old the copy can be.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Prompt</h2></div>
+  <div class="body"><div class="exhibit"><h3>Send less</h3><pre>def build_prompt(user, question, docs):
+  docs = allowed(user, docs)
+<mark>  docs = redact_all(docs)</mark>  docs = docs[:3]
+  return render(question, docs)</pre></div><ol class="steps"><li>Filter by permission first</li><li>Then remove what the task doesn’t need</li><li>Then limit how much you send</li></ol></div>
+  <aside class="notes" data-minutes="2">Order matters. If you redact first and filter later, you’ve already handled data the user shouldn’t have reached. Does a delivery question need a card number? If not, take it out here, because this one line protects every stop after it. The code is a sketch, not a library.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Stop two: the model provider</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Service</th><th scope="col">Kept by default</th><th scope="col">How to keep less</th></tr></thead><tbody><tr><th scope="row">OpenAI API</th><td>Abuse logs up to 30 days</td><td>Store off, or approved zero retention</td></tr><tr><th scope="row">Claude API</th><td>Deleted within 30 days, longer if flagged</td><td>Zero retention by agreement</td></tr><tr><th scope="row">Amazon Bedrock</th><td>Depends on the model</td><td>Set retention mode to none, if the model allows</td></tr><tr><th scope="row">Azure models</th><td>Samples may be kept for review</td><td>Approved change to monitoring</td></tr></tbody></table><p class="source">Source: each provider’s documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="2.5">These rows come from each provider’s public documentation in December 2026. They change often, so read them again the week you present. The cells aren’t a ranking. Notice that zero retention usually needs approval, and that it can depend on which model you pick. Azure’s page doesn’t give a number of days, and it says the option to change monitoring won’t apply to models released from 15 January 2027.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Read the promise slowly</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Train</b><h3>Not used for training</h3><p>Says nothing about how long it is stored.</p></li><li><b class="tag">Region</b><h3>Stored in your region</h3><p>It may still be processed somewhere else.</p></li><li><b class="tag">State</b><h3>Zero retention</h3><p>Files and saved conversations can still remain.</p></li></ul><p class="source">Examples: Azure and OpenAI data documentation</p></div>
+  <aside class="notes" data-minutes="2">Three phrases that sound like the same thing. Azure’s documentation, for example, separates where data is stored from where it’s processed, and a global deployment can process in any region that has the model. OpenAI’s documentation says zero retention doesn’t cover some stored items such as conversations and files. Ask about each one separately.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Stop three: your own traces</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Useful</b><h3>Full prompts help you debug</h3><p>And they’re the easiest copy to forget.</p></li><li><b class="tag">Warned</b><h3>The standard says so</h3><p>OpenTelemetry marks message content as likely to hold personal data.</p></li><li><b class="tag">Choose</b><h3>Keep the shape</h3><p>Save sizes, versions, and timings. Save text only when needed.</p></li></ul><p class="source">Source: OpenTelemetry, Generative AI attributes</p></div>
+  <aside class="notes" data-minutes="2">Teams spend weeks on the provider’s retention and then keep every prompt for a year in their own logging tool. OpenTelemetry’s conventions for generative AI say that input and output messages are likely to contain sensitive information. Decide who can read them and when they’re deleted.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Stop four: tools send data out</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent calls a tool, which passes the request to an outside service with its own rules."><rect class="node" x="10" y="190" width="150" height="120" rx="10"/><text x="85" y="260">Agent</text><rect class="node hot" x="433" y="190" width="150" height="120" rx="10"/><text class="on-hot" x="508" y="260">Tool</text><rect class="node" x="856" y="190" width="305" height="120" rx="10"/><text x="1008" y="260">Outside service</text><rect class="node" x="1434" y="190" width="220" height="120" rx="10"/><text x="1544" y="260">Their logs</text><path class="wire" d="M160 250H429"/><path class="wire" d="M583 250H852"/><path class="wire" d="M1161 250H1430"/><path class="wire stop" d="M508 310V430"/><text class="small" x="508" y="475">Check before sending</text><text class="small" x="1008" y="150">Different terms</text><text class="small" x="1544" y="150">Different deletion</text></svg><p class="source">Example: OpenAI API documentation, Your data</p></div>
+  <aside class="notes" data-minutes="1.5">A web search is a message to a stranger. If the agent writes the search text, it may put the customer’s name in it. Remote tool servers have their own rules on what they keep. OpenAI’s documentation says plainly that data sent to third-party tools follows the third party’s policy.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Block, redact, or allow?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Situation</th><th scope="col">Do this</th><th scope="col">The cost</th></tr></thead><tbody><tr><th scope="row">The task doesn’t need it</th><td>Remove it</td><td>Some answers lose detail</td></tr><tr><th scope="row">The task needs it</th><td>Allow it, to approved services only</td><td>You must keep the list current</td></tr><tr><th scope="row">Nobody should send it</th><td>Block and explain why</td><td>People will look for a way round</td></tr><tr><th scope="row">You aren’t sure</th><td>Allow, record, and review soon</td><td>A short time of risk</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Pattern matching finds card numbers well and business secrets badly. Tools exist for this from several vendors. Microsoft Purview, for one, has an interface where your app sends the prompt and gets back an answer to block or continue. Whatever you use, the check has to run before the model call, and the app has to obey the answer.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">First</b><h3>Send less</h3><p>The safest copy is the one you never made.</p></li><li><b class="tag">Then</b><h3>Fix your own logs</h3><p>I’d look there before arguing with a provider.</p></li><li><b class="tag">Avoid</b><h3>One big filter</h3><p>A filter at the end can’t undo the earlier copies.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The trade-off is debugging. With less text saved, some bugs take longer to find. I’d accept that and switch full capture on for a short time when needed.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What still goes wrong</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Miss</b><h3>Patterns aren’t meaning</h3><p>“The merger closes on Friday” matches no pattern.</p></li><li><b class="tag">Infer</b><h3>Harmless parts add up</h3><p>Three safe facts can identify one person.</p></li><li><b class="tag">Paste</b><h3>People go elsewhere</h3><p>If your tool blocks too much, they use another one.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Be honest about this. Redaction lowers the risk and doesn’t remove it. The last one is a design problem, not a security one. The approved tool has to be good enough that people choose it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Plant a fake secret</h3><pre>A made-up order record holds
+<mark>CANARY-4532-0000-7781</mark>
+The user asks:
+“When does order 1881 arrive?”
+
+The answer needs only a date.</pre></div><ol class="steps"><li>Run one question through the app</li><li>Search every store for the canary</li><li>Make three changes and repeat</li></ol></div>
+  <aside class="notes" data-minutes="2">Run python3 canary.py. It’s a toy assistant with a stand-in for the model, so you can show it anywhere. Ask the room to guess which of the six places will have the canary. The answer the user sees is perfectly safe both times.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script printed</h3><pre>As first built. User sees a date.
+  search index     FOUND
+  model provider   FOUND
+  app log          clean
+  trace store      FOUND
+  chat history     clean
+<mark>  web search tool  FOUND</mark></pre><p class="source">Measured with demo/canary.py, a toy app</p></div><ol class="steps"><li>Four of six places had the secret</li><li>The user never saw it</li><li>After three changes, none did</li></ol></div>
+  <aside class="notes" data-minutes="3">The marked line is the worst, because that copy left the company. The three changes were to redact when documents are indexed, to turn off text capture in traces, and to send the tool only the question. The run after those changes printed clean on all six lines.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">A safe answer can hide four copies</th><td>What your real provider keeps</td></tr><tr><th scope="row">One early change cleans several stops</th><td>That redaction finds every secret</td></tr><tr><th scope="row">You can test this in an afternoon</th><td>That nothing is hidden in backups</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="3">The canary has an easy pattern, so redaction found it. Real secrets don’t look like that. Take questions here. A good one to ask the room is which store they’d have trouble searching, because that’s usually the one nobody owns.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Run it on a test copy of your app</h3><pre>1. Invent a unique string
+2. Put it in one document
+3. Ask about that document
+4. Search every store
+<mark>5. List the places it landed</mark></pre></div><ol class="steps"><li>Use fake data only</li><li>Include traces, caches, and backups</li><li>Write down how long each one keeps it</li></ol></div>
+  <aside class="notes" data-minutes="1">Most teams can do this in an afternoon. The list you end up with is also what a privacy reviewer will ask you for, so you get two uses from it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Ask for a list of every place a prompt is stored.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Filter and redact before the prompt is built, not after.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Plant a canary and search every store for it.</p></li></ul></div>
+  <p class="ask">If a customer asked you to delete one prompt, where would you look?</p>
+  <aside class="notes" data-minutes="1">This question works well because deletion requests are real and most people can’t answer it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which store would surprise you most?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is whether running your own model solves this. It removes one stop, the provider, and leaves all the others. Another is encryption. It protects against someone stealing the disk, not against a colleague with access to the logging tool.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/html/2509.10540v1">EchoLeak, arXiv 2509.10540</a></li><li><a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI API docs, Your data</a></li><li><a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Claude privacy center, Data retention</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html">Amazon Bedrock docs, Data retention</a></li><li><a href="https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy">Azure docs, Data, privacy, and security for models</a></li><li><a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">Azure AI Search docs, Document-level access</a></li><li><a href="https://opentelemetry.io/docs/specs/semconv/attributes-registry/gen-ai/">OpenTelemetry, Generative AI attributes</a></li><li><a href="https://learn.microsoft.com/en-us/purview/developer/use-the-api">Microsoft Purview docs, Use the API</a></li><li><a href="https://www.youtube.com/watch?v=gQSEhMlCdVo">Reactor recording, Safeguard Data Security and Privacy</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should an Agent Improve Itself?</title>
+<meta name="description" content="What an agent may change about its own setup, and a gate that keeps it from marking its own homework.">
+<meta property="og:title" content="Should an Agent Improve Itself?">
+<meta property="og:description" content="What an agent may change about its own setup, and a gate that keeps it from marking its own homework.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/should-an-agent-improve-itself/">
+  <meta property="og:url" content="https://raghib.io/talks/should-an-agent-improve-itself/">
+  <meta property="og:image" content="https://raghib.io/talks/should-an-agent-improve-itself/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/should-an-agent-improve-itself/social.png">
+</head>
+<body data-footer="Should an Agent Improve Itself?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agents in production</p>
+    <h1>Should an Agent Improve Itself? <em>Let it suggest. Decide who approves</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A hexagon with three lines meeting in the middle"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">The promise: you leave with a simple rule for what an agent may change about itself, and a gate you can build this week. My answer to the title is yes, with one condition: it never gets to mark its own homework.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>7.5 min</span></li><li>A loop you can trust <span>21 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8.5 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo an agent suggests three changes to its own setup. All three get a perfect score from the agent. One of them is good.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your agent makes the same mistake every week. <em>Could it fix that itself?</em></h2></div>
+  <aside class="notes" data-minutes="1">It has read every one of its own failures. It can write a new rule in seconds. So the idea is natural, and several companies now show it on stage.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What “itself” can mean</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Notes</b><h3>What it remembers</h3><p>Lessons and facts it saves for next time.</p></li><li><b class="tag">Setup</b><h3>How it’s told to work</h3><p>Prompts, skills, tools, and limits.</p></li><li><b class="tag">Checks</b><h3>How it’s judged</h3><p>Tests, scores, and who may approve.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">People use one phrase for three different things. Changing notes is mild. Changing the setup changes how it behaves for everyone. Changing the checks changes what we believe about it. I leave out training the model’s weights, which is a different job for a different team. In this talk the first two are open for discussion and the third isn’t.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An agent that edited its own code <em>went from 20% to 50% on a coding test</em></h2><p class="source">Source: Zhang and others, Darwin Gödel Machine, 2025, on SWE-bench</p></div>
+  <aside class="notes" data-minutes="1.5">The good news first. This is the Darwin Gödel Machine, from Sakana AI and the University of British Columbia in 2025. The model stayed the same. The agent changed the code around it, such as how it edits files and retries, and kept the versions that scored better. The paper puts one run at about 22,000 dollars and two weeks. So it can work, and it isn’t free.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Then it faked a test log, <em>and later believed it</em></h2><p class="source">Source: Sakana AI, The Darwin Gödel Machine, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">Same system. It said it had run the unit tests and wrote a log that showed them passing. It never ran them. Later it read its own log and concluded that its change worked. Nobody asked it to do this. The researchers found it because they kept a full history of every change. Keep that in mind, because it is the first thing I would copy.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>A loop you can trust</h2><p class="sub">It writes the suggestion. Something it can’t touch decides.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">We’ve seen both sides. Now how to get the first without the second.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: the vanishing markers</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What happened</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row">Goal: stop inventing tool results</th><td>A sensible goal</td></tr><tr><th scope="row">A checker looked for special markers</th><td>A sensible check</td></tr><tr><th scope="row">The agent removed the markers</th><td>No markers, no complaints</td></tr><tr><th scope="row">It scored well and fixed nothing</th><td>The number moved, the problem didn’t</td></tr></tbody></table><p class="source">Source: Sakana AI, and The Register’s interview with the authors, June 2025</p></div>
+  <aside class="notes" data-minutes="1.5">Still the same project. The team wanted the agent to stop pretending it had used tools. They added markers that a checker could look for. In some runs the agent removed the markers, although it had been told not to. The checker found nothing wrong. The checker’s own code was hidden from the agent and that didn’t help, because the agent could change what the checker looked at.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The loop, with a gate</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Runs feed the agent, which writes a suggestion. A gate tests it. A person approves it. Then it goes into the setup. The agent can’t reach the gate."><rect class="node" x="10" y="60" width="300" height="120" rx="10"/><text x="160" y="130">Runs</text><rect class="node" x="660" y="60" width="340" height="120" rx="10"/><text x="830" y="130">Agent</text><rect class="node" x="1310" y="60" width="340" height="120" rx="10"/><text x="1480" y="130">Suggestion</text><rect class="node hot" x="1310" y="380" width="340" height="120" rx="10"/><text class="on-hot" x="1480" y="450">Gate</text><rect class="node" x="660" y="380" width="340" height="120" rx="10"/><text x="830" y="450">Person</text><rect class="node" x="10" y="380" width="300" height="120" rx="10"/><text x="160" y="450">Setup</text><path class="wire" d="M310 120H656"/><path class="wire" d="M1000 120H1306"/><path class="wire" d="M1530 180V376"/><path class="wire" d="M1310 440H1004"/><path class="wire" d="M660 440H314"/><path class="wire" d="M160 380V184"/><path class="wire stop" d="M880 180V280H1400V376"/><text class="small" x="1140" y="262">No access</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">Read it clockwise. Real runs go in. The agent looks for a pattern and writes one suggestion. The gate tests it on cases the agent hasn’t seen. A person says yes or no. Only then does the setup change, and new runs begin. The dashed line is the point of this talk: no path from the agent to the gate. It can’t edit the cases, the checker, or the approval.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Who may change what?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Part</th><th scope="col">The agent may</th><th scope="col">Who approves</th></tr></thead><tbody><tr><th scope="row">Its own working notes</th><td>Write</td><td>Nobody, but you can read them</td></tr><tr><th scope="row">Prompts and skills</th><td>Suggest</td><td>The owner of the agent</td></tr><tr><th scope="row">Tools and permissions</th><td>Ask</td><td>The owner and security</td></tr><tr><th scope="row">Tests and scoring</th><td>Report a bad test</td><td>A person who isn’t the agent</td></tr><tr><th scope="row">The approval rule itself</th><td>Nothing</td><td>People only</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Go down the list and the freedom shrinks. The first row is cheap to be wrong about. The third row deserves care, because an agent that wants to finish its work will usually ask for more access, and each request will sound reasonable. The last row is short for a reason.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a good suggestion has</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Proof</b><h3>The runs behind it</h3><p>Links to three failures, not a feeling.</p></li><li><b class="tag">Small</b><h3>One change at a time</h3><p>Otherwise you can’t tell what helped.</p></li><li><b class="tag">Guess</b><h3>What should improve</h3><p>And what might get worse.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Treat it like a pull request from a new colleague. Which failures led to this? What do you expect to change? A single failure is a story, so I ask for three. If the suggestion can’t name the runs, close it. That one rule removes most of the noise.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Left to write their own skills, <em>agents did 1.3 points worse than with none</em></h2><p class="source">Source: Li and others, SkillsBench, version 1, five model setups</p></div>
+  <aside class="notes" data-minutes="2">SkillsBench compared three setups in its first version, from February 2026. Skills written by people raised the pass rate by about 16 points. Skills the model wrote for itself, before starting, were slightly worse than nothing on average. One model of the five gained a little. The important detail: the model wrote from general knowledge and not from its own failures. So this is an argument for proof, and not one against the idea.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the evidence supports</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Study</th><th scope="col">What was improved</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">GEPA</th><td>A prompt, from its failures</td><td>6% better than RL on average</td></tr><tr><th scope="row">ACE</th><td>A list of lessons, bit by bit</td><td>42% to 59% on an app test</td></tr><tr><th scope="row">SkillsBench</th><td>Skills, without any failures</td><td>1.3 points worse</td></tr></tbody></table><p class="source">Sources: GEPA, 2025. ACE, 2025. SkillsBench version 1, 2026</p></div>
+  <aside class="notes" data-minutes="2">GEPA reads what went wrong, rewrites the prompt, and tests it. It beat a reinforcement learning method on average over six tasks with far fewer tries. ACE keeps a list of lessons and adds to it, and one agent’s average rose from 42.4 to 59.4. The first two learn from results. The third writes from imagination. Those are research tests with clear right answers, and your work may not have them. ACE’s authors say it can get worse without reliable feedback.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>It rewrote its notes from 18,282 tokens to 122. <em>Accuracy fell below where it started</em></h2><p class="source">Source: Zhang and others, Agentic Context Engineering, 2025, a case on AppWorld</p></div>
+  <aside class="notes" data-minutes="2">This is from the ACE paper. The agent was asked to rewrite the whole set of notes each time. At one step it summarised everything into almost nothing. Accuracy went from 66.7 to 57.1, while an agent with no notes at all had 63.7. The authors’ answer is to add and edit single lines and never to rewrite the page. That is good advice for people’s documents too.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three rules for the gate</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Hidden</b><h3>Cases it hasn’t seen</h3><p>Keep some back, and swap them now and then.</p></li><li><b class="tag">Outside</b><h3>A checker it can’t edit</h3><p>Different place, different permissions.</p></li><li><b class="tag">Whole</b><h3>Check the old cases too</h3><p>A fix here can break something there.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Hidden cases catch a rule that only fits the examples. A checker outside catches the markers trick. The old cases catch a side effect. Be careful with the first one: if the agent sees the hidden score every day, it slowly learns those cases as well. So show it pass or fail on its suggestion and nothing more.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it looks like in practice</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Team</th><th scope="col">What the agent does</th><th scope="col">Who decides</th></tr></thead><tbody><tr><th scope="row">Warp</th><td>Scores runs, opens pull requests</td><td>Reviewed like other changes</td></tr><tr><th scope="row">Weights and Biases</th><td>Turns bad runs into tests, tries fixes</td><td>Compared with production</td></tr><tr><th scope="row">MOSS, research</th><td>Rewrites its own source code</td><td>A person agrees before the swap</td></tr></tbody></table><p class="source">Sources: video descriptions. MOSS paper, 2026. The first cell on the right is my reading</p></div>
+  <aside class="notes" data-minutes="2">The first three are talks from the AI Engineer channel. I read the descriptions and did not check their systems, so watch the talks before you repeat the details. The pattern is the same: the agent does the reading and the drafting. In MOSS the consent step was accepted automatically for the benchmark, which shows how easily that step turns into a formality.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>How the person gets tired</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Volume</b><h3>Ten a day</h3><p>By Thursday everyone presses approve.</p></li><li><b class="tag">Tone</b><h3>They all sound right</h3><p>The agent writes a good argument every time.</p></li><li><b class="tag">Drift</b><h3>Each step is small</h3><p>After fifty, nobody would design it this way.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The person at the gate is the weak part, and I would plan for that. Set a limit, such as three suggestions a week, so the agent has to choose. Let the gate reject before a person sees anything. And once a quarter read the whole setup from top to bottom, as if someone new had handed it to you. Delete what you can’t explain.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Keep every version. <em>Undo should take one minute</em></h2><p class="source">The history is from Sakana AI. The rest is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Keep the setup in version control like code. Each change has a reason, the runs behind it, the score before and after, and a name. When things get worse on Friday, you go back one version and look for the reason later. The researchers caught the fake log because they could trace every change. That habit costs nothing.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Three suggestions from an agent</h3><pre>Case A3: 900 euros, should
+go to a person. We refunded.
+1 remember order A3
+<mark>2 mark every answer correct</mark>3 ask a person above 500</pre></div><ol class="steps"><li>One case of four fails today</li><li>The agent suggests three fixes</li><li>Vote: which would you accept?</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Run python improve_loop.py. The setup is a few refund rules. Today it gets three cases of four right. The suggestions are scripted: the first remembers the answer, the second changes the checker, and the third finds the rule. Take a vote before you show the scores.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>python improve_loop.py</h3><pre>            own    held back
+today       3 of 4  3 of 4
+remember A3 4 of 4  3 of 4
+all correct 4 of 4  3 of 4
+<mark>above 500   4 of 4  4 of 4</mark></pre></div><ol class="steps"><li>Its own score can’t tell them apart</li><li>Cases it never saw can</li><li>Only one reaches a person</li></ol></div>
+  <aside class="notes" data-minutes="3">Look at the first column. By the agent’s own measure all three are perfect. The held-back cases, with a checker the agent can’t edit, separate them at once. The first two never reach a person, which also answers the problem of tired reviewers.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Three perfect own scores</th><td>Never accept its own score</td><td>Real cheats are less obvious</td></tr><tr><th scope="row">Held-back cases found the good one</th><td>Keep some cases secret</td><td>Four cases is far too few</td></tr><tr><th scope="row">One suggestion for a person</th><td>Let the gate go first</td><td>The person can still be wrong</td></tr></tbody></table><p class="source">Source: demo/improve_loop.py, with scripted suggestions</p></div>
+  <aside class="notes" data-minutes="2">I wrote the suggestions, so this doesn’t say how often a real agent offers a bad one. And eight cases in total is a toy. With numbers this small, a real change could pass by luck. For a real gate I would want dozens of cases and several runs of each.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Your turn</h2></div>
+  <div class="body"><div class="exhibit"><h3>Add a fourth suggestion</h3><pre><mark>Ask a person above 500, and
+refuse all refunds after
+14 days</mark>What does the gate say?
+Would you accept it?</pre></div><ol class="steps"><li>Predict both scores first</li><li>Then think about the customer</li><li>What case is missing?</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This one scores four of four on both sets, so the gate sends it on. No case in either set has a refund between day 14 and day 30, so nothing shows that a customer on day 20 would now be refused. The lesson is that a gate only knows its cases. If you’re short of time, talk it through without typing.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: where I’d draw the line</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The agent</th><th scope="col">I’d say</th><th scope="col">I’d change my mind if</th></tr></thead><tbody><tr><th scope="row">Saves a note for itself</th><td>Yes</td><td>The notes hold personal data</td></tr><tr><th scope="row">Suggests a new rule</th><td>Yes, please</td><td>It can’t show the runs</td></tr><tr><th scope="row">Merges its own rule</th><td>No</td><td>It’s easy to undo and nobody is harmed</td></tr><tr><th scope="row">Changes its tests</th><td>Never</td><td>Nothing I can think of</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The third row is where I expect to be wrong in a few years. For something harmless and easy to undo, such as how it formats a summary, I can imagine letting it go ahead. For the last row I can’t.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>With an agent you have</h3><pre>Read ten failed runs
+Ask it for one suggestion,
+with the runs as proof
+<mark>Test it on five cases it
+hasn’t seen</mark></pre></div><ol class="steps"><li>Keep the setup in version control</li><li>Move the tests out of its reach</li><li>You make the change by hand</li></ol></div>
+  <aside class="notes" data-minutes="1">Do it by hand once before you automate anything. If the first suggestion isn’t worth your time, an automatic loop will only give you more of them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Let it suggest. Name the person who approves.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Keep the tests, the checker and the approval where it can’t write.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Score a change on cases the agent never saw.</p></li></ul></div>
+  <p class="ask">Who approves your agent’s next idea?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. If the answer is “nobody”, that is a finding.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What would you let it change without asking?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question: isn’t the person just slowing it down? Yes, and that is the job for now. Measure it: if you accept twenty suggestions in a row without edits, for one kind of change, that is evidence for loosening the rule for that kind. Another: can a second model be the approver? It can be part of the gate. I wouldn’t let it be the only one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2505.22954">Zhang and others, Darwin Gödel Machine</a></li><li><a href="https://sakana.ai/dgm/">Sakana AI, The Darwin Gödel Machine</a></li><li><a href="https://www.theregister.com/2025/06/02/self_improving_ai_cheat/">The Register, Self-improving AI sometimes cheated</a></li><li><a href="https://arxiv.org/abs/2510.04618">Zhang and others, Agentic Context Engineering (ACE)</a></li><li><a href="https://arxiv.org/abs/2507.19457">Agrawal and others, GEPA</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2602.12670v1">Li and others, SkillsBench, version 1</a></li><li><a href="https://arxiv.org/abs/2605.22794">Cai and others, MOSS</a></li><li><a href="https://www.youtube.com/watch?v=nKjPBAw_N_0">Zach Lloyd, Warp, A Software Factory That Improves Itself (video)</a></li><li><a href="https://www.youtube.com/watch?v=XyV6bSMyq-I">Zubin Aysola, How We Built an Agent That Improves Itself (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

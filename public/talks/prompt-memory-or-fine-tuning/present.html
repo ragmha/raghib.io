@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt, Memory, or Fine-Tuning?</title>
+<meta name="description" content="Four questions that decide where a piece of knowledge belongs, and what it costs to change it later.">
+<meta property="og:title" content="Prompt, Memory, or Fine-Tuning?">
+<meta property="og:description" content="Four questions that decide where a piece of knowledge belongs, and what it costs to change it later.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/prompt-memory-or-fine-tuning/">
+  <meta property="og:url" content="https://raghib.io/talks/prompt-memory-or-fine-tuning/">
+  <meta property="og:image" content="https://raghib.io/talks/prompt-memory-or-fine-tuning/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/prompt-memory-or-fine-tuning/social.png">
+</head>
+<body data-footer="Prompt, Memory, or Fine-Tuning?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Building with models</p>
+    <h1>Prompt, Memory, or Fine-Tuning? <em>Three places to put what you know</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A cylinder with two curved lines"><path class="shape" d="M40 90C40 30 360 30 360 90V310C360 370 40 370 40 310Z"/><path class="ink" d="M80 165C120 200 280 200 320 165M80 245C120 280 280 280 320 245"/></svg>
+  <aside class="notes" data-minutes="1">The promise: four questions that tell you where a piece of knowledge belongs, and what it costs to change your mind later. By memory I mean anything the model looks up when it needs it: documents, a database, saved notes. By fine-tuning I mean training an existing model further on your own examples.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>8 min</span></li><li>Choosing the place <span>22.5 min</span></li><li class="live">Demo <span>6 min</span></li><li>Closing and takeaways <span>8.5 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo I put one fact in all three places, change it, and then try to forget it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“The model doesn’t know our products. <em>Let’s train it”</em></h2></div>
+  <aside class="notes" data-minutes="1">A sentence I expect many of you have heard. It sounds right: it doesn’t know, so teach it. Most of the time the answer is to let it look the product up. This talk is about why, and about the cases where training is the right call.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The three places</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Place</th><th scope="col">What it is</th><th scope="col">Like a new colleague’s</th></tr></thead><tbody><tr><th scope="row">Prompt</th><td>Text sent with every request</td><td>Note on the desk</td></tr><tr><th scope="row">Memory</th><td>Looked up when it’s needed</td><td>Filing cabinet</td></tr><tr><th scope="row">Weights</th><td>Trained into the model</td><td>Habits</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The comparison isn’t perfect but it holds quite far. You can swap a note in a second. A filing cabinet can hold a lot, and you can lock a drawer. Habits work without looking anything up, and they are hard to change and hard to explain. Keep the word habits. It is the short version of this talk.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Where they go wrong</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Prompt</b><h3>It gets crowded</h3><p>Forty rules, and two of them disagree.</p></li><li><b class="tag">Memory</b><h3>It finds the wrong page</h3><p>The answer is only as good as the search.</p></li><li><b class="tag">Weights</b><h3>It’s sure, and out of date</h3><p>No source, and no easy way to fix it.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Every place has its own failure. A crowded prompt gets rules ignored. A bad search gives a well-written answer from the wrong document. A trained model answers with last year’s facts and has no source to show. When something is wrong, ask which of the three it looks like before you change anything.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>One big provider closed its door. <em>OpenAI ended self-serve fine-tuning on 15 December 2026</em></h2><p class="source">Source: OpenAI, Deprecations, read December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">This month. Its documentation says the fine-tuning API and the dashboard have shut down. Models that were already trained keep working until their base model is retired. Others still offer training, such as Amazon Bedrock for a list of models, and you can train open models yourself. I take one lesson from it: a trained model is tied to a base model that somebody else can retire. Check these facts again on the day of the talk.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Choosing the place</h2><p class="sub">Ask how the knowledge behaves, not which tool is newest.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the method: what the evidence says, four questions, and the cases for training.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real comparison: new facts</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Model, 2023</th><th scope="col">As it was</th><th scope="col">Looked up</th><th scope="col">Trained</th><th scope="col">Both</th></tr></thead><tbody><tr><th scope="row">Mistral 7B</th><td>48%</td><td>88%</td><td>59%</td><td>83%</td></tr><tr><th scope="row">Llama 2 7B</th><td>35%</td><td>59%</td><td>39%</td><td>52%</td></tr><tr><th scope="row">Orca 2 7B</th><td>46%</td><td>88%</td><td>57%</td><td>83%</td></tr></tbody></table><p class="source">Source: Ovadia and others, Fine-Tuning or Retrieval?, 2024</p></div>
+  <aside class="notes" data-minutes="2">Ovadia and others asked three models about news from after their training. Looking it up won clearly each time. Training on the same text helped a little. Doing both was worse than only looking it up, for all three. The trained column is their better version, where each fact was written in many ways. These are small, older models and facts from Wikipedia, so take the direction from it and not the exact numbers.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>New facts are learned slowly. <em>And learning them can teach it to make things up</em></h2><p class="source">Source: Gekhman and others, 2024</p></div>
+  <aside class="notes" data-minutes="2">Gekhman and others trained a model with a mix of facts it already knew and facts it didn’t. The new ones took longer to learn. As they were learned, the model became more likely to give wrong answers to other questions. The effect grew with the share of new facts. Stopping the training early limited it. This was one model on short questions, but it is a good reason to be careful with facts.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Train habits. <em>Look up facts</em></h2><p class="source">Sources: Ghosh and others, 2024. Srivastava, Stop Fine-Tuning to Fix Retrieval Problems. Wording is mine</p></div>
+  <aside class="notes" data-minutes="1.5">If you remember four words, take these. Another study, by Ghosh and others, found that a common light form of training mostly changed how answers begin and their style, and added little knowledge. Anant Srivastava makes the same point in his talk with the word reflexes. So training isn’t bad at its job. We often give it the wrong job.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four questions, in order</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Does it change often, differ by reader, or need a source? Then memory. Is it short and always needed? Then prompt. Is it a habit with many examples? Then training. Otherwise the prompt."><rect class="node" x="10" y="60" width="330" height="120" rx="10"/><text x="175" y="130">Changes?</text><rect class="node" x="450" y="60" width="330" height="120" rx="10"/><text x="615" y="130">Who may see?</text><rect class="node" x="890" y="60" width="330" height="120" rx="10"/><text x="1055" y="130">Need proof?</text><rect class="node" x="1330" y="60" width="320" height="120" rx="10"/><text x="1490" y="130">A habit?</text><rect class="node hot" x="450" y="370" width="330" height="120" rx="10"/><text class="on-hot" x="615" y="440">Memory</text><rect class="node" x="1110" y="370" width="220" height="120" rx="10"/><text x="1220" y="440">Prompt</text><rect class="node" x="1390" y="370" width="260" height="120" rx="10"/><text x="1520" y="440">Training</text><path class="wire" d="M340 120H446"/><path class="wire" d="M780 120H886"/><path class="wire" d="M1220 120H1326"/><path class="wire" d="M175 180V430H446"/><path class="wire" d="M615 180V366"/><path class="wire" d="M1055 180V430H784"/><path class="wire" d="M1410 180V275H1220V366"/><path class="wire" d="M1570 180V366"/><text class="small" x="393" y="95">No</text><text class="small" x="833" y="95">No</text><text class="small" x="1273" y="95">No</text><text class="small" x="215" y="285">Yes</text><text class="small" x="655" y="285">Yes</text><text class="small" x="1015" y="285">Yes</text><text class="small" x="1300" y="255">No</text><text class="small" x="1610" y="285">Yes</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">Start at the left. Does it change, say more than once a quarter? Is it only for some people? Will someone ask where the answer came from? One yes and it goes into memory. If all three are no, ask whether it’s a habit that you can show in hundreds of examples and that a prompt couldn’t teach. If so, consider training. For everything else, a line in the prompt will do.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Five things a shop knows</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Knowledge</th><th scope="col">Place</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">Prices and stock</th><td>Memory</td><td>They change today</td></tr><tr><th scope="row">A customer’s orders</th><td>Memory</td><td>Only that customer may see them</td></tr><tr><th scope="row">The refund policy</th><td>Memory</td><td>Someone will ask for the source</td></tr><tr><th scope="row">“Be brief, and use euros”</th><td>Prompt</td><td>Short, and always true</td></tr><tr><th scope="row">Sort mail into 12 of our labels</th><td>Prompt, then maybe training</td><td>A habit, with many examples</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Go down the list and ask the room for the place before you give yours. The policy is the one people argue about, because it’s short and could sit in the prompt. I put it in memory since it changes, and a customer may ask to see it. The last one is the only candidate for training, and I would still try a prompt first. These are made-up examples.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What each one costs you later</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">When you need to</th><th scope="col">Prompt</th><th scope="col">Memory</th><th scope="col">Training</th></tr></thead><tbody><tr><th scope="row">Change a fact</th><td>Edit a line</td><td>Edit a record</td><td>Train again, test again</td></tr><tr><th scope="row">Forget a person</th><td>Delete a line</td><td>Delete a record</td><td>No reliable quick way</td></tr><tr><th scope="row">Show a source</th><td>No</td><td>Yes</td><td>No</td></tr><tr><th scope="row">Change the model</th><td>Test again</td><td>Mostly keep it</td><td>Start again</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Teams compare the cost of building. I would compare the cost of changing. Look at the second row. If personal data went into training and someone asks you to remove it, you probably have to train again without it. The last row is the lesson from this month: when the base model goes away, so does your work on it, though you keep the examples.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Who may see it?</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Prompt</b><h3>Everyone gets it</h3><p>Whatever is in there can come out.</p></li><li><b class="tag">Memory</b><h3>You can check first</h3><p>Search with the user’s own access.</p></li><li><b class="tag">Weights</b><h3>No lock on it</h3><p>The model can’t tell who is asking.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">This question decides more cases than any other in a company. In memory you can check the person’s access before the model sees a thing. In the prompt or in the weights there is no such check, so treat both as readable by every user. Salaries in a trained model are salaries for everyone.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When training is right</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Habit</b><h3>The same job, many times</h3><p>A fixed format, a label, a way of using tools.</p></li><li><b class="tag">Scale</b><h3>Millions of calls</h3><p>A small trained model can be cheaper and faster.</p></li><li><b class="tag">Proof</b><h3>You tried a good prompt</h3><p>And you can measure the gap that’s left.</p></li></ul><p class="source">My view. Google Cloud, Top five tuning use cases, for the reasons in the notes</p></div>
+  <aside class="notes" data-minutes="2">I want all three before I would start. Google lists the reasons its customers tune Gemini, and format, cost, and speed are among them. They also list accuracy and fewer made-up answers, so not everybody agrees with me about the limits. The third point is the one people skip: without a measured gap you can’t say whether training closed it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A small model learned to look before it asked. <em>It beat one with about 60 times its size</em></h2><p class="source">Source: Snorkel AI, 2026, on its own benchmarks</p></div>
+  <aside class="notes" data-minutes="2">This is Snorkel, with a model of 4 billion parameters against one with 235 billion, on questions about financial tables. The training taught it to check which tables exist, look at the columns, and try again after an error. They put the cost at under 500 dollars a run. Snorkel sells training data and wrote part of the tests, so it’s their claim. But see what was trained: a habit and not a fact. The facts stayed in the database.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>They work together</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Weights</b><h3>How to work</h3><p>Look up first, answer in this format.</p></li><li><b class="tag">Memory</b><h3>What is true today</h3><p>Prices, policies, and this customer.</p></li><li><b class="tag">Prompt</b><h3>What matters now</h3><p>The task and the rules for this request.</p></li></ul><p class="source">Source for the figures in the notes: Soylu, Potts and Khattab, 2024. The split is my view.</p></div>
+  <aside class="notes" data-minutes="2">It isn’t a contest. In one study, improving the prompt and training in turns beat training alone by up to 60 percent, and beat improving the prompt alone by only up to 6. Those were small models. I read it as: do the prompt first, since that’s where most of the gain was, and training adds a little on top.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Wrong answer? Look here first</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">Try</th></tr></thead><tbody><tr><th scope="row">Right style, wrong fact</th><td>It didn’t find the page</td><td>Fix the search</td></tr><tr><th scope="row">Right fact, wrong format</th><td>The instruction is unclear</td><td>An example in the prompt</td></tr><tr><th scope="row">An old fact, said with confidence</th><td>It’s in the weights</td><td>Look it up, and say so in the prompt</td></tr><tr><th scope="row">Good at first, worse later</th><td>The prompt has grown</td><td>Remove rules</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Take this one with you. Before you say “let’s train it”, open ten wrong answers and look at what the model was given. If the right page wasn’t there, training would hide the problem and not solve it. That check takes an hour.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>One fact in three places</h3><pre>returns close after 30 days
+
+<mark>The policy changes to 14</mark>
+Then forget that it was
+ever 30</pre></div><ol class="steps"><li>Put it in a prompt, a record, and a model</li><li>Change it in each</li><li>Count the work</li><li>Look for the old fact</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Run python three_places.py. The model is a tiny word counter that learns which word follows which. It isn’t a language model, and I say so at the start. It shows one thing only: training adds to what is there, it doesn’t replace a row. Ask how many new examples it will need after 40 old ones.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Change it</h2></div>
+  <div class="body"><div class="exhibit"><h3>python three_places.py</h3><pre>prompt  1 edit      says 14
+record  1 edit      says 14,
+        from policy v2
+<mark>weights 10 examples says 30, 80%
+        30 examples says 30, 57%
+        50 examples says 14, 56%</mark></pre></div><ol class="steps"><li>One edit, twice</li><li>Ten new examples change nothing</li><li>After 50 it says 14, but only just</li></ol></div>
+  <aside class="notes" data-minutes="2.5">The prompt and the record take one edit each, and the record can say which version it came from. The model has seen the old rule 40 times. After ten new examples it still says 30, and is 80 percent sure. It needs more new examples than old ones to change its mind, and even then it’s close. A real model behaves differently in the details, so don’t quote these numbers.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Forget it</h2></div>
+  <div class="body"><div class="exhibit"><h3>The same run, last part</h3><pre>Is 30 still there?
+prompt   no
+record   no
+<mark>weights  yes, 44% of what
+         it learned</mark></pre><p class="source">Source: demo/three_places.py, a word counter and not a language model</p></div><ol class="steps"><li>Two are clean</li><li>The third gives the new answer</li><li>And still holds the old one</li></ol></div>
+  <aside class="notes" data-minutes="2">This is the part to remember if you work with personal data. The model says 14, so a quick test passes. The old fact is still inside. With a real model you can’t even count it like this. Here, only training again from the start without it would remove it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: where I’d start</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Situation</th><th scope="col">I’d start with</th><th scope="col">I’d change my mind if</th></tr></thead><tbody><tr><th scope="row">It doesn’t know our facts</th><td>Memory</td><td>The search is good and it still fails</td></tr><tr><th scope="row">It writes in the wrong style</th><td>Three examples in the prompt</td><td>They cost too much at our volume</td></tr><tr><th scope="row">A simple job, a million times</th><td>A small model and a good prompt</td><td>A measured gap that data can close</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Notice that training isn’t in the middle column. It is in the right one, as something the evidence leads you to. If your team trains models for a living, you will disagree with me, and I’d like to hear it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For one wrong answer</h3><pre>What was the model given?
+Was the right page there?
+<mark>Does the fact change, and
+who may see it?</mark>Move it to the right place</pre></div><ol class="steps"><li>Open ten wrong answers</li><li>Sort them by the table</li><li>Fix the largest group first</li></ol></div>
+  <aside class="notes" data-minutes="1">You need no new tools for this. Keep the ten answers, because they become your test when you do consider training.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Before you fund training, ask what the model was given.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>If it changes, is private, or needs a source, look it up.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Change one fact, and count what you have to touch.</p></li></ul></div>
+  <p class="ask">What have you trained in that you’d like back out?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. It is a slightly uncomfortable one, and that is fine.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Where does your most important fact live?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question: can’t I just put everything in a very long prompt? If it’s small and the same for everyone, yes, and that is often the best start. It gets slower and dearer as it grows, and it doesn’t solve who may see what. Another: what about notes that an agent saves about users? That’s memory, so the same questions apply: who may see it, and how do you delete it?</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2312.05934">Ovadia and others, Fine-Tuning or Retrieval?</a></li><li><a href="https://arxiv.org/abs/2405.05904">Gekhman and others, Fine-Tuning on New Knowledge and Hallucinations</a></li><li><a href="https://arxiv.org/abs/2402.05119">Ghosh and others, Limitations of Instruction Tuning</a></li><li><a href="https://arxiv.org/abs/2407.10930">Soylu, Potts and Khattab, Fine-Tuning and Prompt Optimization</a></li><li><a href="https://developers.openai.com/api/docs/deprecations">OpenAI, Deprecations</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-model-fine-tuning.html">Amazon Bedrock, Customize a model with fine-tuning</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://cloud.google.com/transform/top-five-gen-ai-tuning-use-cases-gemini-hundreds-of-orgs">Google Cloud, Top five tuning use cases</a></li><li><a href="https://snorkel.ai/blog/how-tool-discipline-let-a-4b-model-outsmart-a-235b-giant-on-financial-tasks/">Snorkel AI, How tool discipline let a 4B model outsmart a 235B one</a></li><li><a href="https://www.youtube.com/watch?v=qflLT3SoVbw">Anant Srivastava, Stop Fine-Tuning to Fix Retrieval Problems (video)</a></li><li><a href="https://www.youtube.com/watch?v=TNwJ1LMiENk">Kobie Crawford, Stop Making Models Bigger, Make Them Behave (video)</a></li><li><a href="https://www.youtube.com/watch?v=T-42NrYjwxM">Alexander Shevchenko, Our Smaller Model Beat Opus (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

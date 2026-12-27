@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove Your Tenants Are Separate</title>
+<meta name="description" content="How to show, with a test that can fail, that one customer can’t reach another customer’s data, from the token to the vector search.">
+<meta property="og:title" content="Prove Your Tenants Are Separate">
+<meta property="og:description" content="How to show, with a test that can fail, that one customer can’t reach another customer’s data, from the token to the vector search.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/prove-tenant-isolation/">
+  <meta property="og:url" content="https://raghib.io/talks/prove-tenant-isolation/">
+  <meta property="og:image" content="https://raghib.io/talks/prove-tenant-isolation/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/prove-tenant-isolation/social.png">
+</head>
+<body data-footer="Prove your tenants are separate">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Security, evaluation, and governance</p><h1>Prove Your Tenants Are Separate <em>From the token to the vector search</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Shield with a check mark"><path class="shape" d="M200 20L370 70V200C370 300 290 360 200 390C110 360 30 300 30 200V70Z"/><path class="ink" d="M120 200L180 260L290 140"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: by the end you’ll have a test that fails when one customer can see another customer’s data, and you’ll know two common ways that a correct policy stops protecting you.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Four places to check <span>20 min</span></li><li class="live">Demo: try to cross the line <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo is PostgreSQL and three small SQL files. A tenant in this talk means one customer of a shared system.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“Our tenants are isolated.” <em>How would you show me?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">This is the question a security reviewer asks. A diagram is not an answer. Neither is a policy document. The answer this talk aims for is a test that runs on every change and that you have seen fail.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Case one: change one digit</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">2019</b><h3>885 million files</h3><p>Mortgage records were readable on a title insurer’s website.</p></li><li><b class="tag">How</b><h3>Numbers in the link</h3><p>Changing a digit in a valid link opened someone else’s file.</p></li><li><b class="tag">Login</b><h3>None needed</h3><p>Anyone with a browser could read them.</p></li></ul><p class="source">Source: Krebs on Security, May 2019</p></div>
+  <aside class="notes" data-minutes="2">Reported by Brian Krebs in May 2019, about First American Financial. The company called it a design defect. Nobody broke any encryption. The application had the document number and never asked who was asking.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Case two: a shared connection</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">2023</b><h3>ChatGPT showed other titles</h3><p>Some users saw titles from another person’s chat history.</p></li><li><b class="tag">How</b><h3>A cancelled request</h3><p>It left a cached reply in a connection that the next user got.</p></li><li><b class="tag">Fix</b><h3>Check the owner</h3><p>The app now checks that cached data belongs to the user.</p></li></ul><p class="source">Source: OpenAI, March 20 ChatGPT outage, 2023</p></div>
+  <aside class="notes" data-minutes="2.5">This one is subtle. The bug was in an open source Redis client. The login worked and the permission check worked. The answer came back on a shared connection that had someone else’s data waiting in it. About 1.2 percent of paying subscribers active in a nine-hour window may also have had payment details exposed. Remember shared connections, because we’ll meet them again in the demo.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Signing in proves who you are. <em>It doesn’t say which rows are yours.</em></h2><p class="source">Source: OWASP Top 10:2025, A01 Broken Access Control</p></div>
+  <aside class="notes" data-minutes="1">In both cases the login wasn’t the problem. Broken access control is number one in the 2025 OWASP Top 10, and changing an identifier to reach someone else’s record is one of its standard examples.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How much do tenants share?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Model</th><th scope="col">What separates tenants</th><th scope="col">What a mistake costs</th></tr></thead><tbody><tr><th scope="row">A server each</th><td>Network and credentials</td><td>One tenant</td></tr><tr><th scope="row">A database each</th><td>Database permissions</td><td>One tenant, usually</td></tr><tr><th scope="row">Shared tables</th><td>A condition on every query</td><td>Every tenant</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">More sharing costs less and leaks more when it goes wrong. Shared tables are a reasonable choice, and most of this talk is about making them safe. If you have a few large customers with strict rules, giving each their own database may be cheaper than proving a shared one.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Four places to check</h2><p class="sub">Token, application, database, and search index.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">A request passes four places on its way to the data. Each of them can lose track of which tenant it belongs to.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The tenant has to survive the whole trip</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A request carries the tenant from the token through the application to the database and the search index."><rect class="node" x="10" y="190" width="150" height="120" rx="10"/><text x="85" y="260">Token</text><rect class="node" x="348" y="190" width="150" height="120" rx="10"/><text x="424" y="260">App</text><rect class="node" x="687" y="190" width="186" height="120" rx="10"/><text x="780" y="260">Database</text><rect class="node hot" x="1062" y="190" width="254" height="120" rx="10"/><text class="on-hot" x="1188" y="260">Search index</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Model</text><path class="wire" d="M160 250H344"/><path class="wire" d="M498 250H683"/><path class="wire" d="M873 250H1058"/><path class="wire" d="M1316 250H1500"/><path class="wire stop" d="M85 310V430"/><text class="small" x="85" y="475">Which tenant?</text><path class="wire stop" d="M424 310V430"/><text class="small" x="424" y="475">Pass it on</text><path class="wire stop" d="M780 310V430"/><text class="small" x="780" y="475">Check again</text><text class="small" x="1188" y="150">Check again</text><text class="small" x="1579" y="150">Too late</text></svg></div>
+  <aside class="notes" data-minutes="2">Follow the tenant, not the user. The token says which tenant. The application passes it on. The database and the search index each check it again. By the time text reaches the model it’s too late, because a model can’t unsee something. So every check has to happen before the last arrow.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Read the right fields in the token</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Field</th><th scope="col">Use it for</th><th scope="col">Watch out</th></tr></thead><tbody><tr><th scope="row">Audience</th><td>Is this token meant for my API?</td><td>Check it first</td></tr><tr><th scope="row">Tenant</th><td>Which customer is this?</td><td>Needed, but not enough alone</td></tr><tr><th scope="row">User ID</th><td>Which person in that tenant?</td><td>Use it together with the tenant</td></tr><tr><th scope="row">Email</th><td>Showing on screen</td><td>Never for access decisions</td></tr></tbody></table><p class="source">Example: Microsoft Entra documentation, Validate claims</p></div>
+  <aside class="notes" data-minutes="2">The names differ between identity providers and the roles don’t. In Microsoft Entra ID they are aud, tid, oid, and email. The tenant and the user ID together make a safe key. The documentation is clear that email and preferred user name must not be used for authorisation.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why not email?</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Attack</b><h3>Set your email to theirs</h3><p>An attacker edits an email field in a tenant they control.</p></li><li><b class="tag">Effect</b><h3>The app matches on email</h3><p>It signs the attacker in as the victim.</p></li><li><b class="tag">Scale</b><h3>Still around</h3><p>Researchers estimated 15,000 or more affected apps in 2025.</p></li></ul><p class="source">Source: Infosecurity Magazine on Semperis research, June 2025</p></div>
+  <aside class="notes" data-minutes="1.5">This is known as nOAuth. It was published by Descope in 2023, and Semperis returned to it in 2025. The figure is their estimate, not a count. The mistake is in the application, not the identity provider, so check any app that lets people sign in from several tenants.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Database</h2></div>
+  <div class="body"><div class="exhibit"><h3>Let the database say no</h3><pre>ALTER TABLE chunks
+  ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own_rows ON chunks
+<mark>USING (tenant_id =
+  current_setting('app.tenant',true))</mark></pre><p class="source">PostgreSQL. Files in the demo folder</p></div><ol class="steps"><li>The app sets the tenant for each request</li><li>The database adds the condition itself</li><li>No tenant set means no rows</li></ol></div>
+  <aside class="notes" data-minutes="2">Row level security is a standard PostgreSQL feature, and SQL Server and others have their own version. The point is that a developer who forgets the WHERE clause gets zero rows instead of everyone’s rows. The third step matters most: it fails closed.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Trap one: the owner is exempt</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Default</b><h3>Owners skip the policy</h3><p>The role that owns the table sees every row.</p></li><li><b class="tag">Common</b><h3>Apps connect as the owner</h3><p>Because it was easier to set up on day one.</p></li><li><b class="tag">Fix</b><h3>A separate role</h3><p>Or FORCE the policy. Superusers still skip it.</p></li></ul><p class="source">Source: PostgreSQL documentation, Row Security Policies</p></div>
+  <aside class="notes" data-minutes="2">The PostgreSQL documentation says table owners normally bypass row security, and that superusers and roles with BYPASSRLS always do. So you can have a perfect policy that applies to nobody. Give the application its own role that owns nothing.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Trap two: the shared connection</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Request one from the red tenant sets the tenant on a shared connection. Request two, from a different tenant, reuses it with the old value."><rect class="node" x="10" y="190" width="237" height="120" rx="10"/><text x="128" y="260">Red request</text><rect class="node hot" x="654" y="190" width="339" height="120" rx="10"/><text class="on-hot" x="824" y="260">Pooled connection</text><rect class="node" x="1400" y="190" width="254" height="120" rx="10"/><text x="1527" y="260">Blue request</text><path class="wire" d="M247 250H650"/><path class="wire" d="M993 250H1396"/><text class="small" x="128" y="150">SET tenant = red</text><text class="small" x="824" y="150">Still says red</text><text class="small" x="1527" y="150">Sees red rows</text></svg><p class="source">Source: Azure Architecture Center, Multitenancy and PostgreSQL</p></div>
+  <aside class="notes" data-minutes="2">This is case two again. Connection pools reuse connections. If the first request sets the tenant for the whole session, the second one can inherit it. The fix is one word: SET LOCAL, inside a transaction, which is forgotten when the transaction ends. Azure’s PostgreSQL guidance says the same about its built-in pooler. Test it with your pool, not without one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Search indexes need the same care</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Design</th><th scope="col">What separates tenants</th><th scope="col">Good for</th></tr></thead><tbody><tr><th scope="row">An index or namespace each</th><td>Queries can’t reach the others</td><td>Many tenants, strict separation</td></tr><tr><th scope="row">One index, a tenant filter</th><td>A condition the app must add</td><td>Searching across tenants</td></tr><tr><th scope="row">Vectors in PostgreSQL</th><td>The same row policy as your data</td><td>Smaller sets, one place to check</td></tr></tbody></table><p class="source">Source: Pinecone, Azure AI Search, and PostgreSQL documentation</p></div>
+  <aside class="notes" data-minutes="3">This is the part AI projects miss. The database has been reviewed and then someone copies every document into a vector index with no tenant on it. Pinecone’s guidance recommends one namespace per tenant and notes that filtering one big namespace can also cost more. Azure AI Search supports filters and document permissions. Whichever you pick, the filter must come from the token, never from the prompt.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Places people forget</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Cache</b><h3>Keys without a tenant</h3><p>A cached answer for one tenant is served to another.</p></li><li><b class="tag">Logs</b><h3>Traces hold prompts</h3><p>Support staff may see text from every tenant.</p></li><li><b class="tag">Memory</b><h3>Agent memory</h3><p>What it learned from one customer appears for the next.</p></li><li><b class="tag">Jobs</b><h3>Background work</h3><p>No user signed in, so no tenant was set.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Walk through these quickly and ask people to note any that made them uncomfortable. The background job is the usual one. It runs with a powerful role and no user, and it writes to shared places.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What to test on every change</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Attempt</th><th scope="col">Expected</th></tr></thead><tbody><tr><th scope="row">Read another tenant’s record by its ID</th><td>Not found</td></tr><tr><th scope="row">Run a query with no tenant set</th><td>Zero rows</td></tr><tr><th scope="row">Write a row for another tenant</th><td>Refused</td></tr><tr><th scope="row">Search for text only another tenant has</th><td>No results</td></tr><tr><th scope="row">Repeat all four through the real pool</th><td>The same</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">Five attempts. Return “not found” rather than “forbidden”, because forbidden tells the caller that the record exists. Azure’s checklist for multitenant systems says to test isolation continuously, not once.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Default</b><h3>Two locks</h3><p>Check in the app and again in the database.</p></li><li><b class="tag">Prove</b><h3>Watch it fail</h3><p>I don’t trust an isolation test until I’ve seen it go red.</p></li><li><b class="tag">Avoid</b><h3>Don’t ask the model</h3><p>“Only use this tenant’s data” in a prompt is not a control.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The cost of two locks is some duplicated logic and a little speed. I’d pay it for shared tables. With a database per tenant, one lock may be enough.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Two tenants, one table</h3><pre>red   price list, contract
+blue  price list
+
+The app role: can query
+The owner role: made the table
+
+<mark>Four attempts to cross over</mark></pre></div><ol class="steps"><li>Run prove.sql and read four lines</li><li>Turn the policy off and run it again</li><li>Run traps.sql</li></ol></div>
+  <aside class="notes" data-minutes="2">You need PostgreSQL 16 or later on a test server. The setup drops and recreates a database called tenants_demo. Start with everything passing, then turn the policy off so the room sees the test fail.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What prove.sql printed</h3><pre>pass  red sees its own 2 rows
+pass  red asks for blue by id
+pass  no tenant set, no rows
+pass  red cannot write to blue
+
+policy off:
+<mark>FAIL, FAIL, FAIL, FAIL</mark></pre><p class="source">Measured on PostgreSQL 16 with demo/prove.sql</p></div><ol class="steps"><li>Four passes with the policy on</li><li>Four failures with it off</li><li>Now you can trust the passes</li></ol></div>
+  <aside class="notes" data-minutes="3">The marked line is the proof. A test that has never failed might not be testing anything. The lines are shortened to fit. To turn the policy off, run ALTER TABLE chunks DISABLE ROW LEVEL SECURITY.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Then the two traps, measured</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Situation</th><th scope="col">Rows seen</th><th scope="col">Should be</th></tr></thead><tbody><tr><th scope="row">Owner role, no tenant set</th><td>3</td><td>0</td></tr><tr><th scope="row">Owner role, after FORCE</th><td>0</td><td>0</td></tr><tr><th scope="row">Next request, after SET</th><td>2 left over</td><td>0</td></tr><tr><th scope="row">Next request, after SET LOCAL</th><td>0</td><td>0</td></tr></tbody></table><p class="source">Measured on PostgreSQL 16 with demo/traps.sql</p></div>
+  <aside class="notes" data-minutes="3">These come from traps.sql. Rows one and three are the leaks. In both, the policy itself was correct. Take questions here. If someone asks about speed, the honest answer is to add an index on the tenant column and measure with your own data.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Try to break your own system</h3><pre>Copy an ID from tenant A.
+Sign in as tenant B.
+Ask for it.
+
+<mark>Then do it through search.</mark></pre></div><ol class="steps"><li>Use two test tenants, never real customers</li><li>Check which role your app connects as</li><li>Put the attempts in your pipeline</li></ol></div>
+  <aside class="notes" data-minutes="1">Only do this on systems you own or have permission to test. It takes about an hour. The search step is the one to do if you can only do one.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Isolation is a test that runs daily, not a claim in a document.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Carry the tenant from the token to every store, and check twice.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Turn the policy off and watch the test go red.</p></li></ul></div>
+  <p class="ask">When did you last see your isolation test fail?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. A room full of silence is a useful answer.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Where could a tenant slip through in your system?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is whether a separate vector index per tenant is worth it. It is when the tenants are many and strict, and it makes deleting a customer simple. Another is encryption with a key per tenant. It helps with separating ownership, and it doesn’t replace these checks, because your app holds all the keys.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://krebsonsecurity.com/2019/05/first-american-financial-corp-leaked-hundreds-of-millions-of-title-insurance-records/">Krebs on Security, First American Financial</a></li><li><a href="https://openai.com/index/march-20-chatgpt-outage">OpenAI, March 20 ChatGPT outage</a></li><li><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP Top 10:2025, Broken Access Control</a></li><li><a href="https://learn.microsoft.com/entra/identity-platform/claims-validation">Microsoft Entra docs, Validate claims</a></li><li><a href="https://www.infosecurity-magazine.com/news/microsoft-noauth-flaw-2025/">Infosecurity Magazine, nOAuth two years later</a></li><li><a href="https://www.postgresql.org/docs/18/ddl-rowsecurity.html">PostgreSQL, Row Security Policies</a></li><li><a href="https://learn.microsoft.com/azure/architecture/guide/multitenant/service/postgresql">Azure Architecture Center, Multitenancy and PostgreSQL</a></li><li><a href="https://docs.pinecone.io/guides/index-data/implement-multitenancy">Pinecone, Implement multitenancy</a></li><li><a href="https://www.youtube.com/watch?v=wJ-mWBt5WV4">Reactor recording, Build Secure Multitenant Solutions</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

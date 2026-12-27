@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let Everyone Build Agents</title>
+<meta name="description" content="How to let every team build AI agents: sort them by risk with rules, set safe defaults and spending caps, and save human review for the few that need it.">
+<meta property="og:title" content="Let Everyone Build Agents">
+<meta property="og:description" content="How to let every team build AI agents: sort them by risk with rules, set safe defaults and spending caps, and save human review for the few that need it.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/agents-without-a-review-queue/">
+  <meta property="og:url" content="https://raghib.io/talks/agents-without-a-review-queue/">
+  <meta property="og:image" content="https://raghib.io/talks/agents-without-a-review-queue/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/agents-without-a-review-queue/social.png">
+</head>
+<body data-footer="Let everyone build agents">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Security, evaluation, and governance</p><h1>Let Everyone Build Agents <em>Without building a review queue</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: a way to say yes to most agents straight away, and to spend human review on the few that need it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Lanes, limits, and money <span>20 min</span></li><li class="live">Demo: sort five agents <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo is a short script that sorts agents into lanes from facts about them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Building an agent takes ten minutes. <em>Getting it approved takes how long?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Ask for real numbers. If the answer is weeks, people will build without asking. If the answer is no time at all, nobody is looking. Both are bad, and the usual reaction to one is to swing to the other.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>How good intentions go wrong</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Build</b><h3>An HR helper</h3><p>Someone connects an agent to an HR site, using their own login.</p></li><li><b class="tag">Share</b><h3>With the company</h3><p>Everyone needs HR answers, so everyone gets it.</p></li><li><b class="tag">Leak</b><h3>It answers as the maker</h3><p>A colleague asks about a salary, and the agent can see it.</p></li></ul><p class="source">Source: Reactor recording, Agentes sin caos, November 2026</p></div>
+  <aside class="notes" data-minutes="2.5">This is the demo from the session that started this talk, a Spanish-language Reactor session on governing Copilot Studio. A salesperson had no access to the salary list. The agent did, because it ran with its maker’s login, and it answered the question. Nobody meant any harm. The product warns the maker before publishing, and a warning is easy to click past.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An agent shared with everyone <em>should not carry one person’s keys.</em></h2></div>
+  <aside class="notes" data-minutes="1">This is the single rule I’d bring in first. It’s simple to explain and simple to check, and it holds on any platform that lets people connect tools with their own login.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two ways to fail</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Closed</b><h3>Review everything</h3><p>The queue grows, people go round it, and you lose sight of them.</p></li><li><b class="tag">Open</b><h3>Review nothing</h3><p>The first bill or the first leak ends the programme.</p></li><li><b class="tag">Better</b><h3>Decide by risk</h3><p>Let facts choose who needs a person.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The third option is the rest of the talk. A review queue treats a private note-taker and a public refund bot as the same thing. They aren’t, and the reviewers get tired on the easy ones and miss the hard one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three questions that sort most agents</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Lower risk</th><th scope="col">Higher risk</th></tr></thead><tbody><tr><th scope="row">What can it see?</th><td>What the user already sees</td><td>More than the user can see</td></tr><tr><th scope="row">Whose name does it act in?</th><td>The user’s</td><td>The maker’s, or a shared account</td></tr><tr><th scope="row">What can it cost?</th><td>A cap that stops it</td><td>Whatever the month brings</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">The session I mentioned uses three questions very like these. I like them because a person who doesn’t write code can answer them. If someone can’t answer the second one, that is your answer.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Lanes, limits, and money</h2><p class="sub">Make the safe way the easy way.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">First the lanes, then the limits that hold them, then the bill.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three lanes, one entrance</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Every new agent enters through one form. Facts sort it into go, fix first, or review."><rect class="node" x="10" y="220" width="203" height="120" rx="10"/><text x="112" y="290">New agent</text><rect class="node hot" x="691" y="220" width="281" height="120" rx="10"/><text class="on-hot" x="832" y="290">Sort by facts</text><rect class="node" x="1451" y="30" width="203" height="120" rx="10"/><text x="1552" y="100">Go</text><rect class="node" x="1451" y="220" width="203" height="120" rx="10"/><text x="1552" y="290">Fix first</text><rect class="node" x="1451" y="410" width="203" height="120" rx="10"/><text x="1552" y="480">Review</text><path class="wire" d="M213 280H687"/><path class="wire" d="M972 255H1211V90H1447"/><path class="wire" d="M972 280H1447"/><path class="wire" d="M972 305H1211V470H1447"/></svg></div>
+  <aside class="notes" data-minutes="2">One entrance and three exits. Go means it can be used right away. Fix first means there’s a problem the maker can solve without a meeting. Review means a person looks. The sorting is done by rules, so it takes seconds and it’s the same for everyone.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What belongs in each lane</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Lane</th><th scope="col">For</th><th scope="col">Rules</th></tr></thead><tbody><tr><th scope="row">Personal</th><td>One person’s own work</td><td>Their login, no sharing, a small cap</td></tr><tr><th scope="row">Team</th><td>A known group</td><td>Approved tools, a named owner, a cap</td></tr><tr><th scope="row">Public or critical</th><td>Customers, or anything that writes</td><td>Review, tests, and someone on call</td></tr></tbody></table><p class="source">Adapted from: Copilot Studio docs, Zoned governance strategy</p></div>
+  <aside class="notes" data-minutes="2.5">Copilot Studio’s guidance describes three zones along these lines, for citizen, partnered, and professional development. You can apply the idea to scripts, workflow tools, or code. The names don’t matter. What matters is that moving up a lane is normal, and that the maker knows in advance what it will take.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Four kinds of control</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Path</b><h3>Good defaults</h3><p>A template that is already set up correctly.</p></li><li><b class="tag">Rail</b><h3>Hard limits</h3><p>A few things that nobody can do.</p></li><li><b class="tag">Net</b><h3>Catch and undo</h3><p>Alerts, spending caps, and a way back.</p></li><li><b class="tag">Person</b><h3>Human review</h3><p>Only where judgement is needed.</p></li></ul><p class="source">Source: Google Cloud, A taxonomy of platform engineering control mechanisms</p></div>
+  <aside class="notes" data-minutes="2">This is a Google Cloud description of platform controls, in my words. Many programmes begin with the fourth and never build the first. Count your own. If most of your controls are people, you have a queue. If most are defaults, people won’t notice them.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Default</h2></div>
+  <div class="body"><div class="exhibit"><h3>A template that starts safe</h3><pre>runs_as: user
+audience: me
+tools: [approved-list]
+writes: false
+<mark>monthly_cap: 20</mark>owner: whoever created it
+expires: 90 days</pre></div><ol class="steps"><li>Safe before anyone edits it</li><li>Each change is a visible choice</li><li>Unused agents expire by themselves</li></ol></div>
+  <aside class="notes" data-minutes="2">A default is the cheapest control you have. The marked line means a mistake costs a known amount. The last line deals with the pile of forgotten agents without anyone chasing people. The numbers are examples, so pick your own.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A “no” should tell you how to fix it</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A maker publishes, a rule finds a problem, the message explains the fix, and the maker publishes again without a meeting."><rect class="node" x="10" y="190" width="169" height="120" rx="10"/><text x="94" y="260">Publish</text><rect class="node" x="457" y="190" width="220" height="120" rx="10"/><text x="567" y="260">Rule check</text><rect class="node hot" x="955" y="190" width="271" height="120" rx="10"/><text class="on-hot" x="1090" y="260">Clear message</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Fixed</text><path class="wire" d="M179 250H453"/><path class="wire" d="M677 250H951"/><path class="wire" d="M1226 250H1500"/><path class="wire stop" d="M567 310V430"/><text class="small" x="567" y="475">Not a ticket</text><text class="small" x="1090" y="150">What and how</text><text class="small" x="1579" y="150">In minutes</text></svg><p class="source">Source: CNCF blog, Guardrails, not gates, 2026</p></div>
+  <aside class="notes" data-minutes="2">The difference between a gate and a guardrail is often the message. “Blocked by policy 14” creates a ticket. “This agent uses your login. Switch it to the user’s login here” gets fixed in a minute. A CNCF article from October 2026 makes this argument for Kubernetes platforms, and I think it fits agents just as well.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Roll out a rule in three steps</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">Move on when</th></tr></thead><tbody><tr><th scope="row">Watch</th><td>Record what would be blocked</td><td>You know who it affects</td></tr><tr><th scope="row">Warn</th><td>Tell the maker and let it through</td><td>Warnings are falling</td></tr><tr><th scope="row">Enforce</th><td>Stop it, with the fix in the message</td><td>Exceptions have an end date</td></tr></tbody></table><p class="source">Example: Copilot Studio docs, Control maker-provided credentials</p></div>
+  <aside class="notes" data-minutes="2">If you skip to the last step you’ll break something important on day one. Here’s a real example of the side effects. In Copilot Studio an administrator can stop agents using the maker’s login. The documentation says it applies to existing agents at once, and that agents which run on a schedule stop working, because no user is signed in. That’s fine if you know, and an outage if you don’t.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A budget alert tells you. <em>A budget cap stops it.</em></h2></div>
+  <aside class="notes" data-minutes="1">Now money. These two are often mixed up. An alert that arrives on Saturday night is read on Monday morning. For experiments, use a cap that stops the agent. For something customers depend on, use an alert and a person.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Read the small print on a cap</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Ask</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">What does it stop?</th><td>It may not stop the workflows the agent calls</td></tr><tr><th scope="row">When does it stop?</th><td>Some limits act after you have passed them</td></tr><tr><th scope="row">What does the user see?</th><td>A silent failure looks like a bug</td></tr><tr><th scope="row">What isn’t counted?</th><td>Search, tools, and reasoning can cost more than text</td></tr></tbody></table><p class="source">Source: Copilot Studio docs, Billing rates; OWASP LLM10:2025</p></div>
+  <aside class="notes" data-minutes="2.5">The first two are based on Copilot Studio’s documentation in December 2026. It says a monthly limit on an agent doesn’t stop the flows it calls, and that prepaid capacity is enforced at 125 percent. Every platform has its own version of these, so ask the same four questions of yours. OWASP lists runaway cost as a risk under the name unbounded consumption.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Trust</b><h3>Start with yes</h3><p>Most agents are small and private. Let them exist.</p></li><li><b class="tag">Spend</b><h3>Review the few</h3><p>Put your best people on the agents that write or face customers.</p></li><li><b class="tag">Drop</b><h3>Skip the committee</h3><p>If a rule can decide it, a meeting shouldn’t.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The trade-off is that some poor agents will exist in the personal lane. I accept that, because they can only reach what their owner can reach and they stop at the cap. Expect someone from compliance to disagree, and ask them which fact they would add to the sorting rules.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What this won’t solve</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Data</b><h3>Messy permissions</h3><p>If people can already open too much, so can their agents.</p></li><li><b class="tag">Truth</b><h3>False answers on the form</h3><p>Read the facts from the platform where you can.</p></li><li><b class="tag">Drift</b><h3>Yes, and then it changed</h3><p>Sort it again whenever its tools or audience change.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The first one catches most programmes. An agent makes old sharing mistakes easy to find, because it searches better than people do. Fix the worst shared folders before you open the personal lane.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Five agents, a few facts each</h3><pre>my-notes    private, user login
+team-faq    team, user login
+<mark>hr-helper   company, maker login</mark>refunds     public, changes data
+summaries   no owner, no cap</pre></div><ol class="steps"><li>Ask the room to sort them</li><li>Run the script</li><li>Compare the answers</li></ol></div>
+  <aside class="notes" data-minutes="2">Run python3 lanes.py. Show the five agents first and let people vote on each. They’ll agree quickly on most of them, which is the point: if people agree, a rule can decide. The agents are invented.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script printed</h3><pre>my-notes   go
+team-faq   go
+<mark>hr-helper  fix first: run as the user</mark>refunds    review: public or writes
+summaries  fix first: owner, cap</pre><p class="source">Measured with demo/lanes.py on invented agents</p></div><ol class="steps"><li>Two can start now</li><li>Two get a fix, not a meeting</li><li>One needs a person</li></ol></div>
+  <aside class="notes" data-minutes="3">The marked line is the case from the start of the talk, caught before anyone shared it. Out of five requests, one takes a reviewer’s time. The lines are shortened to fit the slide. Open the script and show that the rules take about ten lines.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">A few facts can sort most requests</th><td>That one in five is your ratio</td></tr><tr><th scope="row">A refusal can carry its own fix</th><td>That makers will follow it</td></tr><tr><th scope="row">The rules fit on one page</th><td>That the facts are true</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="3">Ask the room which fact they’d add. Common answers are the kind of data and the country. Try one live if you’re comfortable, since the script is short. Real tools for this include Open Policy Agent and Kyverno, or the settings in whatever platform you use.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Take your last ten requests</h3><pre>Agent:
+Runs as:
+Who can use it:
+Can it change anything?
+Cap:
+<mark>Could a rule have decided?</mark></pre></div><ol class="steps"><li>Count the yes answers</li><li>Write those rules down first</li><li>Run them in watch mode</li></ol></div>
+  <aside class="notes" data-minutes="1">You’re looking for the share that never needed a person. That number is also how you explain the change to the people who run the queue today.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Say yes by default to small and private. Review what can hurt.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Defaults first, hard limits second, people last.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Sort ten real requests with ten lines of rules.</p></li></ul></div>
+  <p class="ask">Which of your last ten approvals needed a person?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. If someone says all ten, ask what the reviewer looked at.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which rule would you write first?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is who owns the rules. The CNCF article suggests the platform team, with security as a demanding customer, and I think that works because the platform team feels the pain of a bad rule. Another is how to deal with agents that already exist. Run them through the same sorting, in watch mode.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.youtube.com/watch?v=7t9OX-JixNg">Reactor recording, Agentes sin caos (in Spanish)</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/sec-gov-phase2">Copilot Studio docs, Zoned governance strategy</a></li><li><a href="https://learn.microsoft.com/microsoft-copilot-studio/configure-no-maker-authentication">Copilot Studio docs, Control maker-provided credentials</a></li><li><a href="https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management">Copilot Studio docs, Billing rates and management</a></li><li><a href="https://cloud.google.com/blog/products/application-modernization/platform-engineering-control-mechanisms">Google Cloud, Platform engineering control mechanisms</a></li><li><a href="https://www.cncf.io/blog/2026/10/01/guardrails-not-gates-rethinking-policy-in-platform-teams/">CNCF, Guardrails, not gates</a></li><li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/">OWASP, LLM10:2025 Unbounded Consumption</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

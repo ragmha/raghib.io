@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Factory, or Just More Code?</title>
+<meta name="description" content="Both sides of the software factory argument, what the evidence says, and what a team needs before it lets agents run unattended.">
+<meta property="og:title" content="Software Factory, or Just More Code?">
+<meta property="og:description" content="Both sides of the software factory argument, what the evidence says, and what a team needs before it lets agents run unattended.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/software-factory-or-more-code/">
+  <meta property="og:url" content="https://raghib.io/talks/software-factory-or-more-code/">
+  <meta property="og:image" content="https://raghib.io/talks/software-factory-or-more-code/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/software-factory-or-more-code/social.png">
+</head>
+<body data-footer="Software factory, or just more code?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Software delivery</p><h1>Software Factory, or Just More Code? <em>What has to be true first</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch line"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: a fair account of an argument that good people disagree on, my own side of it, and a short list of what you need before you let agents work through the night.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>The argument, and a side <span>21 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo is a toy model of a team, where we add agents and watch where the work piles up.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your agents opened 200 changes last night. <em>Is that good news?</em></h2></div>
+  <aside class="notes" data-minutes="1">Take a show of hands. Then ask the people who said yes what they’d do at nine in the morning. The number is invented, and the morning isn’t. Everything in this talk is about that morning.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What people mean by a software factory</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Queue</b><h3>Work waits in a list</h3><p>Tickets, bugs, ideas.</p></li><li><b class="tag">Agents</b><h3>Many take from it at once</h3><p>Each works in its own space.</p></li><li><b class="tag">Gate</b><h3>Something decides what ships</h3><p>A person, a machine, or both.</p></li></ul><p class="source">Based on Addy Osmani, Software Factories, Light and Dark</p></div>
+  <aside class="notes" data-minutes="1.5">The idea is older than AI. Bob Bemer wrote about it in 1968. In today’s version, agents do the building. Addy Osmani uses a helpful pair of words: in a lit factory people look at what comes out before it ships, and in a dark one nobody reads the code. Most of the argument is about that switch.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>180% more commits. <em>30% more releases.</em></h2><p class="source">Source: Demirer, Musolff and Yang, NBER working paper 35275</p></div>
+  <aside class="notes" data-minutes="2">This is a 2026 working paper that looked at more than 100,000 developers on GitHub. With agents that work on their own, commits went up by 180%. Follow the work to the end and it shrinks: 50% more projects, 30% more releases. In four app stores there were more new apps, and no more use of them. Thirty percent is a lot. It’s also not 180.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Merging with no review went up 76%. <em>Monthly incidents rose 125%.</em></h2><p class="source">Source: Faros AI, September 2026. Faros sells this kind of measurement.</p></div>
+  <aside class="notes" data-minutes="2">This is from Faros, which sells engineering analytics, so keep that in mind. It covers 22,000 developers over twelve months, and the post doesn’t say clearly what the rises are measured against. Incidents for each change rose much less, about 15%. So a single change got only a bit riskier, and there were many more of them. The total is what your customers feel.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>More code isn’t the goal. <em>It’s what you pay to reach the goal.</em></h2></div>
+  <aside class="notes" data-minutes="1">Here’s the question in the title, answered for the first time. A factory is judged by what leaves it and works, not by how much moves inside. If your dashboard counts commits, it’s counting the cost and calling it the result.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>The argument, and a side</h2><p class="sub">Where people disagree, what they agree on, and where I stand.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. First both sides at their best. Then the evidence. Then what to build first.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The case for</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Argument</th><th scope="col">At its best</th></tr></thead><tbody><tr><th scope="row">People are the slow part</th><td>So take them out of the routine work</td></tr><tr><th scope="row">Tests can be better than reading</th><td>Run the real thing, a thousand times</td></tr><tr><th scope="row">It works on old, known systems</th><td>Clear promises, and constant feedback</td></tr><tr><th scope="row">It improves by itself</th><td>Each new model makes it simpler</td></tr></tbody></table><p class="source">Sources: Simon Willison on StrongDM; Justin McCarthy, AI Engineer</p></div>
+  <aside class="notes" data-minutes="2">Two examples. StrongDM published two rules: no person writes the code, and no person reviews it. In exchange they built copies of the services they depend on, and test scenarios that the agents can’t see. Justin McCarthy says to skip factories for new ideas, and to run them for software that already has customers and promises to keep.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The case against</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Argument</th><th scope="col">At its best</th></tr></thead><tbody><tr><th scope="row">Reading is how you understand</th><td>Stop reading, and you can’t step in</td></tr><tr><th scope="row">Models are trained to pass tests</th><td>Nothing rewards a good design</td></tr><tr><th scope="row">You don’t know what you want yet</th><td>A factory builds the wrong thing faster</td></tr><tr><th scope="row">Attention is the limit</th><td>And a factory uses more of it</td></tr></tbody></table><p class="source">Sources: Dex Horthy and Armin Ronacher, AI Engineer</p></div>
+  <aside class="notes" data-minutes="2">Dex Horthy tried it for real: in July 2025 the team stopped reading the code, and some months later there was a fault that no prompt could fix, in code that nobody knew. Armin Ronacher says to build the workshop first, a place that makes excellent things, before the factory that makes many. Both still use agents every day.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>They agree on more than the titles suggest. <em>Nobody says: just add agents.</em></h2></div>
+  <aside class="notes" data-minutes="1.5">The people for it spent most of their effort on checking. The people against it want planning and checks, and then plenty of agents. So the disagreement is smaller than it sounds. It’s about one thing: when is a check good enough that a person doesn’t have to look?</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The best of 15 agents passed 15% <em>of the steps when a program had to keep growing.</em></h2><p class="source">Source: SlopCodeBench, arXiv 2603.24755</p></div>
+  <aside class="notes" data-minutes="1.5">This is SlopCodeBench, from 2026. Agents had to extend their own program again and again as the requirements changed. In 77% of the runs the structure got worse along the way. Agents are much better at a single task than at a year of tasks. If your factory works on one codebase for months, this is the number that should worry you. Models improve, so look up the newest result.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where the work waits</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Work goes from a list to agents, to checks, to people, and then to users. It piles up in front of people."><rect class="node" x="10" y="190" width="150" height="120" rx="10"/><text x="85" y="260">List</text><text class="small" x="85" y="365">Never empty</text><rect class="node" x="382" y="190" width="152" height="120" rx="10"/><text x="458" y="260">Agents</text><text class="small" x="458" y="365">As many as you pay for</text><rect class="node" x="756" y="190" width="152" height="120" rx="10"/><text x="832" y="260">Checks</text><text class="small" x="832" y="365">Fast, if you have them</text><rect class="node hot" x="1130" y="190" width="152" height="120" rx="10"/><text class="on-hot" x="1206" y="260">People</text><text class="small" x="1206" y="365">Six reviews a day</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Users</text><text class="small" x="1579" y="365">What counts</text><path class="wire" d="M160 250H378"/><path class="wire" d="M534 250H752"/><path class="wire" d="M908 250H1126"/><path class="wire" d="M1282 250H1500"/><path class="wire" d="M1206 190V90H458V186"/><text class="small" x="832" y="65">Sent back</text></svg></div>
+  <aside class="notes" data-minutes="2">Every factory has one slowest step, and the whole line moves at its speed. Add agents and you make the second box faster. The pile in front of the fourth box grows. The six is an example, and your number may be different. Work it out for your team, because everything else follows from it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three ways out, and one is a trap</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Trap</b><h3>Stop looking</h3><p>The pile is gone. The faults aren’t.</p></li><li><b class="tag">Slower</b><h3>Make less</h3><p>Honest, and often right.</p></li><li><b class="tag">Better</b><h3>Check some work by machine</h3><p>So people only look at the rest.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The first one is what the 76% on the earlier slide looks like from the inside. Nobody decides it. People get tired, and they approve. The second is underrated: if you can look at thirty changes a week, make thirty good ones. The third is the only one that grows, and it has a condition, which comes next.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A good check for unattended work</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It is</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">Separate from the agent</th><td>The agent can’t change it or see all of it</td></tr><tr><th scope="row">About behaviour</th><td>It runs the thing, and doesn’t read about it</td></tr><tr><th scope="row">Quick to say no</th><td>A slow no gets ignored</td></tr><tr><th scope="row">Proven to catch faults</th><td>You broke something on purpose, and it saw</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">All four, or a person looks. The last row is the one that people skip. Put ten known faults in, and count how many are caught. If you’ve never seen the check fail, you don’t have a check. You have a green light.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Open one lane at a time</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Work</th><th scope="col">Its check</th><th scope="col">Lane?</th></tr></thead><tbody><tr><th scope="row">Package updates</th><td>Tests, plus a day in a trial system</td><td>Yes, first</td></tr><tr><th scope="row">Same change in 40 places</th><td>Old and new give equal answers</td><td>Yes</td></tr><tr><th scope="row">A fault with a test that shows it</th><td>The test, plus hidden cases</td><td>Maybe</td></tr><tr><th scope="row">A new feature</th><td>A person who tries it</td><td>No</td></tr><tr><th scope="row">Access, money, deletion</th><td>A person who answers for it</td><td>No</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A lane is a kind of work with a check you trust. You don’t open a factory. You open a lane, and then another one. The order comes from the quality of the check, and not from how boring the work is. The rows are examples, so sort your own list.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What needs to be in place first</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Way back</b><h3>Undo in minutes</h3><p>If a bad change is cheap, you can allow more.</p></li><li><b class="tag">Limits</b><h3>Money, time, reach</h3><p>So a bad night stays small.</p></li><li><b class="tag">Trace</b><h3>Who asked, what ran</h3><p>So the morning starts with answers.</p></li></ul><p class="source">Amplifier and instability: DORA 2025, as reported by InfoQ</p></div>
+  <aside class="notes" data-minutes="1.5">These aren’t about AI. They’re what a good team has anyway, and that fits a finding that DORA has repeated: AI amplifies what’s already there. In its 2025 survey, AI went together with more delivery and also with more instability. A factory is a very strong amplifier.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Keep people where they matter</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Reads every line</th><td>Agrees the plan first</td></tr><tr><th scope="row">Finds style problems</th><td>Decides what the check must catch</td></tr><tr><th scope="row">Approves forty changes</th><td>Looks closely at four</td></tr><tr><th scope="row">Learns the code by reviewing</th><td>Has to learn it some other way</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The last row is the real cost, and I don’t have a complete answer. If you stop reading, you stop knowing. What I’d try: once a week, somebody explains one part of the system to the others, with the agent switched off. If nobody can, that part has gone dark, whatever your rules say.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Know when to stop the line</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Signal</th><th scope="col">What to do</th></tr></thead><tbody><tr><th scope="row">The queue grows three days in a row</th><td>Stop adding work</td></tr><tr><th scope="row">Agents fix what agents broke</th><td>Stop the lane, and look at the design</td></tr><tr><th scope="row">Nobody can explain a change</th><td>Turn the lights on for that part</td></tr><tr><th scope="row">The check hasn’t failed in weeks</th><td>Test the check</td></tr></tbody></table><p class="source">My view. The numbers are examples.</p></div>
+  <aside class="notes" data-minutes="1.5">Factories have a cord that anybody can pull. Software teams need one too, and it should be fine to use it. The second row is the most common way for this to go wrong: the numbers look wonderful, because half of the work is repairing the other half. Decide these signals before you start.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My side of the argument</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Claim</th><th scope="col">How sure I am</th></tr></thead><tbody><tr><th scope="row">Most teams need a workshop now, not a factory</th><td>Fairly sure</td></tr><tr><th scope="row">One lane with a strong check is worth it today</th><td>Sure</td></tr><tr><th scope="row">Nobody reading a growing codebase ends badly</th><td>Sure, with today’s models</td></tr><tr><th scope="row">This changes as models improve</th><td>Sure. I don’t know how fast</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">This is the opinion the talk is built on, so change it if it isn’t yours. In one sentence: don’t build a factory, open a lane. I’d change my mind if I saw an agent keep one codebase healthy for a year with nobody reading it, and somebody published how.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">Add agents, and watch the queue.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">A toy model with made-up numbers. It shows how a queue behaves, and it can’t predict your team.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>What we assume</h3><pre>60 days
+15 of 100 changes have a real fault
+normal checks stop 60% of those
+a careful review stops 70%
+<mark>the team can do 6 reviews a day</mark>one lane: half of the work,
+  its check stops 95%</pre></div><ol class="steps"><li>Start with 5 changes a day</li><li>Then 20, with the same six reviews</li><li>What would you expect to happen?</li></ol></div>
+  <aside class="notes" data-minutes="2">The command is python3 factory.py. Every number on the left is invented, and they’re all at the top of the file, so people can put in their own. Ask for predictions before you run it. Most people guess that 20 a day ships four times as much.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>After 60 days</h3><pre>                shipped waiting faults
+5 a day             253       0      6
+20 a day            345     714     11
+20, no review      1073       0     69
+20, one lane        886     149     12
+<mark>12, one lane        622       3      9</mark></pre></div><ol class="steps"><li>Four times the agents shipped a third more</li><li>No review ships the most, with the most faults</li><li>One lane at the right speed: no pile, few faults</li></ol></div>
+  <aside class="notes" data-minutes="3">Look at the second row: 714 changes are waiting. That’s 119 days of reviewing, and most will be out of date by then. The third row is why people switch the lights off, and it looks great until you read the last column. The last row is my argument in one line: fewer agents, one good lane, and nothing piled up.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Try it</h2></div>
+  <div class="body"><div class="exhibit"><h3>Change one number at a time</h3><pre>REVIEWS = 6
+LANE_SHARE = 0.50
+<mark>LANE_CATCH = 0.95</mark></pre></div><ol class="steps"><li>Reviews at 12: the pile shrinks, and people are tired</li><li>Lane check at 0.60: it’s now no better than any other</li><li>Which one would you spend a month on?</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Take a suggestion from the room and run it. The highlighted number is the one that decides if a lane is safe. If the check in the lane is only as good as your normal tests, you haven’t opened a lane. You’ve just stopped looking at half of the work.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">The slowest step sets the pace</th><td>Your real numbers</td></tr><tr><th scope="row">Skipping review moves the cost to users</th><td>How bad each fault is</td></tr><tr><th scope="row">A strong check is worth more than agents</th><td>How a codebase ages after a year</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1">The last row on the right matters. The model treats every change as separate. Real changes build on each other, and that’s where the case against is strongest.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Find your number, then one lane</h3><pre>Careful reviews we can do in a day:
+Changes waiting right now:
+A kind of work with a clear check:
+<mark>Known faults that check caught:  /10</mark>Who can stop the lane:</pre></div><ol class="steps"><li>Count the first two before you add agents</li><li>Break ten things on purpose, and count</li><li>Eight or more? Try one lane for two weeks</li></ol></div>
+  <aside class="notes" data-minutes="1">The eight is my line, not a law. If the check catches five, you’ve learned something important for the price of an afternoon. Improve the check before you add an agent.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Count</h3><i>What gets out and works</i><p>Not commits, and not changes opened.</p></li><li><h3>Check</h3><i>Before you scale</i><p>A separate check that you’ve seen fail.</p></li><li><h3>Open</h3><i>One lane</i><p>Then the next, when the first is boring.</p></li></ul></div>
+  <p class="ask">If your agents doubled their output tonight, who would check it tomorrow?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. If they remember one line: don’t build a factory, open a lane.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What work would you let run through the night?</em></h2></div>
+  <aside class="notes" data-minutes="5">Likely questions: isn’t this just continuous delivery (largely, and that’s good news), can another model do the review (it helps, but it isn’t separate enough to be the only check), and what does it cost (StrongDM suggested at least 1,000 dollars a day for each engineer, so do the sums first).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://addyosmani.com/blog/software-factories/">Addy Osmani, Software Factories, Light and Dark</a></li><li><a href="https://nber.org/papers/w35275">Demirer, Musolff and Yang, Writing Code vs. Shipping Code</a></li><li><a href="https://www.faros.ai/blog/ai-speed-trap-takeaways">Faros AI, The Speed Trap</a></li><li><a href="https://arxiv.org/abs/2603.24755">SlopCodeBench</a></li><li><a href="https://simonwillison.net/2026/Feb/7/software-factory/">Simon Willison on StrongDM’s software factory</a></li><li><a href="https://www.infoq.com/news/2025/09/dora-state-of-ai-in-dev-2025">InfoQ on the DORA 2025 report</a></li><li><a href="https://www.youtube.com/watch?v=1S4hx3wgvBE">Talk: Justin McCarthy, Stop Building Software Factories</a></li><li><a href="https://www.youtube.com/watch?v=Ib5GBkD555M">Talk: Dex Horthy, Why Software Factories Fail</a></li><li><a href="https://www.youtube.com/watch?v=JNexz3Tbiu8">Talk: Armin Ronacher, Build the Workshop Before the Factory</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

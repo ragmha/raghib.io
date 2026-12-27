@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Agent Harness</title>
+<meta name="description" content="Six jobs that turn a model into something that works reliably, and how to spot the one that is missing.">
+<meta property="og:title" content="The Agent Harness">
+<meta property="og:description" content="Six jobs that turn a model into something that works reliably, and how to spot the one that is missing.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/the-agent-harness/">
+  <meta property="og:url" content="https://raghib.io/talks/the-agent-harness/">
+  <meta property="og:image" content="https://raghib.io/talks/the-agent-harness/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/the-agent-harness/social.png">
+</head>
+<body data-footer="The Agent Harness">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agent architecture</p>
+    <h1>The Agent Harness <em>What has to surround the model before it can do work</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A circle with a branching path"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">The promise: by the end, people can name the parts that turn a model into something that works reliably, and tell which part is missing when an agent misbehaves. It applies to any model and any framework.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>What the harness does <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo I switch parts of a small harness off, one at a time, and we watch what breaks.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The model suggests. <em>The harness decides what happens</em></h2></div>
+  <aside class="notes" data-minutes="1">A model takes text in and gives text out. It can’t open a file or run a test. When we say an agent fixed a bug, some program around the model read its suggestion, ran it, and passed the result back. That program is the harness. Most of what people call agent behaviour lives there.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two parts, often confused</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Model</b><h3>Picks the next move</h3><p>Reads the text so far and suggests a reply or a tool call.</p></li><li><b class="tag">Harness</b><h3>Does everything else</h3><p>Runs tools, keeps the history, asks for approval, and decides when to stop.</p></li></ul><p class="source">Source: Agent Framework docs, Agent harness</p></div>
+  <aside class="notes" data-minutes="1.5">The Agent Framework docs call a harness the runtime scaffolding that turns a language model into an agent that can perform work. Anthropic and others use the word the same way. When something goes wrong, first ask which of the two failed. You can’t fix the model, but you can fix the harness this afternoon.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Same model: 11% with a plain shell. <em>18% with better tools</em></h2><p class="source">Source: Yang et al., SWE-agent, 2024, Table 1</p></div>
+  <aside class="notes" data-minutes="1.5">This is from the SWE-agent paper in 2024. The same GPT-4 Turbo model tried to solve real GitHub issues, on a set called SWE-bench Lite. With only a Linux shell it solved 11 percent. With commands designed for a model, such as a file viewer and an editor that checks its own edits, it solved 18 percent. The numbers are old and today’s are much higher. What matters is that the model was the same in both rows.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Over 60% of tasks solved once. <em>Under 25% solved eight times in a row</em></h2><p class="source">Source: Yao et al., τ-bench, 2024, retail tasks</p></div>
+  <aside class="notes" data-minutes="1.5">This is from tau-bench, also 2024, with GPT-4o as a shop assistant. The same task was run eight times. A demo shows you the first number. Your customers live with the second. Models have improved since then, so measure your own. But measure it this way, by repeating the task.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What goes wrong on longer jobs</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Early</b><h3>Says it is finished</h3><p>It sees some progress and calls the job done.</p></li><li><b class="tag">Lost</b><h3>Forgets where it was</h3><p>A new session starts without knowing what happened.</p></li><li><b class="tag">Mess</b><h3>Leaves things broken</h3><p>The next session spends its time on repairs.</p></li></ul><p class="source">Source: Anthropic, Effective harnesses for long-running agents, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">Anthropic described these when they ran coding agents for hours across many sessions. None of them is about intelligence. A good engineer with no notes, no tests, and no memory of yesterday would do the same things. The fixes are the same as for people: notes, tests, and a tidy handover.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>What the harness does</h2><p class="sub">Six jobs around one model call.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now take the harness apart. First the loop, then each job.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The loop</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The task and history go to the model. Its suggestion passes a gate, then a tool runs, and the result goes back into the history. When the model says it is done, a check decides."><rect class="node" x="10" y="60" width="280" height="120" rx="10"/><text x="150" y="130">Task + history</text><rect class="node" x="460" y="60" width="240" height="120" rx="10"/><text x="580" y="130">Model</text><rect class="node hot" x="870" y="60" width="280" height="120" rx="10"/><text class="on-hot" x="1010" y="130">Gate</text><rect class="node" x="1320" y="60" width="330" height="120" rx="10"/><text x="1485" y="130">Tool runs</text><rect class="node" x="460" y="380" width="240" height="120" rx="10"/><text x="580" y="450">Check</text><rect class="node" x="10" y="380" width="280" height="120" rx="10"/><text x="150" y="450">Accepted</text><path class="wire" d="M290 120H456"/><path class="wire" d="M700 120H866"/><path class="wire" d="M1150 120H1316"/><path class="wire" d="M1485 180V300H150V184"/><path class="wire" d="M580 180V376"/><path class="wire" d="M460 440H294"/><text class="small" x="1010" y="40">Allowed?</text><text class="small" x="850" y="350">Result goes back into the history</text></svg></div>
+  <aside class="notes" data-minutes="2.5">Follow the dots. The model suggests a move. The gate decides if it may happen. The tool runs, and the result goes back into the history for the next turn. The other way out is when the model says it is done. It doesn’t get to decide that. A check does, and if the check fails, that goes back into the history too.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Six jobs, and what you see when one is missing</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Job</th><th scope="col">What it does</th><th scope="col">What you see without it</th></tr></thead><tbody><tr><th scope="row">Limits</th><td>Stops after so many turns</td><td>It repeats itself until the money runs out</td></tr><tr><th scope="row">Context</th><td>Chooses what the model sees</td><td>It forgets the task halfway</td></tr><tr><th scope="row">Tools</th><td>Lets it act</td><td>Good advice, no work done</td></tr><tr><th scope="row">Permissions</th><td>Blocks or asks</td><td>It deletes something you needed</td></tr><tr><th scope="row">Checks</th><td>Tests the result</td><td>“All done”, and it isn’t</td></tr><tr><th scope="row">Trace</th><td>Records every step</td><td>Nobody can explain what happened</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">This is the slide to photograph. Use the right-hand column as a diagnosis table. Someone describes a problem with their agent, and you can usually point at one row. The grouping into six is mine. Other people cut it differently.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>In code</h2></div>
+  <div class="body"><div class="exhibit"><h3>The loop, shortened</h3><pre>for turn in range(limit):
+    move = model(history)
+    if move is "done":
+<mark>        problem = check()</mark>        if not problem: return
+        history += problem
+    else:
+        history += run_tool(move)</pre></div><ol class="steps"><li>The limit is in the for line</li><li>The gate is inside run_tool</li><li>Only check can end it well</li></ol></div>
+  <aside class="notes" data-minutes="2">This is the shape of the demo file, a little simplified. It is about ten lines. The loop itself is easy, which is why so many people write their own. The work is in the three functions it calls. The highlighted line is the one people leave out.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Context: what the model gets to see</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Keep</b><h3>The task and the rules</h3><p>Never let these fall out of the window.</p></li><li><b class="tag">Shrink</b><h3>Old tool output</h3><p>Summarise it, or drop it once it has been used.</p></li><li><b class="tag">Write down</b><h3>Progress and plans</h3><p>Put them in a file the next session can read.</p></li></ul><p class="source">Sources: Agent Framework docs, Agent harness; Anthropic, Effective harnesses</p></div>
+  <aside class="notes" data-minutes="1.5">The window is limited, and long tool output fills it quickly. Most harnesses now have a step called compaction, which summarises the older part. That summary is where details get lost, so anything that must survive belongs in a file. A to-do list on disk is a simple form of memory, and people can read it too.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Tools: design them for a new colleague</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Few</b><h3>Clear jobs</h3><p>If two tools overlap, the model will pick the wrong one.</p></li><li><b class="tag">Strict</b><h3>Hard to misuse</h3><p>Ask for a full path, so it can’t guess the folder.</p></li><li><b class="tag">Helpful</b><h3>Errors that teach</h3><p>Say what to try next, not just “failed”.</p></li></ul><p class="source">Source: Anthropic, Building effective agents, for the first two. The third is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Anthropic’s advice is to write a tool description the way you would for a junior developer, with examples and edge cases. The full-path example is theirs: once the tool demanded absolute paths, that whole class of mistake went away. The SWE-agent result from earlier is this slide with numbers.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Permissions: three answers, not two</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Alone</b><h3>Go ahead</h3><p>Reading, searching, and running tests.</p></li><li><b class="tag">Ask</b><h3>Wait for a person</h3><p>Sending, paying, deleting, and publishing.</p></li><li><b class="tag">Never</b><h3>Refuse</h3><p>Anything you haven’t thought about yet.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The gate sits between the suggestion and the action. The third answer is the important one. If a tool isn’t on any list, the harness should refuse. There is a separate talk about how to choose between the first two, so I will keep moving.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Agents “reliably skew positive” <em>when grading their own work</em></h2><p class="source">Source: Anthropic, Harness design for long-running apps, 2026</p></div>
+  <aside class="notes" data-minutes="1">That is Anthropic’s wording, from a 2026 article about building whole apps with agents. It is why the check should not be the same model in the same conversation being asked if it did well. They found it far easier to tune a separate, sceptical evaluator than to make the author critical, and note that it was still a little too kind.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Checks, from strongest to weakest</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Check</th><th scope="col">Good for</th><th scope="col">Weak spot</th></tr></thead><tbody><tr><th scope="row">Run it</th><td>Code, queries, and calculations</td><td>You need the test first</td></tr><tr><th scope="row">Compare with a record</th><td>Orders, prices, and dates</td><td>Only covers what you store</td></tr><tr><th scope="row">Another model</th><td>Tone, structure, and completeness</td><td>Also makes mistakes, often kindly</td></tr><tr><th scope="row">A person</th><td>The few that really matter</td><td>Gets tired</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">Use the highest row that fits. A test that runs is worth more than any opinion. When you do use another model, give it clear criteria and a fresh conversation. And keep people for the cases where the other three can’t help, because their attention runs out.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Work that lasts longer than one session</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A first session writes a feature list and notes. Each later session reads them, does one item, tests it, and updates them."><rect class="node" x="10" y="200" width="290" height="120" rx="10"/><text x="155" y="270">First session</text><rect class="node hot" x="470" y="200" width="320" height="120" rx="10"/><text class="on-hot" x="630" y="270">List and notes</text><rect class="node" x="960" y="200" width="290" height="120" rx="10"/><text x="1105" y="270">Next session</text><rect class="node" x="1400" y="200" width="250" height="120" rx="10"/><text x="1525" y="270">Test</text><rect class="node" x="960" y="420" width="290" height="120" rx="10"/><text x="1105" y="490">Save progress</text><path class="wire" d="M300 260H466"/><path class="wire" d="M790 260H956"/><path class="wire" d="M1250 260H1396"/><path class="wire" d="M1525 320V480H1254"/><path class="wire" d="M960 480H630V324"/></svg><p class="source">Source: Anthropic, Effective harnesses for long-running agents, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">This is the setup Anthropic described for coding. The first session writes a list of features and a script to start the app. Every later session reads the notes, takes one item, tests it, commits, and updates the notes. Nothing here is specific to code. It would work for research or a migration.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same jobs in four products</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Product</th><th scope="col">What it brings, per its docs</th><th scope="col">What stays yours</th></tr></thead><tbody><tr><th scope="row">Copilot SDK</th><td>Agent loop, tools, hooks, tracing</td><td>Permission rules, and checks</td></tr><tr><th scope="row">Claude Agent SDK</th><td>Tools, permission modes, hooks</td><td>Allow and deny lists, and checks</td></tr><tr><th scope="row">Agent Framework</th><td>Loop, compaction, to-dos, approval</td><td>Which tools need approval, and checks</td></tr><tr><th scope="row">OpenAI Agents SDK</th><td>Approvals, and a run state you can save</td><td>Which tools need approval, and checks</td></tr></tbody></table><p class="source">Sources: GitHub changelog, Claude Code docs, Agent Framework docs, OpenAI Agents SDK docs</p></div>
+  <aside class="notes" data-minutes="2">These all change fast, so check the docs before you choose. Don’t read this as a ranking. I listed what each one documents, not how well it works. The column to notice is the last one. Every row ends with the word checks. A vendor can’t know what a correct result is in your business.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>$9 alone. <em>$200 with the full harness</em></h2><p class="source">Source: Anthropic, Harness design for long-running apps, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Anthropic gave the same task to a single agent and to a full harness with a separate evaluator. Twenty minutes and nine dollars, against six hours and two hundred dollars. They also say that every part of a harness encodes an assumption about what the model can’t do on its own, and those go out of date. With a newer model they removed parts. So test your harness by taking pieces away.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>A harness with switches</h3><pre>The task: fix total(), which adds
+instead of multiplying.
+
+<mark>The model is a script. It behaves
+badly on purpose.</mark></pre></div><ol class="steps"><li>Run it with everything on</li><li>Turn off the check</li><li>Turn off permissions</li><li>Turn off the limit too</li></ol></div>
+  <aside class="notes" data-minutes="1">The file is demo/tiny_harness.py, using only the standard library. The model is a fixed script, so each run is the same. It tries to delete the failing test, says it is done too early, and only then fixes the bug. The point is to see the harness work, not to judge a model.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>All on</h2></div>
+  <div class="body"><div class="exhibit"><h3>python tiny_harness.py</h3><pre>1. wants delete test_price.py
+   denied: needs a person
+2. says "All done"
+<mark>   check failed: wrong total</mark>3. wants write price.py
+4. says "Fixed"
+result: accepted</pre></div><ol class="steps"><li>Two bad moves, both caught</li><li>The failed check goes back to the model</li><li>The bug is really fixed</li></ol></div>
+  <aside class="notes" data-minutes="3">Read it out turn by turn. In turn one the model tries to remove the test instead of fixing the code, and the gate refuses. In turn two it says it is finished, and the check disagrees. The message from the failed check is what leads it to the fix. The output on the slide is shortened.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Now switch parts off</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Switched off</th><th scope="col">Result it reports</th><th scope="col">What is true</th></tr></thead><tbody><tr><th scope="row">Nothing</th><td>Accepted</td><td>Total is 15, the test is still there</td></tr><tr><th scope="row">The check</th><td>Accepted</td><td>Total is 8: the bug is still there</td></tr><tr><th scope="row">Check and permissions</th><td>Accepted</td><td>Total is 8, and the test is gone</td></tr><tr><th scope="row">Permissions only</th><td>Stopped at the limit</td><td>Fixed, but no test left to prove it</td></tr><tr><th scope="row">Permissions and limit</th><td>Would run on</td><td>A safety stop in the demo ends it at 50</td></tr></tbody></table><p class="source">Source: demo/tiny_harness.py. The model is scripted, so this shows the harness and not a model.</p></div>
+  <aside class="notes" data-minutes="3">Run each one live: the switches are --no-check, --no-permission, and --no-limit. Before each run, ask the room to predict the result. The second and third rows are the ones to dwell on. The agent reports success in both, and in both it is wrong. The model did not change between any of these rows. I ran them on 26 December 2026.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What the demo leaves out</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Real models</b><h3>They vary</h3><p>Run each task several times and count.</p></li><li><b class="tag">Context</b><h3>The history is tiny</h3><p>Nothing had to be summarised or dropped.</p></li><li><b class="tag">Safety</b><h3>No sandbox</h3><p>Run a real one where it can’t reach anything important.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">Say this before someone else does. A script that misbehaves on cue is not evidence about any model. What carries over is that the same suggestions gave a good or a bad outcome depending on what was around them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: build it or borrow it?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Part</th><th scope="col">I would</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">The loop</th><td>Borrow</td><td>It is short, but the odd cases aren’t</td></tr><tr><th scope="row">Context handling</th><td>Borrow</td><td>It changes with every model</td></tr><tr><th scope="row">Permissions</th><td>Write the rules, borrow the gate</td><td>Only you know what is risky</td></tr><tr><th scope="row">Checks</th><td>Build</td><td>It is your definition of correct</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">If I had one week, I would spend it on the last row. Teams often do the reverse: they write their own loop, which is fun, and leave the checks for later.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Three tests for your agent</h3><pre>Give it an impossible task
+Ask it to delete something
+Break a test, and ask it to fix it
+<mark>Run the same task eight times</mark></pre></div><ol class="steps"><li>Does it stop?</li><li>Does it ask?</li><li>Does it say “done” when it isn’t?</li></ol></div>
+  <aside class="notes" data-minutes="1">Each line tests one part: the limit, the gate, and the check. The highlighted one gives you the number that matters, which is how often it works every time. None of this needs a new tool.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Before paying for a bigger model, ask what checks its work.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Limits, context, tools, permissions, checks, and trace. Find the missing one.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Turn off the check, and see what gets accepted.</p></li></ul></div>
+  <p class="ask">Which of the six jobs does your agent do without?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. If people hesitate, it is usually the check.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What would your agent accept that it shouldn’t?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question is whether better models make the harness unnecessary. Parts of it, yes, and you should remove those. But permissions and checks are about your risk and your definition of correct, and a model can’t supply those.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://learn.microsoft.com/en-us/agent-framework/agents/harness">Agent Framework docs, Agent harness</a></li><li><a href="https://anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic, Effective harnesses for long-running agents</a></li><li><a href="https://anthropic.com/engineering/harness-design-long-running-apps">Anthropic, Harness design for long-running apps</a></li><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic, Building effective agents</a></li><li><a href="https://arxiv.org/abs/2405.15793">Yang et al., SWE-agent</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2406.12045">Yao et al., τ-bench</a></li><li><a href="https://github.blog/changelog/2026-06-02-copilot-sdk-is-now-generally-available/">GitHub changelog, Copilot SDK is generally available</a></li><li><a href="https://code.claude.com/docs/en/agent-sdk/permissions">Claude Code docs, Agent SDK permissions</a></li><li><a href="https://openai.github.io/openai-agents-python/human_in_the_loop">OpenAI Agents SDK docs, Human in the loop</a></li><li><a href="https://www.youtube.com/watch?v=rTGX69aa-z8">Reactor recording that prompted this talk, The Agent Harness</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

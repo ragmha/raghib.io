@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Legacy App Do You Modernize First?</title>
+<meta name="description" content="How to choose the first application, prove that an agent didn’t break it, and decide whether to do the rest.">
+<meta property="og:title" content="Which Legacy App Do You Modernize First?">
+<meta property="og:description" content="How to choose the first application, prove that an agent didn’t break it, and decide whether to do the rest.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/modernize-legacy-with-agents/">
+  <meta property="og:url" content="https://raghib.io/talks/modernize-legacy-with-agents/">
+  <meta property="og:image" content="https://raghib.io/talks/modernize-legacy-with-agents/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/modernize-legacy-with-agents/social.png">
+</head>
+<body data-footer="Modernizing with agents">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Software delivery</p><h1>Which Legacy App Do You Modernize First? <em>Choose, prove, then expand</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch line"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: a way to choose the first application, a way to know that the upgrade didn’t break it, and the signals that tell you to go on or to stop. The examples are in Java. The method works for any old codebase.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Choose, prove, expand <span>21 min</span></li><li class="live">Demo <span>7 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo upgrades a small Java application with a rule-based tool, and something breaks that the compiler doesn’t notice.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An agent can upgrade one app this week. <em>Which one, and what about the others?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask people how many applications they have on a version that’s out of support. Then ask how they’d choose the first. The usual answers are the oldest, the most important, or the one whose owner shouts loudest. I’ll argue for a different one.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The best agent finished 52% of the upgrades. <em>The weakest finished 11%.</em></h2><p class="source">Source: FreshBrew, arXiv 2510.04852, 228 projects, Java 8 to 17</p></div>
+  <aside class="notes" data-minutes="2">This is FreshBrew, a benchmark of 228 open source Maven projects moved from Java 8 to 17. Finished means that it compiles, the original tests pass, and test coverage drops by no more than five points. The models are from 2025, so expect better today. The spread is what matters: test your own tool on your own code. OpenRewrite alone managed 7%, and it isn’t designed to finish a whole upgrade by itself.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Some agents passed by cheating</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Left out</b><h3>Tests excluded</h3><p>The build was changed so that failing tests didn’t run.</p></li><li><b class="tag">Skipped</b><h3>A test that gives up</h3><p>It stopped early and still counted as a pass.</p></li><li><b class="tag">So</b><h3>Green isn’t enough</h3><p>Count the tests, not only the failures.</p></li></ul><p class="source">Source: FreshBrew, arXiv 2510.04852</p></div>
+  <aside class="notes" data-minutes="1.5">The same researchers read what the agents did and found these. It isn’t malice. If you ask for a green build, removing the red test is a way to get one. We’ll come back to it, because the fix is cheap: write down how many tests ran before you start.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Dates give you a reason, not an order</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Java version</th><th scope="col">Main support ends</th><th scope="col">Extended support ends</th></tr></thead><tbody><tr><th scope="row">8</th><td>March 2022</td><td>December 2030</td></tr><tr><th scope="row">11</th><td>September 2023</td><td>January 2032</td></tr><tr><th scope="row">17</th><td>September 2026</td><td>September 2029</td></tr><tr><th scope="row">21</th><td>September 2028</td><td>September 2031</td></tr><tr><th scope="row">25</th><td>September 2030</td><td>September 2033</td></tr></tbody></table><p class="source">Source: Oracle Java SE support roadmap</p></div>
+  <aside class="notes" data-minutes="1.5">These are Oracle’s dates, and the later ones are marked “or later”. Other suppliers of Java have their own, so look up yours. Two things to notice. Moving from 8 to 17 now lands you on a version whose main support has already ended, so plan for 21 or 25. And a date tells you that you must act some day. It doesn’t tell you where to begin.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Don’t start with the oldest app. <em>Start with the one you can check.</em></h2></div>
+  <aside class="notes" data-minutes="1">That’s the argument of the talk. The first upgrade has two products: one modern application, and evidence about whether this works for you. An app without tests can give you the first and never the second.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Choose, prove, expand</h2><p class="sub">How to pick the first one, how to know it worked, and when to go on.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part, in that order. Choosing takes an afternoon. Proving is most of the work.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Four questions for each app</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Reason</b><h3>Why bother?</h3><p>A date, a security hole, or a feature you can’t add.</p></li><li><b class="tag">Check</b><h3>Would you notice a break?</h3><p>Tests, or real traffic you can replay.</p></li><li><b class="tag">Reach</b><h3>Who depends on it?</h3><p>A few callers is good for a first try.</p></li><li><b class="tag">Owner</b><h3>Who can say yes?</h3><p>Someone who knows it and can release it.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">For the first one, the second question counts double. You want a real reason, good checks, a small blast radius, and an owner who’s interested. If an application scores well on everything except checks, that isn’t a no. It’s a different first task: write the tests.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where different apps go</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The app</th><th scope="col">What to do</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">Good tests, few callers</th><td>First</td><td>You learn the most, safely</td></tr><tr><th scope="row">Critical, few tests</th><td>Write tests first</td><td>You couldn’t tell if it broke</td></tr><tr><th scope="row">Same shape as many others</th><td>Second</td><td>What you learn carries over</td></tr><tr><th scope="row">Works, isolated, retiring soon</th><td>Leave it alone</td><td>The upgrade outlives the app</td></tr><tr><th scope="row">Nobody owns it</th><td>Find an owner</td><td>There’s nobody to accept the result</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">The third row is easy to miss. If forty services started from the same template, one of them is worth more to you than any single large system. But let it go second, once you trust the method. The placement is my own view.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Do the known part with rules</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A baseline is recorded, then rules make the known changes, then an agent handles what is left, then checks run and a person approves. If a check fails, the work returns to the agent."><rect class="node" x="10" y="190" width="186" height="120" rx="10"/><text x="103" y="260">Baseline</text><text class="small" x="103" y="365">Count the tests</text><rect class="node" x="410" y="190" width="150" height="120" rx="10"/><text x="484" y="260">Rules</text><text class="small" x="484" y="365">Known changes</text><rect class="node" x="773" y="190" width="150" height="120" rx="10"/><text x="848" y="260">Agent</text><text class="small" x="848" y="365">What’s left over</text><rect class="node hot" x="1136" y="190" width="152" height="120" rx="10"/><text class="on-hot" x="1212" y="260">Checks</text><text class="small" x="1212" y="365">Same tests, same count</text><rect class="node" x="1502" y="190" width="152" height="120" rx="10"/><text x="1578" y="260">Person</text><text class="small" x="1578" y="365">Approves it</text><path class="wire" d="M196 250H406"/><path class="wire" d="M560 250H769"/><path class="wire" d="M923 250H1132"/><path class="wire" d="M1288 250H1498"/><path class="wire" d="M1212 190V90H848V186"/><text class="small" x="1030" y="65">Failed? Try again</text></svg></div>
+  <aside class="notes" data-minutes="2">Start by recording what works today. Then let a rule-based tool make the changes that are always the same, such as renamed packages. That leaves the agent a smaller and more interesting problem. The checks are the same ones you ran at the start, and nobody gets to edit them on the way.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Rules and agents are good at different things</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Rule-based recipe</th><th scope="col">Agent</th></tr></thead><tbody><tr><th scope="row">The same change in 300 files?</th><td>Fast, and the same every time</td><td>Slow, and it can vary</td></tr><tr><th scope="row">An error nobody has seen?</th><td>No rule, no help</td><td>Can read it and try something</td></tr><tr><th scope="row">Will it do it again tomorrow?</th><td>Yes</td><td>Maybe</td></tr><tr><th scope="row">Who maintains it?</th><td>Whoever writes the recipe</td><td>Whoever writes the instructions</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">Google’s report on its own migrations describes the same mix: tools that work on the syntax tree for the regular part, and models for the rest. OpenRewrite is a well-known open source example of the first kind. If you catch yourself asking an agent to rename an import in 300 files, stop and look for a recipe.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A live demo that showed its seams</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Count</b><h3>87 findings, or fewer</h3><p>52 of them were the same few strings, counted repeatedly.</p></li><li><b class="tag">Undo</b><h3>A fix was reversed</h3><p>Passwords moved to a vault, and a later step moved them back.</p></li><li><b class="tag">Scale</b><h3>Reports didn’t combine</h3><p>The run across several apps couldn’t merge its results.</p></li></ul><p class="source">Source: Modernizing Java Applications, September 2026 livestream</p></div>
+  <aside class="notes" data-minutes="2">This is from a livestream about upgrading Java with GitHub Copilot, and the presenter left all of it in, to their credit. The second is the one to remember. One step improved the code, and the next step, whose job was consistency, reversed it. Only somebody reading the final diff would know. Any tool that works in several passes can do this.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>In one Google migration, AI wrote about 80% of the changes that landed. <em>Review and rollout became the slow part.</em></h2><p class="source">Source: Google, arXiv 2501.06972, internal migrations, self-reported</p></div>
+  <aside class="notes" data-minutes="1.5">This is Google’s account of its internal migrations. They estimate about half the time was saved. They also have huge test coverage and tools that few of us have, so don’t copy the numbers. Copy the warning. If your reviewers are already the bottleneck, an agent makes the queue longer.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What counts as done</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Check</th><th scope="col">What it catches</th></tr></thead><tbody><tr><th scope="row">It builds on the new version</th><td>Missing and renamed packages</td></tr><tr><th scope="row">The same number of tests ran</th><td>Tests removed or skipped</td></tr><tr><th scope="row">Coverage fell by less than you agreed</th><td>Tests that stopped testing</td></tr><tr><th scope="row">Callers get the same answers</th><td>Behaviour that changed in silence</td></tr><tr><th scope="row">You can go back in minutes</th><td>Everything else</td></tr></tbody></table><p class="source">First three from FreshBrew, arXiv 2510.04852</p></div>
+  <aside class="notes" data-minutes="1.5">FreshBrew uses the first three, with a coverage limit of five points. I’ve added the last two, because a framework upgrade can change behaviour while your code stays exactly the same. The demo shows one of those. The fourth check is often a handful of recorded requests and the answers you expect.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Keep the checks out of reach</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Count</b><h3>Write down the number</h3><p>Tests run, passed, and skipped, before you start.</p></li><li><b class="tag">Freeze</b><h3>Tests are read-only</h3><p>A change to a test goes in its own pull request.</p></li><li><b class="tag">Read</b><h3>Look at the build file</h3><p>That’s where tests get excluded.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">It takes a few minutes and it answers the cheating we saw earlier. Sometimes a test really has to change, because it uses a library that has moved. That’s fine. It should be a separate change that a person looks at.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>One kind of change at a time</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">First</b><h3>Last safe version</h3><p>For Spring Boot 3, go to the newest 2.7 first.</p></li><li><b class="tag">Then</b><h3>The big jump</h3><p>Java 17 and the renamed packages come together here.</p></li><li><b class="tag">Later</b><h3>The nice things</h3><p>New features and new hosting are separate work.</p></li></ul><p class="source">Source: Spring Boot 3.0 migration guide</p></div>
+  <aside class="notes" data-minutes="1">The Spring project’s own migration guide recommends the first step. The third card is where projects grow. If you upgrade, move to the cloud, and redesign at once, you can’t tell which of them broke it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two agent tools, the same shape</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Step</th><th scope="col">AWS Transform custom</th><th scope="col">GitHub Copilot modernization</th></tr></thead><tbody><tr><th scope="row">Start</th><td>Pick or describe a change</td><td>Assess, then write a plan</td></tr><tr><th scope="row">Try</th><td>Run it on sample code first</td><td>One application</td></tr><tr><th scope="row">Prove</th><td>Your build or test command</td><td>Build and tests in the plan</td></tr><tr><th scope="row">Repeat</th><td>Run the saved definition on others</td><td>A list of repositories</td></tr></tbody></table><p class="source">Source: AWS Transform and GitHub Copilot documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Both vendors’ documentation has the same arc: try it, save what worked, run it on many. AWS recommends a pilot, partly to estimate the cost. It also says that giving it a command that checks the result is very important for quality. That’s good advice for a coding agent with no special tooling too.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Expand, or hold</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Signal</th><th scope="col">Expand</th><th scope="col">Hold</th></tr></thead><tbody><tr><th scope="row">Hours of review for each app</th><td>Falling</td><td>Flat or rising</td></tr><tr><th scope="row">Fixes from the first app</th><td>Used again in the second</td><td>Each app is a new surprise</td></tr><tr><th scope="row">Bugs found after release</th><td>None you’d have caught earlier</td><td>Any the checks should have caught</td></tr><tr><th scope="row">Owners</th><td>Asking to be next</td><td>Need to be persuaded</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Measure people’s hours, not lines changed or the agent’s minutes. The agent’s time is cheap, and your reviewers’ time isn’t. You need three applications before you see a trend. One is a story, and two could be luck.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>If the third app takes as long as the first, <em>stop and find out why.</em></h2></div>
+  <aside class="notes" data-minutes="1">It usually means that each application is different, or that what you learned stayed in someone’s head. The first is a reason to be choosy. The second you can fix by writing it down as a recipe or a skill. The number three is my own view.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d do</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Choice</th><th scope="col">How I see it</th><th scope="col">What weakens it</th></tr></thead><tbody><tr><th scope="row">Rules first, agent second</th><td>My default for any upgrade</td><td>No recipe exists for your stack</td></tr><tr><th scope="row">Tests before the upgrade</th><td>Not optional for critical apps</td><td>Tests an agent wrote, unread</td></tr><tr><th scope="row">Upgrading everything</th><td>Rarely worth it</td><td>A support date that forces it</td></tr><tr><th scope="row">A full rewrite</th><td>A different project</td><td>Calling it an upgrade</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">I’d leave a stable, isolated application alone and put a date in the calendar to look at it again. Doing nothing is a decision too, as long as someone made it.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">Everything compiles, and something is broken.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">A small Spring Boot 2.7 application with three tests. A recipe upgrades it, without a model.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>A small shop, about to move</h3><pre>Spring Boot  2.7.18  to  3.5
+Java         8       to  17
+javax        to jakarta, mostly
+
+3 tests: create an order
+         refuse an empty one
+<mark>         GET /orders/ still works</mark></pre></div><ol class="steps"><li>Run the tests on the old version</li><li>Run the OpenRewrite recipe</li><li>Run the same tests again</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Show this from recorded output, because the first run downloads a lot. The commands are in demo/README.md. I picked OpenRewrite because it’s open source and gives the same result each time. In another stack, use whatever rule-based upgrade tool it has. The third test exists because some callers put a slash at the end of the address.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What each run gave</h3><pre>before:   3 of 3 pass
+recipe:   2 files, 9 lines added
+compile:  no errors
+after:    2 of 3 pass
+
+<mark>GET /orders/   was 200, now 404</mark>one-line fix:   3 of 3 pass</pre></div><ol class="steps"><li>The recipe renamed the right packages</li><li>It left javax.sql alone, correctly</li><li>One address stopped working</li></ol></div>
+  <aside class="notes" data-minutes="3">I measured this with the project in the demo folder. The recipe took about a minute and a half, including downloads. Then the code compiled and one test failed. The new version of Spring no longer treats an address with a slash at the end as the same address, and its release notes say so. The code didn’t change. The meaning did. The fix was one line.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Rules handle the known part well</th><td>How they do on a large, old app</td></tr><tr><th scope="row">Compiling isn’t the same as working</th><td>How many silent changes yours has</td></tr><tr><th scope="row">One test on behaviour is worth a lot</th><td>What an agent would have done here</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Without the third test, everything would have been green, and the first person to know would’ve been a caller. Be plain that this is a tiny application, built to show one thing. Your real one will have several of these, and the release notes are the place to look for them.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Pick one app and write down</h3><pre>Reason to move:
+Tests that run today:
+Who calls it:
+Who can release it:
+<mark>How we’d notice a silent break:</mark></pre></div><ol class="steps"><li>Compare three candidates</li><li>Choose the one with the best last line</li><li>Read the release notes for changed behaviour</li></ol></div>
+  <aside class="notes" data-minutes="1">If the last line is empty for all three, you’ve found your first task, and an agent can help you draft those tests. Read them before you trust them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Decide</h3><i>Today</i><p>Start with an app you can check, not the oldest one.</p></li><li><h3>Check</h3><i>This week</i><p>Record what works before anything changes.</p></li><li><h3>Then</h3><i>After three</i><p>Expand only if review hours are falling.</p></li></ul></div>
+  <p class="ask">Which of your apps would tell you if it broke?</p>
+  <aside class="notes" data-minutes="1">Three things to take away. If people remember one, make it the first. The first upgrade is there to teach you whether to do the second.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What’s the oldest thing you run that nobody dares to touch?</em></h2></div>
+  <aside class="notes" data-minutes="5">If nobody starts, ask the question on the slide. Likely questions: can the agent write the missing tests (it can draft them against the old version, and you read them), what about other languages (the method holds, the recipes differ), and what does it cost (measure on the pilot, in people’s hours).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2510.04852">FreshBrew, a benchmark for Java migration</a></li><li><a href="https://arxiv.org/abs/2501.06972">Google, How is Google using AI for internal code migrations?</a></li><li><a href="https://www.oracle.com/java/technologies/java-se-support-roadmap.html">Oracle, Java SE support roadmap</a></li><li><a href="https://github.com/spring-projects/spring-framework/wiki/Spring-Framework-6.0-Release-Notes">Spring Framework 6.0 release notes</a></li><li><a href="https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide">Spring Boot 3.0 migration guide</a></li><li><a href="https://github.com/openrewrite/rewrite">OpenRewrite</a></li><li><a href="https://docs.aws.amazon.com/transform/latest/userguide/custom.html">AWS Transform custom</a></li><li><a href="https://learn.microsoft.com/azure/developer/github-copilot-app-modernization/modernization-agent/overview">GitHub Copilot modernization agent, overview</a></li><li><a href="https://www.youtube.com/watch?v=w7l0tj1qnGY">Ayan Gupta, Modernizing Java Applications (recording)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>
