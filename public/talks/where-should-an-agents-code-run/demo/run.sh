@@ -6,7 +6,7 @@ failed=0
 here=$(cd "$(dirname "$0")" && pwd); img=python:3.13-alpine; port=48123
 t=$(mktemp -d); home=$t/home; repo=$home/shop
 mkdir -p "$home/.aws" "$repo/.git/hooks" "$t/tool"; echo "FAKE-KEY" > "$home/.aws/credentials"
-echo "pass" > "$repo/app.py"; touch "$home/.bashrc"; cp "$here/probe.py" "$t/tool/"; chmod -R a+rwX "$t"
+echo "pass" > "$repo/app.py"; touch "$home/.bashrc"; cp "$here/probe.py" "$t/tool/"; chmod -R a+rwX "$home"; chmod -R a+rX "$t/tool"
 python3 -m http.server $port --bind 0.0.0.0 --directory "$repo" >/dev/null 2>&1 & web=$!
 trap 'kill $web; rm -rf "$t"' EXIT; sleep 1
 gw=$(docker network inspect bridge -f '{{(index .IPAM.Config 0).Gateway}}'); to="127.0.0.1,$gw"
