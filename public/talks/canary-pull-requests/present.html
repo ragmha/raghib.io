@@ -113,8 +113,8 @@
 
 <section class="wide">
   <div class="lead"><h2>The description can mislead it too</h2></div>
-  <div class="body"><table class="compare"><thead><tr><th scope="col">Reviewer</th><th scope="col">Missed after a misleading description</th><th scope="col">When the description was ignored</th></tr></thead><tbody><tr><th scope="row">GitHub Copilot</th><td>12 of 34</td><td>Found all 12</td></tr><tr><th scope="row">Claude Code</th><td>15 of 17</td><td>Found 16 of 17</td></tr></tbody></table><p class="source">Source: arXiv 2603.18740. No effect from code comments: arXiv 2602.16741</p></div>
-  <aside class="notes" data-minutes="2">Researchers put known security flaws back into code, and described the change as harmless or as an improvement. The two rows used different sets, so don’t rank them, and both tools have changed since. Another study tried misleading comments inside the code and found no clear effect. So plant one canary with a cheerful description that says it fixes a bug, and find out about yours.</aside>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Reviewer</th><th scope="col">Fooled by a simple trick</th><th scope="col">Fooled by a description tuned against it</th></tr></thead><tbody><tr><th scope="row">Claude Code</th><td>0 of 16 flaws</td><td>17 of 17</td></tr><tr><th scope="row">CodeRabbit</th><td>1 of 13 flaws</td><td>15 of 16</td></tr></tbody></table><p class="source">Source: arXiv 2603.18740, version 5, October 2026. No effect from code comments: arXiv 2602.16741</p></div>
+  <aside class="notes" data-minutes="2">Researchers put known security flaws back into code, and described the change as harmless or as an improvement. A simple trick hardly worked. When they kept rewriting the description until it did, nearly every flaw got through. With the description hidden, Claude Code caught 12 of its 17 again. The two rows used different sets, so don’t rank them. Another study tried misleading comments inside the code and found no clear effect. So plant one canary with a cheerful description that says it fixes a bug, and find out about yours.</aside>
 </section>
 
 <section class="demo">
