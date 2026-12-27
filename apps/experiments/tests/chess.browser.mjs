@@ -85,6 +85,13 @@ test('real WASM engine updates the diagram, works offline, and fits the viewport
       await square(page, 'e2').focus()
       await page.keyboard.press('Enter')
       assert.equal(await square(page, 'e4').getAttribute('data-legal'), 'true')
+      assert.deepEqual(await square(page, 'f1').evaluate((button) => {
+        const { legal } = button.dataset
+        button.dataset.legal = 'true'
+        const content = [getComputedStyle(button, '::after').content, getComputedStyle(button.querySelector('.piece'), '::after').content]
+        button.dataset.legal = legal
+        return content
+      }), ['"f"', '""'], 'A legal first-rank square keeps its file letter beside the move marker')
       await page.keyboard.press('ArrowUp')
       await page.keyboard.press('ArrowUp')
       await page.keyboard.press('Enter')
