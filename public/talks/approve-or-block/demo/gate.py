@@ -22,6 +22,8 @@ def paired_p(worse, better):
 
 with open(sys.argv[1], newline="") as handle:
     rows = list(csv.DictReader(handle))
+if not rows:
+    sys.exit("BLOCK: no test results, so nothing was checked")
 groups = defaultdict(list)
 for row in rows:
     groups["ALL"].append(row)

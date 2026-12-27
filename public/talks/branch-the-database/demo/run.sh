@@ -26,5 +26,11 @@ for migration in migration_bad.sql migration_good.sql; do
 done
 
 echo; echo "agent tries production"
-psql -qX "dbname=shop_demo user=demo_agent" -c 'DELETE FROM orders' 2>&1 | sed 's/^/  /' || true
+status=0
+answer=$(psql -qX "dbname=shop_demo user=demo_agent" -c 'DELETE FROM orders' 2>&1) || status=$?
+sed 's/^/  /' <<< "$answer"
 quiet -d postgres -c 'DROP DATABASE shop_demo_branch'              # branches are for throwing away
+# Only this refusal proves it. Getting in, even without a right to delete, or a failed login doesn't.
+if [ "$status" = 0 ] || [[ "$answer" != *'permission denied for database "shop_demo"'* ]]; then
+  echo "  check          STOP: not proven that the agent is kept out"; exit 1
+fi

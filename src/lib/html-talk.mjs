@@ -84,9 +84,18 @@ export async function withDeck(directory, slug, { query = '', viewport, browser:
   }
 }
 
-export async function exportDeckPdf(directory, slug, output, browser) {
+export async function exportDeckPdf(directory, slug, output, browser, site = 'https://raghib.io') {
   await withDeck(directory, slug, { query: '?print-pdf', viewport: { width: 1280, height: 720 }, browser }, async (page) => {
     await page.locator('.pdf-page').first().waitFor()
+    // A PDF keeps absolute links, and this server is gone when somebody reads it.
+    await page.evaluate((origin) => {
+      const here = location.href.split('#')[0]
+      for (const link of document.querySelectorAll('a[href]')) {
+        const url = new URL(link.href, location.href)
+        if (url.origin !== location.origin || url.href.split('#')[0] === here) continue
+        link.href = origin + url.pathname + url.search + url.hash
+      }
+    }, site)
     await page.pdf({ path: output, preferCSSPageSize: true, printBackground: true })
   })
 }
@@ -190,8 +199,8 @@ export async function addTalk(source, {
   }
   if (!['talk', 'workshop'].includes(format)) throw new Error(`"${format}" is not a kind. Use talk or workshop.`)
 
-  if (section !== undefined && !Object.hasOwn(TALK_TOPICS, section)) {
-    throw new Error(`"${section}" is not a topic. Use one of: ${Object.keys(TALK_TOPICS).join(', ')}.`)
+  if (!Object.hasOwn(TALK_TOPICS, section ?? '')) {
+    throw new Error(`${section === undefined ? 'A new deck needs a topic' : `"${section}" is not a topic`}. Use one of: ${Object.keys(TALK_TOPICS).join(', ')}.`)
   }
 
   const html = await readFile(join(source, 'index.html'), 'utf8')
@@ -245,7 +254,7 @@ export async function addTalk(source, {
       description: deck.description,
       date: published,
       kind: format,
-      ...(section && { topic: section }),
+      topic: section,
       deck: 'html',
       slides: deck.slides,
     }, { lineWidth: 0 })}---\n`)

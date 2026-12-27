@@ -16,5 +16,4 @@ if (positionals.length !== 1) {
   process.exit(1)
 }
 const talk = await addTalk(positionals[0], values)
-if (!talk.topic) console.warn('The site will not build until the entry has a topic. Add --topic.')
 console.log(`Added "${talk.title}" (${talk.slides} slides) at /talks/${talk.slug}/`)

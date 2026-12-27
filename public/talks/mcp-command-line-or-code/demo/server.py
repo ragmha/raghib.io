@@ -10,12 +10,21 @@ TOOLS = [
          offset=dict(type="integer", default=0)),
 ]
 RUN = {"get_order": shop.get, "list_orders": shop.list_orders}
+def call(params):
+    """Returns a result, or the error text for a bad call."""
+    name, args = params.get("name"), params.get("arguments", {})
+    if name not in RUN: return None, f"Unknown tool: {name}"
+    try: return dict(content=[dict(type="text", text=json.dumps(RUN[name](**args)))]), None
+    except (TypeError, ValueError) as e: return None, f"Invalid arguments: {e}"
 for line in sys.stdin:
     m = json.loads(line)
     if "id" not in m: continue
+    method, params, result, code, error = m.get("method"), m.get("params") or {}, None, -32602, None
+    if method == "initialize": result = dict(protocolVersion=params.get("protocolVersion", "2025-06-18"), capabilities={"tools": {}}, serverInfo=dict(name="shop", version="1"))
+    elif method == "ping": result = {}
+    elif method == "tools/list": result = dict(tools=TOOLS)
+    elif method == "tools/call": result, error = call(params)
+    else: code, error = -32601, f"Method not found: {method}"
     reply = dict(jsonrpc="2.0", id=m["id"])
-    if m["method"] == "initialize": reply["result"] = dict(protocolVersion=m["params"]["protocolVersion"], capabilities={"tools": {}}, serverInfo=dict(name="shop", version="1"))
-    elif m["method"] == "tools/list": reply["result"] = dict(tools=TOOLS)
-    elif m["params"]["name"] in RUN: reply["result"] = dict(content=[dict(type="text", text=json.dumps(RUN[m["params"]["name"]](**m["params"]["arguments"])))])
-    else: reply["error"] = dict(code=-32602, message="Unknown tool: " + m["params"]["name"])
+    reply.update(dict(error=dict(code=code, message=error)) if error else dict(result=result))
     print(json.dumps(reply), flush=True)

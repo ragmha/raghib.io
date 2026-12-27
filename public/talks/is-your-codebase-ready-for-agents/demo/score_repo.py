@@ -22,14 +22,16 @@ def run(cmd, cwd):
 def fresh(repo, tmp):
     d = pathlib.Path(tempfile.mkdtemp(dir=tmp)) / "copy"; shutil.copytree(repo, d); return d
 
-def notices_a_break(repo, tmp, test):
-    """Break the code in one place at a time. Do the tests go red?"""
+def notices_a_break(repo, tmp, setup, test):
+    """Break the code in one place at a time. Do the tests go red? None if setup fails, because then red proves nothing."""
     caught = tried = 0
     for f in sorted(repo.rglob("*.py")):
         if "test" in f.name: continue
         for a, b in ((" * ", " + "), (" - ", " + "), (" > ", " < ")):
             if a not in f.read_text(): continue
-            d = fresh(repo, tmp); g = d / f.relative_to(repo); g.write_text(g.read_text().replace(a, b, 1))
+            d = fresh(repo, tmp); g = d / f.relative_to(repo)
+            if setup and not run(setup, d)[0]: return None
+            g.write_text(g.read_text().replace(a, b, 1))
             tried += 1; caught += not run(test, d)[0]
     return caught, tried
 
@@ -43,8 +45,9 @@ def score(repo):
         green = ok and some
         works["tests run"] = green
         works[f"fast ({took:.1f} s)" if green else "fast (nothing to time)"] = green and took < FAST
-        c, t = notices_a_break(repo, tmp, test) if green else (0, 0)
-        works[f"tests notice a break ({c} of {t})"] = green and t > 0 and c == t
+        found = notices_a_break(repo, tmp, setup, test) if green else (0, 0)
+        c, t = found or (0, 0)
+        works[f"tests notice a break ({f'{c} of {t}' if found else 'unknown, setup failed'})"] = t > 0 and c == t
         text = (repo / "docs/decisions.md").read_text() if exists["decisions"] else ""
         works["decisions have a date"] = bool(re.search(r"\d{4}-\d\d-\d\d", text))
     return exists, works

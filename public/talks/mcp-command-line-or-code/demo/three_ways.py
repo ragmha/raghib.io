@@ -63,14 +63,15 @@ def reach(way):
     return Shell().run(f"cat {SECRET.name}").strip()
 
 if __name__ == "__main__":
-    SECRET.write_text("pretend password\n")
-    for title, task in (("look up one order", look_up), ("who owes the most", who_owes_most)):
-        print(title); answers = set()
-        for way in ("mcp", "command line", "code"):
-            s, answer = task(way); answers.add(answer)
-            print(f"  {way:14}{sum(map(len, s.seen)):>7,} characters  {s.trips} calls")
-        assert len(answers) == 1, answers
-        print("  same answer:", answers.pop())
-    print("read a file nobody offered")
-    for way in ("mcp", "command line", "code"): print(f"  {way:14}{reach(way)}")
-    SECRET.unlink()
+    with SECRET.open("x") as f: f.write("pretend password\n")  # fails if the file is already yours
+    try:
+        for title, task in (("look up one order", look_up), ("who owes the most", who_owes_most)):
+            print(title); answers = set()
+            for way in ("mcp", "command line", "code"):
+                s, answer = task(way); answers.add(answer)
+                print(f"  {way:14}{sum(map(len, s.seen)):>7,} characters  {s.trips} calls")
+            assert len(answers) == 1, answers
+            print("  same answer:", answers.pop())
+        print("read a file nobody offered")
+        for way in ("mcp", "command line", "code"): print(f"  {way:14}{reach(way)}")
+    finally: SECRET.unlink()

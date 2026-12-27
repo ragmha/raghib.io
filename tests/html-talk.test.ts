@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, stat, symlink, writeFile } from 
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
-import { addTalk, publicDeckHtml, talkFrontmatter } from '../src/lib/html-talk.mjs'
+import { addTalk, exportDeckPdf, publicDeckHtml, talkFrontmatter } from '../src/lib/html-talk.mjs'
 
 let root: string
 let source: string
@@ -88,6 +88,8 @@ test('a broken deck leaves the published one in place', async () => {
   await writeFile(join(source, 'index.html'), deck())
   await assert.rejects(addTalk(source, { root, kind: 'typo' }), /not a kind/)
   await assert.rejects(addTalk(source, { root, topic: 'typo' }), /not a topic/)
+  await assert.rejects(addTalk(source, { root, slug: 'no-topic' }), /needs a topic/)
+  await assert.rejects(stat(join(root, 'public/talks/no-topic')))
   await assert.rejects(addTalk(source, { root, date: '2027-02-31' }), /not a date/)
   assert.equal(await readFile(join(published(), 'present.html'), 'utf8'), before)
   assert.ok(!(await readdir(root)).some((name) => name.startsWith('.talk-')))
@@ -116,7 +118,7 @@ test('linked assets are published as real files and hidden files are left out', 
   await mkdir(join(linked, '.git'))
   await writeFile(join(linked, '.git/config'), '')
   await writeFile(join(linked, '.env'), '')
-  await addTalk(linked, { root })
+  await addTalk(linked, { root, topic: 'agents' })
   const files = await readdir(join(root, 'public/talks/linked-talk'), { recursive: true, withFileTypes: true })
   assert.ok(files.some((file) => file.name === 'reveal.js'))
   assert.ok(!files.some((file) => file.isSymbolicLink()))
@@ -132,10 +134,21 @@ test('links in a page with its own base are read from that base', async () => {
   await writeFile(join(based, 'notes.html'), '<base href="notes/"><a href="index.html">Notes</a><a href="../index.html#/1">Deck</a>')
   await writeFile(join(based, 'notes/index.html'), 'Notes')
   await writeFile(join(based, 'notes/more.html'), '<base href="../"><a href="#/2">Slide</a>')
-  await addTalk(based, { root })
+  await addTalk(based, { root, topic: 'agents' })
   assert.match(
     await readFile(join(root, 'public/talks/based-talk/notes.html'), 'utf8'),
     /<base href="notes\/"><a href="index\.html">Notes<\/a><a href="\.\.\/present\.html#\/1">/,
   )
   assert.match(await readFile(join(root, 'public/talks/based-talk/notes/more.html'), 'utf8'), /<a href="present\.html#\/2">/)
+})
+
+test('links to demo files in a PDF point at the published site', async () => {
+  const folder = join(root, 'pdf-talk')
+  await mkdir(folder)
+  await writeFile(join(folder, 'present.html'), '<script>window.Reveal = { isReady: () => true }</script><div class="pdf-page"><a href="demo/run.sh">Demo</a> <a href="#/2">Slide</a> <a href="https://example.com/x">Source</a></div>')
+  await exportDeckPdf(folder, 'pdf-talk', join(root, 'talk.pdf'))
+  const links = [...(await readFile(join(root, 'talk.pdf'), 'latin1')).matchAll(/\/URI \(([^)]*)\)/g)].map(([, url]) => url)
+  assert.ok(links.includes('https://raghib.io/talks/pdf-talk/demo/run.sh'), links.join())
+  assert.ok(links.includes('https://example.com/x'))
+  assert.ok(!links.some((url) => url.includes('raghib.io') && url.includes('#')))
 })

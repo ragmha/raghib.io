@@ -1,20 +1,47 @@
--- Each line says what should happen. Any FAIL is a leak between tenants.
+-- Each line says what should happen. Any FAIL is a leak between tenants, and psql then exits with status 3.
 \set QUIET on
-\pset tuples_only on
-\pset format unaligned
+\set ON_ERROR_STOP on
+\set leaks no
 SET ROLE demo_app;
 BEGIN; SET LOCAL app.tenant = 'red';
-SELECT CASE WHEN count(*) = 2 THEN 'pass' ELSE 'FAIL' END || '  red sees its own 2 rows' FROM chunks;
-SELECT CASE WHEN count(*) = 0 THEN 'pass' ELSE 'FAIL' END || '  red asks for blue by id, gets nothing' FROM chunks WHERE id = 3;
+SELECT count(*) = 2 AS ok FROM chunks \gset
+\if :ok
+  \echo 'pass  red sees its own 2 rows'
+\else
+  \echo 'FAIL  red sees its own 2 rows'
+  \set leaks yes
+\endif
+SELECT count(*) = 0 AS ok FROM chunks WHERE id = 3 \gset
+\if :ok
+  \echo 'pass  red asks for blue by id, gets nothing'
+\else
+  \echo 'FAIL  red asks for blue by id, gets nothing'
+  \set leaks yes
+\endif
 COMMIT;
-SELECT CASE WHEN count(*) = 0 THEN 'pass' ELSE 'FAIL' END || '  no tenant set, no rows' FROM chunks;
-CREATE FUNCTION pg_temp.write_into_blue() RETURNS text LANGUAGE plpgsql AS $$
+SELECT count(*) = 0 AS ok FROM chunks \gset
+\if :ok
+  \echo 'pass  no tenant set, no rows'
+\else
+  \echo 'FAIL  no tenant set, no rows'
+  \set leaks yes
+\endif
+CREATE FUNCTION pg_temp.blue_is_safe() RETURNS boolean LANGUAGE plpgsql AS $$
 BEGIN
   INSERT INTO chunks VALUES (99, 'blue', 'planted by red');
-  RETURN 'FAIL';
+  RETURN false;
 EXCEPTION WHEN insufficient_privilege THEN
-  RETURN 'pass';
+  RETURN true;
 END $$;
 BEGIN; SET LOCAL app.tenant = 'red';
-SELECT pg_temp.write_into_blue() || '  red cannot write into blue';
+SELECT pg_temp.blue_is_safe() AS ok \gset
+\if :ok
+  \echo 'pass  red cannot write into blue'
+\else
+  \echo 'FAIL  red cannot write into blue'
+  \set leaks yes
+\endif
 ROLLBACK;
+\if :leaks
+  DO $$ BEGIN RAISE EXCEPTION 'tenants are not isolated'; END $$;
+\endif
