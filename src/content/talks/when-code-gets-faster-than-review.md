@@ -5,6 +5,7 @@ date: "2026-11-08"
 kind: "talk"
 locked: true
 paginate: true
+lang: en-US
 ---
 
 <!-- _class: cover -->
