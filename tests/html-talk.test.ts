@@ -11,7 +11,7 @@ const entry = () => join(root, 'src/content/talks/sample-talk.md')
 const published = () => join(root, 'public/talks/sample-talk')
 
 // Stands in for reveal.js, which each real deck carries in its own folder.
-const reveal = 'window.Reveal = { isReady: () => true, getTotalSlides: () => 3, next: () => { new Image().src = document.body.dataset.later }, slide() {} }'
+const reveal = 'window.Reveal = { isReady: () => true, getTotalSlides: () => 3, getIndices: (slide) => ({ h: [...document.querySelectorAll("section")].indexOf(slide), v: 0 }), slide: (h) => { if (h === 3) new Image().src = document.body.dataset.later } }'
 
 const deck = (script = 'deck/reveal.js', later = 'data:,') => `<!doctype html>
 <html lang="en">
@@ -23,7 +23,7 @@ const deck = (script = 'deck/reveal.js', later = 'data:,') => `<!doctype html>
   <link rel='canonical' href='https://elsewhere.example/'>
   <meta name='robots' content='index'>
 </head>
-<body data-later="${later}"><iframe src="demo/"></iframe><div class="reveal">Cover</div><script src="${script}"></script></body>
+<body data-later="${later}"><iframe src="demo/"></iframe><div class="reveal"><div class="slides"><section>Cover</section><section></section><section></section><section data-visibility="uncounted"></section></div></div><script src="${script}"></script></body>
 </html>`
 
 before(async () => {
@@ -119,4 +119,19 @@ test('linked assets are published as real files and hidden files are left out', 
   assert.ok(files.some((file) => file.name === 'reveal.js'))
   assert.ok(!files.some((file) => file.isSymbolicLink()))
   assert.ok(!files.some((file) => file.name.startsWith('.')))
+})
+
+test('links in a page with its own base are read from that base', async () => {
+  const based = join(root, 'based-talk')
+  await mkdir(join(based, 'notes'), { recursive: true })
+  await mkdir(join(based, 'deck'))
+  await writeFile(join(based, 'index.html'), deck().replace('<iframe src="demo/"></iframe>', ''))
+  await writeFile(join(based, 'deck/reveal.js'), reveal)
+  await writeFile(join(based, 'notes.html'), '<base href="notes/"><a href="index.html">Notes</a><a href="../index.html#/1">Deck</a>')
+  await writeFile(join(based, 'notes/index.html'), 'Notes')
+  await addTalk(based, { root })
+  assert.match(
+    await readFile(join(root, 'public/talks/based-talk/notes.html'), 'utf8'),
+    /<base href="notes\/"><a href="index\.html">Notes<\/a><a href="\.\.\/present\.html#\/1">/,
+  )
 })

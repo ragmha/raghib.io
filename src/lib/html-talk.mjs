@@ -3,10 +3,10 @@
 // index.html becomes present.html because /talks/<slug>/ is the talk's page.
 import { cp, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
-import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path'
+import { basename, extname, join, posix, resolve, sep } from 'node:path'
 import { fromHtml } from 'hast-util-from-html'
 import { chromium } from 'playwright'
-import { visit } from 'unist-util-visit'
+import { EXIT, visit } from 'unist-util-visit'
 import { parse, stringify } from 'yaml'
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -17,6 +17,7 @@ const TYPES = {
   '.js': 'text/javascript',
   '.mjs': 'text/javascript',
   '.json': 'application/json',
+  '.wasm': 'application/wasm',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -132,15 +133,23 @@ const unlistedHtml = (html) => replaceHead(html, ['<meta name="robots" content="
 // The deck's index.html is published as present.html, so links to it must follow.
 function relinkDeck(html, file) {
   const page = new URL(file.split(sep).map(encodeURIComponent).join('/'), 'http://deck/')
+  const tree = fromHtml(html, { verbose: true })
+  let base = page
+  visit(tree, 'element', ({ tagName, properties }) => {
+    if (tagName !== 'base' || typeof properties.href !== 'string') return
+    if (URL.canParse(properties.href, page.href)) base = new URL(properties.href, page)
+    return EXIT
+  })
   const edits = []
-  visit(fromHtml(html, { verbose: true }), 'element', ({ properties, data }) => {
+  visit(tree, 'element', ({ tagName, properties, data }) => {
+    if (tagName === 'base') return
     for (const name of ['href', 'src']) {
       const link = properties[name]
       const at = data?.position?.properties?.[name]
-      if (typeof link !== 'string' || link.startsWith('#') || !at || !URL.canParse(link, page.href)) continue
-      const target = new URL(link, page)
+      if (typeof link !== 'string' || link.startsWith('#') || !at || !URL.canParse(link, base.href)) continue
+      const target = new URL(link, base)
       if (target.origin !== page.origin || link.startsWith('/') || !['/', '/index.html'].includes(target.pathname)) continue
-      const path = relative(dirname(file), 'present.html').split(sep).join('/')
+      const path = posix.relative(base.pathname.replace(/[^/]*$/, ''), '/present.html')
       edits.push([at.start.offset, at.end.offset, `${name}="${path}${target.search.replaceAll('&', '&amp;')}${target.hash.replaceAll('&', '&amp;')}"`])
     }
   })
@@ -197,9 +206,14 @@ export async function addTalk(source, {
         description: document.querySelector('meta[name="description"]')?.content.trim(),
         slides: window.Reveal.getTotalSlides(),
       }))
-      // reveal.js loads media as its slide comes near, so visit them all.
-      for (let slide = 0; slide < details.slides; slide++) {
-        await page.evaluate(() => window.Reveal.next({ skipFragments: true }))
+      // reveal.js loads media as its slide comes near, so visit them all,
+      // including the uncounted ones that getTotalSlides leaves out.
+      const every = '.reveal .slides section:not(.stack)'
+      for (let slide = 0; slide < await page.locator(every).count(); slide++) {
+        await page.evaluate(([selector, index]) => {
+          const { h, v } = window.Reveal.getIndices(document.querySelectorAll(selector)[index])
+          window.Reveal.slide(h, v)
+        }, [every, slide])
         await page.waitForTimeout(50)
       }
       await page.evaluate(() => window.Reveal.slide(0, 0))
