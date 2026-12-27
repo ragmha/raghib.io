@@ -1,7 +1,7 @@
 ---
 import WritingLayout from '../../layouts/WritingLayout.astro'
 import { formatDate } from '../../lib/posts'
-import { getTalks, renderCoverSlide, renderDeck, viewRequestUrl, type Talk } from '../../lib/talks'
+import { getTalks, renderCoverSlide, renderWriteup, viewRequestUrl, type Talk } from '../../lib/talks'
 
 export async function getStaticPaths() {
   return (await getTalks()).map((talk) => ({ params: { slug: talk.id }, props: { talk } }))
@@ -13,8 +13,9 @@ interface Props {
 
 const { talk } = Astro.props
 const { title, description, date, kind, locked } = talk.data
-const deck = await renderDeck(talk)
-const slides = deck.match(/<svg data-marpit-svg/g)?.length ?? 0
+const writeup = await renderWriteup(talk)
+const slides = writeup.slides.length
+const hasNotes = writeup.slides.some(({ notes }) => notes.length > 0)
 // Dev shows locked decks so they can be written; production shows the cover and request flow.
 const showDeck = !locked || import.meta.env.DEV
 // ponytail: a public cover works as the poster; the remaining slides stay locked.
@@ -74,10 +75,22 @@ const downloads = [
             allow="fullscreen"
             allowfullscreen
           />
-          <details class="talk-handout">
-            <summary>Read all slides</summary>
-            <div class="talk-deck" set:html={deck} />
-          </details>
+          <section class="talk-writeup" aria-labelledby="talk-writeup-title">
+            <h2 id="talk-writeup-title">{hasNotes ? 'Slides and notes' : 'Slides'}</h2>
+            <style is:inline set:html={writeup.css} />
+            <ol class="talk-deck" role="list">
+              {writeup.slides.map(({ slide, notes }) => (
+                <li>
+                  <Fragment set:html={slide} />
+                  {notes.length > 0 && (
+                    <div class="talk-notes">
+                      {notes.map((note) => <p set:html={note} />)}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
         </>
       ) : (
         <section class="talk-locked" aria-labelledby="talk-ask-title">
@@ -130,20 +143,40 @@ const downloads = [
     border: 1px solid var(--rule);
   }
 
-  .talk-handout {
-    margin-top: 1.5rem;
+  .talk-writeup {
+    margin-top: 3rem;
   }
 
-  .talk-handout summary {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    margin-bottom: 1rem;
-    cursor: pointer;
-    text-decoration: underline;
+  .talk-deck {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  /* Global: an unlocked deck is created in the browser without Astro's scope attribute. */
+  .talk-deck li {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0 0 3rem;
+  }
+
+  .talk-notes {
+    max-width: var(--measure);
+  }
+
+  .talk-notes p {
+    margin: 0 0 1rem;
+  }
+
+  /* Notes sit beside the slide once both stay readable. */
+  @media (min-width: 72rem) {
+    .talk-deck li:has(.talk-notes) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2rem;
+      align-items: start;
+    }
+  }
+
+  /* Global: Marp's slide markup has no Astro scope attribute. */
   :global(.talk-deck svg[data-marpit-svg]),
   :global(.talk-cover-slide svg[data-marpit-svg]) {
     display: block;

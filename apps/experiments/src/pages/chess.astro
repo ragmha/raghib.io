@@ -47,12 +47,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
               const piece = start.get(square)
               return (
                 <button type="button" class:list={{ dark: (i + Math.floor(i / 8)) % 2 === 1 }}
+                  data-rank={i % 8 === 0 ? 8 - Math.floor(i / 8) : undefined} data-file={i >= 56 ? 'abcdefgh'[i % 8] : undefined}
                   data-square={square} data-color={piece?.color} disabled
                   aria-label={piece ? `${square} ${piece.color === 'w' ? 'white' : 'black'} ${pieceNames[piece.type]}` : square}
                   aria-pressed="false">
                   <span class="piece" aria-hidden="true" set:html={piece ? pieceSprites[piece.type] : ''} />
-                  {i % 8 === 0 && <span class="rank" aria-hidden="true">{8 - Math.floor(i / 8)}</span>}
-                  {i >= 56 && <span class="file" aria-hidden="true">{'abcdefgh'[i % 8]}</span>}
                 </button>
               )
             })}
@@ -291,9 +290,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '')
   .board button:hover:not(:disabled) { outline: 2px solid currentColor; outline-offset: -4px; }
   .board button:focus-visible { outline: 3px dashed currentColor; outline-offset: -5px; z-index: 1; }
   .board button:disabled { cursor: wait; }
-  .rank, .file { position: absolute; font: 0.56rem/1 var(--font-mono); color: inherit; }
-  .rank { left: 2px; top: 2px; }
-  .file { right: 2px; bottom: 2px; }
+  /* Generated, so a square's edge coordinate is not read as part of its label. */
+  .board [data-rank]::before, .board [data-file]::after { position: absolute; font: 0.56rem/1 var(--font-mono); color: inherit; }
+  .board [data-rank]::before { left: 2px; top: 2px; content: attr(data-rank); }
+  .board [data-file]::after { right: 2px; bottom: 2px; content: attr(data-file); }
   .chess-lab .status { min-height: 2.9em; margin: 0.45rem 0 0; font-size: 0.8rem; line-height: 1.45; }
   .trace {
     min-width: 0;

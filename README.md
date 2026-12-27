@@ -30,6 +30,7 @@ bun run check                # Astro and TypeScript checks
 bun run build                # experiments, then the blog, into dist/
 bun run check:seo             # audit the fresh production build (requires Chromium)
 bun run check:vitals          # controlled mobile LCP/CLS regression checks
+bun run check:a11y            # axe-core WCAG 2.2 AA scan of every built page, light and dark
 bun run generate:social-card  # regenerate public/social-card.png
 bun run sync:projects         # refresh projects from the selected GitHub star list
 bun test --bail               # unit and publication-contract tests
@@ -91,7 +92,9 @@ with arrow-key navigation, fullscreen (`F`), and presenter notes (`P`).
 The standalone presentation's light/dark toggle shares the site's saved preference.
 Slides fade in over 200ms; reduced-motion mode disables the animation.
 PDF and PowerPoint exports stay static.
-**Read all slides** keeps the scrolling handout available. Presentations use
+**Slides and notes** below the player pairs each slide with its presenter notes,
+so write those comments for readers: Markdown paragraphs separated by blank
+lines, with inline links. A locked deck's page publishes no notes. Presentations use
 the site theme from `src/styles/talk-theme.css`; the standalone view is noindex.
 After `astro build`,
 `scripts/export-talks.mjs` writes `<slug>.pdf` and an image-only `<slug>.pptx`
@@ -286,6 +289,7 @@ bun test --bail --timeout 20000
 bun run build
 bun run check:seo
 bun run check:vitals
+bun run check:a11y
 ```
 
 The audit reads the generated HTML in Chromium with page scripts disabled.
