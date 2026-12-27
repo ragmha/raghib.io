@@ -108,7 +108,10 @@ page's views with `gh issue list -l view-request` to see the demand.
 
 A talk can also be a self-contained [reveal.js](https://revealjs.com) folder:
 an `index.html` with a title and description, plus its assets, linked by
-relative paths. To add or update one:
+relative paths. The deck must expose its initialized instance as
+`window.Reveal`. The classic `reveal.js` script does this; with the ES module or
+a `new Reveal()` instance, set `window.Reveal = deck` yourself. To add or update
+one:
 
 ```bash
 bun run talk:add ../decks/my-talk --date 2027-01-05   # add --kind workshop, or --slug

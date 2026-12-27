@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
-import { addTalk, talkFrontmatter } from '../src/lib/html-talk.mjs'
+import { addTalk, publicDeckHtml, talkFrontmatter } from '../src/lib/html-talk.mjs'
 
 let root: string
 let source: string
@@ -90,4 +90,24 @@ test('a deck cannot replace a Marp talk or use an unsafe address', async () => {
   await writeFile(join(root, 'src/content/talks/marp-talk.md'), '---\ntitle: Marp\n---\n')
   await assert.rejects(addTalk(source, { root, slug: 'marp-talk' }), /already a Marp talk/)
   await assert.rejects(addTalk(source, { root, slug: '../outside' }), /not a valid address/)
+})
+
+test('page details go into the head, not into a script that mentions it', () => {
+  const script = '<script>const layout = "</head>"</script>'
+  const closed = publicDeckHtml(`<!doctype html><html><head>${script}</head><body></body></html>`, 'https://raghib.io/talks/x/')
+  assert.ok(closed.includes(script))
+  assert.match(closed, /noindex[\s\S]*<\/head><body>/)
+  assert.match(publicDeckHtml('<!doctype html><title>x</title>', 'https://raghib.io/talks/x/'), /^<!doctype html>\s*<meta name="robots"/)
+})
+
+test('linked assets are published as real files', async () => {
+  const linked = join(root, 'linked-talk')
+  await mkdir(linked)
+  await writeFile(join(linked, 'index.html'), deck())
+  await symlink(join(source, 'deck'), join(linked, 'deck'))
+  await symlink(join(source, 'demo'), join(linked, 'demo'))
+  await addTalk(linked, { root })
+  const files = await readdir(join(root, 'public/talks/linked-talk'), { recursive: true, withFileTypes: true })
+  assert.ok(files.some((file) => file.name === 'reveal.js'))
+  assert.ok(!files.some((file) => file.isSymbolicLink()))
 })

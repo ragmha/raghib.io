@@ -52,8 +52,9 @@ async function serve(root, publicPath) {
 
 export async function withDeck(directory, slug, { query = '', viewport }, use) {
   const server = await serve(directory, `/talks/${slug}/`)
-  const browser = await chromium.launch()
+  let browser
   try {
+    browser = await chromium.launch()
     // Reduced motion settles entrance animations before anything is captured.
     const page = await browser.newPage({ viewport, reducedMotion: 'reduce' })
     const errors = []
@@ -71,7 +72,7 @@ export async function withDeck(directory, slug, { query = '', viewport }, use) {
     if (errors.length) throw new Error(`The deck has errors. ${errors.join('; ')}`)
     return result
   } finally {
-    await browser.close()
+    await browser?.close()
     server.close()
   }
 }
@@ -86,15 +87,27 @@ export async function exportDeckPdf(directory, slug, output) {
 const REPLACED = /^(robots|og:(url|image).*|twitter:(card|image).*)$/i
 
 function replaceHead(html, tags, isReplaced) {
-  let result = html
   const removed = []
-  visit(fromHtml(html), 'element', (node) => {
+  // Parsed positions, because a script may contain the text "</head>".
+  let insertAt = 0
+  visit(fromHtml(html, { verbose: true }), (node) => {
+    if (node.type === 'doctype') insertAt = node.position?.end.offset ?? insertAt
+    if (node.type !== 'element') return
+    const { opening, closing } = node.data?.position ?? {}
+    if (node.tagName === 'html') insertAt = opening?.end.offset ?? insertAt
+    if (node.tagName === 'head') insertAt = closing?.start.offset ?? opening?.end.offset ?? insertAt
     if (isReplaced(node) && node.position) removed.push([node.position.start.offset, node.position.end.offset])
   })
-  for (const [start, end] of removed.reverse()) result = result.slice(0, start) + result.slice(end)
-  return /<\/head\s*>/i.test(result)
-    ? result.replace(/<\/head\s*>/i, (close) => `${tags.map((tag) => `  ${tag}\n`).join('')}${close}`)
-    : `${tags.join('\n')}\n${result}`
+  const keep = (from, to) => {
+    let kept = ''
+    for (const [start, end] of removed) {
+      if (end <= from || start >= to) continue
+      kept += html.slice(from, start)
+      from = end
+    }
+    return kept + html.slice(from, to)
+  }
+  return `${keep(0, insertAt)}${tags.map((tag) => `  ${tag}\n`).join('')}${keep(insertAt, html.length)}`
 }
 
 // The talk page is the canonical, indexable one, as with Marp presentations.
@@ -146,7 +159,12 @@ export async function addTalk(source, {
   // Build beside the target, so a broken deck never replaces a working one.
   const staging = await mkdtemp(join(root, '.talk-'))
   try {
-    await cp(source, staging, { recursive: true, filter: (path) => basename(path) !== '.DS_Store' })
+    await cp(source, staging, {
+      recursive: true,
+      // Links would still point into the source folder.
+      dereference: true,
+      filter: (path) => basename(path) !== '.DS_Store',
+    })
     await rm(join(staging, 'index.html'))
     for (const file of (await readdir(staging, { recursive: true })).filter((name) => /\.html?$/i.test(name))) {
       await writeFile(join(staging, file), unlistedHtml(await readFile(join(staging, file), 'utf8')))

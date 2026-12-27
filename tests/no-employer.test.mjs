@@ -2,7 +2,6 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
 import { fromHtml } from 'hast-util-from-html'
-import { SKIP, visit } from 'unist-util-visit'
 
 // Posts are independent writing: no employer, employer product, or disclaimer.
 // Code blocks and URLs are skipped so companion-repo links still work.
@@ -22,23 +21,48 @@ const prose = (text) => text
   // A readNext target is a post's URL slug, like the link paths above.
   .replace(/^  - post: (["']?)[a-z0-9-]+\1$/gm, '')
 
+// Elements that do not break a line, so a word can run across them.
+const INLINE = new Set('a abbr b bdi bdo cite code del em font i ins kbd mark q s small span strong sub sup u var wbr'.split(' '))
+
 // HTML decks: slide text, speaker notes, comments, and spoken labels. Code,
 // styles, and file names are skipped. A text/template script holds Markdown slides.
+// Text is returned as it reads on the line and also piece by piece, because
+// styles can put inline elements on lines of their own.
 const deckText = (html) => {
-  const text = []
-  visit(fromHtml(html), (node) => {
-    if (node.tagName === 'script' && !/^text\/(template|x-markdown)$/.test(node.properties.type)) return SKIP
-    if (['style', 'pre'].includes(node.tagName)) return SKIP
-    if (node.type === 'text' || node.type === 'comment') text.push(node.value)
+  const lines = ['']
+  const pieces = []
+  const read = (node, raw) => {
+    if (node.type === 'comment') return pieces.push(node.value)
+    if (node.type === 'text') {
+      const value = raw ? node.value : node.value.replace(/\s+/g, ' ')
+      lines[lines.length - 1] += value
+      return pieces.push(value)
+    }
+    if (node.tagName === 'script' && !/^text\/(template|x-markdown)$/.test(node.properties.type)) return
+    if (['style', 'pre'].includes(node.tagName)) return lines.push('')
     const { alt, ariaLabel, title, content, dataNotes } = node.properties ?? {}
-    text.push(...[alt, ariaLabel, title, content, dataNotes].filter(Boolean))
-  })
-  return text.join('\n')
+    pieces.push(...[alt, ariaLabel, title, content, dataNotes].filter(Boolean))
+    const breaks = node.type === 'element' && !INLINE.has(node.tagName)
+    if (breaks) lines.push('')
+    // Markdown slides keep their line breaks, which mark code blocks.
+    const markdown = raw || ['script', 'textarea'].includes(node.tagName)
+    for (const child of [...(node.children ?? []), ...(node.content?.children ?? [])]) read(child, markdown)
+    if (breaks) lines.push('')
+  }
+  read(fromHtml(html), false)
+  return [...lines, ...pieces].filter((text) => text.trim()).join('\n')
 }
 
 test('the deck check reads what a visitor can and skips code', () => {
   const text = deckText('<!-- note --><style>.css{}</style><script>code</script><pre><code>snippet</code></pre><script type="text/template">markdown</script><p aria-label = label data-notes="notes">slide</p><img src="file.png" ALT=\'picture\'>')
-  assert.deepEqual(text.split('\n').sort(), ['label', 'markdown', 'notes', 'picture', 'slide'].concat(' note ').sort())
+  assert.deepEqual([...new Set(text.split('\n'))].sort(), ['label', 'markdown', 'notes', 'picture', 'slide'].concat(' note ').sort())
+})
+
+test('the deck check reads words that run across inline elements', () => {
+  for (const html of ['<p>VS <em>Code</em></p>', '<p>VS&nbsp;Code</p>', '<p>Git<strong>Hub</strong></p>', '<p>Git<!-- x -->Hub</p>', '<b>Azure</b><b>cloud</b>']) {
+    assert.match(deckText(html), BANNED, html)
+  }
+  assert.doesNotMatch(deckText('<p>Git</p><p>Hub</p>'), BANNED)
 })
 
 const dir = new URL('../src/content/writing/', import.meta.url)
