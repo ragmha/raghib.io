@@ -12,7 +12,6 @@
     "copilotstatusline",
     "cutover",
     "cutovers",
-    "Defence",
     "Descr",
     "DNSKEY",
     "DNSSEC",
@@ -52,5 +51,8 @@
     "Zheng",
     "Kokoro",
     "kbps",
+  ],
+  "overrides": [
+    { "filename": "src/content/talks/prompt-injection-defence.md", "words": ["Defence"] }
   ]
 }

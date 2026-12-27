@@ -6,20 +6,24 @@ import pathlib
 import re
 import sys
 
-MOVED = ("servlet", "validation", "persistence", "annotation.PostConstruct", "annotation.PreDestroy")
+MOVED = ("servlet", "validation", "persistence", "annotation.PostConstruct", "annotation.PreDestroy", "annotation.*")
 STAYED = ("sql", "crypto", "net", "naming")
+
+
+def within(name, packages):
+    return any(name == p or name.startswith(p + ".") for p in packages)
 
 
 def problems(folder):
     for path in sorted(pathlib.Path(folder).rglob("*.java")):
         for number, line in enumerate(path.read_text().splitlines(), 1):
-            found = re.match(r"import (javax|jakarta)\.([\w.]+);", line)
+            found = re.match(r"\s*import\s+(?:static\s+)?(javax|jakarta)\.([\w.]+(?:\.\*)?)\s*;", line)
             if not found:
                 continue
             root, name = found.groups()
-            if root == "javax" and name.startswith(MOVED):
+            if root == "javax" and within(name, MOVED):
                 yield f"{path.name}:{number} should be jakarta.{name}"
-            if root == "jakarta" and name.startswith(STAYED):
+            if root == "jakarta" and within(name, STAYED):
                 yield f"{path.name}:{number} should stay javax.{name}"
 
 
