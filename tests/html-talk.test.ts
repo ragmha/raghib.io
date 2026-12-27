@@ -42,13 +42,14 @@ before(async () => {
 after(() => rm(root, { recursive: true, force: true }))
 
 test('adding a deck creates its page entry, presentation, and social card', async () => {
-  await addTalk(source, { root, date: '2027-01-05', kind: 'workshop' })
+  await addTalk(source, { root, date: '2027-01-05', kind: 'workshop', topic: 'agents' })
 
   assert.deepEqual(talkFrontmatter(await readFile(entry(), 'utf8')), {
     title: 'Sample: a talk',
     description: 'What a sample shows.',
     date: '2027-01-05',
     kind: 'workshop',
+    topic: 'agents',
     deck: 'html',
     slides: 3,
   })
@@ -86,6 +87,7 @@ test('a broken deck leaves the published one in place', async () => {
   await assert.rejects(addTalk(source, { root }), /Missing file: .*later\.png/)
   await writeFile(join(source, 'index.html'), deck())
   await assert.rejects(addTalk(source, { root, kind: 'typo' }), /not a kind/)
+  await assert.rejects(addTalk(source, { root, topic: 'typo' }), /not a topic/)
   await assert.rejects(addTalk(source, { root, date: '2027-02-31' }), /not a date/)
   assert.equal(await readFile(join(published(), 'present.html'), 'utf8'), before)
   assert.ok(!(await readdir(root)).some((name) => name.startsWith('.talk-')))

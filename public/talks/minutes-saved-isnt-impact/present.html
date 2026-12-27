@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minutes Saved Isn’t Impact</title>
+<meta name="description" content="How to choose a process to redesign with AI, and how to show that it got better.">
+<meta property="og:title" content="Minutes Saved Isn’t Impact">
+<meta property="og:description" content="How to choose a process to redesign with AI, and how to show that it got better.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/minutes-saved-isnt-impact/">
+  <meta property="og:url" content="https://raghib.io/talks/minutes-saved-isnt-impact/">
+  <meta property="og:image" content="https://raghib.io/talks/minutes-saved-isnt-impact/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/minutes-saved-isnt-impact/social.png">
+</head>
+<body data-footer="Minutes Saved Isn’t Impact">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <h1>Minutes Saved Isn’t Impact <em>Redesign one process, then prove it</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch and a merge"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people and set the promise. By the end they can pick one process, change its steps, and show with timestamps whether it improved. Everything works with any assistant.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Redesign one process <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes in four parts. The demo compares two ways of adding AI to the same process, and one of them changes nothing that a customer would notice.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“It saves me 20 minutes a day” <em>Then why isn’t anything faster?</em></h2></div>
+  <aside class="notes" data-minutes="1">Pause here. Ask who has heard a sentence like this from their own team. It’s probably true, and it’s still not a result. The customer waits just as long. This talk is about the gap between those two facts. My view: Self-reported minutes shouldn’t be used to justify a rollout.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two government trials, two headlines</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Trial of Microsoft 365 Copilot</th><th scope="col">What it found</th><th scope="col">How it knew</th></tr></thead><tbody><tr><th scope="row">UK, across departments, 2024</th><td>26 minutes a day saved</td><td>People estimated it</td></tr><tr><th scope="row">UK Department for Business and Trade, 2024</th><td>No robust evidence of better productivity</td><td>Diaries and small task tests</td></tr></tbody></table><p class="source">Sources: UK government, 2025. Both reports are public.</p></div>
+  <aside class="notes" data-minutes="2">Same country, same product, almost the same months. The first trial gave out 20,000 licences and asked people how much time they saved. The second gave out 1,000 and also liked the tool: 72 percent were satisfied. But it found no robust evidence that saved time became productivity. It also said it had collected little data on that. Both can be true.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A bigger test agrees</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Setup</b><h3>7,137 people, 66 firms</h3><p>Some were given an assistant at random.</p></li><li><b class="tag">Found</b><h3>2 fewer hours of email</h3><p>Each week, among those who used it.</p></li><li><b class="tag">Didn’t</b><h3>No change in tasks</h3><p>The mix of work stayed the same.</p></li></ul><p class="source">Source: Dillon and others, Shifting Work Patterns with Generative AI, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">This is a randomised experiment over six months, so it’s stronger evidence than a survey. People who used the tool spent about two hours less on email each week and worked less outside normal hours. That’s good for them. The authors found no change in the amount or mix of tasks. Some of the authors work for the vendor whose tool was tested, and they still reported this. If you only add a tool, people do the same job a little more comfortably.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>The gain depends on the task</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Saved</b><h3>1.3 hours on a draft</h3><p>As people reported it, per task.</p></li><li><b class="tag">Lost</b><h3>0.6 hours on scheduling</h3><p>It took longer with the tool.</p></li><li><b class="tag">Unclear</b><h3>Spreadsheets and slides</h3><p>Lower quality in a very small test.</p></li></ul><p class="source">Source: UK Department for Business and Trade, Copilot evaluation, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">These are from the Department for Business and Trade report. The first two are averages from diaries. The third comes from watching two or three people per group, so it’s a hint and nothing more. The point is that asking whether AI saves time is the wrong question. Ask which step, for whom, and what happens to the result afterwards.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where saved time gets lost</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The draft is faster, but it still waits for review and approval before the customer hears anything."><rect class="node hot" x="10" y="190" width="318" height="120" rx="10"/><text class="on-hot" x="169" y="260">Faster draft</text><rect class="node" x="452" y="190" width="318" height="120" rx="10"/><text x="611" y="260">Waits for review</text><rect class="node" x="894" y="190" width="318" height="120" rx="10"/><text x="1053" y="260">Waits for approval</text><rect class="node" x="1336" y="190" width="318" height="120" rx="10"/><text x="1495" y="260">Customer hears</text><path class="wire" d="M328 250H448"/><path class="wire" d="M770 250H890"/><path class="wire" d="M1212 250H1332"/><text class="small" x="169" y="150">Minutes</text><text class="small" x="611" y="150">A day</text><text class="small" x="1053" y="150">Two days</text></svg></div>
+  <aside class="notes" data-minutes="2">Follow one piece of work. The draft now takes minutes. Then it sits in someone’s queue until tomorrow, and in someone else’s until Thursday. The step we improved was never the slow one. In a process, speeding up a step that isn’t the bottleneck only builds a longer queue in front of the next one. My view: Most office processes are mostly waiting. The times on this slide are an illustration.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Redesign one process</h2><p class="sub">Remove a wait. Don’t just speed up a step.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the method. Choose, draw, change, and measure. I keep it to one process on purpose.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Choose a process like this</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Often</b><h3>It happens every day</h3><p>You need enough cases to see a change.</p></li><li><b class="tag">Text</b><h3>Reading and writing</h3><p>That is what language models are good at.</p></li><li><b class="tag">Timed</b><h3>Start and end are recorded</h3><p>A ticket or inbox already keeps the times.</p></li><li><b class="tag">Safe</b><h3>A mistake can be fixed</h3><p>Someone sees it before harm is done.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">All four, not three. The third one is the filter people forget. If no system records when a case starts and ends, you’ll spend the project building measurement. A support inbox or ticket queue already has timestamps, and that’s a big head start. My view: These four tests are the right filter for a first process.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Some candidates</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Process</th><th scope="col">Why it fits</th><th scope="col">Watch out for</th></tr></thead><tbody><tr><th scope="row">Customer questions</th><td>Many, short, already timed</td><td>A wrong promise</td></tr><tr><th scope="row">Tender answers</th><td>Lots of repeated text</td><td>Old answers reused</td></tr><tr><th scope="row">Incident reports</th><td>Facts are in the logs</td><td>Blame in the wording</td></tr><tr><th scope="row">Contract review</th><td>Slow and full of text</td><td>Costly if wrong</td></tr><tr><th scope="row">Hiring</th><td>Many documents</td><td>Fairness, and the law</td></tr></tbody></table><p class="source">My own examples. EU date: Regulation (EU) 2026/1744.</p></div>
+  <aside class="notes" data-minutes="2">I’d start at the top. The bottom two are tempting because they’re slow and expensive, but the mistakes are too. In the EU, hiring systems count as high risk under the AI Act, with those duties due from December 2027. Ask people to name one process from their own work and test it against the last slide. My view: Customer questions are the best first process for most organizations.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Evidence from customer support</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Overall</b><h3>15% more solved</h3><p>Issues per hour, across 5,172 agents.</p></li><li><b class="tag">New staff</b><h3>Faster and better</h3><p>The least experienced gained most.</p></li><li><b class="tag">Experts</b><h3>A little faster</h3><p>And a small drop in quality.</p></li></ul><p class="source">Source: Brynjolfsson, Li, and Raymond, Generative AI at Work, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">This study followed a real support team as an assistant was rolled out in stages. It suggested replies while people worked. The average gain was 15 percent, but look at the third card. The best people got slightly worse on quality. If you force the tool on everyone the same way, you may be pulling your experts down.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Draw it as it is today</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A question arrives, is sorted, drafted, approved, and sent. Below each step is how long it waited."><rect class="node" x="10" y="190" width="250" height="120" rx="10"/><text x="135" y="260">Arrives</text><rect class="node" x="358.5" y="190" width="250" height="120" rx="10"/><text x="483.5" y="260">Sorted</text><rect class="node" x="707" y="190" width="250" height="120" rx="10"/><text x="832" y="260">Drafted</text><rect class="node hot" x="1055.5" y="190" width="250" height="120" rx="10"/><text class="on-hot" x="1180.5" y="260">Approved</text><rect class="node" x="1404" y="190" width="250" height="120" rx="10"/><text x="1529" y="260">Sent</text><path class="wire" d="M260 250H354.5"/><path class="wire" d="M608.5 250H703"/><path class="wire" d="M957 250H1051.5"/><path class="wire" d="M1305.5 250H1400"/><path class="wire stop" d="M483.5 310V430"/><text class="small" x="483.5" y="475">6 h waiting</text><path class="wire stop" d="M832 310V430"/><text class="small" x="832" y="475">9 h waiting</text><path class="wire stop" d="M1180.5 310V430"/><text class="small" x="1180.5" y="475">20 h waiting</text></svg><p class="source">Made-up times, the same as in the demo</p></div>
+  <aside class="notes" data-minutes="1.5">Take ten real cases and write down what happened, not what the handbook says. Under each step, put how long the case waited before it. These hours come from the made-up data in the demo. In most processes one or two waits are far bigger than all the work together. Here it’s the approval.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Then take a wait out</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A question arrives, a draft is ready at once, a person checks it, and it is sent. Hard cases go to a specialist."><rect class="node" x="10" y="190" width="318" height="120" rx="10"/><text x="169" y="260">Arrives</text><rect class="node" x="452" y="190" width="318" height="120" rx="10"/><text x="611" y="260">Draft is ready</text><rect class="node hot" x="894" y="190" width="318" height="120" rx="10"/><text class="on-hot" x="1053" y="260">Person checks</text><rect class="node" x="1336" y="190" width="318" height="120" rx="10"/><text x="1495" y="260">Sent</text><path class="wire" d="M328 250H448"/><path class="wire" d="M770 250H890"/><path class="wire" d="M1212 250H1332"/><path class="wire stop" d="M1053 310V430"/><text class="small" x="1053" y="475">Hard ones: a specialist</text></svg></div>
+  <aside class="notes" data-minutes="2">Two queues are gone. The draft is waiting when the person opens the case, with links to where the facts came from. The same person checks and sends, so there’s no separate approval for ordinary cases. Hard ones go to a specialist. Notice that the AI didn’t remove the wait. The new rule about who may send did.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What has to change besides the tool</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Before</th><th scope="col">After</th><th scope="col">Who must agree</th></tr></thead><tbody><tr><th scope="row">A manager approves all</th><td>A manager samples some</td><td>The manager</td></tr><tr><th scope="row">Knowledge in inboxes</th><td>One source with an owner</td><td>The content owner</td></tr><tr><th scope="row">Anyone picks a case</th><td>Hard cases go to experts</td><td>The team</td></tr><tr><th scope="row">Speed is the target</th><td>Right first time is too</td><td>Whoever sets targets</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">This is why a redesign is harder than a rollout. Every row changes somebody’s job, and one row takes a control away from a manager. That person has a good reason to worry. Offer them something better: a sample they really read, instead of a queue they click through. My view: The approval step is usually the hardest and the most valuable thing to change.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Check the permissions first</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Reach</b><h3>It finds what you can open</h3><p>Old, wide sharing becomes easy to search.</p></li><li><b class="tag">Source</b><h3>Show where facts came from</h3><p>No link means the person must check.</p></li><li><b class="tag">Send</b><h3>Keep a person on send</h3><p>Until the numbers say otherwise.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">An assistant that searches company files usually shows people what they already have access to. That sounds safe until you remember how many folders are shared with everyone. Clean up the sources for this one process first. You don’t need to fix the whole company before you start. My view: A person should press send until there is measured evidence that it’s safe not to.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Measure four things, before and after</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Measure</th><th scope="col">Why</th><th scope="col">How</th></tr></thead><tbody><tr><th scope="row">Total time</th><td>What the customer feels</td><td>Arrival to reply</td></tr><tr><th scope="row">Work time</th><td>What you pay for</td><td>Sum of the steps</td></tr><tr><th scope="row">Right first time</th><td>Speed can hide mistakes</td><td>Share with no redo</td></tr><tr><th scope="row">Harm</th><td>What must not happen</td><td>Complaints, wrong promises</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Take the baseline before you change anything, because you can’t get it afterwards. Agree in advance what would count as better and what would make you stop. The third row keeps you honest. It’s easy to be fast and wrong. Also keep some cases on the old process if you can, so a quiet month doesn’t look like success. My view: Total time and right first time are the two numbers to show a leader.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The cost</h2></div>
+  <div class="body"><div class="exhibit"><h3>Simple arithmetic, per person</h3><pre>Licence            $30 a month
+An hour of work    $60
+Pays back in       30 minutes
+<mark>A very low bar to clear</mark></pre></div><ol class="steps"><li>Almost any tool passes this test</li><li>So passing it proves little</li><li>Ask what the process got instead</li></ol><p class="source">List price from the Microsoft 365 Copilot page, December 2026. The $60 is an example.</p></div>
+  <aside class="notes" data-minutes="1.5">Thirty dollars is the list price of Microsoft 365 Copilot. The hourly figure is an example, so use your own. The sum always comes out well, and that’s the problem. If minutes were enough proof, every tool would be worth buying. My view: Payback in minutes is too easy a test to be useful.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When I’d leave a process alone</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Rare</b><h3>Too few cases</h3><p>You’ll never know if it worked.</p></li><li><b class="tag">Fixed</b><h3>Rules already do it</h3><p>A form or a script is cheaper and exact.</p></li><li><b class="tag">Broken</b><h3>Nobody agrees on it</h3><p>AI makes the confusion faster.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The middle card is underrated. If the answer follows from rules, write the rules. It costs less, gives the same result every time, and you can explain it. Use a model where the input is messy and a person can check the output. My view: Plain automation is often the better choice, and AI projects should have to rule it out first.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Pick</b><h3>One process, not ten</h3><p>Ten pilots give ten stories and no proof.</p></li><li><b class="tag">Change</b><h3>The approval, not the draft</h3><p>The wait is where the time is.</p></li><li><b class="tag">Show</b><h3>Timestamps, not surveys</h3><p>People are poor judges of their own speed.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This is my opinion. The best argument against it is that broad access teaches people skills that no single process would. I agree with that, and I’d pay for it as training. I just wouldn’t call it a return on investment.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>The setup</h3><pre>One made-up process
+40 cases, done three ways
+  before     no AI
+  drafting   AI writes the draft
+  redesign   AI drafts, one check
+<mark>python3 measure.py events.csv</mark></pre></div><ol class="steps"><li>Same kind of question each time</li><li>Read the start and end of each step</li><li>Guess which one the customer notices</li></ol></div>
+  <aside class="notes" data-minutes="1">The data is invented to show the mechanism, so don’t quote it as evidence. Your ticket system can export the same five columns. The script only uses the start and end time of each step.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Guess the total time</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Version</th><th scope="col">Work per case</th><th scope="col">Total time per case</th></tr></thead><tbody><tr><th scope="row">Before</th><td>1.6 hours</td><td>38 hours</td></tr><tr><th scope="row">AI writes the draft</th><td>0.8 hours</td><td>?</td></tr><tr><th scope="row">AI drafts, one check</th><td>0.4 hours</td><td>?</td></tr></tbody></table><p class="source">Typical case, from made-up data</p></div>
+  <aside class="notes" data-minutes="3">Read out the first row, then ask for guesses on the other two. Most people halve the total time for the second row, because the work was halved. Write one guess down. Then run the script.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>python3 measure.py events.csv</h3><pre>           work    total  waiting
+before     1.6 h  38.4 h      96%
+drafting   0.8 h  38.7 h      98%
+redesign   0.4 h   4.1 h      94%
+
+<mark>Half the work, same total time</mark></pre></div><ol class="steps"><li>Drafting halved the work</li><li>The customer waited just as long</li><li>Removing two queues made the change</li></ol></div>
+  <aside class="notes" data-minutes="2">This is what the script printed. Drafting with AI cut the work in half, and the total stayed at about 38 hours. The small difference is noise in the data. The redesign took it to about four hours. The person who tells you AI saves time is right, and so is the customer who says nothing changed.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Proves</b><h3>Waiting can hide a gain</h3><p>Half the work can mean no visible change.</p></li><li><b class="tag">Doesn’t</b><h3>Your process is like this</h3><p>Measure ten real cases first.</p></li><li><b class="tag">Check</b><h3>Right first time</h3><p>75% before, 90% after, in this data.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The data was built to show this, so it can’t prove that your process behaves the same way. The script can tell you, though. If your waiting share is low, a faster draft may really help. Then the simple rollout is the right answer, and you’ve saved yourself a redesign.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For one process</h3><pre>When does a case start?
+When does it end?
+Where does it wait longest?
+<mark>Who could approve less often?</mark></pre></div><ol class="steps"><li>Pick a process with timestamps</li><li>Export 40 finished cases</li><li>Run the script on them</li><li>Talk to whoever approves</li></ol></div>
+  <aside class="notes" data-minutes="1">You can do this without any AI at all, and that’s the point. If the longest wait can be removed with a rule change, do that first. It’s free.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Choose</h3><i>One process</i><p>Frequent, full of text, timed, and safe to get wrong.</p></li><li><h3>Change</h3><i>The waiting</i><p>Move a decision, not only the typing.</p></li><li><h3>Prove</h3><i>With timestamps</i><p>Total time and right first time, before and after.</p></li></ul></div>
+  <p class="ask">Which process would you redesign first, and how would you prove it improved?</p>
+  <aside class="notes" data-minutes="1">Leave the question on the screen. Ask for one process and one number from two people. If they can’t name the number, that’s the work for next week.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Where does your work wait?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is whether agents that act on their own change this. They can remove more steps, but the question about who may approve stays the same, and it gets more important.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report">UK government, Microsoft 365 Copilot experiment: findings report</a></li><li><a href="https://www.gov.uk/government/publications/microsoft-365-copilot-pilot-dbt-evaluation-report">UK Department for Business and Trade, Copilot evaluation report</a></li><li><a href="https://arxiv.org/abs/2504.11436">Dillon and others, Shifting Work Patterns with Generative AI</a></li><li><a href="https://arxiv.org/abs/2304.11771">Brynjolfsson, Li, and Raymond, Generative AI at Work</a></li><li><a href="https://fontvera.eu/intelligence/ai-act-omnibus-delay-failed">Fontvera, The AI Act omnibus and its new dates</a></li><li><a href="https://www.microsoft.com/en-us/microsoft-365-copilot/enterprise">Microsoft 365 Copilot, enterprise pricing</a></li><li><a href="https://www.youtube.com/watch?v=y4jloGqdrrQ">Starting point: Reactor recording, Reimagining Business</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

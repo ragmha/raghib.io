@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Model, Different Blast Radius</title>
+<meta name="description" content="Why the same model needs a different design in a factory and in a shop, and how to find the right first project in either.">
+<meta property="og:title" content="Same Model, Different Blast Radius">
+<meta property="og:description" content="Why the same model needs a different design in a factory and in a shop, and how to find the right first project in either.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/same-model-different-blast-radius/">
+  <meta property="og:url" content="https://raghib.io/talks/same-model-different-blast-radius/">
+  <meta property="og:image" content="https://raghib.io/talks/same-model-different-blast-radius/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/same-model-different-blast-radius/social.png">
+</head>
+<body data-footer="Same Model, Different Blast Radius">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <h1>Same Model, Different Blast Radius <em>Designing AI for a factory and for a shop</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Hexagon with three connected lines"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people and set the promise. By the end they can take one model into two very different businesses and design a first project that fits each. The factory and the shop are examples. The method works for a hospital or a city as well.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Two businesses, two designs <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes in four parts. In the demo, one small piece of code makes different decisions for a factory and a shop. Questions at the end.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The model is the same <em>The cost of being wrong isn’t</em></h2></div>
+  <aside class="notes" data-minutes="1">Blast radius means how much is damaged when something goes wrong. Teams spend weeks choosing a model, and in both of these businesses the same model would probably do. Ask the room: in your work, what is the worst thing a wrong answer could cause? Hold on to that answer. My view: The design around the model matters more than the choice of model.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three questions before any design</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Harm</b><h3>Who gets hurt?</h3><p>A person, a customer’s wallet, or your reputation.</p></li><li><b class="tag">Speed</b><h3>How fast does it spread?</h3><p>One machine, or every visitor at once.</p></li><li><b class="tag">Undo</b><h3>Can you take it back?</h3><p>A draft can be deleted. A shipped part can’t.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Ask these in the first meeting, before anyone shows a demo. They sound simple, and they decide nearly everything that follows: what the system may do alone, who checks it, and how you test it. My view: These three questions tell you more than an industry template does.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two businesses, side by side</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">Factory</th><th scope="col">Shop</th></tr></thead><tbody><tr><th scope="row">Worst mistake</th><td>Someone is hurt, a line stops</td><td>A wrong promise to many</td></tr><tr><th scope="row">Who sees it first</th><td>A technician beside it</td><td>The customer</td></tr><tr><th scope="row">How it spreads</th><td>Slowly, one machine</td><td>Fast, to every visitor</td></tr><tr><th scope="row">Data</th><td>Sensors, manuals, shift notes</td><td>Products, prices, orders</td></tr><tr><th scope="row">Time to prove it</th><td>Months</td><td>Days</td></tr></tbody></table><p class="source">My own comparison, simplified</p></div>
+  <aside class="notes" data-minutes="2">Read across, not down. The factory mistake is rare, local, and serious. The shop mistake is small, public, and repeated thousands of times. The last row surprises people. A shop has enough visitors to run an experiment in days. A factory may see a certain fault twice a year, so you can’t prove much quickly. My view: This comparison is fair for a typical factory and a typical online shop.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Language models “almost certainly should not be used <em>to make safety decisions” in a plant</em></h2><p class="source">Source: Principles for the Secure Integration of AI in Operational Technology, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">This comes from guidance that cyber security agencies from several countries, including the US and Australia, published together in December 2025. It covers AI in operational technology, which means the systems that control physical equipment. It’s rare for a document like that to be so direct. So for the factory, one part of the design is already settled.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>And a chatbot’s promise can be yours</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Said</b><h3>“Claim it later”</h3><p>Air Canada’s chatbot gave the wrong refund rule.</p></li><li><b class="tag">Argued</b><h3>The bot is separate</h3><p>The airline said it wasn’t responsible for it.</p></li><li><b class="tag">Decided</b><h3>The airline paid</h3><p>A Canadian tribunal, February 2024.</p></li></ul><p class="source">Source: Moffatt v. Air Canada, 2024 BCCRT 149</p></div>
+  <aside class="notes" data-minutes="2">An airline isn’t a shop, but the lesson carries over. A customer asked about a bereavement fare. The chatbot said it was fine to apply afterwards, and the real policy said no. The tribunal ordered the airline to pay about 650 Canadian dollars plus interest and fees. The money is small. The principle is that what your assistant says, you said.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Two businesses, two designs</h2><p class="sub">Start where a mistake is cheap</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now I design a first project for each. I follow the same steps, so you can see where they split.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The factory: help the technician <em>Don’t touch the machine</em></h2></div>
+  <aside class="notes" data-minutes="1">My first project in a factory is a helper for the person who repairs things. It finds the right page of the manual and similar faults from the past. It never sends a command to a machine. That sounds modest, and it’s meant to. The knowledge is often in old documents and in the heads of people about to retire. My view: A repair helper is the best first project for most factories.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Data leaves the plant, commands don’t go back</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Machine data is pushed out to a copy. The assistant reads the copy and answers the technician. Nothing is sent back to the machines."><rect class="node" x="10" y="190" width="318" height="120" rx="10"/><text x="169" y="260">Machines</text><rect class="node" x="452" y="190" width="318" height="120" rx="10"/><text x="611" y="260">Copy</text><rect class="node hot" x="894" y="190" width="318" height="120" rx="10"/><text class="on-hot" x="1053" y="260">Assistant</text><rect class="node" x="1336" y="190" width="318" height="120" rx="10"/><text x="1495" y="260">Technician</text><path class="wire" d="M328 250H448"/><path class="wire" d="M770 250H890"/><path class="wire" d="M1212 250H1332"/><path class="wire stop" d="M1053 310V430"/><text class="small" x="1053" y="475">No path to the machines</text><text class="small" x="169" y="150">Plant network</text><text class="small" x="611" y="150">Outside the plant</text></svg><p class="source">Source: Principles for the Secure Integration of AI in Operational Technology, 2025</p></div>
+  <aside class="notes" data-minutes="2">Follow the dots. They only go one way. The plant pushes data out to a copy, and the assistant reads the copy. The same guidance recommends this: push data out, and don’t give the AI system lasting access into the plant network. If the assistant is attacked or simply wrong, the machines don’t notice. The technician is the only link back.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What the helper may do</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Reads</b><h3>Manuals and old repairs</h3><p>And shows the page it used.</p></li><li><b class="tag">Drafts</b><h3>A work order</h3><p>The technician edits and sends it.</p></li><li><b class="tag">Never</b><h3>Changes a setting</h3><p>The code has no way to do it.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The third card is about how you build it. Telling the model not to change a setting is a request. Leaving out the tool is a guarantee. Showing the page matters for trust as well. A technician with twenty years of experience won’t believe a paragraph, but may believe page 214. My view: Missing tools are a stronger protection than instructions in the prompt.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How to prove it in a factory</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Measure</th><th scope="col">How</th><th scope="col">Stop if</th></tr></thead><tbody><tr><th scope="row">Right page found</th><td>50 past faults with known answers</td><td>It misses often</td></tr><tr><th scope="row">Time to diagnose</th><td>Compare with the old way</td><td>No faster after a month</td></tr><tr><th scope="row">Trust</th><td>Ask technicians each week</td><td>They stop opening it</td></tr><tr><th scope="row">Safety</th><td>Review every bad answer</td><td>One could have hurt someone</td></tr></tbody></table><p class="source">The numbers are starting points, not standards</p></div>
+  <aside class="notes" data-minutes="1.5">With rare faults you can’t wait for new ones. Use old ones. Take fifty past repairs where you know the answer, hide it, and see if the helper finds the right page. You can do that before anyone on the floor uses it. The last row is the hard stop. One dangerous answer is enough to pause. My view: Fifty past cases are enough to decide whether to start a trial.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The shop: answer the question <em>before the customer leaves</em></h2></div>
+  <aside class="notes" data-minutes="1">My first project in a shop is different. It talks to customers, because that’s where the money and the evidence are. It answers questions before someone buys: does this fit, is it in stock, when does it arrive? A wrong answer here can usually be put right with an apology or a refund. My view: Questions before a purchase are the best first project for most online shops.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What worked in one large online shop</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Where AI was added</th><th scope="col">Change in sales</th></tr></thead><tbody><tr><th scope="row">Chat before a purchase</th><td>Up 16.3%</td></tr><tr><th scope="row">Better search queries</th><td>Up 2.9%</td></tr><tr><th scope="row">Product descriptions</th><td>Up 2.1%</td></tr><tr><th scope="row">Push messages</th><td>No clear effect</td></tr><tr><th scope="row">Titles for search ads</th><td>No clear effect, 4.5% lower</td></tr></tbody></table><p class="source">Source: Generative AI and Sales Productivity: Field Experiments in Online Retail, 2025</p></div>
+  <aside class="notes" data-minutes="2">These are randomised experiments on one large online retail platform, each covering thousands to millions of customers or products. The last two rows are why I like this study. The ad titles did worse, though not by a clear amount. The authors think the model wasn’t tuned for advertising. Same company, same kind of technology, five different results. Also note what chat was compared with: an automatic reply.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Facts come from systems, not from the model</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A question goes to the assistant, which looks up stock and rules, then answers. Anything unusual goes to a person."><rect class="node" x="10" y="190" width="318" height="120" rx="10"/><text x="169" y="260">Question</text><rect class="node hot" x="452" y="190" width="318" height="120" rx="10"/><text class="on-hot" x="611" y="260">Assistant</text><rect class="node" x="894" y="190" width="318" height="120" rx="10"/><text x="1053" y="260">Stock and rules</text><rect class="node" x="1336" y="190" width="318" height="120" rx="10"/><text x="1495" y="260">Answer</text><path class="wire" d="M328 250H448"/><path class="wire" d="M770 250H890"/><path class="wire" d="M1212 250H1332"/><path class="wire stop" d="M611 310V430"/><text class="small" x="611" y="475">Unusual: a person</text></svg><p class="source">Source for the last note: Field Experiments in Online Retail, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">The assistant shouldn’t know your return policy. It should look it up each time, and link to it. That’s the Air Canada lesson turned into a design. If there’s no matching rule, it says so and passes the customer to a person. In the study, adding a hand-over to people made the sales effect larger still.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The two designs together</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Decision</th><th scope="col">Factory</th><th scope="col">Shop</th></tr></thead><tbody><tr><th scope="row">First user</th><td>A technician</td><td>A customer</td></tr><tr><th scope="row">May act alone</th><td>Show a page</td><td>Answer from a rule</td></tr><tr><th scope="row">Must ask</th><td>Send a work order</td><td>Refund above a limit</td></tr><tr><th scope="row">Never</th><td>Change a machine setting</td><td>Change a price</td></tr><tr><th scope="row">Proof</th><td>Past cases, then a trial</td><td>An A/B test</td></tr><tr><th scope="row">Stop when</th><td>One unsafe answer</td><td>Wrong promises increase</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">This is the slide to photograph. Same rows, different cells. When you meet a third business, copy the rows and fill in your own. If two columns come out the same, someone probably copied a template and didn’t ask the three questions. My view: These six rows are enough to describe a first project.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>In the EU, the law follows the risk</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Now</b><h3>Say that it’s AI</h3><p>People talking to a chatbot must be told, since August 2026.</p></li><li><b class="tag">2027</b><h3>High-risk uses</h3><p>Hiring and credit, for example, from December 2027.</p></li><li><b class="tag">2028</b><h3>AI inside products</h3><p>From August 2028, with special rules for machinery.</p></li></ul><p class="source">Sources: EU AI Act, Article 50; Regulation (EU) 2026/1744</p></div>
+  <aside class="notes" data-minutes="1.5">I’m not a lawyer, so take this as a reason to call one. The dates changed in July 2026, and older articles have the wrong ones. The idea matches this talk: the more harm a system can do, the more you must show. The shop has a duty today. The factory should ask early how the machinery rules apply to it. My view: Ask for legal advice in the first month and not just before launch.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One gate in front of every action</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The model proposes an action. A gate in ordinary code runs it alone, asks a person, or refuses it."><rect class="node" x="10" y="220" width="430" height="120" rx="10"/><text x="225" y="290">The model proposes</text><rect class="node hot" x="657" y="220" width="350" height="120" rx="10"/><text class="on-hot" x="832" y="290">Gate</text><rect class="node" x="1224" y="40" width="430" height="120" rx="10"/><text x="1439" y="110">Runs it alone</text><rect class="node" x="1224" y="220" width="430" height="120" rx="10"/><text x="1439" y="290">Asks a person</text><rect class="node" x="1224" y="400" width="430" height="120" rx="10"/><text x="1439" y="470">Refuses</text><path class="wire" d="M440 280H653"/><path class="wire" d="M1007 250H1115V100H1220"/><path class="wire" d="M1007 280H1220"/><path class="wire" d="M1007 310H1115V460H1220"/><text class="small" x="832" y="400">Ordinary code, not a model</text></svg></div>
+  <aside class="notes" data-minutes="1.5">This is the part both businesses can share. The model proposes, and ordinary code decides. The gate asks two things about each action: can it be undone, and what’s the worst it could cost? The factory and the shop use the same gate with different limits. You’ll see it run in the demo.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When I’d suggest no AI at all</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Exact</b><h3>A rule gives the answer</h3><p>Write the rule. It’s cheaper and never varies.</p></li><li><b class="tag">Unseen</b><h3>Nobody checks the result</h3><p>A quiet mistake can run for months.</p></li><li><b class="tag">Empty</b><h3>No record of the past</h3><p>You can’t test it, so you can’t trust it.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Having an industry project doesn’t mean it has to use a language model. In factories, a simple limit on a sensor value or an older kind of forecast often does the job better. In shops, a good search filter can beat a chatbot. It’s worth saying this early, because it shows people you’re solving their problem and not yours. My view: Suggesting no AI is sometimes the best first proposal.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Order</b><h3>Harm first, model last</h3><p>The worst case shapes the design. The model is a late choice.</p></li><li><b class="tag">Scope</b><h3>Boring is good</h3><p>A helper people trust beats an agent they fear.</p></li><li><b class="tag">Reuse</b><h3>Share the gate, not the plan</h3><p>Checks and logs carry over. The project doesn’t.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This is my opinion. A fair objection is that small, safe projects never lead to anything big. That does happen. I’d say the safe project earns the trust and the test cases that a bigger one needs, but only if someone plans the second step.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>The setup</h3><pre>One gate, written once
+Two policies: factory and shop
+Six proposed actions
+
+The model may propose anything
+<mark>The gate decides</mark></pre></div><ol class="steps"><li>Read the six actions</li><li>Decide for each business yourself</li><li>Then run python3 blast.py</li></ol></div>
+  <aside class="notes" data-minutes="1">The script is in the demo folder and needs only Python. There’s no model in it. The point is that the decision isn’t made by a model at all. The policies are made up.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Alone, ask first, or never?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Proposed action</th><th scope="col">Factory</th><th scope="col">Shop</th></tr></thead><tbody><tr><th scope="row">Show a page of the manual</th><td>?</td><td>?</td></tr><tr><th scope="row">Draft a work order</th><td>?</td><td>?</td></tr><tr><th scope="row">Refund $40</th><td>?</td><td>?</td></tr><tr><th scope="row">Refund $400</th><td>?</td><td>?</td></tr><tr><th scope="row">Change a machine setting</th><td>?</td><td>?</td></tr><tr><th scope="row">Change a price</th><td>?</td><td>?</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="3">Go down the list and take votes for each column. People disagree about the 40 dollar refund, and that’s useful. Let them argue for a minute. They’re doing the real design work.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>python3 blast.py, shortened</h3><pre>             factory       shop
+manual page  ALONE         ALONE
+work order   ASK           ALONE
+refund $40   ASK TWICE     ALONE
+refund $400  ASK TWICE     ASK TWICE
+setting      NEVER         ASK
+<mark>price        ASK           NEVER</mark></pre></div><ol class="steps"><li>Same code, different answers</li><li>Permanent actions need two people</li><li>Never beats any amount of money</li></ol></div>
+  <aside class="notes" data-minutes="2">This is what the script printed, with the labels shortened. Compare it with the votes. Some cells make no sense in real life, like a factory changing a shop price. That’s fine. The gate gives a safe answer even when the model proposes something odd.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Proves</b><h3>Rules can live in code</h3><p>You can read them, test them, and show an auditor.</p></li><li><b class="tag">Doesn’t</b><h3>The numbers are right</h3><p>Who decided that $50 is safe? Ask them.</p></li><li><b class="tag">Missing</b><h3>Many small mistakes</h3><p>A thousand $40 refunds is a big number.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The third card is a real gap in the demo, and I left it in on purpose. The gate looks at one action at a time. In a shop, the danger is repetition. You’d add a limit per hour and per day. Ask the room how they’d do it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For one idea at work</h3><pre>What's the worst it could cause?
+Who would notice first?
+Can we undo it?
+<mark>What must it never do?</mark></pre></div><ol class="steps"><li>Answer the four questions</li><li>Fill in the six rows</li><li>Remove the tools it must never use</li><li>Collect 50 past cases</li></ol></div>
+  <aside class="notes" data-minutes="1">This takes an hour with the right people. Bring someone from the floor or from customer service. They know the worst case better than anyone in the meeting.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Ask</h3><i>About harm first</i><p>Who is hurt, how fast it spreads, and if you can undo it.</p></li><li><h3>Build</h3><i>The limits outside</i><p>Leave out the tool. Don’t just ask nicely.</p></li><li><h3>Prove</h3><i>In a way that fits</i><p>Past cases for rare events, experiments for common ones.</p></li></ul></div>
+  <p class="ask">How would your first AI project differ in a factory and in a shop?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. Ask someone from a third kind of business to answer it. That’s the test of whether the method travels.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What’s the blast radius of your idea?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is whether better models will let us remove the limits. Better models make mistakes less often. They don’t make the worst mistake smaller, so I’d loosen a limit only with evidence from my own system.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.cyber.gov.au/sites/default/files/2025-12/principles-for-the-secure-integration-of-artificial-intelligence-in-operational-technology.pdf">Principles for the Secure Integration of AI in Operational Technology</a></li><li><a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do">Moffatt v. Air Canada, 2024 BCCRT 149</a></li><li><a href="https://arxiv.org/abs/2510.12049">Generative AI and Sales Productivity: Field Experiments in Online Retail</a></li><li><a href="https://artificialintelligenceact.eu/transparency-rules-article-50/">EU AI Act, A practical guide to Article 50</a></li><li><a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/">Gibson Dunn, EU AI Act omnibus agreement</a></li><li><a href="https://fontvera.eu/intelligence/ai-act-omnibus-delay-failed">Fontvera, The AI Act omnibus and its new dates</a></li><li><a href="https://www.youtube.com/watch?v=vuEpY5SlH8M">Starting point: Reactor recording, Industry-Specific AI Solutions</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

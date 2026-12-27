@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Engineering Beats Prompt Engineering</title>
+<meta name="description" content="Four ways to choose what goes in front of a model, with the evidence for and against.">
+<meta property="og:title" content="Context Engineering Beats Prompt Engineering">
+<meta property="og:description" content="Four ways to choose what goes in front of a model, with the evidence for and against.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/context-engineering/">
+  <meta property="og:url" content="https://raghib.io/talks/context-engineering/">
+  <meta property="og:image" content="https://raghib.io/talks/context-engineering/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/context-engineering/social.png">
+</head>
+<body data-footer="Context Beats Prompts">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Working with agents</p>
+    <h1>Context Engineering Beats <em>Prompt Engineering</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A hexagon with three lines meeting in the middle"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">The promise: people leave with four moves for deciding what goes in front of a model, and a way to check whether each one helped. The title is a claim, and I will show the evidence against it too. No study I found compares the two head to head.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10.5 min</span></li><li>Choosing what the model sees <span>19.5 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo I fill the same window three ways and look at what ends up inside.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“I rewrote the prompt six times.” <em>The answer was in a file it never saw</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Ask who has done this. The wording gets tidier each time and the answer stays wrong, because the model is missing a fact, or is looking at two facts that disagree. No phrasing fixes that.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two different questions</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">Prompt engineering</th><th scope="col">Context engineering</th></tr></thead><tbody><tr><th scope="row">The question</th><td>How do I ask?</td><td>What does it need to see?</td></tr><tr><th scope="row">What you change</th><td>The wording</td><td>Files, history, tools, and notes</td></tr><tr><th scope="row">How often</th><td>Once, at the start</td><td>Before every model call</td></tr><tr><th scope="row">How it fails</th><td>The request is misread</td><td>A fact is missing, old, or buried</td></tr></tbody></table><p class="source">Definition: Anthropic, 2025. The comparison is my own summary.</p></div>
+  <aside class="notes" data-minutes="1.5">Anthropic describes context engineering as the strategies for choosing and maintaining the best set of tokens for the model. The prompt is part of that set. So the second column doesn’t replace the first, it contains it. The third row is the practical difference: an agent makes many calls, and the window changes before each one.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“The art of providing all the context for the task <em>to be plausibly solvable by the LLM”</em></h2><p class="source">Source: Tobi Lütke, quoted by Simon Willison, June 2025</p></div>
+  <aside class="notes" data-minutes="1">Tobi Lütke, the head of Shopify, wrote this in June 2025 when he said he preferred the term to prompt engineering. I like the word solvable. Here is the test I take from it: could a good engineer who has never seen this company do the task with only what is on the screen? If not, the model can’t either.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What is in the window</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Instructions, files, tool results, and chat history all flow into the context window, which goes to the model, which gives an answer."><rect class="node" x="10" y="20" width="330" height="120" rx="10"/><text x="175" y="90">Your prompt</text><rect class="node" x="10" y="160" width="330" height="120" rx="10"/><text x="175" y="230">Rules</text><rect class="node" x="10" y="300" width="330" height="120" rx="10"/><text x="175" y="370">Files, results</text><rect class="node" x="10" y="440" width="330" height="120" rx="10"/><text x="175" y="510">Chat history</text><rect class="node hot" x="680" y="230" width="380" height="120" rx="10"/><text class="on-hot" x="870" y="300">The window</text><rect class="node" x="1320" y="230" width="330" height="120" rx="10"/><text x="1485" y="300">Answer</text><path class="wire" d="M340 80H510V270H676"/><path class="wire" d="M340 220H440V285H676"/><path class="wire" d="M340 360H440V300H676"/><path class="wire" d="M340 500H510V315H676"/><path class="wire" d="M1060 290H1316"/></svg></div>
+  <aside class="notes" data-minutes="1.5">The sentence you typed is one box out of four, and in a long session it is the smallest. Rules come from instruction files. Results come from tools: every file it opened, every command it ran. History is everything said so far, including the ideas you dropped. The model has no other view of your work.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>About 300 tokens did better <em>than about 113,000</em></h2><p class="source">Source: Chroma, Context Rot, 2025, the LongMemEval test</p></div>
+  <aside class="notes" data-minutes="1.5">Chroma gave models the same questions twice. Once with the full chat history, about 113,000 tokens. Once with only the relevant parts, about 300. Every model family scored higher on the short version. Eighteen models were in the report, though not every model was in every test. Chroma sells a search database, so they have a reason to like this result. They published the code.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why more can be worse</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Place</b><h3>The middle gets lost</h3><p>Models did best with facts at the start or the end.</p></li><li><b class="tag">Noise</b><h3>Near misses mislead</h3><p>One similar but wrong passage was enough to lower scores.</p></li><li><b class="tag">Drift</b><h3>Early guesses stick</h3><p>Spreading a task over many messages cut scores by 39%.</p></li></ul><p class="source">Sources: Liu et al., 2023. Chroma, 2025. Laban et al., 2025.</p></div>
+  <aside class="notes" data-minutes="1.5">Three separate studies. Liu and others showed the position effect in 2023, on older models. Chroma added passages that look relevant and aren’t, and one was enough to hurt. Laban and others split one instruction across a conversation, and the average drop over six tasks was 39%. The models guess early and don’t recover. Newer models may do better, so test yours.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Choosing what the model sees</h2><p class="sub">Keep, fetch, shrink, split. Then check that it helped.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the method. One real case first, then the four moves.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: taking tools away</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Vercel’s data agent</th><th scope="col">17 tools</th><th scope="col">2 tools</th></tr></thead><tbody><tr><th scope="row">Questions answered</th><td>4 of 5</td><td>5 of 5</td></tr><tr><th scope="row">Average time</th><td>275 seconds</td><td>77 seconds</td></tr><tr><th scope="row">Average tokens</th><td>About 102,000</td><td>About 61,000</td></tr><tr><th scope="row">Average steps</th><td>About 12</td><td>About 7</td></tr></tbody></table><p class="source">Source: Vercel, We removed 80% of our agent’s tools, December 2025. Five test questions.</p></div>
+  <aside class="notes" data-minutes="2">Vercel built an agent that answers questions about company data. It had special tools for finding tables, planning, and checking. They replaced nearly all of them with a command line and a way to run SQL, and let the model read the documentation files directly. Look at the first row before you get excited: five questions. That is a hint, not proof.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>It worked because the files were good. <em>Bad notes, read faster, are still bad notes</em></h2><p class="source">Source for the first line: Vercel, 2025. The second is my view.</p></div>
+  <aside class="notes" data-minutes="1">Vercel say this themselves. Their definitions were already well documented, with clear names. They warn that with messy names and undocumented joins, raw file access won’t save you. The lesson I take is not that fewer tools always win. The agent did better once it could read the source itself, and once the source was worth reading.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four moves</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Keep a few rules always. Fetch files when needed. Shrink old history into notes. Split big reading into a separate window. All feed the window."><rect class="node" x="10" y="40" width="300" height="120" rx="10"/><text x="160" y="110">Keep</text><rect class="node" x="10" y="400" width="300" height="120" rx="10"/><text x="160" y="470">Fetch</text><rect class="node" x="1350" y="40" width="300" height="120" rx="10"/><text x="1500" y="110">Shrink</text><rect class="node" x="1350" y="400" width="300" height="120" rx="10"/><text x="1500" y="470">Split</text><rect class="node hot" x="640" y="220" width="380" height="120" rx="10"/><text class="on-hot" x="830" y="290">The window</text><path class="wire" d="M310 100H480V255H636"/><path class="wire" d="M310 460H480V305H636"/><path class="wire" d="M1350 100H1180V255H1024"/><path class="wire" d="M1350 460H1180V305H1024"/><text class="small" x="160" y="205">A few rules, always</text><text class="small" x="160" y="375">Files, on demand</text><text class="small" x="1500" y="205">History into notes</text><text class="small" x="1500" y="375">A second window</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Keep a short list of rules in the window at all times. Fetch everything else when it is needed. Shrink what has built up. Split off work that needs a lot of reading. Other people cut this differently: LangChain’s list is write, select, compress, and isolate. The names don’t matter much. Having a reason for each thing in the window does.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Keep: a few rules, always</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Yes</b><h3>What it can’t work out</h3><p>Your odd conventions, and commands it would guess wrong.</p></li><li><b class="tag">No</b><h3>What it can look up</h3><p>Folder lists, and anything the README already says.</p></li><li><b class="tag">Test</b><h3>Would it fail without?</h3><p>If not, take the line out.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">This is the instruction file: AGENTS.md, CLAUDE.md, or your tool’s version. It is sent with every request, so each line has a running cost. The rule for writing one: when the agent gets the same thing wrong twice, add a line. When you can’t say what a line prevents, delete it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Do instruction files help?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Who wrote the file</th><th scope="col">Tasks solved</th><th scope="col">Cost</th></tr></thead><tbody><tr><th scope="row">A model</th><td>No clear change</td><td>20% to 23% higher</td></tr><tr><th scope="row">The project’s developers</th><td>2.4% higher, not significant</td><td>Up to 19% higher</td></tr></tbody></table><p class="source">Source: Gloaguen et al., Evaluating AGENTS.md, 2026</p></div>
+  <aside class="notes" data-minutes="2">Researchers at ETH Zurich and LogicStar ran four coding agents with and without instruction files. The files written by a model were tested on 438 tasks. The ones written by developers were tested on 138 of those, from projects that had such a file. Files written by a model cost more and didn’t help. Files written by developers did better than those, but the gain over having no file at all was small enough to be chance. This is the best evidence against my title: adding context isn’t the goal. Their advice is to write down only what the README doesn’t say, and to test it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Fetch: will it open the file?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">How the docs were offered</th><th scope="col">Tests passed</th></tr></thead><tbody><tr><th scope="row">No docs</th><td>53%</td></tr><tr><th scope="row">Docs in a skill the agent could open</th><td>53%</td></tr><tr><th scope="row">The same, plus “use the skill”</th><td>79%</td></tr><tr><th scope="row">A short index, always in view</th><td>100%</td></tr></tbody></table><p class="source">Source: Vercel, AGENTS.md outperforms skills in our agent evals, January 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Vercel tested agents on new framework features that models hadn’t learned yet. The skill made no difference by default, because in 56% of cases the agent never opened it. An index of 8 kilobytes, always in view, that says where each topic lives, passed everything. So don’t only ask whether the information is available. Ask whether the agent will know to go and get it. This is their own test on their own framework, and they expect the gap to shrink as models improve.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two tools, the same idea</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What</th><th scope="col">Claude Code docs</th><th scope="col">Codex docs</th></tr></thead><tbody><tr><th scope="row">Instruction file</th><td>Sent with every request</td><td>Applies before work starts</td></tr><tr><th scope="row">Advice on size</th><td>Under 200 lines</td><td>Keep it small</td></tr><tr><th scope="row">Skills</th><td>Description first, the rest when used</td><td>Description first, the rest when chosen</td></tr><tr><th scope="row">Subagents</th><td>A separate window, returns a summary</td><td>For noisy or specialised tasks</td></tr></tbody></table><p class="source">Sources: Claude Code and Codex documentation, read December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Two vendors, nearly the same design. A small part is always there, and a larger part is loaded when needed. If you learn the idea, you can move between tools. If you learn only the file names, you start again each time.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Shrink: notes beat transcripts</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Summary</b><h3>Compact the history</h3><p>Good for long jobs. It can drop a detail you need.</p></li><li><b class="tag">Notes</b><h3>Write to a file</h3><p>Decisions, open questions, and what failed.</p></li><li><b class="tag">Restart</b><h3>Begin a new session</h3><p>Give it the notes, and leave the chat behind.</p></li></ul><p class="source">Sources: Anthropic and Manus, 2025. The order of preference is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Compaction means summarising the conversation and carrying on with the summary. Most tools do it for you when the window fills up. It is lossy, and you don’t choose what goes. Notes are the version you control: ask the agent to write down what was decided and what didn’t work, read it, correct it, and start fresh. Manus, who build agents, keep failed attempts in view on purpose, so the model doesn’t try them again.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Split: read a lot, return a little</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The main agent sends a question to a second agent. The second agent reads forty files in its own window and returns a short summary."><rect class="node hot" x="10" y="200" width="340" height="120" rx="10"/><text class="on-hot" x="180" y="270">Main agent</text><rect class="node" x="660" y="200" width="340" height="120" rx="10"/><text x="830" y="270">Helper agent</text><rect class="node" x="1310" y="40" width="340" height="120" rx="10"/><text x="1480" y="110">40 files</text><rect class="node" x="1310" y="360" width="340" height="120" rx="10"/><text x="1480" y="430">Search results</text><path class="wire" d="M350 230H656"/><path class="wire" d="M1000 230H1150V100H1306"/><path class="wire" d="M1000 290H1150V420H1306"/><path class="wire" d="M660 290H354"/><text class="small" x="505" y="215">question</text><text class="small" x="505" y="335">summary</text></svg><p class="source">Source for the summary size: Anthropic, Effective context engineering, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">The helper has its own window. It can read forty files, make a mess, and hand back one page. Anthropic says their helpers often return 1,000 to 2,000 tokens. The forty files are my example. The cost is that the main agent sees only the summary, so ask for file names and line numbers, not just conclusions. And you pay for both windows.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Order changes the bill</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Match</b><h3>Same start, less to pay</h3><p>Providers reuse work only when the beginning is identical.</p></li><li><b class="tag">First</b><h3>Put stable text first</h3><p>Rules, then reference files.</p></li><li><b class="tag">Last</b><h3>Put changes at the end</h3><p>The time, the user’s name, and the new question.</p></li></ul><p class="source">Sources: OpenAI, Prompt caching guide. Manus, July 2025.</p></div>
+  <aside class="notes" data-minutes="1.5">This is prompt caching. OpenAI’s guide says to put stable instructions first and changing content at the end. Manus call the cache hit rate the most important number for a production agent, and quoted a tenfold price difference between cached and uncached input in 2025. A clock at the top of the prompt is the classic mistake. You will see it in the demo.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>When the answer is wrong, look here first</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">Try</th></tr></thead><tbody><tr><th scope="row">It breaks a rule you have</th><td>The rule isn’t in view</td><td>Print what was sent</td></tr><tr><th scope="row">It uses last year’s policy</th><td>Two versions in view</td><td>Remove the old one</td></tr><tr><th scope="row">It forgets the goal</th><td>The goal is far back</td><td>Restate it at the end</td></tr><tr><th scope="row">It repeats a failed fix</th><td>The failure was cut</td><td>Keep a list of what failed</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The first move is always the same: look at what was really sent. Most tools can show it, and if you build your own, log it. People guess at this for an hour when reading it takes two minutes. Only when everything needed is there, with nothing contradicting it, do I start changing the wording.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Wording still matters. <em>It’s the last thing to fix, not the first</em></h2><p class="source">First line: Vercel, 2026. The order is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">The other side of the argument. Vercel found that small changes in the instruction about the skill changed the results a lot. For a single question with everything pasted in, the prompt is all there is. And a vague request stays vague however good the files are. So write a clear request. Then stop polishing it and go and look at the rest.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>One request, one budget</h3><pre>Add a refund endpoint.
+Follow our conventions.
+
+<mark>Needed: error format, money type,
+refund limit</mark>In the way: two old versions</pre></div><ol class="steps"><li>Send everything</li><li>Send the newest chat</li><li>Send what was picked</li><li>Compare what is inside</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The file is demo/pack_context.py, standard library only. No model is called. It builds the window three ways for a made-up project and checks which facts are inside. Ask the room to guess how many of the three needed facts survive when you keep only the newest chat.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>python pack_context.py</h3><pre>budget: 2500 tokens
+         tokens needed  conflicts
+everything 3699 3 of 3  2
+newest     2351 1 of 3  1
+<mark>picked       87 3 of 3  0</mark></pre><p class="source">Output shortened to fit</p></div><ol class="steps"><li>Everything doesn’t fit</li><li>The newest chat lost two facts</li><li>87 tokens held all three</li></ol></div>
+  <aside class="notes" data-minutes="3">Tokens are estimated as characters divided by four. Go line by line. Everything is over the budget, and it holds both the old refund limit and the new one. The newest chat fits, but it holds only one of the three facts, plus one outdated idea from the first chat. The picked version is tiny and complete. The project is small and I made it up, so don’t quote the 87. The pattern is the point.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Order</h2></div>
+  <div class="body"><div class="exhibit"><h3>The same text, two orders</h3><pre>Clock at the top:
+  2 of 389 tokens can be reused
+
+<mark>Clock at the bottom:
+  387 of 389 can be reused</mark></pre></div><ol class="steps"><li>One line moved</li><li>Nothing else changed</li><li>Check yours: is the start stable?</li></ol></div>
+  <aside class="notes" data-minutes="2">This is the end of the same script. It compares two turns of a conversation and measures how much of the beginning is identical. With the time on the first line, almost nothing matches. Move that line to the end and almost everything does. Real providers also need a minimum length, 1,024 tokens on current OpenAI models, so a prompt this short wouldn’t be cached at all.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">A cut-off loses facts silently</th><td>Don’t rely on “newest first”</td><td>Some tools summarise instead</td></tr><tr><th scope="row">Old and new sat side by side</th><td>Delete or label old versions</td><td>A model might pick the right one</td></tr><tr><th scope="row">A small window held it all</th><td>Choosing beats collecting</td><td>I chose, knowing the answer</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">The last row is the honest one. I knew which facts mattered, so picking was easy. In real work the agent has to find them, and that is why the index and the clear file names matter. The script also doesn’t measure answers. To do that, run your own tasks against a real model with and without each piece.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d do</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Situation</th><th scope="col">I’d do this</th><th scope="col">I’d change my mind if</th></tr></thead><tbody><tr><th scope="row">A new project</th><td>Ten lines of rules, by hand</td><td>The agent keeps missing something</td></tr><tr><th scope="row">A long session</th><td>Notes, then a fresh start</td><td>Summaries stop losing details</td></tr><tr><th scope="row">Lots of documentation</th><td>A short index, always in view</td><td>Agents reliably open the right file</td></tr><tr><th scope="row">A generated rules file</th><td>Delete it</td><td>A test shows that it helps</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The last row is the one people argue with, because many tools offer to write the file for you. The best study I found says it costs more and doesn’t help. If your own test says otherwise, trust your test.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For one task that went wrong</h3><pre>1. Print what the model was sent
+2. Mark what it needed
+3. Mark what was old or unrelated
+<mark>4. Fix that, and run it again</mark>5. Only then change the wording</pre></div><ol class="steps"><li>Use a real failure</li><li>Keep it as a test</li><li>Cut one rule and see what breaks</li></ol></div>
+  <aside class="notes" data-minutes="1">It takes about half an hour. Do it with a colleague, because the person who wrote the prompt can’t see what is missing from it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Pay for good, current documentation. Agents read it more than people do.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Keep, fetch, shrink, split. Each thing in the window needs a reason.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Print the full context of one failed run, and read it.</p></li></ul></div>
+  <p class="ask">What did your agent not see?</p>
+  <aside class="notes" data-minutes="1">Leave the question up while people think of their last failure.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What did your agent not see?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question: won’t bigger windows make this go away? They raise the limit. In the Chroma tests, performance got less reliable as input grew, well before the limit. And you pay for what you send. Another likely one: is this just retrieval? Retrieval is one of the four moves, the second one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, Effective context engineering for AI agents</a></li><li><a href="https://simonwillison.net/2025/jun/27/context-engineering/">Simon Willison, Context engineering (quotes Tobi Lütke)</a></li><li><a href="https://www.trychroma.com/research/context-rot">Chroma, Context Rot</a></li><li><a href="https://arxiv.org/abs/2307.03172">Liu et al., Lost in the Middle</a></li><li><a href="https://arxiv.org/abs/2505.06120">Laban et al., LLMs Get Lost in Multi-Turn Conversation</a></li><li><a href="https://arxiv.org/abs/2602.11988">Gloaguen et al., Evaluating AGENTS.md</a></li><li><a href="https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools">Vercel, We removed 80% of our agent’s tools</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals">Vercel, AGENTS.md outperforms skills in our agent evals</a></li><li><a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus">Manus, Context Engineering for AI Agents</a></li><li><a href="https://www.langchain.com/blog/context-engineering-for-agents">LangChain, Context Engineering for Agents</a></li><li><a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI, Prompt caching</a></li><li><a href="https://code.claude.com/docs/en/features-overview">Claude Code, Extend Claude Code</a></li><li><a href="https://learn.chatgpt.com/docs/customization/overview">Codex, Customization</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

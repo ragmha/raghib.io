@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cheap Model That Cost More</title>
+<meta name="description" content="Why the price of a token doesn’t tell you the price of a finished task, and how to work out the number that does.">
+<meta property="og:title" content="The Cheap Model That Cost More">
+<meta property="og:description" content="Why the price of a token doesn’t tell you the price of a finished task, and how to work out the number that does.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/the-cheap-model-that-cost-more/">
+  <meta property="og:url" content="https://raghib.io/talks/the-cheap-model-that-cost-more/">
+  <meta property="og:image" content="https://raghib.io/talks/the-cheap-model-that-cost-more/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/the-cheap-model-that-cost-more/social.png">
+</head>
+<body data-footer="The Cheap Model That Cost More">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Cost of agents</p>
+    <h1>The Cheap Model That Cost More <em>Price the finished task</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Three bars that rise from left to right"><path class="shape" d="M40 370V240H130V370ZM155 370V150H245V370ZM270 370V50H360V370Z"/><path class="ink" d="M85 300V310M200 210V310M315 110V310"/></svg>
+  <aside class="notes" data-minutes="1">The promise: you leave with one number to compare models by, and a way to work it out on your own tasks. This talk isn’t against cheap models. In my demo the cheap one often wins. The point is that the price list can’t tell you when.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>7.5 min</span></li><li>What a finished task costs <span>19.5 min</span></li><li class="live">Demo <span>8.5 min</span></li><li>Closing and takeaways <span>9.5 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The middle uses a published study with real prices. The demo is arithmetic you can redo with your own numbers.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>We compare models by the price of a token. <em>Nobody buys tokens</em></h2></div>
+  <aside class="notes" data-minutes="1">You buy a fixed bug, an answered question, a sorted inbox. The token price is what the vendor finds easy to publish. Ask the room: who knows what one finished task costs in their system? Usually few hands go up.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The price list is easy to compare</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Model</th><th scope="col">Input</th><th scope="col">Read from cache</th><th scope="col">Output</th></tr></thead><tbody><tr><th scope="row">GPT-6.3 Astra</th><td>$8.00</td><td>$0.40</td><td>$40.00</td></tr><tr><th scope="row">Claude Opus 5.6</th><td>$4.00</td><td>$0.20</td><td>$20.00</td></tr><tr><th scope="row">GPT-6.2 Sol</th><td>$2.00</td><td>$0.10</td><td>$10.00</td></tr><tr><th scope="row">Claude Haiku 5.5</th><td>$0.10</td><td>$0.01</td><td>$0.50</td></tr><tr><th scope="row">GPT-6 Luna</th><td>$0.10</td><td>$0.01</td><td>$0.50</td></tr></tbody></table><p class="source">Sources: OpenAI and Anthropic pricing pages, December 2026. Per million tokens, short prompts</p></div>
+  <aside class="notes" data-minutes="1.5">Dollars per million tokens, from the two vendors’ own pages. The spread from top to bottom is eighty times. That looks like the whole decision. But it only tells you the price of one unit, and different models use very different numbers of units for the same job. Haiku and Luna cost more for long prompts, so read the notes under the table.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three things the list leaves out</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Amount</b><h3>How many tokens?</h3><p>The same task can take one model three times as many.</p></li><li><b class="tag">Failure</b><h3>How often is it wrong?</h3><p>You pay for failed tries too.</p></li><li><b class="tag">People</b><h3>Who finds the mistake?</h3><p>Your time costs more than any model on the list.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Keep these three in mind, because the middle of the talk goes through them in this order. Amount, failure, people. The third is the one that is missing from most comparisons, and it is usually the largest. That is my impression, not a measurement.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The fewest tokens of twelve models. <em>The second highest bill</em></h2><p class="source">Source: Bai and others, How Do AI Agents Spend Your Money?, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">In a study of twelve models on the same coding tasks, GPT-6 Astra used the fewest tokens and still cost 1.67 dollars a task. Only Opus 5 cost more. So few tokens doesn’t mean cheap, just as a low token price doesn’t. You need both numbers, and then you need to know if the work was right.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>What a finished task costs</h2><p class="sub">Tokens, times price, divided by how often it works.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">We build the number up one piece at a time.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>From a price list to a real number</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Tokens times price gives the cost of a try. Dividing by the success rate and adding people’s time gives the cost of a finished task."><rect class="node" x="10" y="200" width="240" height="120" rx="10"/><text x="130" y="270">Tokens</text><rect class="node" x="340" y="200" width="220" height="120" rx="10"/><text x="450" y="270">Price</text><rect class="node" x="650" y="200" width="270" height="120" rx="10"/><text x="785" y="270">One try</text><rect class="node" x="1010" y="200" width="280" height="120" rx="10"/><text x="1150" y="270">Success</text><rect class="node hot" x="1380" y="200" width="274" height="120" rx="10"/><text class="on-hot" x="1517" y="270">Finished</text><path class="wire" d="M250 260H336"/><path class="wire" d="M560 260H646"/><path class="wire" d="M920 260H1006"/><path class="wire" d="M1290 260H1376"/><path class="wire" d="M1517 430V324"/><text class="small" x="1517" y="475">People’s time</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Tokens and price give you the cost of one try. Then you divide by how often a try works, because the failed ones are on the bill as well. Then you add the time of people who check and repair. The number on the right is the only one I would compare models with.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Same tasks, very different bills</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Model</th><th scope="col">Tokens a task</th><th scope="col">Cost a task</th><th scope="col">Solved</th></tr></thead><tbody><tr><th scope="row">Qwen3-Coder</th><td>2.35M</td><td>$0.37</td><td>66%</td></tr><tr><th scope="row">Sonnet 5</th><td>1.98M</td><td>$0.74</td><td>87%</td></tr><tr><th scope="row">Kimi K2</th><td>3.25M</td><td>$1.04</td><td>55%</td></tr><tr><th scope="row">GPT-6 Astra</th><td>0.71M</td><td>$1.67</td><td>85%</td></tr><tr><th scope="row">Opus 5</th><td>2.28M</td><td>$2.84</td><td>95%</td></tr></tbody></table><p class="source">Source: Bai and others, How Do AI Agents Spend Your Money?, 2026. Five of twelve models</p></div>
+  <aside class="notes" data-minutes="2">Five of the twelve models, on SWE-bench Verified with one harness called OpenHands. Look at Sonnet 5 and GPT-6 Astra: almost the same share solved. One uses nearly three times the tokens and costs less than half. These are older models by now, so don’t choose a model from this slide. Choose the method.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Kimi K2 had the lower token price. <em>It cost almost three times as much per task</em></h2><p class="source">Source: Bai and others, How Do AI Agents Spend Your Money?, 2026, Table 20</p></div>
+  <aside class="notes" data-minutes="1.5">This is the title of the talk. At the prices in the study, Kimi K2 was cheaper than Qwen3-Coder for both input and output. Sixty cents against one dollar in, two fifty against five dollars out. But a task cost 1.04 dollars against 37 cents, and it solved fewer. It used about 40 percent more tokens, and that doesn’t explain the whole gap. By my own arithmetic the rest has to be how much each one read from the cache. That last step is worked out from the table, not stated in the study.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Now divide by the share it solved</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Model</th><th scope="col">Cost a task</th><th scope="col">Cost a solved task</th></tr></thead><tbody><tr><th scope="row">Qwen3-Coder</th><td>$0.37</td><td>$0.56</td></tr><tr><th scope="row">Sonnet 5</th><td>$0.74</td><td>$0.85</td></tr><tr><th scope="row">Kimi K3</th><td>$0.84</td><td>$0.90</td></tr><tr><th scope="row">Kimi K2</th><td>$1.04</td><td>$1.90</td></tr><tr><th scope="row">GPT-6 Astra</th><td>$1.67</td><td>$1.96</td></tr></tbody></table><p class="source">My own arithmetic from Table 20 of Bai and others</p></div>
+  <aside class="notes" data-minutes="1.5">The last column is my own division. Look at Sonnet 5 and Kimi K3. A ten cent gap becomes five cents, because K3 solves more. And Kimi K2 almost catches up with the most expensive one here, because close to half its tries are wasted. This still assumes that finding a failure is free, which it is on a benchmark with tests. It rarely is at work.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The same task, twice. <em>One run used 2.4 times the tokens of the other</em></h2><p class="source">Source: Bai and others, How Do AI Agents Spend Your Money?, 2026. Successful runs only</p></div>
+  <aside class="notes" data-minutes="1.5">That is the average gap between the cheapest and the most expensive successful run of one task, with the same model. So one run tells you very little about cost. If you compare two models on a single run each, you may be measuring luck. Run each task several times and look at the average and the worst one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where do the tokens go?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What the study found</th><th scope="col">What I take from it</th></tr></thead><tbody><tr><th scope="row">97 to 99% of tokens are input</th><td>The agent mostly rereads</td></tr><tr><th scope="row">Output is about 26% of the dollars</th><td>Short answers save less than you hope</td></tr><tr><th scope="row">A lighter harness used 79% fewer tokens</th><td>The setup matters as much as the model</td></tr></tbody></table><p class="source">Source: Bai and others, How Do AI Agents Spend Your Money?, 2026. The right column is my view</p></div>
+  <aside class="notes" data-minutes="1.5">An agent sends the whole history again with every step. That is why input is nearly everything. The third row is the surprising one. With mini-SWE-agent in place of OpenHands, tokens fell by 79 percent at about the same share solved. So before you change the model, look at what your harness sends.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>$4.09 a task without the cache. <em>$0.74 with it</em></h2><p class="source">Source: Bai and others, How Do AI Agents Spend Your Money?, 2026. Sonnet 5</p></div>
+  <aside class="notes" data-minutes="1.5">That is Sonnet 5 in the same study. For Opus 5 it was 12.01 against 2.84. A cache lets the vendor reuse the start of your prompt, and both OpenAI and Anthropic charge a tenth of the input price or less for it. So a model that is half the price but misses the cache can easily cost more.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What breaks the cache</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Swap</b><h3>Changing the model</h3><p>The new one has to read everything from the start.</p></li><li><b class="tag">Tools</b><h3>Changing the tool list</h3><p>It sits near the front, so all that follows is lost.</p></li><li><b class="tag">Clock</b><h3>A time near the top</h3><p>One changed character ends the match.</p></li></ul><p class="source">Sources: OpenAI and Anthropic, Prompt caching. Korlam, CIO, December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Both vendors describe the same idea: the start of the prompt has to be identical. So the clever trick of sending easy steps to a small model in the middle of a session can cost more than it saves. Gautam Korlam makes this point in CIO magazine: choose the model for the whole task, not for each call. He works on a code review product, so he sells something close to this topic.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four ways to use a small model</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Pattern</th><th scope="col">Works when</th><th scope="col">Goes wrong when</th></tr></thead><tbody><tr><th scope="row">Small only</th><td>Mistakes are cheap and rare</td><td>Nobody notices the mistakes</td></tr><tr><th scope="row">Small, then large</th><td>A test finds failures</td><td>A person has to find them</td></tr><tr><th scope="row">Sort first</th><td>Easy and hard look different</td><td>The sorter guesses wrong</td></tr><tr><th scope="row">Large plans, small does</th><td>The steps are clear</td><td>The plan changes halfway</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The second row is what most people mean when they say they will save money with a small model. It is a good pattern with one condition: something other than a person has to notice the failure. In the demo I put numbers on that.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>How good must the small model be? <em>19% if a test catches failures. 83% if you do</em></h2><p class="source">My own arithmetic with example prices: demo/task_price.py</p></div>
+  <aside class="notes" data-minutes="2">Let this sink in. The small model in my example costs 20 cents, the large one a dollar. If a test finds each failure, the small one is worth trying even when it fails four times out of five. If a person has to notice and hand over, at five dollars of their time, it has to be right 83 percent of the time. The model didn’t change. The checking did.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>When the cheap one is just cheaper</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Test</th><th scope="col">Small or low</th><th scope="col">Large</th></tr></thead><tbody><tr><th scope="row">Science questions, right</th><td>Haiku 5.5: 85%</td><td>Opus 5.5: 91%</td></tr><tr><th scope="row">Cost of a right answer</th><td>About 1/20</td><td>1</td></tr><tr><th scope="row">Coding tasks, solved</th><td>Sonnet 5.5: 87.6%</td><td>Opus 5.5, low effort: 87.4%</td></tr><tr><th scope="row">Cost of a solved task</th><td>$0.11</td><td>$0.12</td></tr></tbody></table><p class="source">Source: Anthropic, Optimizing for cost and intelligence. Vendor’s own tests</p></div>
+  <aside class="notes" data-minutes="1.5">To be fair to small models. These are Anthropic’s own tests of Anthropic’s own models, and they call them directional and not guarantees. In the first pair, the small one is a bargain if 85 percent is enough. In the second pair the prices per token differ by two times, and the cost of a solved task is nearly the same. So the difference can be huge or nothing. You can’t see which from the price list.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Count it on your own tasks</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Pick</b><h3>30 real tasks</h3><p>From last month, not from your imagination.</p></li><li><b class="tag">Decide</b><h3>What counts as finished</h3><p>A test, a merge, a customer who didn’t write again.</p></li><li><b class="tag">Run</b><h3>Three times each</h3><p>Record tokens, retries and minutes of people’s time.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Thirty is my number and it is small, so treat close results as a draw. The second box is the hard one. If you can’t say what finished means, you can’t price it. Merged is a decent start for code, and “still there two weeks later” is better.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>task_price.py, the numbers to change</h3><pre>SMALL = 0.20   # dollars, one try
+LARGE = 1.00
+LARGE_PASS = .95
+<mark>HUMAN = 5.00   # one failed try</mark></pre></div><ol class="steps"><li>Price the study’s models per solved task</li><li>Try the small model first</li><li>Add a person who finds failures</li></ol></div>
+  <aside class="notes" data-minutes="1.5">No model is called and there is nothing to install. The first part uses the study. The second part uses prices I made up, so that you can put in yours. Ask the room to guess: how often must the small model be right to be worth it?</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Test</h2></div>
+  <div class="body"><div class="exhibit"><h3>Small first, and a test finds failures</h3><pre>small passes   average cost
+50%            0.73
+70%            0.52
+90%            0.30
+<mark>large only     1.05</mark></pre><p class="source">Source: demo/task_price.py, example prices</p></div><ol class="steps"><li>The small model wins every row</li><li>Even when it fails half the time</li><li>The test does the saving</li></ol></div>
+  <aside class="notes" data-minutes="2.5">With an automatic check the small model wins at 50, 70 and 90 percent. This is why code is such a good place for small models: tests are cheap. If your work has no test, these are not your numbers.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Person</h2></div>
+  <div class="body"><div class="exhibit"><h3>The same, with $5 of someone’s time</h3><pre>small passes   average cost
+50%            3.35
+70%            2.09
+80%            1.46
+<mark>large only     1.30</mark>90%            0.83</pre><p class="source">Source: demo/task_price.py, example prices</p></div><ol class="steps"><li>At 80% the large one is cheaper</li><li>At 90% the small one is</li><li>Break-even is about 83%</li></ol></div>
+  <aside class="notes" data-minutes="2.5">Same models, same prices. I added five dollars for a person to notice a failure and pass it on. Now the small model loses at 50, 70 and 80 percent. Five dollars is only a few minutes of an engineer. Change it live to ten and ask what happens to the break-even point.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Checking decides more than price</th><td>Build the test first</td><td>Some work has no test</td></tr><tr><th scope="row">Break-even moved from 19% to 83%</th><td>Know what a failure costs</td><td>The $5 is my guess</td></tr><tr><th scope="row">Kimi K2 nearly doubled per solved task</th><td>Divide by success</td><td>A benchmark isn’t your work</td></tr></tbody></table><p class="source">Source: demo/task_price.py</p></div>
+  <aside class="notes" data-minutes="2">What is missing from my model: a failure nobody notices. That one costs whatever the damage is, and no table will show it. If wrong answers get through silently, stop comparing prices and fix the checking first.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: how I’d choose</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Situation</th><th scope="col">I’d start with</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">A test finds mistakes</th><td>The small model</td><td>A retry is cheap</td></tr><tr><th scope="row">A person finds them</th><td>The large model</td><td>Their time costs more</td></tr><tr><th scope="row">Nobody would notice</th><td>Neither, yet</td><td>Build the check first</td></tr><tr><th scope="row">A long session</th><td>One model to the end</td><td>Keep the cache</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The third row is the one I care about most. A cheap model with nobody checking looks wonderful on the bill, and the cost turns up somewhere else months later.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Put it on the dashboard</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Show</b><h3>Cost per finished task</h3><p>Next to the monthly total, not in place of it.</p></li><li><b class="tag">Split</b><h3>People’s time apart</h3><p>Otherwise it disappears into “review”.</p></li><li><b class="tag">Redo</b><h3>When a price changes</h3><p>Or a model, or your harness.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A monthly total goes up when people use the thing more, which may be good news. Cost per finished task tells you if it is getting better. Prices and models change every few months, so keep the thirty tasks and run them again.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>One task type, one afternoon</h3><pre>Take 30 finished tasks
+Add up the tokens and retries
+<mark>Add the minutes people spent</mark>Divide by the tasks that held</pre></div><ol class="steps"><li>Start with your most common task</li><li>Guess the number first</li><li>Then try one cheaper model</li></ol></div>
+  <aside class="notes" data-minutes="1">The guess matters. Write it down before you add things up, because the gap between the guess and the answer is what will convince your team.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Divide</h3><i>Always</i><p>Cost of all tries, by the tasks that were right.</p></li><li><h3>Check</h3><i>First</i><p>An automatic test is what makes a small model cheap.</p></li><li><h3>Stay</h3><i>Within a session</i><p>Changing model halfway throws the cache away.</p></li></ul></div>
+  <p class="ask">What does one finished task cost you?</p>
+  <aside class="notes" data-minutes="1">Leave the question on the screen during questions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Who pays for the failed tries?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">Likely question: doesn’t this change every month? The prices do, the method doesn’t. Another: what about models I run myself? Then the price per token is your hardware divided by how busy it is, and the rest of the talk is the same. Another: isn’t five dollars too much? Try one dollar in the script. The break-even point drops, but it is still far above 19 percent.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2604.22750">Bai and others, How Do AI Agents Spend Your Money?</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence">Anthropic, Optimizing for cost and intelligence</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic, Pricing</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic, Prompt caching</a></li><li><a href="https://developers.openai.com/api/docs/pricing">OpenAI, API pricing</a></li><li><a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI, Prompt caching</a></li><li><a href="https://cio.com/article/4257471/price-the-task-not-the-token-how-to-evaluate-models-for-ai-agents.html">Gautam Korlam, Price the task, not the token (CIO)</a></li><li><a href="https://www.youtube.com/watch?v=rWtbOgl5FTU">Starting point: The Cheaper AI Model That Costs You More (video)</a></li><li><a href="https://www.youtube.com/watch?v=prGP0huECPo">Starting point: Without Caching, 10x More (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

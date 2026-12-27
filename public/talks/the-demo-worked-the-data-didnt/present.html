@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Demo Worked. The Data Didn’t.</title>
+<meta name="description" content="The data work between a convincing AI demo and a product you can rely on.">
+<meta property="og:title" content="The Demo Worked. The Data Didn’t.">
+<meta property="og:description" content="The data work between a convincing AI demo and a product you can rely on.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/the-demo-worked-the-data-didnt/">
+  <meta property="og:url" content="https://raghib.io/talks/the-demo-worked-the-data-didnt/">
+  <meta property="og:image" content="https://raghib.io/talks/the-demo-worked-the-data-didnt/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/the-demo-worked-the-data-didnt/social.png">
+</head>
+<body data-footer="The Demo Worked. The Data Didn’t.">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Enterprise data and demos</p>
+    <h1>The Demo Worked. The Data Didn’t. <em>From a good demo to a reliable product</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Database cylinder"><path class="shape" d="M40 90C40 30 360 30 360 90V310C360 370 40 370 40 310Z"/><path class="ink" d="M80 165C120 200 280 200 320 165M80 245C120 280 280 280 320 245"/></svg>
+  <aside class="notes" data-minutes="1">Set the promise. By the end, people have a short list of the data work that sits between a good demo and a product they’d put their name on. The demo uses Apache Spark, because it runs on a laptop and on most data platforms.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Make the data ready <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes. In the demo, one question gets two answers from the same file, and one of them is three times too high.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A demo uses the rows that work. <em>A product gets all of them.</em></h2></div>
+  <aside class="notes" data-minutes="1">Nobody cheats on purpose. We pick a clean table because we want to show the idea. Then the pilot starts, and the real file arrives with everything we left out. Ask who has shown a demo on data they had tidied by hand.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a demo hides</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Picked</b><h3>The good rows</h3><p>Someone removed the strange ones first.</p></li><li><b class="tag">Frozen</b><h3>One export, one day</h3><p>No late files, no changed columns.</p></li><li><b class="tag">Known</b><h3>Questions you chose</h3><p>Nobody asked about the gap in March.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Each of these is reasonable for a demo and dangerous as a promise. When you show one, say which of the three you did. It makes the next conversation about budget much easier.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>92% <em>of the AI practitioners in one study had met problems that grew from bad data</em></h2><p class="source">Source: Sambasivan and others, Google Research, Data Cascades in High-Stakes AI, 2021</p></div>
+  <aside class="notes" data-minutes="2">Researchers at Google interviewed 53 people building AI for health, farming, and other high-stakes work in India, Africa, and the United States. They called the pattern a data cascade: a small data problem early on that causes large trouble later. The title of the paper is a quote: everyone wants to do the model work, not the data work. It’s a small interview study, so use it as a pattern and not as a rate.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: one bad feed</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Bad data from a large customer enters model training. The advertising model becomes less accurate and revenue falls."><rect class="node" x="10" y="210" width="320" height="120" rx="10"/><text x="170" y="280">Customer feed</text><rect class="node hot" x="470" y="210" width="280" height="120" rx="10"/><text class="on-hot" x="610" y="280">Training</text><rect class="node" x="890" y="210" width="320" height="120" rx="10"/><text x="1050" y="280">Ad targeting</text><rect class="node" x="1350" y="210" width="304" height="120" rx="10"/><text x="1502" y="280">Revenue</text><path class="wire" d="M330 270H466"/><path class="wire" d="M750 270H886"/><path class="wire" d="M1210 270H1346"/><path class="wire stop" d="M610 330V440"/><text class="small" x="170" y="175">Bad data arrives</text><text class="small" x="610" y="485">No check here</text><text class="small" x="1050" y="175">Less accurate</text><text class="small" x="1502" y="175">About $110 million</text></svg><p class="source">Source: Unity Software, Q1 2022 prepared remarks. “No check here” is my reading.</p></div>
+  <aside class="notes" data-minutes="2">In 2022, Unity told investors that it had taken in bad data from a large customer, and that a fault had made its ad targeting tool less accurate. It put the cost at about 110 million dollars for the year. It then promised monitoring, alerts, and recovery. The label under the training box is my reading of that promise. The company didn’t describe the exact gap.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Nothing crashed. <em>That was the problem.</em></h2></div>
+  <aside class="notes" data-minutes="1">A crash gets fixed the same day. Bad rows pass every technical check and quietly change the answer. So the work in the next part is mostly about making bad data loud.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Make the data ready</h2><p class="sub">Five jobs between the demo and the product</p></div>  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Five jobs. None of them needs a model, and all of them make the model better.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Ready for what?</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Not</b><h3>Perfect data</h3><p>You will never have it, and you don’t need it.</p></li><li><b class="tag">But</b><h3>Fit for one question</h3><p>Good enough for this use, and you can show it.</p></li><li><b class="tag">So</b><h3>Start from the question</h3><p>List what it needs, then check only that.</p></li></ul><p class="source">Source: Gartner, Lack of AI-Ready Data Puts AI Projects at Risk, 2025</p></div>
+  <aside class="notes" data-minutes="2">Gartner puts it in a similar way: the data has to be representative of the use case, including its errors and outliers. Without a question, a cleaning project has no end. With one, the list of columns that matter is usually short.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>From raw to ready</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Raw data is kept, then typed and checked. Good rows go to a table for the question. Bad rows go to a quarantine table that a person looks at."><rect class="node" x="10" y="210" width="240" height="120" rx="10"/><text x="130" y="280">Raw, kept</text><rect class="node" x="390" y="210" width="260" height="120" rx="10"/><text x="520" y="280">Typed</text><rect class="node hot" x="790" y="210" width="240" height="120" rx="10"/><text class="on-hot" x="910" y="280">Checked</text><rect class="node" x="1230" y="60" width="424" height="120" rx="10"/><text x="1442" y="130">Table for the question</text><rect class="node" x="1230" y="360" width="424" height="120" rx="10"/><text x="1442" y="430">Quarantine</text><path class="wire" d="M250 270H386"/><path class="wire" d="M650 270H786"/><path class="wire" d="M1030 240H1130V120H1226"/><path class="wire" d="M1030 300H1130V420H1226"/><text class="small" x="1442" y="525">A person looks at these</text></svg></div>
+  <aside class="notes" data-minutes="2">Many teams call these steps bronze, silver, and gold. The names don’t matter. Two things do. The raw copy is never changed, so you can always start again. And bad rows go somewhere a person will see them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Job 1: make types strict</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Dates</b><h3>One format</h3><p>03/04 is March or April, depending on who wrote it.</p></li><li><b class="tag">Units</b><h3>Written down</h3><p>Euros or cents, kilos or pounds.</p></li><li><b class="tag">Empty</b><h3>One kind of missing</h3><p>Blank, zero, “N/A”, and null are different things.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The unit is the one that hurts most, because the number still looks like a number. In the demo, one shop sends cents while everybody else sends euros. Watch what that does to the total.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Job 2: one row, one thing</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Key</b><h3>Pick what is unique</h3><p>One order number means one order.</p></li><li><b class="tag">Repeat</b><h3>Loads run twice</h3><p>A retry must not add the same rows again.</p></li><li><b class="tag">Match</b><h3>Same customer, two names</h3><p>Decide who wins, and write the rule down.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Duplicates are the most common fault I’d expect, because retries are normal. For a search index it means the same passage takes three of the five places. For a total it means the number is simply wrong.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Job 3: decide what fails</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Warn</b><h3>Keep it, and say so</h3><p>A missing phone number in a sales total.</p></li><li><b class="tag">Set aside</b><h3>Move the row away</h3><p>A date nobody can read.</p></li><li><b class="tag">Stop</b><h3>Don’t publish</h3><p>Order numbers repeat, or half the file is missing.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This is a business decision more than a technical one. For each check, ask what is worse: no answer today, or a wrong one? For a finance total I’d rather stop. For a product search I’d rather warn and carry on.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>As code</h2></div>  <div class="body"><div class="exhibit"><h3>Two checks in Spark</h3><pre>usable = (col("order_date").isNotNull()
+  &amp; col("amount_eur").isNotNull())
+
+clean = typed.where(usable)
+quarantine = typed.where(~usable)
+
+<mark>assert no_repeats(clean, "order_id")</mark></pre></div><ol class="steps"><li>Good rows go on</li><li>Bad rows are kept, not deleted</li><li>A repeated key stops the run</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This is a shortened version of the demo script. The important part is that both halves of the split are saved. If you only filter, the bad rows vanish, and so does your evidence that something upstream broke.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What your platform does by default</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Tool</th><th scope="col">If a row breaks the rule</th><th scope="col">Default</th></tr></thead><tbody><tr><th scope="row">Databricks pipelines</th><td>Warn, drop, or fail</td><td>Warn: the row is still written</td></tr><tr><th scope="row">Microsoft Fabric lake views</th><td>Drop or fail</td><td>Fail: the refresh stops</td></tr><tr><th scope="row">Plain Spark</th><td>Whatever you write</td><td>Nothing: it passes silently</td></tr></tbody></table><p class="source">Source: Databricks docs, Expectations; Microsoft Fabric docs, Data quality in materialized lake views, read December 2026</p></div>
+  <aside class="notes" data-minutes="2">Two platforms offer almost the same feature with opposite defaults. On one, a bad row goes through with a warning. On the other, the refresh stops. Neither is wrong. If you move code between them and don’t set the action yourself, the behaviour changes without an error.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Job 4: watch it every day</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Volume</b><h3>How many rows?</h3><p>Half of yesterday’s count needs an explanation.</p></li><li><b class="tag">Age</b><h3>When did it land?</h3><p>A fresh dashboard can show old data.</p></li><li><b class="tag">Shape</b><h3>Did it change?</h3><p>A new column, or a new value in an old one.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">These three catch a lot and need no knowledge of the business. Unity’s own list after its problem was monitoring, alerting, and recovery. Think about the third word too: once you find a bad day, can you rebuild from the raw copy?</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Job 5: ask before you train</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Answers</b><h3>A list you trust</h3><p>Twenty questions with known answers.</p></li><li><b class="tag">Rights</b><h3>May we use it?</h3><p>Personal data and contracts come before clean columns.</p></li><li><b class="tag">Owner</b><h3>Who fixes it?</h3><p>A name for each source, not a team mailbox.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The first is your proof that the data is ready. Run the list before and after each change. The other two aren’t technical, and they stop more projects than null values do, so ask early.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: what I’d insist on</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Always</b><h3>Keep the raw copy</h3><p>It’s cheap, and it’s the only way back.</p></li><li><b class="tag">Always</b><h3>Quarantine, don’t delete</h3><p>A dropped row is a clue you threw away.</p></li><li><b class="tag">Later</b><h3>The perfect platform</h3><p>I’d start with five checks in the tool you have.</p></li></ul><p class="source">My view, not a measured result.</p></div>
+  <aside class="notes" data-minutes="1.5">The strongest counter-argument is that quarantine tables fill up and nobody reads them. That happens. I’d put a count of the waiting rows on the same screen as the answer, so that somebody has to look.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When less is fine</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Try-out</b><h3>It ends on Friday</h3><p>Say it’s a demo, and use the clean export.</p></li><li><b class="tag">Tolerant</b><h3>A person decides</h3><p>Search and drafting survive some bad rows.</p></li><li><b class="tag">Small</b><h3>Forty documents</h3><p>Read them yourself. It’s faster.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">Not everything needs a pipeline. The question is who pays for a wrong answer. If it’s the person looking at the screen, and they can see that it’s odd, you can go a long way with a simple setup.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>What has to happen before the demo becomes a product? <em>Bad data has to become loud.</em></h2></div>
+  <aside class="notes" data-minutes="1.5">That’s the question this talk started from. If I had to keep one sentence, it would be this one. Now let me show you a quiet failure.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>  <div class="body"><div class="exhibit"><h3>What is in the folder</h3><pre>10,000 made-up November orders
+200 are in cents, not euros
+150 have the date day first
+120 have no customer
+300 were loaded twice
+<mark>python3 make_orders.py</mark></pre></div><ol class="steps"><li>Every fault is a common one</li><li>Each touches 3% or less</li><li>Ask for November revenue</li></ol></div>
+  <aside class="notes" data-minutes="1">The script that makes the data prints the true total, so we can check ourselves. All the faults are small. Ask the room which of the four will change the total most.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>November revenue, two answers</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">Raw file</th><th scope="col">After the checks</th></tr></thead><tbody><tr><th scope="row">Rows</th><td>10,300</td><td>10,000</td></tr><tr><th scope="row">Revenue</th><td>3,436,918 euros</td><td>1,098,603 euros</td></tr><tr><th scope="row">Compared with the truth</th><td>3.1 times too high</td><td>Exact</td></tr><tr><th scope="row">Errors shown</th><td>None</td><td>None</td></tr></tbody></table><p class="source">Source: demo/ready.py in this deck, made-up data, Spark 3.5</p></div>
+  <aside class="notes" data-minutes="4">Run ready.py live. It takes a few seconds to start Spark. The raw answer is three times too high, and most of that comes from 200 orders in cents. That’s 2% of the rows. Spark gave no error either time, so the last row of the table is the one to point at.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What it showed</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Small</b><h3>2% was enough</h3><p>A few rows can move a total a long way.</p></li><li><b class="tag">Kept</b><h3>120 without a customer</h3><p>They still count as revenue, so they’re flagged.</p></li><li><b class="tag">Lucky</b><h3>The unit was labelled</h3><p>Without that column, nothing here would catch it.</p></li></ul></div>
+  <aside class="notes" data-minutes="3">The third point is the honest one. My data has a column that says cents. Real files often don’t. Then you need a range check: an order of 9,000 euros in a shop that sells shirts should stop the run. Try adding one to the script.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>  <div class="body"><div class="exhibit"><h3>Five lines for one source</h3><pre>Rows today vs yesterday
+Age of the newest row
+Repeated keys
+Empty values in 3 columns
+<mark>Smallest and largest amount</mark></pre></div><ol class="steps"><li>Pick the source behind your demo</li><li>Run the five lines on the raw file</li><li>Show the result to its owner</li><li>Decide which one stops the run</li></ol></div>
+  <aside class="notes" data-minutes="1">This takes an hour, not a quarter. Do it on the raw file and not on the export you used for the demo. The conversation in step three is where the real work starts.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>  <div class="body"><ul class="levels"><li><h3>In the hallway</h3><i>30 seconds</i><p>The demo proves the idea. The checks prove the product.</p></li><li><h3>At a whiteboard</h3><i>2 minutes</i><p>Keep raw, set bad rows aside, and choose what stops the run.</p></li><li><h3>At a keyboard</h3><i>One proof point</i><p>Look at the largest value in your main column today.</p></li></ul></div>  <p class="ask">Which rows did your last demo leave out?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. It’s a friendly way to start an honest conversation when you’re back at work.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What would you want to stop the run?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A common question is whether a model can clean the data. It can suggest rules and spot odd values. I’d let it propose a rule and have a person approve it, because a rule can be read and tested, and a quiet edit to a row can’t.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>  <div class="body"><ul class="sources"><li><a href="https://www.youtube.com/watch?v=A-W13e2WTFk">Reactor recording, From Raw Data to AI-Ready</a></li><li><a href="https://research.google/pubs/everyone-wants-to-do-the-model-work-not-the-data-work-data-cascades-in-high-stakes-ai/">Sambasivan and others, Data Cascades in High-Stakes AI</a></li><li><a href="https://s205.q4cdn.com/200788659/files/doc_events/2022/05/Q1-2022-Prepared-Remarks.pdf">Unity Software, Q1 2022 prepared remarks</a></li><li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-02-26-lack-of-ai-ready-data-puts-ai-projects-at-risk">Gartner, Lack of AI-Ready Data Puts AI Projects at Risk</a></li><li><a href="https://docs.databricks.com/aws/en/ldp/expectations">Databricks docs, Expectations</a></li><li><a href="https://learn.microsoft.com/en-us/fabric/data-engineering/materialized-lake-views/data-quality">Microsoft Fabric docs, Data quality in materialized lake views</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

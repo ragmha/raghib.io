@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Your Agent Getting Worse?</title>
+<meta name="description" content="What to measure after launch, how many answers to score, and why a healthy average can hide a serious failure.">
+<meta property="og:title" content="Is Your Agent Getting Worse?">
+<meta property="og:description" content="What to measure after launch, how many answers to score, and why a healthy average can hide a serious failure.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/evaluation-after-launch/">
+  <meta property="og:url" content="https://raghib.io/talks/evaluation-after-launch/">
+  <meta property="og:image" content="https://raghib.io/talks/evaluation-after-launch/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/evaluation-after-launch/social.png">
+</head>
+<body data-footer="Is your agent getting worse?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Security, evaluation, and governance</p><h1>Is Your Agent Getting Worse? <em>How to notice before your users tell you</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Three rising bars"><path class="shape" d="M40 370V240H130V370ZM155 370V150H245V370ZM270 370V50H360V370Z"/><path class="ink" d="M85 300V310M200 210V310M315 110V310"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: by the end you’ll know what to measure after launch, how many answers you need to score, and why a healthy average can hide a real problem.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Signals, samples, and slices <span>20 min</span></li><li class="live">Demo: the drop the average hides <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo uses made-up data and a short script, so you can run it on the train home.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your agent passed every test at launch. <em>What has changed since?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Let people think. Then collect a few answers. You’ll usually hear the model version, the prompt, the documents, the tools, and the kinds of question people ask. Most of those can change without anyone on your team deploying anything.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Case one: the tests looked good</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">April 2025</b><h3>A GPT-4o update shipped</h3><p>Offline evaluations looked good, and a small live test did too.</p></li><li><b class="tag">Ignored</b><h3>Some testers felt it was off</h3><p>Expert testers said the behaviour seemed slightly wrong.</p></li><li><b class="tag">Then</b><h3>Rolled back in days</h3><p>The model had become too eager to please.</p></li></ul><p class="source">Source: OpenAI, Expanding on what we missed with sycophancy, 2025</p></div>
+  <aside class="notes" data-minutes="2.5">This is the vendor’s own account. They had no deployment test for flattery, so nothing measured it. A few people noticed something was off and the numbers outvoted them. The company later called that the wrong decision and now treats behaviour problems as a reason to stop a launch.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Case two: the tests were too quiet</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Aug 2025</b><h3>Three faults overlapped</h3><p>Routing, hardware settings, and a compiler bug hurt Claude’s answers.</p></li><li><b class="tag">Missed</b><h3>Standard tests didn’t show it</h3><p>The model often recovers from single mistakes.</p></li><li><b class="tag">Then</b><h3>Test live systems</h3><p>The plan was to run quality checks on production all the time.</p></li></ul><p class="source">Source: Anthropic, A postmortem of three recent issues, 2025</p></div>
+  <aside class="notes" data-minutes="2.5">Again this is the vendor’s own postmortem. At the worst hour one of the faults affected 16 percent of requests to one model. User reports arrived before the tests showed anything. So two different labs, two different causes, and the same lesson: tests before launch are needed and they aren’t enough.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A test set tells you about last month’s questions. <em>Users ask this month’s.</em></h2></div>
+  <aside class="notes" data-minutes="1">This is the gap we are going to close. The test set is still worth having. It catches the mistakes you already know about.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two kinds of check, two jobs</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Before release</th><th scope="col">After launch</th></tr></thead><tbody><tr><th scope="row">What is scored?</th><td>A fixed set of examples</td><td>A sample of real traffic</td></tr><tr><th scope="row">What does it catch?</th><td>Something you broke</td><td>Something that changed around you</td></tr><tr><th scope="row">What does it miss?</th><td>Questions nobody wrote down</td><td>Anything your scorer can’t see</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1">You need both. The left column runs in your pipeline on every change. The right column runs all the time. The last row is the honest one.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Signals, samples, and slices</h2><p class="sub">What to measure, how much of it, and where to look.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Three parts to this section. First which signals, then how many answers to score, then how to cut the results so a problem can’t hide.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Signals that something is getting worse</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Signal</th><th scope="col">What a change may mean</th><th scope="col">Cost</th></tr></thead><tbody><tr><th scope="row">Task finished</th><td>Users stop getting what they came for</td><td>Medium</td></tr><tr><th scope="row">Answer backed by its sources</th><td>Search or documents have changed</td><td>Medium</td></tr><tr><th scope="row">Right tool, right arguments</th><td>A tool or its description changed</td><td>Low</td></tr><tr><th scope="row">Steps and tokens per task</th><td>The agent is going in circles</td><td>Very low</td></tr><tr><th scope="row">People taking over</th><td>Trust is falling</td><td>Very low</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Start from the bottom. Counting steps, tokens, and handovers needs no model at all, and those often move first. The costs are my rough ordering, not measurements. If you can only add one scored signal, choose whether the task was finished.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three ways to score an answer</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Rule</b><h3>Check with code</h3><p>Valid format, allowed tool, right order number. Cheap and exact.</p></li><li><b class="tag">Judge</b><h3>Ask a model</h3><p>Useful for tone and completeness. It has habits of its own.</p></li><li><b class="tag">Person</b><h3>Ask someone who knows</h3><p>Slow, and the only way to check the other two.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Use the cheapest one that can answer the question. Plenty of teams reach for a model judge when a line of code would do. Is the order number real? That’s a lookup.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Judges have habits</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Order</b><h3>Prefers a position</h3><p>The same answer can win or lose by where it appears.</p></li><li><b class="tag">Length</b><h3>Likes long answers</h3><p>More words can score higher without being better.</p></li><li><b class="tag">Family</b><h3>Favours its own</h3><p>A model may prefer text that sounds like itself.</p></li></ul><p class="source">Source: Zheng and others, Judging LLM-as-a-Judge, 2023</p></div>
+  <aside class="notes" data-minutes="2">These three biases are from a 2023 study by Zheng and colleagues. The same study found strong judges agreed with people more than 80 percent of the time, about as often as people agreed with each other. So judges are useful. Before trusting one, score 50 answers by hand and see how often you agree with it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Score live traffic without slowing it</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Answers go to users immediately. A sample of traces is scored later, sliced by kind of request, and an alert goes to a person."><rect class="node" x="10" y="190" width="150" height="120" rx="10"/><text x="85" y="260">Agent</text><rect class="node" x="382" y="190" width="152" height="120" rx="10"/><text x="458" y="260">Traces</text><rect class="node hot" x="756" y="190" width="152" height="120" rx="10"/><text class="on-hot" x="832" y="260">Sample</text><rect class="node" x="1130" y="190" width="152" height="120" rx="10"/><text x="1206" y="260">Scorer</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Alert</text><path class="wire" d="M160 250H378"/><path class="wire" d="M534 250H752"/><path class="wire" d="M908 250H1126"/><path class="wire" d="M1282 250H1500"/><path class="wire stop" d="M85 310V430"/><text class="small" x="85" y="475">Already sent</text><text class="small" x="1206" y="150">By kind of request</text></svg></div>
+  <aside class="notes" data-minutes="2">The user never waits for the scorer. It reads saved traces afterwards. The coloured box is a decision people skip: which answers do you score? Score all of the cheap signals, a random sample of the expensive ones, and every conversation where a user complained.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same idea in three products</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Product</th><th scope="col">Where it runs</th><th scope="col">How you limit cost</th></tr></thead><tbody><tr><th scope="row">Microsoft Foundry (preview)</th><td>When an agent response completes</td><td>A cap on runs per hour</td></tr><tr><th scope="row">Amazon Bedrock AgentCore</th><td>On live traces</td><td>A percentage of traces</td></tr><tr><th scope="row">Langfuse</th><td>On traces that match a rule</td><td>A sampling rate, with a cost estimate</td></tr></tbody></table><p class="source">Source: each product’s documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">All three score saved traces against evaluators you choose, and all three let you limit how many. So the skill carries over. What doesn’t carry over is the evaluator format, so keep your scoring rules in your own repository. If you already export OpenTelemetry traces, a small script can do this too.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>50 scored answers can’t show a 5-point drop. <em>400 can start to.</em></h2></div>
+  <aside class="notes" data-minutes="1">This is ordinary survey maths. The next slide has the numbers. It’s the single most common reason a quality dashboard goes up and down every day and nobody acts on it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How sure can you be?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Answers scored</th><th scope="col">Margin at a 90% pass rate</th><th scope="col">Smallest drop worth an alert</th></tr></thead><tbody><tr><th scope="row">50</th><td>8.3 points either way</td><td>Large failures only</td></tr><tr><th scope="row">100</th><td>5.9 points either way</td><td>About 10 points</td></tr><tr><th scope="row">400</th><td>2.9 points either way</td><td>About 5 points</td></tr><tr><th scope="row">1,000</th><td>1.9 points either way</td><td>About 3 points</td></tr></tbody></table><p class="source">Calculated with demo/hidden_drop.py</p></div>
+  <aside class="notes" data-minutes="1.5">The middle column is the usual 95 percent interval for a proportion, and the script in the demo folder prints it. The right-hand column is a rule of thumb, because comparing two weeks adds the uncertainty of both. If your traffic is small, look at a longer window before you score more.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Slice before you average</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">By request</b><h3>What people asked</h3><p>Order questions and refund disputes behave very differently.</p></li><li><b class="tag">By version</b><h3>Prompt, model, tools</h3><p>So you can say what changed, and undo it.</p></li><li><b class="tag">By group</b><h3>Language or customer type</h3><p>A problem in one group can vanish in the total.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">If you save only one extra field with each trace, save the kind of request. If you save two, add the version of everything: prompt, model, tool descriptions. Without the version you can see that something dropped and have no idea what to roll back.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Decide what happens before it drops</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What you see</th><th scope="col">What to do</th><th scope="col">Who</th></tr></thead><tbody><tr><th scope="row">One kind of request falls</th><td>Send that kind to a person</td><td>On-call engineer</td></tr><tr><th scope="row">It started with a release</th><td>Roll back, then investigate</td><td>Whoever released it</td></tr><tr><th scope="row">Nothing was released</th><td>Compare documents, tools, model version</td><td>Agent owner</td></tr><tr><th scope="row">Scores fine, users unhappy</th><td>Your scorer is wrong. Read 20 traces</td><td>Agent owner</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">An alert with no agreed action is noise. The last row is the one from the first case study: when people say it feels wrong and the numbers look fine, believe the people and go and read.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Read</b><h3>Look before you score</h3><p>Reading 50 real traces beats installing a dashboard.</p></li><li><b class="tag">Few</b><h3>Three signals, not twenty</h3><p>A number nobody acts on should be deleted.</p></li><li><b class="tag">Own</b><h3>Keep the test cases</h3><p>Products change. Your examples and rules should outlive them.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The trade-off on the second point is that fewer signals means blind spots. I’d still choose three that somebody acts on.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What this won’t catch</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Silent</b><h3>Wrong but plausible</h3><p>A judge with no access to the truth can’t see it.</p></li><li><b class="tag">Rare</b><h3>One in ten thousand</h3><p>Sampling will almost certainly miss it.</p></li><li><b class="tag">Slow</b><h3>A little every week</h3><p>No single week looks bad. Compare with launch as well.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">For rare and serious failures, use rules on every answer, not a sample. For slow decline, keep a fixed baseline from launch week and compare with that, as well as with last week.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Made-up data, two weeks</h3><pre>4,000 replies a week
+60% order status
+30% returns
+10% refund disputes
+
+<mark>Only refund disputes get worse</mark></pre></div><ol class="steps"><li>Guess how far the average falls</li><li>Run the script</li><li>Then look at each kind of request</li></ol></div>
+  <aside class="notes" data-minutes="2">Run python3 hidden_drop.py. The data is invented and the script says so. In it, refund disputes go from about 90 percent to about 60 percent and nothing else changes. Ask for guesses about the overall number before you run it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script printed</h3><pre>                 week 1  week 2
+everything          91%     88%
+order status        91%     92%
+returns             91%     90%
+<mark>refund disputes     88%     62%</mark></pre><p class="source">Measured with demo/hidden_drop.py on synthetic data</p></div><ol class="steps"><li>The average moves 3 points</li><li>One group loses 26 points</li><li>Two groups barely move</li></ol></div>
+  <aside class="notes" data-minutes="3">The top line would pass in most weekly reviews. The marked line is one in three refund disputes going wrong. The small changes in the other rows are chance, because the script draws random samples. Point that out, since the same noise is in your own dashboard.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">An average can hide a serious failure</th><td>That your traffic has the same mix</td></tr><tr><th scope="row">Slicing by request finds it</th><td>Which slices matter to you</td></tr><tr><th scope="row">Small moves are often chance</th><td>That small moves never matter</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="3">Ask the room which slices they’d choose for their own product. Get three or four real answers. Take questions here, because this is where people start thinking about their own data.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Read 50 real traces and note</h3><pre>What did the user want?
+Did they get it?
+What kind of request was it?
+Could code have checked it?
+<mark>What would you alert on?</mark></pre></div><ol class="steps"><li>Save the kind of request with each trace</li><li>Choose three signals</li><li>Agree who acts on each one</li></ol></div>
+  <aside class="notes" data-minutes="1">Reading comes first on purpose. After 50 traces you’ll know your slices and you’ll have written half of your scoring rules.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>A launch test isn’t enough. Someone must watch live quality.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Sample, score later, and slice by request and version.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Split last week’s scores by kind of request.</p></li></ul></div>
+  <p class="ask">Which kind of request could fail for a week before you noticed?</p>
+  <aside class="notes" data-minutes="1">Leave the question on the screen for a moment. If someone answers it honestly, thank them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What would you measure first?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is whether the judge should be a different model from the agent. It helps with the self-preference problem, and checking against people matters more. Another is privacy: scoring traces means keeping them, so agree how long and who can read them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://openai.com/index/expanding-on-sycophancy/">OpenAI, Expanding on what we missed with sycophancy</a></li><li><a href="https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues">Anthropic, A postmortem of three recent issues</a></li><li><a href="https://arxiv.org/abs/2306.05685">Zheng and others, Judging LLM-as-a-Judge</a></li><li><a href="https://learn.microsoft.com/azure/foundry/concepts/observability">Microsoft Foundry docs, Observability</a></li><li><a href="https://aws.amazon.com/blogs/machine-learning/build-reliable-ai-agents-with-amazon-bedrock-agentcore-evaluations">AWS, Bedrock AgentCore Evaluations</a></li><li><a href="https://langfuse.com/docs/evaluation/get-started/evaluate-production-traffic.md">Langfuse docs, Evaluate production traffic</a></li><li><a href="https://www.youtube.com/watch?v=X9st3vAem0I">Reactor recording, Measure and Benchmark: Continuous Evaluation</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the AI’s Diagnosis Before You Touch Production</title>
+<meta name="description" content="A short routine for testing an AI’s explanation of a problem before you change anything because of it.">
+<meta property="og:title" content="Check the AI’s Diagnosis Before You Touch Production">
+<meta property="og:description" content="A short routine for testing an AI’s explanation of a problem before you change anything because of it.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/check-the-diagnosis/">
+  <meta property="og:url" content="https://raghib.io/talks/check-the-diagnosis/">
+  <meta property="og:image" content="https://raghib.io/talks/check-the-diagnosis/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/check-the-diagnosis/social.png">
+</head>
+<body data-footer="Check the diagnosis">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Running AI systems in production</p>
+    <h1>Check the diagnosis <em>Before you let AI change production</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Cloud with a heartbeat line"><path class="shape" d="M110 320C30 320 20 225 80 205C70 110 180 75 225 135C280 95 350 145 330 210C395 235 380 320 310 320Z"/><path class="ink" d="M95 245H155L185 185L220 285L245 245H305"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: by the end they have a routine that takes a few minutes and catches a confident wrong answer. It works with any assistant, and with a colleague too.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>A routine for testing an explanation <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes. In the demo we have a disk that is filling up, and an explanation that sounds right and isn’t. Five minutes are kept for questions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The explanation sounds right. <em>That isn’t evidence</em></h2></div>
+  <aside class="notes" data-minutes="1">Language models are very good at producing explanations that sound right. So are tired engineers at four in the morning. How convincing it sounds tells you nothing about whether it’s true. Ask who has fixed the wrong thing because the story made sense.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why this is harder with an assistant</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Fluent</b><h3>It never hesitates</h3><p>A person says “I think”. A model often gives the same tone to a guess.</p></li><li><b class="tag">Fast</b><h3>The answer comes first</h3><p>You read the conclusion before you’ve looked at anything yourself.</p></li><li><b class="tag">Partial</b><h3>It sees what it’s given</h3><p>Missing logs don’t appear in the answer as missing.</p></li></ul></div>
+  <aside class="notes" data-minutes="2.5">The second point changes how we work. Once you’ve read a likely cause, you look for things that support it. That was true before AI, and now it happens in seconds. The routine in this talk makes you look for the opposite.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How often is the AI right?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">ORCA-bench, medium cases</th><td>Best agent: 25.3% correct</td></tr><tr><th scope="row">ORCA-bench, hard cases</th><td>Best agent: 10.0% correct</td></tr><tr><th scope="row">Four faults, five models, 2025</th><td>None right every time without help</td></tr><tr><th scope="row">Eight faults, simple prompt</th><td>Models 44–58%, engineers 62%</td></tr></tbody></table><p class="source">Sources: ORCA-bench, 2026; ClickHouse and Szandała studies, via InfoQ, 2025</p></div>
+  <aside class="notes" data-minutes="2.5">Three separate studies. The first is from Cornell Tech, Traversal, and Columbia. The second is by ClickHouse. The third compared older models with human engineers, and better prompts raised the models to between 60 and 74 percent, while people went above 80. All use test systems, and models improve quickly. Notice that people were wrong a lot as well.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a wrong fix costs</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Time</b><h3>The outage goes on</h3><p>Everyone waits to see whether it worked.</p></li><li><b class="tag">Clues</b><h3>The evidence is gone</h3><p>A restart or a clean-up removes what you needed to see.</p></li><li><b class="tag">Trust</b><h3>The next answer counts less</h3><p>Even when it’s right.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">Ask which one hurt most the last time. The second is easy to underrate. Many quick fixes destroy exactly the state that would have explained the problem, so copy it first.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Useful, and often wrong <em>Both are true, so plan for both</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1">I don’t conclude that you should leave AI out. It reads ten thousand log lines while you find your glasses. It suggests causes you wouldn’t think of. Use it to produce ideas, and use something else to decide. The something else is what comes next.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>A routine for testing an explanation</h2><p class="sub">Ask what would prove it wrong</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Five steps. With practice they take a few minutes, and most of that is one command.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Five steps from symptom to fix</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Start with the symptom, get an explanation, run a check that could prove it wrong, make the smallest change, and look at the symptom again."><rect class="node" x="10" y="60" width="260" height="120" rx="10"/><text x="140" y="130">Symptom</text><rect class="node" x="450" y="60" width="280" height="120" rx="10"/><text x="590" y="130">Explanation</text><rect class="node hot" x="910" y="60" width="240" height="120" rx="10"/><text class="on-hot" x="1030" y="130">A check</text><rect class="node" x="1340" y="60" width="310" height="120" rx="10"/><text x="1495" y="130">Small change</text><rect class="node" x="10" y="360" width="260" height="120" rx="10"/><text x="140" y="430">Look again</text><path class="wire" d="M270 120H446"/><path class="wire" d="M730 120H906"/><path class="wire" d="M1150 120H1336"/><path class="wire" d="M1495 180V420H274"/><path class="wire" d="M140 360V184"/><text class="small" x="590" y="225">From AI or a person</text><text class="small" x="1030" y="225">Could prove it wrong</text><text class="small" x="860" y="475">Still there? Go round again</text></svg></div>
+  <aside class="notes" data-minutes="2.5">Go round once. Start with a symptom you can measure. Take the explanation from wherever you like. Then the coloured box: one check that could prove it wrong. Only then the smallest change that should help. And look at the same symptom again, because an alert that stopped is not the same as a problem that’s gone.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A check that can fail</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The AI says</th><th scope="col">A weak check</th><th scope="col">A check that can fail</th></tr></thead><tbody><tr><th scope="row">Old logs fill the disk</th><td>Are there old logs? Yes</td><td>Do they add up to the missing space?</td></tr><tr><th scope="row">The database is slow</th><td>Is it busy? Yes</td><td>Is it slow when asked directly?</td></tr><tr><th scope="row">The new release broke it</th><td>Was there a release? Yes</td><td>Did it start before the release?</td></tr><tr><th scope="row">Memory is leaking</th><td>Is memory high? Yes</td><td>Does it keep rising with no traffic?</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2.5">The middle column is what most of us do. The answer is always yes, because the assistant built its story from things that are there. The right column can come back with no. That is the entire difference. If you can’t think of an answer that would change your mind, you’re not checking.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Ask the assistant to argue against itself <em>Then run the check yourself</em></h2></div>
+  <aside class="notes" data-minutes="1.5">A useful prompt: what would I see if you were wrong, and which command shows it? This often gives a good check, and costs nothing. Don’t accept its word that the check passed. Run it, or have it run through a tool that shows you the raw output.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How strong is your evidence?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Evidence</th><th scope="col">Strength</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">The AI sounds sure</th><td>None</td><td>It always does</td></tr><tr><th scope="row">It quotes a log line</th><td>Weak, until you open the log</td><td>Lines can be misread or made up</td></tr><tr><th scope="row">Numbers that add up</th><td>Good</td><td>Coincidence is unlikely</td></tr><tr><th scope="row">You removed the cause and it stopped</th><td>Strong</td><td>Better still if it returns when you put it back</td></tr></tbody></table><p class="source">Row 2: Gong and others, ORCA-bench, arXiv 2607.28545, 2026. The ranking is my own.</p></div>
+  <aside class="notes" data-minutes="2">In ORCA-bench, between 7 and 40 percent of the answers contained made-up findings, depending on the model. So the second row is not theoretical. Open the log yourself. It takes ten seconds. The last row is the best evidence there is, and it belongs in a test environment if the cause is dangerous.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>The loudest symptom isn’t the cause</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Loud</b><h3>It hides the others</h3><p>Agents in the study fixed on it and missed a second fault.</p></li><li><b class="tag">Down</b><h3>Follow it one level</h3><p>Ask what would make this happen, and check that too.</p></li><li><b class="tag">Two</b><h3>Allow two causes</h3><p>If the numbers only half explain it, keep looking.</p></li></ul><p class="source">Sources: ORCA-bench, 2026; Azure status history, review 7QL5-Z50</p></div>
+  <aside class="notes" data-minutes="2">This was one of the main ways the agents failed in the study, and people do it too. A public example: during an Azure outage in 2026, engineers saw database timeouts while the database was healthy. The connections had run out one level below.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Put things in order of time</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Start</b><h3>When did it begin?</h3><p>Find the first bad minute, and not the first alert.</p></li><li><b class="tag">Before</b><h3>What changed just before?</h3><p>Releases, settings, traffic, certificates, other teams.</p></li><li><b class="tag">Rule out</b><h3>What came after?</h3><p>A cause can’t happen later than its effect.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The cheapest check of all is a timeline. An assistant often gets a pile of logs without being told when the problem started, and then picks an event that happened later. Give it the first bad minute, and ask it to put a time next to every claim. Watch out for time zones.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Logs contain other people’s words</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Input</b><h3>Anyone can write there</h3><p>User names, web addresses, and form fields end up in logs.</p></li><li><b class="tag">Risk</b><h3>Text can give orders</h3><p>An assistant may read a log line as an instruction.</p></li><li><b class="tag">Limit</b><h3>Nothing to steal or break</h3><p>Read-only access, and no way to send data out.</p></li></ul><p class="source">Source: OWASP, LLM01:2026 Prompt Injection</p></div>
+  <aside class="notes" data-minutes="2">This is indirect prompt injection. A visitor can put a sentence in a field that gets logged, and later your assistant reads it. OWASP lists prompt injection first among its risks for these applications. You can’t filter it out reliably, so the limits in the next slide have to hold even when the assistant is fooled.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Looking and changing need different keys</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The assistant uses a read-only account to look at systems. Changes go through a person and a separate account."><rect class="node" x="10" y="60" width="260" height="120" rx="10"/><text x="140" y="130">Assistant</text><rect class="node hot" x="620" y="60" width="280" height="120" rx="10"/><text class="on-hot" x="760" y="130">Read-only</text><rect class="node" x="1340" y="60" width="300" height="120" rx="10"/><text x="1490" y="130">Production</text><rect class="node" x="620" y="360" width="280" height="120" rx="10"/><text x="760" y="430">A person</text><rect class="node" x="1000" y="360" width="300" height="120" rx="10"/><text x="1150" y="430">Change account</text><path class="wire" d="M270 120H616"/><path class="wire" d="M900 120H1336"/><path class="wire" d="M270 120H445V420H616"/><path class="wire" d="M900 420H996"/><path class="wire" d="M1300 420H1490V184"/><text class="small" x="760" y="225">Can look, can’t change</text><text class="small" x="532" y="475">Suggests</text></svg></div>
+  <aside class="notes" data-minutes="2">Give the assistant an account that can’t change anything. Then a wrong diagnosis costs you time and nothing else. The change goes through a person who has seen the check. This is about accounts and not about instructions in a prompt. An instruction is a request, and a missing permission is a fact.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Read-only tools you can start with</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Tool</th><th scope="col">What its docs say</th><th scope="col">Mind this</th></tr></thead><tbody><tr><th scope="row">Linux MCP server (Red Hat)</th><td>Fixed read-only commands over SSH</td><td>A developer preview</td></tr><tr><th scope="row">HolmesGPT (open source)</th><td>Read-only by design</td><td>Some add-ons can change things</td></tr><tr><th scope="row">Datadog Bits</th><td>Tests ideas against telemetry</td><td>Can end as inconclusive</td></tr><tr><th scope="row">A terminal assistant</th><td>Asks before each command</td><td>Easy to switch the asking off</td></tr></tbody></table><p class="source">Sources: each project’s own documentation; Linux operations demo post, May 2026</p></div>
+  <aside class="notes" data-minutes="2">MCP is a common way to connect tools to an assistant. The third row is a good sign: a tool that can say it doesn’t know is worth more. The last row covers GitHub Copilot CLI, Claude Code, Codex, and similar. One published Linux demo tells its agent to skip approvals and SSH host checks. The author says to use it outside production, and people copy such settings.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: when I’d skip the routine</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Safe</b><h3>You can undo it at once</h3><p>Restarting a test server doesn’t need an investigation.</p></li><li><b class="tag">Burning</b><h3>Users are down now</h3><p>Do the known safe thing first. Find out why afterwards.</p></li><li><b class="tag">Never</b><h3>It deletes something</h3><p>Always check first, however sure everyone is.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The second one is where people disagree. Rolling back a release without knowing the cause is fine, if rolling back is safe. Save the evidence before you do, because a restart often destroys it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>A 64 MB test disk</h3><pre>disk: 57 MB used, 7 MB free, 90%
+
+<mark>“Old log files fill the disk.
+ Delete them.”</mark></pre></div><ol class="steps"><li>Is that a reasonable answer?</li><li>What would prove it wrong?</li><li>Run one check</li><li>Then decide</li></ol><p class="source">Lab: demo/disk-lab.sh, run on Ubuntu 24.04</p></div>
+  <aside class="notes" data-minutes="2">The explanation is one I wrote, to sound like a typical answer. No assistant is running, so the result is the same each time. You can also ask your own assistant live. The lab is demo/disk-lab.sh. It needs root and a throwaway Linux machine. Run start, and let the room answer the second question before you go on.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The check</h2></div>
+  <div class="body"><div class="exhibit"><h3>Do the files add up?</h3><pre>disk:              57 MB used
+files we can see:   9 MB
+
+<mark>deleted but still open:
+  48 MB  app.log (deleted)</mark></pre></div><ol class="steps"><li>The old logs are 9 of 57 MB</li><li>48 MB is in no folder</li><li>A process still holds the file</li></ol></div>
+  <aside class="notes" data-minutes="2">There are old logs, so the weak check says yes. But they add up to 9 megabytes, and 57 are used. The rest is a file that was deleted while a program still had it open. Linux keeps the space until the program lets go. You can’t see it by listing files, so an assistant that only lists files can’t see it either.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two fixes, one disk</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Action</th><th scope="col">Disk used afterwards</th><th scope="col">And</th></tr></thead><tbody><tr><th scope="row">Start</th><td>57 MB</td><td></td></tr><tr><th scope="row">Delete the old logs</th><td>48 MB</td><td>You lost the logs, and it will fill again</td></tr><tr><th scope="row">Stop the process holding the file</th><td>0 MB</td><td>The space came back at once</td></tr></tbody></table><p class="source">Measured with demo/disk-lab.sh. In production you would restart or signal the program.</p></div>
+  <aside class="notes" data-minutes="2.5">The lab runs one after the other. Now look at the wrong fix. The number did go down, from 90 to 75 percent, and an alert set at 80 would have cleared. Everyone goes home, and you’ve deleted the logs you would need tomorrow. That’s why the last step is to look at the symptom and not at the alert.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The wrong fix made the alert go away <em>That is what makes it dangerous</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Ask the room for their own version of this. Restarting something every Tuesday is a common one. If a fix works and you can’t explain the size of the improvement, treat the case as open.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Put this in your runbook</h3><pre>Before any change, write down:
+1. What we think it is
+2. What would prove us wrong
+<mark>3. What we saw when we looked</mark>4. How we undo it</pre></div><ol class="steps"><li>Try it on last month’s incident</li><li>Give your assistant read-only access</li><li>Ask it to argue against itself</li></ol></div>
+  <aside class="notes" data-minutes="1">Four lines in the incident channel are enough. It takes two minutes, and it’s also the start of your review afterwards. Going back over an old incident is a safe way to practise, because you already know the answer.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Remember</h3><i>One idea</i><p>Use AI for ideas. Use a check that can fail to decide.</p></li><li><h3>Decide</h3><i>With your team</i><p>What may the assistant look at, and who holds the key to change?</p></li><li><h3>Run</h3><i>This week</i><p>Do the numbers add up? If not, keep looking.</p></li></ul></div>
+  <p class="ask">How do we verify an AI-assisted diagnosis before we change production?</p>
+  <aside class="notes" data-minutes="1">Spoken version: ask what would prove it wrong, run that one check yourself, make the smallest change, and look at the original symptom again. The assistant gets read-only access.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>When did a fix last work for the wrong reason?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. If nobody starts, use the question on the slide. Likely ones: won’t better models solve this? They’ll be right more often, and the check stays cheap. Can the assistant run the check? Yes, if you see the raw output. What if there’s no time? Then do the thing you can undo.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/pdf/2607.28545">ORCA-bench: How ready are agents for on-call?</a></li><li><a href="https://infoq.com/news/2025/09/clickhouse-llm-sre-report">InfoQ, ClickHouse and Szandała studies</a></li><li><a href="https://www.redhat.com/en/blog/smarter-troubleshooting-new-mcp-server-red-hat-enterprise-linux-now-developer-preview">Red Hat, MCP server for Linux troubleshooting</a></li><li><a href="https://github.com/HolmesGPT/holmesgpt">HolmesGPT, project README</a></li><li><a href="https://docs.datadoghq.com/bits_ai/bits_ai_sre/investigate_issues/">Datadog docs, Investigate issues with Bits</a></li><li><a href="https://techcommunity.microsoft.com/blog/linuxandopensourceblog/agentic-ai-for-linux-operations-on-azure-the-prompts/4520924">Karl Abbott, Agentic AI for Linux operations: the prompts</a></li><li><a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">OWASP, LLM01:2026 Prompt Injection</a></li><li><a href="https://www.youtube.com/watch?v=5jzbX-qSDZw">Related recording: AI-assisted Linux operations</a></li><li><a href="demo/disk-lab.sh">Lab script for this talk</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

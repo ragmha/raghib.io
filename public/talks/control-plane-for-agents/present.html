@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Control Plane for Agents</title>
+<meta name="description" content="Why policy should live outside your agents, what belongs in a control plane, and how to test that yours can’t be bypassed.">
+<meta property="og:title" content="A Control Plane for Agents">
+<meta property="og:description" content="Why policy should live outside your agents, what belongs in a control plane, and how to test that yours can’t be bypassed.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/control-plane-for-agents/">
+  <meta property="og:url" content="https://raghib.io/talks/control-plane-for-agents/">
+  <meta property="og:image" content="https://raghib.io/talks/control-plane-for-agents/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/control-plane-for-agents/social.png">
+</head>
+<body data-footer="A Control Plane for Agents">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agent architecture</p>
+    <h1>A Control Plane for Agents <em>Keep the rules apart from the work</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Shield with a check mark"><path class="shape" d="M200 20L370 70V200C370 300 290 360 200 390C110 360 30 300 30 200V70Z"/><path class="ink" d="M120 200L180 260L290 140"/></svg>
+  <aside class="notes" data-minutes="1">The promise: by the end, people can draw a control plane for agents, say what belongs in it, and test whether theirs can be bypassed. The idea is older than agents, and it doesn’t depend on a vendor.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Separating rules from work <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo we build a tiny control plane, switch an agent off, and then walk around our own gate.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A rule in a prompt is a request. <em>A rule in the path is a control</em></h2></div>
+  <aside class="notes" data-minutes="1">You can tell a model never to touch payroll. Mostly it won’t. But the model reads that sentence along with everything else, and any of it can change what happens. If the call to payroll has to pass a gate that says no, it doesn’t matter what the model was persuaded of. This talk is about building that gate once, and not in each agent.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What happens without one</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Copies</b><h3>Every agent has its own rules</h3><p>One policy change means many deployments.</p></li><li><b class="tag">Blind</b><h3>Nobody has the full list</h3><p>You find an agent when its bill arrives.</p></li><li><b class="tag">Stuck</b><h3>No off switch</h3><p>Stopping one means finding who runs it.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The first agent in a company keeps its rules in its own code, and that is fine. The trouble starts with the fifth, built by another team in another framework. Ask the room: if you had to stop one agent right now, who would you call, and how long would it take?</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two planes</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Control plane</b><h3>Decides</h3><p>Who may do what, what exists, and what happened.</p></li><li><b class="tag">Data plane</b><h3>Works</h3><p>The agents, models, tools, and the data they move.</p></li></ul><p class="source">Source: NIST SP 800-207, Zero Trust Architecture, 2020</p></div>
+  <aside class="notes" data-minutes="1.5">Networks and Kubernetes have worked this way for years. The control plane decides, and the data plane carries the work. NIST uses the same split in its zero trust architecture: the parts that decide talk over a control plane, and application data moves on a data plane. For agents, the work is model calls and tool calls.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three roles, with their formal names</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Role</th><th scope="col">What it does</th><th scope="col">For an agent</th></tr></thead><tbody><tr><th scope="row">Policy engine</th><td>Makes the decision</td><td>May this agent call this tool?</td></tr><tr><th scope="row">Policy administrator</th><td>Opens or closes the path</td><td>Issues or withdraws access</td></tr><tr><th scope="row">Policy enforcement point</th><td>Stands in the path</td><td>The gateway that lets the call through</td></tr></tbody></table><p class="source">Sources: NIST SP 800-207; Open Policy Agent docs. The last column is my mapping.</p></div>
+  <aside class="notes" data-minutes="2">These names are from NIST, written in 2020 with no thought of agents. It is useful to know them, because security people already do. You can walk into their office and say: I need an enforcement point in front of these tools. Open Policy Agent describes itself in the same terms, as separating the decision from the enforcement.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>If you had to stop one agent now, <em>how many people would you call?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask it and wait. Whatever the answer is, that is the size of the problem. A good answer is none, because there is a switch and you know where it is.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Separating rules from work</h2><p class="sub">One place to decide, one place to enforce, any place to run.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the design. First the picture, then what goes in it, then what goes wrong.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The shape of it</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Two agents in different places call the same gateway. The gateway asks the policy, writes a log, and passes allowed calls to the tools."><rect class="node" x="10" y="60" width="330" height="120" rx="10"/><text x="175" y="130">Agent on host A</text><rect class="node" x="10" y="380" width="330" height="120" rx="10"/><text x="175" y="450">Agent on host B</text><rect class="node hot" x="610" y="220" width="300" height="120" rx="10"/><text class="on-hot" x="760" y="290">Gateway</text><rect class="node" x="1290" y="220" width="300" height="120" rx="10"/><text x="1440" y="290">Tools</text><rect class="node" x="610" y="20" width="300" height="120" rx="10"/><text x="760" y="90">Policy</text><rect class="node" x="610" y="430" width="300" height="120" rx="10"/><text x="760" y="500">Log</text><path class="wire" d="M340 120H460V260H606"/><path class="wire" d="M340 440H460V300H606"/><path class="wire" d="M910 280H1286"/><path class="wire" d="M760 220V144"/><path class="wire" d="M760 340V426"/><text class="small" x="850" y="185">Allowed?</text><text class="small" x="1100" y="250">Only allowed calls</text></svg></div>
+  <aside class="notes" data-minutes="2">The agents can run anywhere, in any framework. They all reach their tools through the gateway. The gateway asks the policy, writes down the answer, and either passes the call on or refuses. The agents don’t know the rules and don’t need to. When a rule changes, no agent is deployed again.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Why keep three things apart</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Layer</th><th scope="col">Changes when</th><th scope="col">Usually owned by</th></tr></thead><tbody><tr><th scope="row">Orchestration: what to do next</th><td>The product changes</td><td>The product team</td></tr><tr><th scope="row">Policy: what is allowed</th><td>The risk or the law changes</td><td>Security, with the data owner</td></tr><tr><th scope="row">Runtime: where it runs</th><td>Cost or scale changes</td><td>The platform team</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">This is the answer to the question behind the talk. The three layers change for different reasons, at different speeds, and with different people responsible. If they live in one codebase, then moving to another host means testing the permissions again, and a legal change means releasing the product. The names in the last column vary, but there are usually three of them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What belongs in the control plane</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">List</b><h3>What exists</h3><p>Every agent, its owner, and its purpose.</p></li><li><b class="tag">Identity</b><h3>Who is calling</h3><p>One identity for each agent, never shared.</p></li><li><b class="tag">Policy</b><h3>What is allowed</h3><p>Tools, data, spending, and destinations.</p></li><li><b class="tag">Record</b><h3>What happened</h3><p>Each decision, including the refusals.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Start with the list. You can’t protect what you don’t know about. Then identity, because a policy about “the agent” is useless if five agents share one key. The record should include the calls that were refused. Those show you both attacks and rules that are too tight.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What doesn’t belong there</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Prompts</b><h3>How the agent talks</h3><p>That is product work, and it changes daily.</p></li><li><b class="tag">Paths</b><h3>Which step comes next</h3><p>Leave it with the workflow.</p></li><li><b class="tag">Quality</b><h3>Whether the answer is good</h3><p>Measure it, but don’t block every call on it.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A control plane that tries to own everything becomes the team everyone waits for. Keep it to questions that can be answered quickly and in the same way each time: is this agent allowed to do this? Quality is important, but it needs a different tool and a different speed.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Identity: two names on every call</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A person asks an agent. The agent calls the gateway with its own identity and the person’s. The gateway allows only what both may do."><rect class="node" x="10" y="200" width="250" height="120" rx="10"/><text x="135" y="270">Person</text><rect class="node" x="420" y="200" width="280" height="120" rx="10"/><text x="560" y="270">Agent</text><rect class="node hot" x="880" y="200" width="300" height="120" rx="10"/><text class="on-hot" x="1030" y="270">Gateway</text><rect class="node" x="1370" y="200" width="280" height="120" rx="10"/><text x="1510" y="270">Record</text><path class="wire" d="M260 260H416"/><path class="wire" d="M700 260H876"/><path class="wire" d="M1180 260H1366"/><path class="wire stop" d="M1030 320V440"/><text class="small" x="790" y="170">Both names</text><text class="small" x="1030" y="485">Either one may not: stop</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">If an agent acts with only its own access, anyone who can talk to it borrows that access. If it acts with only the person’s, nobody can tell afterwards that an agent was involved. So send both, and allow only what both may do. Not every platform passes the person along for you. Check this in the docs, because it is easy to assume.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three kinds of off switch</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">You do this</th><th scope="col">What stops</th><th scope="col">What keeps going</th></tr></thead><tbody><tr><th scope="row">Block it at the gateway</th><td>Calls through that gateway</td><td>The process, and any other route</td></tr><tr><th scope="row">Disable its identity</th><td>New sign-ins and tokens</td><td>Whatever its last token still allows</td></tr><tr><th scope="row">Stop where it runs</th><td>The work itself</td><td>Anything it already started elsewhere</td></tr></tbody></table><p class="source">Sources: Foundry docs, Manage agents; Entra docs, Disable agent identities. Last column: partly my view.</p></div>
+  <aside class="notes" data-minutes="2">Each of these is called “turning it off”, and each leaves something running. The Foundry docs say this openly for one case: an agent it blocks keeps running on its own infrastructure and just can’t receive requests. The Entra docs say a disabled agent identity can’t get tokens. They don’t say what happens to one already issued, so ask your provider. In an emergency, do all three.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Seeing an agent <em>is not the same as stopping it</em></h2><p class="source">Source: Foundry docs, Register an external agent, and Governance overview</p></div>
+  <aside class="notes" data-minutes="1">Many products offer a dashboard of all your agents. That is useful, and it is not control. As an example, the Foundry docs say that an agent registered from outside only shares its traces, with no blocking. They also say that the management view isn’t a substitute for enforcement. Ask any vendor one question: when this turns red, what stops?</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same idea in four products</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Product</th><th scope="col">Where it decides</th><th scope="col">What to know, per its docs</th></tr></thead><tbody><tr><th scope="row">Open Policy Agent</th><td>Anywhere you call it</td><td>It decides only. You build the gate</td></tr><tr><th scope="row">Cerbos</th><td>A service your gateway calls</td><td>Checks agent, user, tool, and arguments</td></tr><tr><th scope="row">AgentCore Policy</th><td>At its gateway, in Cedar</td><td>Covers traffic through that gateway</td></tr><tr><th scope="row">Microsoft Foundry</th><td>Access policies and a gateway</td><td>Coverage differs by type of agent</td></tr></tbody></table><p class="source">Sources: Open Policy Agent, Cerbos, AWS AgentCore, and Foundry docs, late 2026</p></div>
+  <aside class="notes" data-minutes="2">This is not a ranking. The first two are policy engines you can run yourself. The last two are part of a cloud platform. What they share matters more: the rule sits outside the agent, and it only covers traffic that goes through it. These products change every few months, so check the docs again before you quote this slide.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One rule change, from start to finish</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The rule changes in the policy. It is reviewed, tried on last week’s recorded calls, then switched on at the gateway for every agent."><rect class="node" x="10" y="200" width="260" height="120" rx="10"/><text x="140" y="270">Rule edited</text><rect class="node" x="390" y="200" width="240" height="120" rx="10"/><text x="510" y="270">Reviewed</text><rect class="node hot" x="750" y="200" width="340" height="120" rx="10"/><text class="on-hot" x="920" y="270">Tried on old calls</text><rect class="node" x="1210" y="200" width="440" height="120" rx="10"/><text x="1430" y="270">Live for every agent</text><path class="wire" d="M270 260H386"/><path class="wire" d="M630 260H746"/><path class="wire" d="M1090 260H1206"/><path class="wire stop" d="M920 320V440"/><text class="small" x="920" y="485">Something breaks: fix the rule first</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Say that legal decides agents may no longer read salary data. Someone edits one policy, and a second person reviews it like any other code. Then you run the new rule against the calls you recorded last week. That shows what would have been refused before anyone is affected. If a report nobody knew about breaks, you find out here. Then it goes live once, for every agent.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>How it fails</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Around</b><h3>Another way to the tool</h3><p>An old key in the agent’s settings goes straight there.</p></li><li><b class="tag">Down</b><h3>The gate is offline</h3><p>Now nothing works, or everything is allowed.</p></li><li><b class="tag">Wide</b><h3>The rules allow too much</h3><p>One wildcard, added on a busy day.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">I’d check the first one first, and it’s what the demo shows. If the tool accepts a call that didn’t come through the gate, the gate is only advice. The second is a decision you have to make in advance. The third is why someone should review the rules on a schedule.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>When the gate is down</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Kind of call</th><th scope="col">I would</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">Payments, deletions, messages</th><td>Refuse</td><td>Waiting is cheaper than undoing</td></tr><tr><th scope="row">Reading public data</th><td>Allow, and record it</td><td>Little can go wrong</td></tr><tr><th scope="row">Reading private data</th><td>Refuse</td><td>You can’t take back a leak</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Engineers call this failing closed or failing open. Decide it for each kind of call, write it down, and test it by turning the gate off on a quiet day. A single answer for everything is usually wrong. If you refuse everything, someone will build a way around it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>A control plane in one file</h3><pre>Two agents
+One finance system
+One policy, in one place
+One log
+<mark>No agent contains a rule</mark></pre></div><ol class="steps"><li>Same policy, two agents</li><li>Switch one agent off</li><li>Go around the gate</li><li>Close the gap</li></ol></div>
+  <aside class="notes" data-minutes="1">The file is demo/control_plane.py, using only the standard library. There is no model in it, because this part of the system doesn’t need one. That is worth saying: these decisions should never depend on a model.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The policy</h2></div>
+  <div class="body"><div class="exhibit"><h3>The only place with rules</h3><pre>invoice-agent: enabled, read
+travel-agent:  enabled, read, write
+
+def decide(agent, action):
+<mark>  unknown or switched off: deny</mark>  action not in the list: deny
+  otherwise: allow</pre></div><ol class="steps"><li>Two lines of rules</li><li>Unknown agents are refused</li><li>The answer is always the same</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Shortened from the file. The function has three outcomes and no judgement in it. Point at the highlighted line: an agent nobody registered gets refused. That one line turns “we should keep a list of agents” into something that happens by itself.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Run it</h2></div>
+  <div class="body"><div class="exhibit"><h3>python control_plane.py</h3><pre>2. Switch travel-agent off
+   travel-agent write: 403 denied
+3. It goes around the gate
+<mark>   travel-agent write: done</mark>4. Finance accepts only the gate
+   travel-agent write: 401</pre></div><ol class="steps"><li>Step 2 changes one line of policy</li><li>Step 3 works, and isn’t in the log</li><li>Step 4 fixes the tool, not the agent</li></ol></div>
+  <aside class="notes" data-minutes="3.5">Pause after step two, when everything looks fine. Then run step three. The agent that we switched off still changes the finance system, because it knows the address and nobody checks. The log doesn’t show it. Step four closes the gap at the tool: it now accepts only calls that carry the gateway’s key. The full output also shows step one. I ran it on 26 December 2026.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">One edit stopped an agent</th><td>Rules can live outside agents</td><td>How fast it is across many servers</td></tr><tr><th scope="row">A direct call got through</th><td>A gate needs a locked back door</td><td>Every route in your own systems</td></tr><tr><th scope="row">The log missed it</th><td>A clean log can mislead</td><td>How to find those calls</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">The second row is the one to take home. A control plane isn’t finished when the gate works. It is finished when the tools refuse everything else. The demo uses a shared key for simplicity. A real one should use an identity for the gateway, and network rules as well.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: the order I’d build it in</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Step</th><th scope="col">What</th><th scope="col">Why then</th></tr></thead><tbody><tr><th scope="row">1</th><td>A list of agents, with owners</td><td>You need it for everything else</td></tr><tr><th scope="row">2</th><td>One identity for each agent</td><td>Without it, a policy has no subject</td></tr><tr><th scope="row">3</th><td>A gate in front of the riskiest tool</td><td>Learn on one before doing all</td></tr><tr><th scope="row">4</th><td>Lock that tool’s other doors</td><td>Until then, the gate is optional</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">I would not start by buying a platform. The first two steps are a spreadsheet and some admin work, and you will choose a product better once you have done them. With only one or two agents, you may not need more than this.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Try to beat your own gate</h3><pre>Pick one agent and one tool
+Switch the agent off
+<mark>Now call the tool directly</mark>Look for that call in the log</pre></div><ol class="steps"><li>Did the switch work?</li><li>Did the direct call work?</li><li>Did anyone notice?</li></ol></div>
+  <aside class="notes" data-minutes="1">Get permission first, and use a test system. It takes about an hour. If the direct call works, you have found something real, and you know how to explain it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>You should be able to stop any agent without asking its team.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Rules, workflow, and runtime change for different reasons. Keep them apart.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Switch an agent off, then call the tool without the gate.</p></li></ul></div>
+  <p class="ask">What can your agents reach without passing a gate?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. It is better taken home than answered on the spot.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Where would your off switch be?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question is about delay: every call now has an extra hop. That is true, so measure it. A rule check is normally tiny next to a model call. Another is whether the gate becomes a single point of failure. It does, which is why the slide about the gate being down is there.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://nvlpubs.nist.gov/nistpubs/specialpublications/NIST.SP.800-207.pdf">NIST SP 800-207, Zero Trust Architecture</a></li><li><a href="https://www.openpolicyagent.org/docs">Open Policy Agent docs</a></li><li><a href="https://cerbos.dev/blog/what-is-an-mcp-gateway">Cerbos, What is an MCP gateway?</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html">AWS docs, Policy in Amazon Bedrock AgentCore</a></li><li><a href="https://learn.microsoft.com/azure/foundry/control-plane/overview">Foundry docs, Governance overview</a></li><li><a href="https://learn.microsoft.com/en-us/azure/foundry/control-plane/how-to-manage-agents">Foundry docs, Manage agents</a></li><li><a href="https://learn.microsoft.com/en-my/Azure/foundry/agents/how-to/register-external-agent">Foundry docs, Register an external agent</a></li><li><a href="https://learn.microsoft.com/en-in/entra/agent-id/disable-agent-identities">Entra docs, Disable agent identities</a></li><li><a href="https://www.youtube.com/watch?v=Wn-XmKjrt0Q">Reactor recording that prompted this talk, Agents with a Control Plane</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

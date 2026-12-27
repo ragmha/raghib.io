@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Answer, Many Permissions</title>
+<meta name="description" content="How to give one cited answer across tables and documents while each person sees only what they may read.">
+<meta property="og:title" content="One Answer, Many Permissions">
+<meta property="og:description" content="How to give one cited answer across tables and documents while each person sees only what they may read.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/one-answer-many-permissions/">
+  <meta property="og:url" content="https://raghib.io/talks/one-answer-many-permissions/">
+  <meta property="og:image" content="https://raghib.io/talks/one-answer-many-permissions/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/one-answer-many-permissions/social.png">
+</head>
+<body data-footer="One Answer, Many Permissions">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Enterprise data and demos</p>
+    <h1>One Answer, Many Permissions <em>Citing data without widening access</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Shield with a check mark"><path class="shape" d="M200 20L370 70V200C370 300 290 360 200 390C110 360 30 300 30 200V70Z"/><path class="ink" d="M120 200L180 260L290 140"/></svg>
+  <aside class="notes" data-minutes="1">Set the promise. By the end, people can draw the path of one cited answer and point to the exact place where permission is checked. The products in this talk are examples. The pattern works with any model and any store.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Permission before the model <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes. The demo is a small script with no model and no cloud account, so anyone can run it during the talk. Questions are welcome at any point, and five minutes at the end are kept for them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Two people ask the same question. <em>They should not get the same answer.</em></h2></div>
+  <aside class="notes" data-minutes="1">Pause here. Ask who runs an agent over company data with one service account. That account can usually read more than any single person can. The agent then answers everybody with that account’s eyes.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What one good answer needs</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Joined</b><h3>Numbers and words</h3><p>The figure sits in a table. The reason sits in a document.</p></li><li><b class="tag">Cited</b><h3>A source per claim</h3><p>The reader can open the exact row, page, or passage.</p></li><li><b class="tag">Bounded</b><h3>Only what I may read</h3><p>The asker sees nothing they could not open themselves.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Most demos show the first two. The third is where a demo turns into a product, or into an incident. Use the running example: why did Nordic returns rise in the third quarter? The number is in a sales table and the reason is in a supplier notice.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The usual shortcut</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Aino and Ben both ask an agent. The agent reads the sales table and the documents with one service account and answers both of them."><rect class="node" x="10" y="60" width="260" height="120" rx="10"/><text x="140" y="130">Aino</text><rect class="node" x="10" y="360" width="260" height="120" rx="10"/><text x="140" y="430">Ben</text><rect class="node" x="440" y="210" width="260" height="120" rx="10"/><text x="570" y="280">Agent</text><rect class="node hot" x="850" y="210" width="340" height="120" rx="10"/><text class="on-hot" x="1020" y="280">Service account</text><rect class="node" x="1370" y="60" width="284" height="120" rx="10"/><text x="1512" y="130">Sales table</text><rect class="node" x="1370" y="360" width="284" height="120" rx="10"/><text x="1512" y="430">Documents</text><path class="wire" d="M270 120H350V240H436"/><path class="wire" d="M270 420H350V300H436"/><path class="wire" d="M700 270H846"/><path class="wire" d="M1190 240H1280V120H1366"/><path class="wire" d="M1190 300H1280V420H1366"/><text class="small" x="1020" y="175">Can read everything</text></svg></div>
+  <aside class="notes" data-minutes="2">Follow the dots. Two people go in on the left, and one identity comes out in the middle. After that box, the stores can’t tell who asked. Security people call this a confused deputy: a trusted helper that acts with its own power on somebody else’s request.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: one missing boundary</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">When</th><th scope="col">What happened</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">1 May 2025</th><td>Asana released its MCP server</td><td>Agents could read work data</td></tr><tr><th scope="row">4 June 2025</th><td>Asana found a bug and took it offline</td><td>About five weeks in use</td></tr><tr><th scope="row">16 June 2025</th><td>Asana told affected customers</td><td>Data may have crossed organizations</td></tr></tbody></table><p class="source">Source: UpGuard, Asana Discloses Data Exposure Bug in MCP Server, 2025</p></div>
+  <aside class="notes" data-minutes="2">This was a bug in the server, not an attack. Asana said information could have been visible to users of the MCP server in other organizations, within what their own permissions covered. It also said there was no sign that anyone had used it. Take one lesson from it: the connector is part of your access control, even when you think of it as plumbing.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A prompt is not a permission. <em>Check access in code.</em></h2></div>
+  <aside class="notes" data-minutes="1">Telling the model not to reveal salaries is a request, and models don’t always follow requests. If the text never reaches the model, there is nothing to reveal. The rest of the talk is about where to put that check.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Permission before the model</h2><p class="sub">Filter first. Then retrieve, reason, and cite.</p></div>  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the pattern. Six steps, one of which matters more than the others.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One cited answer, step by step</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The question and the asker’s identity go to a filter. Rows and passages that pass the filter go to the model, which writes an answer with citations."><rect class="node" x="10" y="210" width="250" height="120" rx="10"/><text x="135" y="280">Question</text><rect class="node hot" x="400" y="210" width="300" height="120" rx="10"/><text class="on-hot" x="550" y="280">Permission filter</text><rect class="node" x="860" y="60" width="260" height="120" rx="10"/><text x="990" y="130">Allowed rows</text><rect class="node" x="860" y="360" width="300" height="120" rx="10"/><text x="1010" y="430">Allowed passages</text><rect class="node" x="1390" y="210" width="264" height="120" rx="10"/><text x="1522" y="280">Cited answer</text><path class="wire" d="M260 270H396"/><path class="wire" d="M700 240H780V120H856"/><path class="wire" d="M700 300H780V420H856"/><path class="wire" d="M1120 120H1240V240H1386"/><path class="wire" d="M1160 420H1240V300H1386"/><text class="small" x="135" y="175">Who is asking?</text><text class="small" x="550" y="175">Checked at the source</text></svg></div>
+  <aside class="notes" data-minutes="2">The question travels with the identity of the person who asked. The filter runs where the data lives. Only the rows and passages that pass go to the model. The model then has one job, which is to write from what it was given and point at it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three places to check</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Early</b><h3>In the store</h3><p>The query returns only allowed rows. Nothing else leaves.</p></li><li><b class="tag">Middle</b><h3>In your code</h3><p>You fetch more, then drop what the user can’t see.</p></li><li><b class="tag">Late</b><h3>In the answer</h3><p>You hide a source after the model has read it.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Early is best, because there is less to get wrong. The middle can be fine if you do it before the model call, but you can end up with too few results after dropping some. Late is a leak. The text has already shaped the answer, even when the link is gone. The demo shows exactly that.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>In SQL</h2></div>  <div class="body"><div class="exhibit"><h3>Row-level security in Postgres</h3><pre>CREATE POLICY read_own ON passages
+FOR SELECT USING (doc_id IN (
+  SELECT doc_id FROM readers
+<mark>  WHERE person = current_user</mark>));</pre></div><ol class="steps"><li>Every search now obeys the rule</li><li>Vector search obeys it too</li><li>No matching policy means no rows</li></ol><p class="source">Source: PostgreSQL docs, Row Security Policies; Supabase docs, RAG with Permissions</p></div>
+  <aside class="notes" data-minutes="2">This is the smallest version I know. The rule sits on the table, so a keyword search, a vector search, and a report all follow it. Without a policy, Postgres shows nothing, which is the safe direction to fail. Remember to switch row-level security on for the table first, or the policy does nothing. Here each person has a database role. A web app would usually set a session variable instead. One catch: table owners and superusers skip the rule, so your app must connect as neither.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same idea in four products</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Product</th><th scope="col">How it filters</th><th scope="col">What to watch</th></tr></thead><tbody><tr><th scope="row">Postgres</th><td>A policy on the table</td><td>Owners and superusers skip it</td></tr><tr><th scope="row">Azure AI Search</th><td>Token claims against stored permissions</td><td>Some stored lists refresh about daily</td></tr><tr><th scope="row">Amazon Bedrock</th><td>A filter, then a live check at the source</td><td>No live check for S3 or custom sources</td></tr><tr><th scope="row">Databricks Genie</th><td>The user’s own table rights</td><td>One missing table blocks the question</td></tr></tbody></table><p class="source">Source: PostgreSQL, Azure AI Search, AWS, and Databricks docs, read December 2026</p></div>
+  <aside class="notes" data-minutes="2">Don’t read the table out. The middle column is the same idea four times. The right-hand column is what differs, and it’s what you should compare when you choose. Azure AI Search is now sold as Foundry IQ. AWS says plainly that its filter does not authenticate your users, so you still have to do that yourself.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Numbers and documents differ</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Table</b><h3>Rows and columns</h3><p>A person may see one region, or every column except salary.</p></li><li><b class="tag">Document</b><h3>Whole files</h3><p>A person can open the file or can’t. Passages inherit that.</p></li><li><b class="tag">Together</b><h3>The narrower wins</h3><p>One blocked source means a smaller answer, never a borrowed one.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Joining the two is where access quietly widens. Someone who can open the supplier notice may not be allowed to see the return rate. The answer should then use only the notice, and say so. Ask the room which of their sources has no permissions at all. There is always one, and it is usually a shared folder.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a copied list costs</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Copy</b><h3>An index has a snapshot</h3><p>Permissions were true when the copy was made.</p></li><li><b class="tag">Change</b><h3>Ben moves team</h3><p>The source knows at once. The index learns later.</p></li><li><b class="tag">Gap</b><h3>The answer is stale</h3><p>Until the next refresh, Ben still gets the old view.</p></li></ul><p class="source">Source: Azure AI Search docs, Document-level access control; AWS, Bedrock access control</p></div>
+  <aside class="notes" data-minutes="1.5">Any index that stores permissions beside the text has this gap. The Azure AI Search docs say a permission refresh doesn’t give immediate revocation. AWS says group memberships are as fresh as the last sync. So write down how long the gap may be, and check the most sensitive sources live.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a citation proves</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Yes</b><h3>The passage exists</h3><p>It points to real text the model was given.</p></li><li><b class="tag">Maybe</b><h3>It supports the claim</h3><p>A person or a second check has to read it.</p></li><li><b class="tag">No</b><h3>The source is right</h3><p>A wrong report can be cited perfectly.</p></li></ul><p class="source">Source: Claude docs, Citations. The three levels are my own framing.</p></div>
+  <aside class="notes" data-minutes="1.5">Some model APIs can guarantee the pointer. Anthropic’s citations feature, for example, says its citations contain valid pointers to the documents you provided. That is useful, and it is also all it says. The pointer is valid. Whether the sentence is true is a different question.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Answer</h2></div>  <div class="body"><div class="exhibit"><h3>What I want on the screen</h3><pre>Returns rose to 6.8%. [1]
+Batch K7 zips fail. [2]
+
+[1] Returns report, Nordics Q3
+    run today 09:12, filter: Nordics
+[2] Supplier notice, page 2
+<mark>1 more source matched, but you
+don't have access to it</mark></pre></div><ol class="steps"><li>Each claim has its own number</li><li>Table sources show filter and time</li><li>Decide if you show the last line</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The last line is a real design choice. It helps people ask for access. It also tells them that something exists, and in a legal or HR setting that alone may be too much. I would show it for ordinary team data and hide it for anything sensitive.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>MCP does not do this for you</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Token</b><h3>Issued for this server</h3><p>A server must reject tokens meant for somebody else.</p></li><li><b class="tag">Scope</b><h3>Start small</h3><p>Ask for more only when a task needs it.</p></li><li><b class="tag">Rows</b><h3>Still your job</h3><p>A valid token says who is asking, not which rows.</p></li></ul><p class="source">Source: Model Context Protocol, Security Best Practices. The third point is my own reading.</p></div>
+  <aside class="notes" data-minutes="1.5">The Model Context Protocol forbids passing a client’s token straight through to another service. It also advises small scopes that grow when needed. Neither decides which rows Ben may read. You still need the filter from a few slides ago.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: what I’d rely on</h2></div>  <div class="body"><ul class="points"><li><b class="tag">First</b><h3>The store, not the app</h3><p>I’d check access where the data lives, whenever the store can.</p></li><li><b class="tag">Never</b><h3>A rule in the prompt</h3><p>I wouldn’t count it, even as a second layer.</p></li><li><b class="tag">Before launch</b><h3>Fix oversharing</h3><p>I’d delay the agent until the worst folders are closed.</p></li></ul><p class="source">My view, not a measured result.</p></div>
+  <aside class="notes" data-minutes="1.5">These are opinions, and people I respect may disagree. The strongest counter-argument is speed: filtering in the store can be slower or return too few results. I would accept that before I accepted a leak.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When not to build this</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Public</b><h3>Everyone may read it</h3><p>A shared index is simpler, and there is nothing to leak.</p></li><li><b class="tag">One team</b><h3>Same rights for all</h3><p>Check access at the door and skip the rest.</p></li><li><b class="tag">Messy</b><h3>Rights are wrong today</h3><p>An agent finds the overshared folder in seconds. Fix that first.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The third one is the one I would check before anything else. The agent respects the permissions you have, not the ones you meant to have. Search has always had this problem. An agent makes it faster to notice.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Can we show one cited answer without broadening access? <em>Yes, if the filter runs first.</em></h2></div>
+  <aside class="notes" data-minutes="1.5">This is the question the talk started from. The short answer is yes. The condition is that identity travels with the question, and that the check happens before the model reads anything. Now let me show what happens when it doesn’t.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>  <div class="body"><div class="exhibit"><h3>What is in the script</h3><pre>Two people: Aino and Ben
+Three sources, one question
+No model, no cloud account
+<mark>python3 two_users.py</mark></pre></div><ol class="steps"><li>Aino is in the Nordics group</li><li>Ben is not</li><li>The stand-in model repeats what it gets</li></ol></div>
+  <aside class="notes" data-minutes="1">The script is in the demo folder of this deck. There is no language model in it, on purpose. The stand-in copies everything it receives into the answer, so you can see what reached it. A real model would hide that from you.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Right</h2></div>  <div class="body"><div class="exhibit"><h3>Filter first</h3><pre>Aino: given 3 of 3 sources
+Ben:  given 1 of 3 sources
+
+Ben sees:
+  Faulty items are refunded
+  within 60 days. [1]
+<mark>Leaked: nothing</mark></pre></div><ol class="steps"><li>Run it with no options</li><li>Compare the two answers</li><li>Ask what Ben is missing</li></ol></div>
+  <aside class="notes" data-minutes="2">Ben gets a shorter answer, and it is honest. Ask the room whether Ben should be told that two sources were withheld. There is no single right answer, which is why it makes a good two-minute discussion.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Wrong</h2></div>  <div class="body"><div class="exhibit"><h3>Hide the source afterwards</h3><pre>python3 two_users.py --late
+
+Ben: given 3 of 3 sources
+Listed source:
+  [3] Returns policy, section 3
+<mark>Leaked: Returns report,
+Supplier notice</mark></pre></div><ol class="steps"><li>Only the allowed source is listed</li><li>The text still holds the secret</li><li>Now try --stale as well</li></ol></div>
+  <aside class="notes" data-minutes="3">This is the version that passes a quick review. The source list looks correct, because Ben sees only the policy. Read the answer itself, though, and the return rate is in it. Then run it with --stale. Ben has left the group, the copied list is old, and the filter lets everything through.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it showed</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Run</th><th scope="col">Ben was given</th><th scope="col">Leaked</th></tr></thead><tbody><tr><th scope="row">Filter first</th><td>1 of 3 sources</td><td>Nothing</td></tr><tr><th scope="row">Filter last</th><td>3 of 3 sources</td><td>2 sources</td></tr><tr><th scope="row">Old copy of the list</th><td>3 of 3 sources</td><td>2 sources</td></tr></tbody></table><p class="source">Source: demo/two_users.py in this deck, made-up data</p></div>
+  <aside class="notes" data-minutes="2">Two different mistakes, the same leak. The first is about order and the second is about time. This is a small script with made-up data, so it proves the logic and not your system. Write the same test against your own agent with two real test accounts.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>  <div class="body"><div class="exhibit"><h3>The two-account test</h3><pre>1. Pick one sensitive document
+2. Ask as someone who can read it
+3. Ask as someone who can't
+<mark>4. Search the logs for its text</mark></pre></div><ol class="steps"><li>Find every service account in the path</li><li>Write down how old a permission may be</li><li>Move the check into the store</li><li>Run the test on every release</li></ol></div>
+  <aside class="notes" data-minutes="1">Step four matters. Look at what was sent to the model, not only at what came back. If the text is in the model input for the second person, you have the late filter, whatever the screen shows.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>  <div class="body"><ul class="levels"><li><h3>In the hallway</h3><i>30 seconds</i><p>Send identity with the question, and filter before the model.</p></li><li><h3>At a whiteboard</h3><i>2 minutes</i><p>Compare products on where they check, and how stale the check can be.</p></li><li><h3>At a keyboard</h3><i>One proof point</i><p>Run two accounts, then search the model input for the secret.</p></li></ul></div>  <p class="ask">Which identity does your agent use when it reads?</p>
+  <aside class="notes" data-minutes="1">Give the version that fits the person you talk to afterwards. Leave the question on screen for a moment. If people can’t answer it for their own agent, that is their first task on Monday.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Where does your check run today?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. If nobody starts, ask for a show of hands: in the store, in code, or in the prompt? A common question is what to do when a source has no permissions at all. My answer is to give it an owner and a group first, and leave it out of the index until then.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>  <div class="body"><ul class="sources"><li><a href="https://www.youtube.com/watch?v=W7z1RVE0GJQ">Reactor recording, Build a 360° Business Agent</a></li><li><a href="https://www.upguard.com/blog/asana-discloses-data-exposure-bug-in-mcp-server">UpGuard, Asana Discloses Data Exposure Bug in MCP Server</a></li><li><a href="https://www.postgresql.org/docs/18/ddl-rowsecurity.html">PostgreSQL, Row Security Policies</a></li><li><a href="https://supabase.com/docs/guides/ai/rag-with-permissions">Supabase, RAG with Permissions</a></li><li><a href="https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview">Azure AI Search docs, Document-level access control</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html">AWS, Access control in Bedrock Knowledge Bases</a></li><li><a href="https://docs.databricks.com/aws/en/genie-agents/concepts">Databricks, Genie concepts</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/citations">Claude docs, Citations</a></li><li><a href="https://modelcontextprotocol.io/docs/latest/tutorials/security/security_best_practices">Model Context Protocol, Security Best Practices</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

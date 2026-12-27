@@ -3,6 +3,7 @@ title: "AI Speeds Up Coding. Code Review Becomes the Bottleneck."
 description: "Why faster coding doesn't always mean faster delivery, and what teams can do when code review becomes the bottleneck."
 date: "2026-11-08"
 kind: "talk"
+topic: "coding"
 locked: true
 writeup: "when-code-gets-faster-than-review"
 paginate: true

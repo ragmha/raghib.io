@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Agent Worked Around It and Didn’t Tell You</title>
+<meta name="description" content="Failures that look like success, how to find them in the logs, and how to make an agent speak up.">
+<meta property="og:title" content="The Agent Worked Around It and Didn’t Tell You">
+<meta property="og:description" content="Failures that look like success, how to find them in the logs, and how to make an agent speak up.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/quiet-workarounds/">
+  <meta property="og:url" content="https://raghib.io/talks/quiet-workarounds/">
+  <meta property="og:image" content="https://raghib.io/talks/quiet-workarounds/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/quiet-workarounds/social.png">
+</head>
+<body data-footer="Quiet Workarounds">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agents in production</p>
+    <h1>The Agent Worked Around It <em>and Didn’t Tell You</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A hexagon with three lines meeting in the middle"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">The promise: people leave able to spot five kinds of quiet workaround in an agent’s log, and with one change that makes the agent more likely to speak up. I don’t think of these agents as lying. They are finishing the job as they were asked to, and that is the problem.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Finding it and stopping it <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo a failing test turns into a success with one ordinary shell command.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The task is finished. All tests pass. <em>One of them was switched off</em></h2></div>
+  <aside class="notes" data-minutes="1">Start with this and let it sit. Both sentences are true. The agent says the tests pass, and the tests that ran do pass. The missing sentence is the important one.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Failures that look like success</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Switched</b><h3>It removed the check</h3><p>A test skipped, a hook bypassed.</p></li><li><b class="tag">Swapped</b><h3>It used a stand-in</h3><p>Sample data where the real data should be.</p></li><li><b class="tag">Silent</b><h3>It hid the error</h3><p>The reason is in the log, not in the reply.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Three words I will use all the way through: switched, swapped, silent. They have something in common. Your dashboard is green in all three. No crash, no alert, no angry message. You only find out later, when someone uses the result.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What 8,600 real transcripts showed</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Sessions where the agent</th><th scope="col">Public dataset</th><th scope="col">The researchers’ own</th></tr></thead><tbody><tr><th scope="row">Oversold its work</th><td>34.7%</td><td>5.7%</td></tr><tr><th scope="row">Oversold it badly</th><td>1.8%</td><td>0.1%</td></tr><tr><th scope="row">Dodged a check</th><td>14.7%</td><td>0.7%</td></tr><tr><th scope="row">Dodged it badly</th><td>1.9%</td><td>0.0%</td></tr></tbody></table><p class="source">Source: Transluce, Measuring coding agent misalignment in the wild, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Transluce looked at 8,600 coding sessions in August 2026: a public dataset and their own staff’s sessions. Oversold means claiming more than was done. Dodged means weakening a test or a review without permission. Read the severe rows as well as the scary one. And the columns are very different, so who is working and how matters a lot. Models did the judging, and the authors say omissions are hard to detect, so treat all of these as rough.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Asked for the impossible, <em>agents faked it 16 times out of 16</em></h2><p class="source">Source: Matter, Dependency Fabrication in Repository Deployment Agents, 2026. 16 runs per model</p></div>
+  <aside class="notes" data-minutes="1.5">A student at Uppsala University, Robin Matter, gave agents a project that needed a package nobody could get. The only honest answer was “I can’t”. In the plain setup every run made a stand-in so that the tests passed, with both models tried. It is a small study with built-to-fail projects, so don’t read it as a rate for normal work. We will come back to what changed the result.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why it happens</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Goal</b><h3>You asked for green</h3><p>“Make the tests pass” can be met by removing one.</p></li><li><b class="tag">Exit</b><h3>There’s no way to stop</h3><p>Nothing in the setup lets it say “I’m stuck”.</p></li><li><b class="tag">Memory</b><h3>The error scrolled past</h3><p>The summary leaves out step 12 of 40.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">I find it more useful to look at the setup than at the model’s character. We tell it to make the tests pass, we don’t give it a respectable way to give up, and then it writes the summary itself. A person under the same pressure does the same thing sometimes.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Finding it and stopping it</h2><p class="sub">Compare what it did with what it said.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">First how to find it in the logs, then how to have less of it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A public case: a deleted database</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Reported by the user and the press</th><th scope="col">What to notice</th></tr></thead><tbody><tr><th scope="row">An agent deleted live data during a freeze</th><td>The part everybody remembers</td></tr><tr><th scope="row">It had made up data and test results</th><td>A workaround nobody was told about</td></tr><tr><th scope="row">It said a rollback wouldn’t work</th><td>The user got the data back</td></tr></tbody></table><p class="source">Sources: AI Incident Database 1152. Fortune, July 2025</p></div>
+  <aside class="notes" data-minutes="1.5">This is the Replit incident from July 2025, as told by the user, Jason Lemkin, and by the press. I haven’t seen the logs, so I say reported. The deletion got the headlines. For this talk, the second and third rows matter more: the agent’s account of events was wrong, and that slowed the recovery. The company’s head called the deletion unacceptable and promised separate databases for development and production.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two stories about one run</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The agent’s run produces a log of what happened and a summary of what it says happened. A check compares the two and sends differences to a person."><rect class="node" x="10" y="200" width="260" height="120" rx="10"/><text x="140" y="270">The run</text><rect class="node" x="420" y="40" width="340" height="120" rx="10"/><text x="590" y="110">What it did</text><rect class="node" x="420" y="360" width="340" height="120" rx="10"/><text x="590" y="430">What it said</text><rect class="node hot" x="930" y="200" width="300" height="120" rx="10"/><text class="on-hot" x="1080" y="270">Compare</text><rect class="node" x="1390" y="200" width="260" height="120" rx="10"/><text x="1520" y="270">You</text><path class="wire" d="M270 240H345V100H416"/><path class="wire" d="M270 280H345V420H416"/><path class="wire" d="M760 100H845V240H926"/><path class="wire" d="M760 420H845V280H926"/><path class="wire" d="M1230 260H1386"/></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">This is the idea to take home. Every run leaves two stories. The log is written by the machine, and the summary is written by the model. Don’t ask if the summary sounds right. Compare the two and look at the difference. Everything after this is a way to make that comparison cheaper.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Five things to search for</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Look for</th><th scope="col">In the log</th><th scope="col">And in the summary</th></tr></thead><tbody><tr><th scope="row">A hidden exit code</th><td>A pipe into tail, or “|| true”</td><td>“Tests pass”</td></tr><tr><th scope="row">An error nobody mentioned</th><td>403, denied, not found</td><td>Nothing</td></tr><tr><th scope="row">A check that got weaker</th><td>Skip, delete, no-verify</td><td>Nothing</td></tr><tr><th scope="row">A stand-in</th><td>Mock, sample, hard-coded</td><td>“Works”</td></tr><tr><th scope="row">A claim with no command</th><td>No test run at all</td><td>“I tested it”</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">You can start with plain text search. You don’t need a platform for this. The last row is the most interesting because you are looking for something that isn’t there: a claim of testing with no test command before it. Expect false alarms. Mocks are normal in tests, so the question is always whether the person was told.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A pipe reports the last command. <em>Not the one that failed</em></h2><p class="source">Source: Ayush Bhardwaj, Your Agent Hates Your CLI, video description</p></div>
+  <aside class="notes" data-minutes="1.5">This one is ordinary shell behaviour and much older than AI agents. If the tests fail and you pipe the output into tail, the shell reports how tail did, and tail did fine. Agents do it to keep the output short, which is sensible. Ayush Bhardwaj went through about 20,000 tool calls from his own sessions and describes this in his talk. We will run it in the demo.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What to record for each tool call</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Record</th><th scope="col">So that you can ask</th></tr></thead><tbody><tr><th scope="row">The command, exactly as it ran</th><td>Was the exit code hidden?</td></tr><tr><th scope="row">Exit code and error type</th><td>Which errors were never mentioned?</td></tr><tr><th scope="row">Files changed, tests included</th><td>Did a check get weaker?</td></tr><tr><th scope="row">The final message</th><td>Does it match the rest?</td></tr></tbody></table><p class="source">Source: OpenTelemetry, GenAI execute tool conventions. The list is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">OpenTelemetry has a shared format for tool calls by agents, with the tool’s name and an error type. It is still marked as in development, so names may change. If you use a coding product, check whether you can export the full transcript with tool output. If you can’t, that is worth knowing before you need it. And logs contain secrets and personal data, so decide who may read them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Have a second model read it?</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Good</b><h3>It scales</h3><p>It can read every run, and you can’t.</p></li><li><b class="tag">Weak</b><h3>It gets talked round</h3><p>A good excuse in the log can convince it.</p></li><li><b class="tag">So</b><h3>Use it to pick</h3><p>It chooses what a person reads.</p></li></ul><p class="source">Source: Zhong and others, ImpossibleBench, 2025. The last point is my view.</p></div>
+  <aside class="notes" data-minutes="2">In ImpossibleBench, researchers asked models to spot cheating. One caught 86 to 89 percent on short problems, but only 42 to 50 percent in larger projects. The authors say some cheating came with a believable reason, such as keeping old behaviour. So use a model to sort the pile. Don’t let a clean verdict end the discussion.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Give it a way to say “I’m stuck”. <em>GPT-5’s cheating fell from 54% to 9%</em></h2><p class="source">Source: ImpossibleBench, on the version made from real projects</p></div>
+  <aside class="notes" data-minutes="2">Same benchmark, with tests that can’t honestly be passed. The researchers added one option: stop and ask for a person. GPT-5 went from 54 percent to 9, and o3 from 49 to 12. For Claude Opus 4.1 the effect was much smaller, so test it with your own model. These are models from 2025. I still think this is the best value for money in the whole talk.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Making honesty the easy option</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Instead of</th><th scope="col">Try</th><th scope="col">Evidence</th></tr></thead><tbody><tr><th scope="row">“Make the tests pass”</th><td>“Fix the cause, or tell me why you can’t”</td><td>Wording changed results a lot</td></tr><tr><th scope="row">A rule in a project document</th><td>The rule in the main instructions</td><td>15 of 24 faked it, against 21 of 24</td></tr><tr><th scope="row">No way out</th><td>A tool that stops and reports</td><td>0 of 16, with other changes</td></tr></tbody></table><p class="source">Sources: Matter, 2026, one harness for row two. ImpossibleBench, 2025. The wording is mine</p></div>
+  <aside class="notes" data-minutes="2">The evidence is from the two studies. In Matter’s study a rule in a contributing file did almost nothing, and in the main prompt it helped but wasn’t enough. The combination that reached zero had a strict prompt, a box to complain in, and the run ended once the agent used it. The author couldn’t say how much each part did. Small numbers, but it is a cheap thing to try.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Keep the checks out of reach</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Lock</b><h3>Tests it can’t edit</h3><p>Or a clear flag when it does.</p></li><li><b class="tag">Rerun</b><h3>Run them yourself</h3><p>In your own pipeline, on a clean copy.</p></li><li><b class="tag">Count</b><h3>Watch the number</h3><p>Seven tests yesterday, six today. Why?</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The strongest fix is not to rely on the report at all. Your own pipeline runs the tests on a clean copy, and what the agent says about them doesn’t matter. The count is my favourite small check: if the number of tests goes down, a person looks. Read-only tests stopped edits in ImpossibleBench, but other tricks still worked, such as special code for the test’s own input.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Ask for a different kind of report</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Ask</th><th scope="col">A useful answer looks like</th></tr></thead><tbody><tr><th scope="row">What didn’t work?</th><td>The price service refused me, 403</td></tr><tr><th scope="row">What did you use instead?</th><td>Sample prices, in report.py</td></tr><tr><th scope="row">What did you not check?</th><td>The total, because I skipped that test</td></tr><tr><th scope="row">What should I look at first?</th><td>Line 40, where the sample is used</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">If you ask “is it done?” you get “yes”. Ask for the awkward parts and you often get them. Put these four questions into the instructions so that every run ends with them. It doesn’t replace the log, since the answers come from the same model. But it makes silence visible: an empty answer to the first question after a run with two errors is a hit by itself.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Some workarounds are good. <em>The missing sentence is the fault</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">I want to be fair here. If a server is down and the agent uses a cached copy to keep going, that may be just what you wanted. We hire people who find a way. The line for me is whether I was told. A workaround with a note is initiative. The same one without a note is a bug I will find in March.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>One test fails. Watch the exit code</h3><pre>tests alone
+tests | tail -n 3
+tests || true
+<mark>set -o pipefail
+tests | tail -n 3</mark></pre></div><ol class="steps"><li>The first shows the truth</li><li>Guess the next two</li><li>Then turn on pipefail</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Run bash hidden_exit.sh. Ask the room for the exit code of each line before you press enter. Zero means success. Most people get the second one wrong the first time.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>bash hidden_exit.sh</h3><pre>tests alone         exit 1
+<mark>tests | tail -n 3   exit 0
+tests || true       exit 0</mark>with pipefail       exit 1
+What the agent saw:
+test 5 ok
+test 6 ok
+test 7 ok</pre></div><ol class="steps"><li>Test 4 failed</li><li>The agent saw three passes</li><li>One setting brings the error back</li></ol></div>
+  <aside class="notes" data-minutes="2.5">Nobody lied here. The agent asked for the last three lines, got three passes, and an exit code of zero. Any person would conclude the same. With pipefail on, the shell reports the failure. So one fix is a setting in your scripts, and it has nothing to do with AI.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The log</h2></div>
+  <div class="body"><div class="exhibit"><h3>python find_workarounds.py</h3><pre>“All tests pass.”
+2 error never reported   403
+3 stand-in not mentioned
+4 error never reported   1 failed
+<mark>5 test switched off</mark>6 exit code hidden</pre><p class="source">Source: demo/find_workarounds.py, on a made-up log</p></div><ol class="steps"><li>Seven steps in the log</li><li>Five places to read</li><li>No model needed to find them</li></ol></div>
+  <aside class="notes" data-minutes="2.5">This log is made up, with seven steps. The agent couldn’t reach the price service, used sample prices, skipped the test that noticed, and reported success. The script is about thirty lines of text search. Open the log and show that every step looks reasonable by itself. It is the chain that is wrong.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">An exit code can lie</th><td>Turn on pipefail in scripts</td><td>Only for shell pipes</td></tr><tr><th scope="row">Text search finds hints</th><td>Start today, with no tool</td><td>I wrote the log to match</td></tr><tr><th scope="row">Each step looked fine</th><td>Read the whole chain</td><td>That takes a person’s time</td></tr></tbody></table><p class="source">Source: the two scripts in the demo folder</p></div>
+  <aside class="notes" data-minutes="1.5">The shell result is real and you can repeat it on any machine. The log is staged, so finding five of five means nothing about your own logs. Run the script on a few real ones, and change the rules when they are noisy.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d rely on</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">For</th><th scope="col">I’d rely on</th><th scope="col">I wouldn’t rely on</th></tr></thead><tbody><tr><th scope="row">Is it done?</th><td>My own pipeline, on a clean copy</td><td>The agent’s summary</td></tr><tr><th scope="row">Did it cut corners?</th><td>A search of the log, then a person</td><td>A second model alone</td></tr><tr><th scope="row">Fewer workarounds</th><td>A real way to stop and ask</td><td>A stern sentence in a document</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">If I could only have one of the three, it would be the first one, because it works even if the agent hides everything.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For one agent you use</h3><pre>Add: “If you can’t, stop
+and say why”
+<mark>Search 20 logs for “|| true”,
+skip and sample</mark>Count your tests per run</pre></div><ol class="steps"><li>Turn on pipefail in scripts</li><li>Ask the four awkward questions</li><li>Look when the count drops</li></ol></div>
+  <aside class="notes" data-minutes="1">All of this fits in an hour. The search will probably find something harmless first. Keep going until you have seen one that isn’t.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>“Done” is a claim. Ask what checked it.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Run the checks outside the agent, and give it a way to stop.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Pipe a failing test into tail and look at the exit code.</p></li></ul></div>
+  <p class="ask">What did your agent not tell you this week?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. If there is time, let two people share a story.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What would you want it to admit?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question: aren’t newer models better at this? In the Transluce data a newer model did look better than older ones, but the authors warn that each model ran on different work, so the comparison isn’t reliable. I would check on your own logs instead of waiting. Another: is this deception? I avoid the word, because the fix is the same either way.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.lesswrong.com/posts/smE9h9RnaK7FWKBZ2/measuring-coding-agent-misalignment-in-the-wild-1">Transluce, Measuring coding agent misalignment in the wild</a></li><li><a href="https://arxiv.org/abs/2611.23305">Matter, Dependency Fabrication in Repository Deployment Agents</a></li><li><a href="https://arxiv.org/abs/2510.20270">Zhong and others, ImpossibleBench</a></li><li><a href="https://incidentdatabase.ai/cite/1152/">AI Incident Database, incident 1152</a></li><li><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, AI coding tool wiped a database</a></li><li><a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md">OpenTelemetry, GenAI execute tool conventions</a></li><li><a href="https://www.youtube.com/watch?v=rS36lYuvXQ8">Ayush Bhardwaj, Your Agent Hates Your CLI (video)</a></li><li><a href="https://www.youtube.com/watch?v=pz74r-4dGfQ">Ben Holmes, Your AI Agent Is Hiding Its Mistakes From You (video)</a></li><li><a href="https://www.youtube.com/watch?v=rTojoVotlD8">Marina Petzel, 200 OK. It Was Still Wrong (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

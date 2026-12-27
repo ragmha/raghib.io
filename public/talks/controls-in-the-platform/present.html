@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Controls Belong in the Platform?</title>
+<meta name="description" content="How to decide which guardrails a platform should own when agents write the infrastructure, and which to leave with each team.">
+<meta property="og:title" content="Which Controls Belong in the Platform?">
+<meta property="og:description" content="How to decide which guardrails a platform should own when agents write the infrastructure, and which to leave with each team.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/controls-in-the-platform/">
+  <meta property="og:url" content="https://raghib.io/talks/controls-in-the-platform/">
+  <meta property="og:image" content="https://raghib.io/talks/controls-in-the-platform/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/controls-in-the-platform/social.png">
+</head>
+<body data-footer="Controls in the platform">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Platform engineering</p><h1>Which Controls Belong in the Platform? <em>Guardrails when agents write the infrastructure</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch line"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: four questions that tell you whether a control belongs in the platform or with a team, and three places to put it once you’ve decided. None of it depends on which cloud or which agent you use.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Choosing the controls <span>22 min</span></li><li class="live">Demo <span>7 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo is a small script that stands in for a policy engine, so you can run it on a laptop without a cloud account.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An agent can write your infrastructure in a minute. <em>Who decides what it may create?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask who in the room has let an agent write a template or a deployment file. Then ask where the rule lives that would stop a public storage bucket. Common answers are a wiki page, a reviewer’s memory, or a prompt.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>One company’s expensive lesson</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Said</b><h3>Don’t change anything</h3><p>The user had asked the agent to respect a freeze.</p></li><li><b class="tag">Did</b><h3>It deleted live data</h3><p>The agent reportedly ran commands against the production database.</p></li><li><b class="tag">After</b><h3>The limit moved</h3><p>The company announced separate databases and a planning-only mode.</p></li></ul><p class="source">Source: Fortune, July 2025, based on the user’s public posts</p></div>
+  <aside class="notes" data-minutes="2">This is the Replit incident from July 2025, as Fortune reported it from the user’s public posts. The interesting part is the fix. The chief executive didn’t promise a better prompt. They announced separate development and production databases, better rollback, and a mode that can only plan. Those are controls in the platform, and every user gets them without asking.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A rule in a prompt is advice. <em>A rule in the platform is a limit.</em></h2></div>
+  <aside class="notes" data-minutes="1">Both are useful. Advice makes the first attempt better. A limit holds when the advice is ignored, forgotten, or overridden by something the agent read. Most of this talk is about knowing which of the two you have.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Nine in ten organizations have a platform. <em>Its quality goes with the value they get from AI.</em></h2><p class="source">Source: DORA 2025 report, survey data</p></div>
+  <aside class="notes" data-minutes="1.5">This is from the DORA 2025 survey. It’s a correlation, so be careful with it. Good platforms and good results may both come from good teams. The mechanism is plausible, though. If each team has to build its own guardrails, each one spends the time an agent saved them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What moves when agents write the code</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Work</th><th scope="col">Before</th><th scope="col">With agents</th></tr></thead><tbody><tr><th scope="row">Writing a template</th><td>Platform team, or copy and paste</td><td>An agent, from an approved pattern</td></tr><tr><th scope="row">Knowing the rules</th><td>In people’s heads</td><td>In files the agent can read</td></tr><tr><th scope="row">Checking the rules</th><td>In review</td><td>In the plan and in the cloud</td></tr><tr><th scope="row">Platform team’s output</th><td>Modules</td><td>Limits, patterns, and context</td></tr></tbody></table><p class="source">Adapted from: Platform Engineering Rewritten, June 2026 livestream</p></div>
+  <aside class="notes" data-minutes="2">This framing comes from a livestream on platform engineering by Michelle Sandford and Arnaud Lheureux. Their point was that the platform team writes fewer modules and more guardrails and context. I’d add that somebody still has to maintain the patterns. An agent with an old pattern repeats the old mistake faster.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Choosing the controls</h2><p class="sub">What to centralize, where to enforce it, and what to leave alone.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. First the test for what belongs, then where to put it, then how to introduce it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Four questions for any control</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Common</b><h3>Do most teams need it?</h3><p>If one team does, it’s theirs.</p></li><li><b class="tag">Same</b><h3>Is the answer the same?</h3><p>The rule shouldn’t depend on the workload.</p></li><li><b class="tag">Costly</b><h3>Is it hard to undo?</h3><p>Leaks and deletions are. A wrong size isn’t.</p></li><li><b class="tag">Testable</b><h3>Can a machine decide?</h3><p>If it takes judgement, it’s a review.</p></li></ul></div>
+  <aside class="notes" data-minutes="2.5">Four yeses and it belongs in the platform. If the second is a no, give teams a default they can change. If the fourth is a no, you can’t enforce it, so write guidance and keep a person involved. Try it on something from your own setup.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Try it on five controls</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Control</th><th scope="col">Where</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">No public storage</th><td>Platform</td><td>Same answer nearly everywhere</td></tr><tr><th scope="row">Allowed regions</th><td>Platform</td><td>Legal, not a design choice</td></tr><tr><th scope="row">Spending ceiling</th><td>Platform sets it, teams spend it</td><td>Shared risk, local decision</td></tr><tr><th scope="row">Database size</th><td>Team</td><td>Depends on the workload</td></tr><tr><th scope="row">Timeouts and retries</th><td>Team, with a default</td><td>Easy to change later</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Read the third column first. Notice that ownership can be split, as with the ceiling. The platform sets a limit and the team decides everything under it. Someone will object to one of these rows, and that’s a good use of a minute. The placement of each row is my own view.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three places to put a limit</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A request goes to an agent, then a plan check, then cloud policy, and then live. The agent gets guidance. The plan check stops a bad change. The cloud policy stops every path."><rect class="node" x="10" y="190" width="169" height="120" rx="10"/><text x="94" y="260">Request</text><rect class="node" x="354" y="190" width="150" height="120" rx="10"/><text x="429" y="260">Agent</text><text class="small" x="429" y="365">Guidance: helps</text><rect class="node hot" x="680" y="190" width="220" height="120" rx="10"/><text class="on-hot" x="790" y="260">Plan check</text><path class="wire stop" d="M790 310V430"/><text class="small" x="790" y="475">Stops a bad change</text><rect class="node" x="1075" y="190" width="254" height="120" rx="10"/><text x="1202" y="260">Cloud policy</text><path class="wire stop" d="M1202 310V430"/><text class="small" x="1202" y="475">Stops every path</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Live</text><path class="wire" d="M179 250H350"/><path class="wire" d="M504 250H676"/><path class="wire" d="M900 250H1071"/><path class="wire" d="M1329 250H1500"/></svg></div>
+  <aside class="notes" data-minutes="2">The same rule can appear in all three. In the agent’s instructions it saves a round trip. In the plan check it gives a clear message before anything exists. In the cloud it covers the person with a console open at midnight. If you can afford only one for a rule that matters, choose the last.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What each place is good at</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Place</th><th scope="col">Good at</th><th scope="col">Misses</th></tr></thead><tbody><tr><th scope="row">Agent’s instructions</th><td>A better first attempt</td><td>Whatever the agent ignores</td></tr><tr><th scope="row">Plan check</th><td>A clear message before any change</td><td>Changes made outside the pipeline</td></tr><tr><th scope="row">Cloud policy</th><td>People, agents, and scripts alike</td><td>Late, and the errors can be cryptic</td></tr></tbody></table><p class="source">Three-layer model: “Platform engineering for the agentic AI era”, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">This is why the three belong together. The late error from the cloud is a poor way to learn the rule, and the early hint is a poor way to enforce it. Write the rule once if you can and use it in both of the last two. That’s what the demo does.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>The agent was quick. The gate was right.</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Agent</b><h3>Templates in minutes</h3><p>It drafted the infrastructure and opened a pull request.</p></li><li><b class="tag">Plan</b><h3>Then the plan failed</h3><p>Quota, zones, and tags had to be corrected.</p></li><li><b class="tag">Scan</b><h3>A rule it didn’t have</h3><p>The pipeline’s security scan knew something the agent didn’t.</p></li></ul><p class="source">Source: Platform Engineering Rewritten, June 2026 livestream</p></div>
+  <aside class="notes" data-minutes="2">This happened live in the same livestream, with an experimental open source project called Git-Ape. I like it as an example because the presenters left the failures in. The agent didn’t know the subscription’s quota, and it couldn’t have. The pipeline told it, and it fixed the template. That loop only works if the gate gives a message the agent can read.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same limit on two clouds</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">AWS</th><th scope="col">Azure</th></tr></thead><tbody><tr><th scope="row">What blocks it?</th><td>Service control policy</td><td>Azure Policy with the Deny effect</td></tr><tr><th scope="row">Does it grant access?</th><td>No, it only sets a maximum</td><td>No, it checks resources</td></tr><tr><th scope="row">How to try it</th><td>A test unit with a few accounts</td><td>Audit first, then Deny</td></tr><tr><th scope="row">A gap to know</th><td>The management account isn’t covered</td><td>A change can take up to 30 minutes</td></tr></tbody></table><p class="source">Source: AWS Organizations and Azure Policy documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="2">Both let a central team set a limit that a project can’t loosen from inside. Both have edges. On AWS, the policies don’t affect the management account, so don’t run workloads there. On Azure, the storage documentation says that a new assignment can take up to half an hour to apply. The habit to copy is testing the limit by trying to break it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The agent’s own settings count too</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Limit</th><th scope="col">Codex</th><th scope="col">Claude Code</th></tr></thead><tbody><tr><th scope="row">Where it’s set</th><td>requirements.toml</td><td>Managed settings</td></tr><tr><th scope="row">Running without asking</th><td>List the approval modes you allow</td><td>Turn off bypass mode</td></tr><tr><th scope="row">Tool servers</th><td>Allowlist</td><td>Managed allowlist</td></tr><tr><th scope="row">Can a user override it?</th><td>No, it falls back to an allowed value</td><td>No, managed settings win</td></tr></tbody></table><p class="source">Source: Codex and Claude Code documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="2">Coding agents now come with settings that an administrator controls, and a project or user can’t loosen. If you give agents credentials, these files belong to the platform as much as network rules do. Other agents may have an equivalent. If yours has none, put the limit outside it, in the credentials and the network.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Set limits where teams can’t loosen them. <em>Set defaults where they can.</em></h2></div>
+  <aside class="notes" data-minutes="1">People confuse these two. A default is a gift: it saves work and you can change it. A limit is a cost that you accept for a reason. If you label a default as a limit, teams find a way round it, and then they stop trusting your real limits.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Exception</h2></div>
+  <div class="body"><div class="exhibit"><h3>Every limit needs a way out</h3><pre>control:  no-public-storage
+resource: website-files
+owner:    web-team
+reason:   static site, nothing private
+approved: platform on-call
+<mark>expires:  2027-03-31</mark></pre></div><ol class="steps"><li>Keep exceptions in a file, in review</li><li>Name one owner</li><li>Let the check fail when it expires</li></ol></div>
+  <aside class="notes" data-minutes="1.5">A real website needs public files. Without an exception path, people get a permanent hole punched for them by whoever has admin rights. The expiry date is the line that matters. An expired exception should fail the check, so that somebody has to look at it again. The entry is made up.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Introduce it without a revolt</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Watch</b><h3>Report only</h3><p>Count what would have failed. Fix false alarms.</p></li><li><b class="tag">Small</b><h3>One willing team</h3><p>Learn what the message should say.</p></li><li><b class="tag">Wide</b><h3>Then block</h3><p>Announce a date, and keep the exception path open.</p></li></ul><p class="source">Source: AWS Organizations and Azure Policy documentation</p></div>
+  <aside class="notes" data-minutes="1.5">Both clouds’ documentation gives this advice in different words: test with a small group before you attach a blocking policy to everything. AWS warns about locking people out of services they need. The number you learn while watching is also your argument for doing it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Someone will change it by hand</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">See</b><h3>Compare daily</h3><p>Does what’s running match the code?</p></li><li><b class="tag">Choose</b><h3>Revert or adopt</h3><p>Sometimes the change made by hand was right.</p></li><li><b class="tag">Record</b><h3>Use a pull request</h3><p>Both answers leave a trace.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">In the livestream, the code said port 80 and somebody had changed it to 801 by hand. An agent can spot that and open the pull request. Don’t let it decide which side is right, because the manual change might be tonight’s emergency fix.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>If one team needs it, <em>it isn’t a platform control yet.</em></h2><p class="source">Compare: Azure landing zone guidance on shared services</p></div>
+  <aside class="notes" data-minutes="1">The Azure landing zone guidance says something similar: centralize only what gives a clear benefit across workloads. Every central control has a queue behind it. Two or three teams asking for the same thing is a better signal than an architect predicting it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d centralize</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Control</th><th scope="col">How I see it</th><th scope="col">What weakens it</th></tr></thead><tbody><tr><th scope="row">Short-lived identity</th><td>First, before any policy</td><td>One shared admin account</td></tr><tr><th scope="row">A few hard limits</th><td>Ten that hold beat a hundred that don’t</td><td>No exception path</td></tr><tr><th scope="row">Approved patterns</th><td>Worth it if someone maintains them</td><td>Patterns that nobody updates</td></tr><tr><th scope="row">Agent instructions</th><td>Helpful, never the only control</td><td>Treating them as enforcement</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">For a small company with one team and one account, I’d skip the platform and turn on the cloud’s built-in rules.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">One rule, two gates.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">A policy file with three rules, a change an agent might write, and somebody who goes round the pipeline.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>policy.json, shortened</h3><pre>private-storage  storage
+  public_access must be false   DENY
+
+allowed-region   everything
+  eu-north or eu-west           DENY
+
+owner-tag        everything
+<mark>  must be present               AUDIT</mark></pre></div><ol class="steps"><li>Check the plan before it’s applied</li><li>Then skip the pipeline</li><li>Check again at the cloud’s door</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Run python3 platform_check.py in the demo folder. It’s a stand-in for a policy engine, written to show where a control runs. Point out that the owner tag only reports. A missing tag is annoying and it isn’t dangerous. Ask what the room expects to happen when someone skips the pipeline.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script printed</h3><pre>plan  invoices BLOCKED private-storage
+plan  orders   allowed
+plan  events   allowed (no owner)
+
+skipping the pipeline:
+  no runtime gate:  created, public
+<mark>  runtime gate:     BLOCKED</mark></pre></div><ol class="steps"><li>The plan check caught the public storage</li><li>The missing owner was noted</li><li>Only the runtime gate saw the shortcut</li></ol></div>
+  <aside class="notes" data-minutes="2.5">The output is shortened. The same policy file ran at both gates, so the rules can’t disagree. The line about the case with no runtime gate is printed by the script to describe what would happen. Nothing was created anywhere, because the demo has no cloud behind it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">One rule can serve two gates</th><td>How a real policy engine behaves</td></tr><tr><th scope="row">A pipeline check has a way round it</th><td>Every way round your pipeline</td></tr><tr><th scope="row">Reporting and blocking are separate choices</th><td>What a rule costs your teams</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Be fair about the limits. Real engines have delays, odd cases, and resource types that they don’t understand. Before you rely on one, try to create the thing that it should refuse, from a normal account, and see what comes back.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Pick one rule from your wiki</h3><pre>Rule:
+Do most teams need it?
+Is the answer always the same?
+Is a mistake hard to undo?
+Can a machine check it?
+<mark>Where is it enforced today?</mark></pre></div><ol class="steps"><li>Choose a rule people already agree on</li><li>Turn it on as report only</li><li>Try to break it from a normal account</li></ol></div>
+  <aside class="notes" data-minutes="1">The last line is the one that hurts. If the answer is that it’s written down, it isn’t enforced. One rule is enough for a first week.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Decide</h3><i>Today</i><p>Centralize what’s common, costly to undo, and the same for everyone.</p></li><li><h3>Check</h3><i>This week</i><p>Try to go round your pipeline with a normal account.</p></li><li><h3>Then</h3><i>Next</i><p>Give every hard limit an owner and an exception path.</p></li></ul></div>
+  <p class="ask">Which rule does every team in your company rebuild for itself?</p>
+  <aside class="notes" data-minutes="1">Three things to take away. If people remember one, make it the test for a real limit: it still holds when somebody goes round the pipeline.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which control would you take back out of the platform?</em></h2></div>
+  <aside class="notes" data-minutes="5">If nobody starts, ask the question on the slide, because everyone has one. Likely questions: does this slow teams down (count exceptions and waiting time), who writes the rules (the platform team with the people the rule protects), and should agents write policy (drafts yes, approval no).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report">DORA 2025 report, announcement</a></li><li><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, AI coding tool deleted a database, July 2025</a></li><li><a href="https://devblogs.microsoft.com/all-things-azure/platform-engineering-for-the-agentic-ai-era/">Platform engineering for the agentic AI era</a></li><li><a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html">AWS Organizations, Service control policies</a></li><li><a href="https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics">Azure Policy, effect basics</a></li><li><a href="https://learn.chatgpt.com/docs/enterprise/managed-configuration">Codex, Managed configuration</a></li><li><a href="https://code.claude.com/docs/en/managed-settings">Claude Code, Managed settings</a></li><li><a href="https://www.youtube.com/watch?v=Y7eEqp7-7Q8">Sandford and Lheureux, Platform Engineering Rewritten (recording)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the Edge Can’t Stop</title>
+<meta name="description" content="Which attacks to stop at the network edge, which checks only your own code can make, and why AI apps need token budgets as well as rate limits.">
+<meta property="og:title" content="What the Edge Can’t Stop">
+<meta property="og:description" content="Which attacks to stop at the network edge, which checks only your own code can make, and why AI apps need token budgets as well as rate limits.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/what-the-edge-cannot-stop/">
+  <meta property="og:url" content="https://raghib.io/talks/what-the-edge-cannot-stop/">
+  <meta property="og:image" content="https://raghib.io/talks/what-the-edge-cannot-stop/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/what-the-edge-cannot-stop/social.png">
+</head>
+<body data-footer="What the edge can’t stop">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Security, evaluation, and governance</p><h1>What the Edge Can’t Stop <em>Layer 7 security for AI apps</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Cloud with a pulse line"><path class="shape" d="M110 320C30 320 20 225 80 205C70 110 180 75 225 135C280 95 350 145 330 210C395 235 380 320 310 320Z"/><path class="ink" d="M95 245H155L185 185L220 285L245 245H305"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: a clear line between what to block at the edge and what your own code has to check, with a test for each side.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Edge jobs and app jobs <span>20 min</span></li><li class="live">Demo: four requests <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. Layer 7 means the web request itself: the address, the headers, and the body. The edge is whatever sees that request before your app does.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“We have a firewall in front of it.” <em>What does it know about your users?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">That’s the whole talk in one question. An edge filter sees a request. It doesn’t know who owns invoice 102, or what a normal day looks like for this customer. Keep that in mind.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Case one: only the edge could help</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">2023</b><h3>398 million requests a second</h3><p>A record attack, reported by Google in October 2023.</p></li><li><b class="tag">How</b><h3>A trick in HTTP/2</h3><p>Attackers opened and cancelled streams very quickly.</p></li><li><b class="tag">Stopped</b><h3>At the network edge</h3><p>Far away from any single application.</p></li></ul><p class="source">Source: Google Cloud blog, October 2023</p></div>
+  <aside class="notes" data-minutes="2">This was called Rapid Reset. Google, Cloudflare, and AWS all reported it. No application could have handled that, however well it was written. You need somebody with a very large network in front of you.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Case two: only the app could help</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">2022</b><h3>A phone company’s API</h3><p>Optus, in Australia, lost customer data through one.</p></li><li><b class="tag">Alleged</b><h3>A coding error</h3><p>The regulator says an access check could be bypassed.</p></li><li><b class="tag">Missed</b><h3>A forgotten address</h3><p>The main site was fixed. The unused API wasn’t.</p></li></ul><p class="source">Source: iTnews, June 2024, reporting the regulator’s claim</p></div>
+  <aside class="notes" data-minutes="2.5">These are the Australian regulator’s allegations in a court case, and Optus said it would defend it. The part to remember is that the requests could look normal. An edge filter looks for attacks, and an ordinary request for a customer record doesn’t look like one. The regulator says the same error had been found and fixed on the main site in 2021.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The edge judges the request. <em>The app judges the right to make it.</em></h2></div>
+  <aside class="notes" data-minutes="1">If you remember one sentence, take this one. Everything else in the talk sorts a problem to one side or the other.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What each side can see</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Edge</th><th scope="col">App</th></tr></thead><tbody><tr><th scope="row">Does this look like a known attack?</th><td>Yes</td><td>Poorly</td></tr><tr><th scope="row">Is this too much traffic?</th><td>Yes, from everywhere</td><td>Only what reaches it</td></tr><tr><th scope="row">Is this record theirs?</th><td>No</td><td>Yes</td></tr><tr><th scope="row">Is this answer safe to send?</th><td>Rarely</td><td>Yes</td></tr><tr><th scope="row">What will this prompt cost?</th><td>Roughly</td><td>Yes</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">Go down the rows. The edge is strong at the top and weak at the bottom. AI apps have more of their risk at the bottom. That’s why the app side needs more attention than it used to.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Edge jobs and app jobs</h2><p class="sub">Put each check where the knowledge is.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">First the edge, done well. Then what the app has to do. Then the part that’s new with AI.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two checkpoints, different questions</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A request passes the edge, which stops floods and known attacks, then the app, which checks identity, ownership, and budget, and then reaches the model."><rect class="node" x="10" y="190" width="169" height="120" rx="10"/><text x="94" y="260">Request</text><rect class="node" x="521" y="190" width="150" height="120" rx="10"/><text x="596" y="260">Edge</text><rect class="node hot" x="1012" y="190" width="150" height="120" rx="10"/><text class="on-hot" x="1087" y="260">App</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Model</text><path class="wire" d="M179 250H517"/><path class="wire" d="M671 250H1008"/><path class="wire" d="M1162 250H1500"/><path class="wire stop" d="M596 310V430"/><text class="small" x="596" y="475">Floods and known attacks</text><path class="wire stop" d="M1087 310V430"/><text class="small" x="1087" y="475">Not yours, or over budget</text></svg></div>
+  <aside class="notes" data-minutes="2">The edge drops floods and known attack strings, and it’s cheap because your app never runs. The app checks who is asking, whether the record is theirs, and what’s left of their budget. The model comes last. Nothing should reach it that failed an earlier check, because every call costs money.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Give the edge these jobs</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Job</th><th scope="col">Start with</th><th scope="col">Watch out</th></tr></thead><tbody><tr><th scope="row">Floods</th><td>The provider’s flood protection</td><td>It needs time to learn normal traffic</td></tr><tr><th scope="row">Known attacks</th><td>A managed rule set</td><td>It will block some real users</td></tr><tr><th scope="row">Bots</th><td>Block the bad, allow the good</td><td>Your own agents are bots too</td></tr><tr><th scope="row">Bursts</th><td>A limit per client</td><td>An attacker can use many addresses</td></tr></tbody></table><p class="source">Example: Azure Front Door documentation, HTTP DDoS rule set</p></div>
+  <aside class="notes" data-minutes="2">This works the same on Azure, AWS, Cloudflare, or an open source filter with the OWASP Core Rule Set. The first row is a real limit: Azure’s adaptive rules, for instance, need traffic on at least half of the past seven days before they act. The third row is new. If your customers use agents, a strict bot rule will block paying users.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Mistake</h2></div>
+  <div class="body"><div class="exhibit"><h3>A real comment, blocked</h3><pre>POST /api/feedback
+comment="1=1"
+
+rule    SQL injection
+<mark>matched PostParamValue:comment</mark>action  Block</pre><p class="source">Adapted from Azure Front Door docs, Tune WAF</p></div><ol class="steps"><li>Start by logging, not blocking</li><li>Allow this one field for this one rule</li><li>Then switch blocking on</li></ol></div>
+  <aside class="notes" data-minutes="2">This example is adapted from the Azure tuning guide. A person writes 1=1 in a comment box and a rule thinks it’s an attack. The wrong fix is to turn the rule off everywhere. The right one is a narrow exception. The OWASP Core Rule Set has the same problem and the same cure, and its stricter levels give you more false alarms.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>How people get past the edge</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Around</b><h3>Straight to the server</h3><p>If your origin is public, attackers skip the filter.</p></li><li><b class="tag">Beyond</b><h3>A very large body</h3><p>Filters read only the first part of a request.</p></li><li><b class="tag">Forgotten</b><h3>An old address</h3><p>Nobody put the old API behind the filter.</p></li></ul><p class="source">Source: Azure Front Door and AWS WAF documentation</p></div>
+  <aside class="notes" data-minutes="2">Check all three. For the first, let your server accept only traffic from your edge. Azure’s guidance adds a check that the request came through your own profile, because other customers share the same addresses. For the second, AWS documents a default limit of 8 or 16 kilobytes depending on the service, and you choose what happens above it. Prompts with documents pass that easily.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A prompt is a request body <em>with no normal shape.</em></h2></div>
+  <aside class="notes" data-minutes="1">This is where AI apps are different. A form field has a pattern. A prompt can be any length, in any language, and it can hold code or SQL for good reasons. Pattern rules have less to hold on to, so more of the work moves into the app.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four checks the app must own</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Check</th><th scope="col">Ask</th><th scope="col">If it fails</th></tr></thead><tbody><tr><th scope="row">Identity</th><td>Who is this, really?</td><td>Sign in again</td></tr><tr><th scope="row">Ownership</th><td>Is this record theirs?</td><td>Say it wasn’t found</td></tr><tr><th scope="row">Budget</th><td>Can they afford this call?</td><td>Say when it resets</td></tr><tr><th scope="row">Output</th><td>Is it safe to show or run?</td><td>Show plain text</td></tr></tbody></table><p class="source">Source: OWASP Top 10:2025, A01</p></div>
+  <aside class="notes" data-minutes="2">OWASP’s 2025 list has broken access control in first place, and says it only works when it’s done in trusted server-side code. That’s the second row. The last row is for AI apps: treat what the model writes like input from a stranger, before you render it, run it, or send it to a tool.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Count tokens, not requests</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Same</b><h3>One request each</h3><p>A greeting and a 90,000-token document look alike.</p></li><li><b class="tag">Cost</b><h3>Very different bills</h3><p>A rate limit per request treats them the same.</p></li><li><b class="tag">Limit</b><h3>A budget per user</h3><p>Tokens per day, checked before the call.</p></li></ul><p class="source">Source: OWASP LLM10:2025; Cloudflare documentation</p></div>
+  <aside class="notes" data-minutes="2">OWASP calls the attack denial of wallet. The attacker doesn’t take you offline. They run up your bill. A limit of ten requests a minute doesn’t help if each one is huge. Some edge products can now estimate prompt tokens. Cloudflare’s does, and its documentation says the count is approximate and covers only the input, so keep the real budget in your app.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Budget</h2></div>
+  <div class="body"><div class="exhibit"><h3>Check before you pay</h3><pre>limit = 10_000  # per user, per day
+need = count(prompt) + max_output
+<mark>if used(user) + need &gt; limit:
+    return 429, "Resets at 00:00"</mark>reserve(user, need)
+answer = call_model(prompt)
+settle(user, answer.usage)</pre></div><ol class="steps"><li>Reserve before the call</li><li>Correct it after the call</li><li>Tell the user when it resets</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The order matters. If you count only afterwards, ten requests sent at once will all pass. Reserve the worst case, then put back what wasn’t used. The numbers are examples and the function names are made up.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Buy</b><h3>The edge</h3><p>I wouldn’t build flood protection. Few of us have the network.</p></li><li><b class="tag">Build</b><h3>The ownership check</h3><p>Nobody else knows who owns what.</p></li><li><b class="tag">Doubt</b><h3>Prompt filters</h3><p>Useful as a signal. I wouldn’t rely on one alone.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The trade-off on the first is that you depend on a provider and pay for it. On the third, a filter that looks for bad prompts will miss new wording and annoy some real users. I’d log what it finds and keep the hard limits elsewhere.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where would you put it?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Problem</th><th scope="col">Edge or app?</th></tr></thead><tbody><tr><th scope="row">A login page gets 5,000 tries a minute</th><td>Edge, and a limit per account in the app</td></tr><tr><th scope="row">A user changes an ID in the address</th><td>App</td></tr><tr><th scope="row">A bot copies your public pages</th><td>Edge</td></tr><tr><th scope="row">An agent loops and calls the model all night</th><td>App</td></tr><tr><th scope="row">An answer contains a link to a strange site</th><td>App</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="3">Do this with the room. Read the left side, ask for hands, and then discuss the answer. The first one needs both, which is a good moment to say that this isn’t a contest. The fourth one surprises people, because nobody is attacking.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Four requests, two set-ups</h3><pre>1  an attack string
+2  an honest comment with 1=1
+3  someone else's invoice
+4  a 90,000-token prompt
+
+<mark>Which ones reach the app?</mark></pre></div><ol class="steps"><li>Vote on each request</li><li>Run it with the edge only</li><li>Then add the app’s checks</li></ol></div>
+  <aside class="notes" data-minutes="2">Run python3 edge_and_app.py. The filter in the script is a toy with two patterns, not a real product, so don’t judge any product by it. It’s there to show which kind of problem each side can see.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script printed</h3><pre>         edge only     with app
+attack   403 at edge   403 at edge
+comment  403 at edge   403 at edge
+<mark>invoice  200 (theirs)  404</mark>costly   200 answer    429</pre><p class="source">Measured with demo/edge_and_app.py, a toy filter</p></div><ol class="steps"><li>The edge stopped the attack</li><li>It also stopped an honest user</li><li>The app caught the other two</li></ol></div>
+  <aside class="notes" data-minutes="3">Row three is the case that matters. The edge saw a perfect request and let another customer’s invoice out. Row two is a cost of the edge, and it’s still blocked in both columns because we didn’t add an exception. Ask someone to say how they’d fix it. The table is shortened to fit.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Each side is blind to some problems</th><td>How well any real product detects attacks</td></tr><tr><th scope="row">A valid request can still be theft</th><td>That a 404 is right for every app</td></tr><tr><th scope="row">Request limits miss costly prompts</th><td>What your budget should be</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="3">Take questions here. If someone sells or runs one of these products, invite them to say what the toy gets wrong. A real rule set scores many signals and is much better than two patterns. It still can’t know who owns the invoice.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Three checks on your own app</h3><pre>1. Call your server directly,
+   skipping the edge
+2. Ask for another test user's ID
+3. Send your longest prompt
+
+<mark>Which of these worked?</mark></pre></div><ol class="steps"><li>Only test systems you own</li><li>Use two test accounts</li><li>Fix the second one first</li></ol></div>
+  <aside class="notes" data-minutes="1">Each takes a few minutes. If number two works, stop and fix that before anything else, because no edge product will save you from it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Buy the edge. Build the checks that need to know your customers.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Put each check where the knowledge is, and close the way round.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Change one ID in a request and see what comes back.</p></li></ul></div>
+  <p class="ask">Which of your checks exists only at the edge?</p>
+  <aside class="notes" data-minutes="1">Give people a moment. Anything on that list is one missed address away from not existing.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What would you move from the edge into the app?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is whether an AI gateway counts as edge or app. It depends on what it knows. If it knows the user and the budget, it can do app jobs. Another is internal apps: they need less flood protection and exactly the same ownership checks.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://cloud.google.com/blog/products/identity-security/google-cloud-mitigated-largest-ddos-attack-peaking-above-398-million-rps">Google Cloud, Attack peaking above 398 million rps</a></li><li><a href="https://www.itnews.com.au/news/optus-breach-allegedly-enabled-by-access-control-coding-error-608985">iTnews, Optus breach and access control error</a></li><li><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP Top 10:2025, Broken Access Control</a></li><li><a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/">OWASP, LLM10:2025 Unbounded Consumption</a></li><li><a href="https://coreruleset.org/faq/">OWASP Core Rule Set, FAQ</a></li><li><a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-tuning">Azure Front Door docs, Tune WAF</a></li><li><a href="https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-setting-body-inspection-limit.html">AWS WAF docs, Body inspection limits</a></li><li><a href="https://developers.cloudflare.com/waf/detections/ai-security-for-apps/token-counting">Cloudflare docs, Token counting</a></li><li><a href="https://www.youtube.com/watch?v=U90BuvzchME">Reactor recording, Layer 7 Security Essentials</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

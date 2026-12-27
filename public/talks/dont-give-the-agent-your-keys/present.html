@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don’t Give the Agent Your Keys</title>
+<meta name="description" content="How to give an agent its own identity and a short-lived pass for each call, so you can tell who did what and stop one agent alone.">
+<meta property="og:title" content="Don’t Give the Agent Your Keys">
+<meta property="og:description" content="How to give an agent its own identity and a short-lived pass for each call, so you can tell who did what and stop one agent alone.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/dont-give-the-agent-your-keys/">
+  <meta property="og:url" content="https://raghib.io/talks/dont-give-the-agent-your-keys/">
+  <meta property="og:image" content="https://raghib.io/talks/dont-give-the-agent-your-keys/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/dont-give-the-agent-your-keys/social.png">
+</head>
+<body data-footer="Don’t Give the Agent Your Keys">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agent security</p>
+    <h1>Don’t Give the Agent Your Keys <em>Its own name, and a pass for each call</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Shield with a check mark"><path class="shape" d="M200 20L370 70V200C370 300 290 360 200 390C110 360 30 300 30 200V70Z"/><path class="ink" d="M120 200L180 260L290 140"/></svg>
+  <aside class="notes" data-minutes="1">The promise: by the end, people can look at any agent and say whose access it is using, and they know how to replace a copied key with something that names the agent and runs out. The idea is the same with any vendor.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>A name and a pass <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo a thief, an agent, and a customer all use the same key, and the log can’t tell them apart. Then we fix that.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The log says Alice did it. <em>Was it Alice, or her agent?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Imagine a refund that nobody can explain. The log says it was Alice. Alice says she never touched it. She gave an agent her access key last month. Both can be telling the truth. Ask the room: who here has an agent that runs with their own login right now? Most coding agents on a laptop do.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What we usually hand over</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Copied</b><h3>A key in a settings file</h3><p>Works from anywhere, until someone cancels it.</p></li><li><b class="tag">Borrowed</b><h3>Your own login</h3><p>The agent can do everything you can do.</p></li><li><b class="tag">Shared</b><h3>One account for all</h3><p>Ten agents look like one in the log.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">These are the three easy ways to connect an agent, and all of them work on the first day. That is why they are popular. The problem shows up later, when something goes wrong and you want to know who did it, or want to stop one agent and not the others.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A real case: the stolen chat tokens</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Access</b><h3>A chat tool had tokens</h3><p>Customers had connected Drift to their Salesforce data.</p></li><li><b class="tag">Theft</b><h3>Someone else used them</h3><p>Data was exported between 8 and 18 August 2025.</p></li><li><b class="tag">Goal</b><h3>They looked for more keys</h3><p>Cloud keys, passwords, and database tokens.</p></li></ul><p class="source">Source: Google Threat Intelligence Group, August 2025</p></div>
+  <aside class="notes" data-minutes="2">Drift is a sales chat product owned by Salesloft. Google’s threat team described what happened. An attacker got the tokens that customers had given to Drift, and used them to export data from many companies’ Salesforce accounts. To Salesforce, the requests carried valid tokens. On 20 August, the vendors revoked every one of them at once. This wasn’t an agent going wrong. It shows what a long-lived token does when somebody else is holding it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>24,008 secrets were found <em>in public MCP settings files</em></h2><p class="source">Source: GitGuardian, The State of Secrets Sprawl 2026</p></div>
+  <aside class="notes" data-minutes="1">MCP is a common way to connect agents to tools. GitGuardian scanned public GitHub for 2025 and found this many different secrets in its settings files. 2,117 of them were confirmed to still work. They sell secret scanning, so they have a reason to report this. But the pattern is easy to believe: a setup guide says “paste your key here”, and the file ends up in the repository.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Old keys don’t die by themselves. <em>64% from 2022 still worked in 2026</em></h2><p class="source">Source: GitGuardian, The State of Secrets Sprawl 2026</p></div>
+  <aside class="notes" data-minutes="1">The same report went back to secrets that were confirmed valid in 2022. In January 2026, more than 64 percent still worked. So leaking a key isn’t a bad day. It is a bad four years, unless somebody notices. The rest of this talk is about keys that die on their own.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>A name and a pass</h2><p class="sub">Who is asking, for whom, and to do what.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Two ideas. Give the agent a name of its own. Then give it a pass for one job, not a key for everything.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two ways to act for someone</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Pretend</b><h3>The agent becomes Alice</h3><p>Services can’t see that an agent is there.</p></li><li><b class="tag">Represent</b><h3>The agent acts for Alice</h3><p>Both names travel with every request.</p></li></ul><p class="source">Source: IETF, RFC 8693, section 1.1. The parcel comparison is mine.</p></div>
+  <aside class="notes" data-minutes="2">The standard for swapping tokens, RFC 8693, separates these two. It calls the first impersonation and the second delegation. With delegation, the agent keeps its own identity while acting for someone else. Think of someone collecting a parcel for you. They show their own ID and your note. They don’t wear a mask of your face.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>One pass</h2></div>
+  <div class="body"><div class="exhibit"><h3>What is inside</h3><pre>{ "sub": "alice",
+<mark>  "act": "helper",</mark>  "aud": "orders",
+  "scope": "orders:read",
+  "exp": 60 }</pre><p class="source">Based on RFC 8693. Simplified.</p></div><ol class="steps"><li>sub: who it is for</li><li>act: who is really asking</li><li>aud and scope: where, and to do what</li><li>exp: when it stops working</li></ol></div>
+  <aside class="notes" data-minutes="2.5">This is a simplified version of the pass in the demo. In the standard, act is an object, and exp is a date and not a number of seconds. The highlighted line is the one that most setups are missing. With it, the log can say “Alice, through helper”. Without it, we are back to the argument about who did the refund.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Swap, don’t pass along</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A user signs in to the agent. The agent asks a pass office for a pass for one service. The service checks the pass. The user’s own token never goes to the service."><rect class="node" x="10" y="220" width="220" height="120" rx="10"/><text x="120" y="290">Alice</text><rect class="node" x="380" y="220" width="240" height="120" rx="10"/><text x="500" y="290">Agent</text><rect class="node hot" x="800" y="60" width="330" height="120" rx="10"/><text class="on-hot" x="965" y="130">Pass office</text><rect class="node" x="1400" y="220" width="250" height="120" rx="10"/><text x="1525" y="290">Orders</text><path class="wire" d="M230 280H376"/><path class="wire" d="M500 220V120H796"/><path class="wire" d="M1130 120H1525V216"/><path class="wire stop" d="M620 280H1396"/><text class="small" x="1010" y="325">Never send Alice’s own token along</text></svg></div>
+  <aside class="notes" data-minutes="2.5">Follow the arrows. Alice signs in to the agent. The agent doesn’t send Alice’s token on to the order service. It takes it to the pass office, proves its own name, and gets a new pass that works only for orders. The pass office is your identity provider. In the real flow the pass goes back to the agent first, and the agent sends it on. I left that out to keep the picture simple.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“The MCP server MUST NOT pass through <em>the token it received”</em></h2><p class="source">Source: Model Context Protocol, Authorization security considerations, July 2026</p></div>
+  <aside class="notes" data-minutes="1.5">That is from the authorization part of the MCP specification. The full sentence ends with “from the MCP client”. A server must also reject tokens that weren’t made for it. The reason is a problem called the confused deputy: a helper with real power is tricked into using it for the wrong person. If every service accepts the same token, then any one of them can use it at all the others.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three limits on a pass</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Where</b><h3>One service</h3><p>A pass for orders is useless at refunds.</p></li><li><b class="tag">What</b><h3>One kind of action</h3><p>Reading doesn’t include writing.</p></li><li><b class="tag">When</b><h3>Minutes, not months</h3><p>A stolen pass is soon worth nothing.</p></li></ul><p class="source">Source: OWASP Top 10 for Agentic Applications 2026, ASI03</p></div>
+  <aside class="notes" data-minutes="1.5">Each limit answers a different accident. If the wrong service gets the pass, the first limit helps. If the agent gets a strange idea, the second does. If the pass leaks into a log file, the third does. OWASP’s list for agents says the same: short-lived, narrow tokens, one for each task.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Whose access should it use?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The job</th><th scope="col">Use</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">Answer a customer’s question</th><td>The customer, through the agent</td><td>They only see their own data</td></tr><tr><th scope="row">Tidy up files every night</th><td>The agent alone</td><td>No person is present</td></tr><tr><th scope="row">Read a public page</th><td>Nobody</td><td>Don’t send an identity at all</td></tr><tr><th scope="row">Approve a payment</th><td>A person, right now</td><td>Yesterday’s yes doesn’t count</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">Not every call is on behalf of someone. A nightly job has no user, so it should run as itself, with its own small set of rights. The mistake to look for is the first row done with the second row’s answer: the agent reads the database as itself, sees everything, and then has to remember not to tell. That is asking the model to be the lock.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>If the agent can see every order, <em>the prompt is your only lock</em></h2><p class="source">My view.</p></div>
+  <aside class="notes" data-minutes="1.5">This is the case I would check first in any customer-facing agent. The agent has one strong login. The instruction says to only show this customer’s orders. A clever message, or a simple mistake, and it shows somebody else’s. If the pass names the customer, the order service says no, whatever the model was talked into.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same idea from four vendors</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Product</th><th scope="col">The agent’s own name</th><th scope="col">Acting for a user</th></tr></thead><tbody><tr><th scope="row">AWS AgentCore</th><td>An identity for the agent</td><td>Swaps the user’s token for each service</td></tr><tr><th scope="row">Google Agent Identity</th><td>One for each agent, not shared</td><td>User consent, kept by a manager</td></tr><tr><th scope="row">Microsoft Entra Agent ID</th><td>An agent identity</td><td>Swaps the user’s token</td></tr><tr><th scope="row">Okta</th><td>An entry with an owner</td><td>A short grant for one service</td></tr></tbody></table><p class="source">Sources: AWS, Google Cloud, Microsoft Entra, and Okta documentation</p></div>
+  <aside class="notes" data-minutes="2">I read these four sets of docs in December 2026. The words differ, but the shape is the same: the agent has a name, and the user’s token is swapped and not forwarded. Details matter when you choose. Google ties its tokens to a certificate, so a copied one doesn’t work elsewhere. Some of these are new, so check what is released before you build on it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When the service only takes a key</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Hide</b><h3>Keep it out of the agent</h3><p>A proxy adds the key on the way out.</p></li><li><b class="tag">Shrink</b><h3>Make the key small</h3><p>Read-only, one project, one purpose.</p></li><li><b class="tag">Change</b><h3>Replace it on a schedule</h3><p>Practise once, before you have to.</p></li></ul><p class="source">Source: Docker, Sandboxes, Isolation layers, for the proxy. The order is my view.</p></div>
+  <aside class="notes" data-minutes="2">Many services still offer only a plain key. You can improve that today. Put a small proxy between the agent and the service. The agent calls the proxy, and the proxy adds the key. The agent never sees it, so it can’t print it or be tricked into sending it. Docker’s sandboxes work this way: the docs say the stored key stays outside. The agent can still misuse the service while it is connected, so the key should be small too.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a pass can’t fix</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Allowed</b><h3>A bad idea within the rules</h3><p>It may read orders, and read the wrong ones.</p></li><li><b class="tag">Inside</b><h3>A leak through the answer</h3><p>It can still repeat what it was shown.</p></li><li><b class="tag">Chain</b><h3>Agents that call agents</h3><p>Each step needs a smaller pass, not the same one.</p></li></ul><p class="source">Source: RFC 8693, section 4.1, and OWASP ASI03, for the chain</p></div>
+  <aside class="notes" data-minutes="1.5">I don’t want to oversell this. An agent with a perfect pass can still make a poor decision with it. A pass limits how far a mistake can go, and tells you afterwards who made it. For the chain: the standard lets you record each agent that took part. If a small agent asks a powerful one for help, the powerful one shouldn’t lend out its own rights.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>One order service, three callers</h3><pre>alice      key-of-alice
+her agent  key-of-alice
+a thief    key-of-alice
+<mark>all three:  log: alice</mark></pre></div><ol class="steps"><li>All use the same key</li><li>The log shows one name</li><li>Then we give the agent a pass</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The file is demo/agent_pass.py. It uses only the standard library, and all the names are made up. No model is needed. The question here is what the service can know about a request, and that doesn’t depend on how clever the agent is.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Run it</h2></div>
+  <div class="body"><div class="exhibit"><h3>python agent_pass.py</h3><pre>read A17 for alice
+<mark>  log: alice via helper</mark>use it for refunds   refused
+bob wants alice’s    refused
+edit the name        refused
+61 seconds later     refused</pre></div><ol class="steps"><li>Now the log has both names</li><li>A pass for orders fails at refunds</li><li>Bob gets his own rights, not Alice’s</li></ol></div>
+  <aside class="notes" data-minutes="3">Shortened to fit; the real output has more. Ask the room to guess each line first. The Bob line is the important one. Bob uses the same agent, and asks for Alice’s order. The agent can’t help him, because the pass says Bob. Nobody had to write that in a prompt. I ran this on 27 December 2026.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Turn it off</h2></div>
+  <div class="body"><div class="exhibit"><h3>The end of the same run</h3><pre>switch the agent off
+<mark>ask again: agent is switched off</mark>alice’s own login: ok</pre></div><ol class="steps"><li>Stop one agent</li><li>Alice keeps working</li><li>With one shared key, you’d stop both</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This is the part I’d show to whoever is on call. With a shared key, stopping the agent means changing Alice’s key, and everything else that uses it breaks. With its own name, you turn off one line in a list. Passes it already has keep working until they run out, which is a good reason to keep them short.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Both names in the log</th><td>You can tell who asked</td><td>That anyone reads the log</td></tr><tr><th scope="row">A pass refused elsewhere</th><td>A leak has a small reach</td><td>How to keep the signing key safe</td></tr><tr><th scope="row">Bob refused</th><td>The service is the lock</td><td>That the agent chose well</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">The demo signs its passes with a secret written in the file. Don’t copy that part. In real life, use an identity provider that you already trust. My reason for building this by hand is that you can see there is no magic in it: five fields and a signature.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: where I’d start</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">If you have</th><th scope="col">Do this first</th><th scope="col">Later</th></tr></thead><tbody><tr><th scope="row">Keys in settings files</th><td>Move them out, then replace them</td><td>Swap to short passes</td></tr><tr><th scope="row">One account for all agents</th><td>One name for each agent</td><td>Rights for each agent</td></tr><tr><th scope="row">An agent for customers</th><td>Send the customer’s name along</td><td>Check it in every service</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">I wouldn’t start by buying anything. Giving each agent its own name is the cheapest step, and every other step needs it. If you do only one thing for a customer-facing agent, do the last row, because that is where a mistake reaches somebody else’s data.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Pick one agent and ask</h3><pre>Whose name is in the log?
+Where is its key stored?
+When does the key run out?
+<mark>Can you stop only this agent?</mark></pre></div><ol class="steps"><li>Answer from the system, not memory</li><li>Fix the first “I don’t know”</li><li>Then try the off switch</li></ol></div>
+  <aside class="notes" data-minutes="1">The highlighted question is the test. Actually try it, in a test environment, with somebody watching the rest of the system. If something else breaks, you have found a shared key.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Every agent gets its own name and an owner, like a new colleague.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Swap tokens for each service. Never pass the user’s token along.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Use one service’s pass at another. It should be refused.</p></li></ul></div>
+  <p class="ask">If your agent did something wrong today, whose name would be in the log?</p>
+  <aside class="notes" data-minutes="1">Leave the question on the screen while people think. It is the same question we started with, and now they know what a good answer looks like.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Whose name would be in your log?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question is whether this slows everything down. A pass can be reused for its few minutes, so it is one extra call now and then. Another is about agents on a laptop that use your own login. Start with a separate, smaller login for the agent, even if you create it by hand.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift">Google Threat Intelligence, Salesloft Drift data theft</a></li><li><a href="https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/">GitGuardian, The State of Secrets Sprawl 2026</a></li><li><a href="https://datatracker.ietf.org/doc/html/rfc8693">IETF, RFC 8693, OAuth 2.0 Token Exchange</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations">Model Context Protocol, Authorization security considerations</a></li><li><a href="https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/">OWASP, ASI03 Identity and Privilege Abuse</a></li><li><a href="https://aws.amazon.com/blogs/machine-learning/implement-on-behalf-of-token-exchange-for-multi-tenant-agents-with-amazon-bedrock-agentcore-gateway/">AWS, On-behalf-of token exchange with AgentCore</a></li><li><a href="https://docs.cloud.google.com/iam/docs/agent-identity-overview">Google Cloud docs, Agent Identity overview</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://learn.microsoft.com/en-us/entra/agent-id/agent-on-behalf-of-oauth-flow">Microsoft Entra docs, Agent on-behalf-of flow</a></li><li><a href="https://www.okta.com/blog/ai/okta-amazon-bedrock-agentcore-security/">Okta, The agent is not the user</a></li><li><a href="https://docs.docker.com/ai/sandboxes/security/isolation/">Docker docs, Sandboxes, Isolation layers</a></li><li><a href="https://www.youtube.com/watch?v=YqJ4asgj1R8">AI Engineer talk that prompted this one: Stop Giving Your AI Agents API Keys</a></li><li><a href="https://www.youtube.com/watch?v=58ulJViGFgU">AI Engineer talk: Agent Auth 101</a></li><li><a href="https://www.youtube.com/watch?v=ZUZVNKFSmTM">AI Engineer talk: How Many Credentials? Zero</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

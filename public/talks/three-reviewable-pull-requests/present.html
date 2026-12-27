@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Reviewable Pull Requests</title>
+<meta name="description" content="How to turn one huge agent-written change into three that a person can check, and when not to bother.">
+<meta property="og:title" content="Three Reviewable Pull Requests">
+<meta property="og:description" content="How to turn one huge agent-written change into three that a person can check, and when not to bother.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/three-reviewable-pull-requests/">
+  <meta property="og:url" content="https://raghib.io/talks/three-reviewable-pull-requests/">
+  <meta property="og:image" content="https://raghib.io/talks/three-reviewable-pull-requests/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/three-reviewable-pull-requests/social.png">
+</head>
+<body data-footer="Three pull requests">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Software delivery</p><h1>Three Reviewable Pull Requests <em>Instead of one rewrite nobody can read</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch line"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: a way to split a big agent-written change into three, where each one asks the reviewer a single question. I’ll also show a case where one enormous change worked, so we know when the advice doesn’t apply.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Pin, reshape, change <span>22 min</span></li><li class="live">Demo <span>7 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo makes one tangled change in a real Git repository, splits it, and finds a bug that nobody had noticed.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The agent finished the rewrite. <em>Now somebody has to read it.</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask people what the largest pull request they approved this year was. Then ask how much of it they read. You’ll get a laugh, and that laugh is the problem. The writing got faster. The reading didn’t.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>13,000 lines, and nobody to read them</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Size</b><h3>No reviewer stepped up</h3><p>It added debugging support to the OCaml compiler.</p></li><li><b class="tag">Order</b><h3>No design talk first</h3><p>Maintainers saw it when it was finished.</p></li><li><b class="tag">Cost</b><h3>It stays with them</h3><p>They maintain it long after the author moves on.</p></li></ul><p class="source">Source: ocaml/ocaml pull request 14369, November 2025</p></div>
+  <aside class="notes" data-minutes="2">This was November 2025. The author said openly that AI wrote all of it, and may have done careful work. A maintainer closed it, because with nobody willing to review it there was no chance of merging. Copyright was a concern too. Whether the code was good never became the question. It couldn’t be answered at a price anyone wanted to pay.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What research says about size</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Study</th><th scope="col">What it found</th></tr></thead><tbody><tr><th scope="row">One team at Cisco, by SmartBear</th><td>Review at most 200 to 400 lines at a time</td></tr><tr><th scope="row">33,596 agent pull requests</th><td>Rejected ones were larger. A small effect</td></tr><tr><th scope="row">826,259 pull requests</th><td>Size barely predicts time to merge</td></tr><tr><th scope="row">3,691 agent patches</th><td>Mixed-in refactoring: 21%, and 37% for people</td></tr></tbody></table><p class="source">Source: SmartBear, arXiv 2601.15195, arXiv 2203.05045, arXiv 2605.22526</p></div>
+  <aside class="notes" data-minutes="2.5">You’d expect this slide to say that small pull requests win. It’s more mixed than that. The first is old, from a company that sells review software, and it’s about finding defects. The third says small changes don’t merge much sooner, so don’t promise your manager speed. The last is a surprise: agents mixed refactoring into fixes less often than people did. The good reason for splitting is that a reviewer can understand it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Small isn’t the goal. <em>One question per pull request is.</em></h2></div>
+  <aside class="notes" data-minutes="1">Google’s public guide for its engineers says it well: one self-contained change. It calls 100 lines usually reasonable, and 1,000 usually too large, and then says it depends. A thousand lines of one renamed function are easy to review. Sixty lines that rename, fix, and add a feature are not.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A rewrite asks three at once</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Then</b><h3>What did it do before?</h3><p>Nobody wrote it down.</p></li><li><b class="tag">Same</b><h3>Is that still true?</h3><p>Moved code hides changed code.</p></li><li><b class="tag">New</b><h3>Is the new part right?</h3><p>This is the one you wanted to discuss.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">When all three are in one pull request, the reviewer has to answer them together, and usually answers none. So the talk is simply this: give each question its own pull request, in this order.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Pin, reshape, change</h2><p class="sub">Three pull requests, each with one claim you can check.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. First the shape, then each of the three, then how to do it with an agent and with your code host.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One tangle becomes three steps</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A tangled change is replaced by three pull requests. The first pins today’s behaviour, the second reshapes the code without changing behaviour, and the third makes the change that was asked for."><rect class="node" x="10" y="190" width="152" height="120" rx="10"/><text x="86" y="260">Tangle</text><text class="small" x="86" y="365">All at once</text><rect class="node" x="363" y="190" width="150" height="120" rx="10"/><text x="438" y="260">1 Pin</text><text class="small" x="438" y="365">Only tests</text><rect class="node hot" x="714" y="190" width="203" height="120" rx="10"/><text class="on-hot" x="815" y="260">2 Reshape</text><text class="small" x="815" y="365">Nothing changes</text><rect class="node" x="1117" y="190" width="186" height="120" rx="10"/><text x="1210" y="260">3 Change</text><text class="small" x="1210" y="365">Only what’s new</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Done</text><text class="small" x="1579" y="365">Same feature</text><path class="wire" d="M162 250H359"/><path class="wire" d="M513 250H710"/><path class="wire" d="M917 250H1113"/><path class="wire" d="M1303 250H1500"/></svg></div>
+  <aside class="notes" data-minutes="2">The middle one is highlighted because that’s where most of the lines are, and where the surprises hide. The order is important. Without the first, the claim in the second can’t be checked. Without the second, the third is buried.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Each one makes a claim</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Pull request</th><th scope="col">It claims</th><th scope="col">The reviewer checks</th></tr></thead><tbody><tr><th scope="row">1 Pin</th><td>This is what the code does today</td><td>Are these the cases that matter?</td></tr><tr><th scope="row">2 Reshape</th><td>Nothing changes for anyone</td><td>Tests from 1 untouched, and passing</td></tr><tr><th scope="row">3 Change</th><td>Only this is new</td><td>Is it what we asked for?</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Put the claim in the title, in plain words. A reviewer can disagree with a claim. It’s hard to disagree with “refactoring and improvements”. Different people can take different rows: someone who knows the business for the first and third, and someone who knows the code for the second.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>One: pin what it does today</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Only tests</b><h3>No other file changes</h3><p>So it’s safe to merge right away.</p></li><li><b class="tag">Quirks too</b><h3>Even what looks wrong</h3><p>Mark it, and leave it alone.</p></li><li><b class="tag">Real cases</b><h3>From logs or a bug list</h3><p>Not only the ones an agent thinks of.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Agents do this well, and it’s worth merging even if you stop here. Ask for the cases where rounding, dates, empty lists, or missing values matter. The reviewer’s job is to say which cases are missing. That’s a conversation about the business, and it takes ten minutes.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two: reshape, and change nothing</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Claim</b><h3>Same answers, new shape</h3><p>The tests from the first one aren’t edited.</p></li><li><b class="tag">Big is fine</b><h3>Moves are dull to read</h3><p>And that’s how it should be.</p></li><li><b class="tag">Stop</b><h3>If a pinned test fails</h3><p>You’ve found a change nobody announced.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">This is where a thousand lines can be acceptable, because the reviewer isn’t checking each line alone. They’re checking a claim, with tests that were agreed yesterday. If a pinned test has to change, it doesn’t belong here. Take it out and give it its own pull request.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three: the change you wanted</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Small</b><h3>Now it’s easy to see</h3><p>The new shape makes room for it.</p></li><li><b class="tag">Tested</b><h3>It brings its own test</h3><p>One that failed before.</p></li><li><b class="tag">Alone</b><h3>Easy to undo</h3><p>Going back doesn’t undo the cleanup.</p></li></ul></div>
+  <aside class="notes" data-minutes="1">This is the one that people should spend their time on, and it’s usually the smallest. If something goes wrong in production, you can take out this one and keep the other two.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>You can skim the second one <em>only because the first one exists.</em></h2></div>
+  <aside class="notes" data-minutes="1">If somebody asks why they should write tests for old code before touching it, this is the answer. The first pull request is what buys you a fast review of the second. Skip it, and you’re back to reading every line, or pretending to.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Ask</h2></div>
+  <div class="body"><div class="exhibit"><h3>Get the plan before any code</h3><pre>We want discounts on quotes.
+The code needs a cleanup first.
+
+<mark>Plan three pull requests.</mark>For each: its claim in one line, the
+files, and how I can check it.
+Write no code until I agree.</pre></div><ol class="steps"><li>Read the claims, not the plan’s length</li><li>Is anything in two of them?</li><li>Then build them one at a time</li></ol></div>
+  <aside class="notes" data-minutes="2">The cheapest moment to split a change is before it exists. This is a draft prompt to adapt, and nobody has measured it. Look for the word “and” in a claim. It usually means there are two changes.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Other ways to split</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Split by</th><th scope="col">Good when</th><th scope="col">Watch out for</th></tr></thead><tbody><tr><th scope="row">Claim: pin, reshape, change</th><td>Old code has to move first</td><td>Skipping the first step</td></tr><tr><th scope="row">Layer: data, API, screen</th><td>It’s a new feature</td><td>Nothing works until the last one</td></tr><tr><th scope="row">Reviewer: one owner each</th><td>Several teams are involved</td><td>Nobody sees the whole</td></tr><tr><th scope="row">Slice: one small use at a time</th><td>You can release in steps</td><td>Early ones need rework</td></tr></tbody></table><p class="source">Layer example: <a href="https://github.blog/engineering/turn-one-giant-ai-generated-pull-request-to-a-reviewable-stack/">GitHub blog</a>, August 2026</p></div>
+  <aside class="notes" data-minutes="2">Three is a good number for changing old code. It isn’t a law. A GitHub article from August 2026 splits a new feature of more than a thousand lines into four layers: data, API, chat, and screen. For a new feature that makes sense, since there’s no old behaviour to pin. Pick the split that gives each reviewer one question.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>If the big one already exists</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Keep</b><h3>It’s your target</h3><p>Don’t delete the branch.</p></li><li><b class="tag">Rebuild</b><h3>Start from main</h3><p>Ask for three clean steps, not slices of the old diff.</p></li><li><b class="tag">Compare</b><h3>End to end</h3><p>What differs from the big one, and why?</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">This is the usual situation: it’s Thursday, and there’s a huge pull request. Slicing the diff by file gives you three pieces that don’t work alone. Let the agent use the big branch as a reference and build the steps again. Then compare the end results. Each difference is a mistake in the new work or a hidden change in the old one. The demo does this.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Stacks on two code hosts</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">GitHub</th><th scope="col">GitLab</th></tr></thead><tbody><tr><th scope="row">What’s it called?</th><td>Stacked pull requests</td><td>Stacked diffs</td></tr><tr><th scope="row">How finished is it?</th><td>Generally available, October 2026</td><td>Experiment, in the command line tool</td></tr><tr><th scope="row">Tool</th><td>gh stack, or the website</td><td>glab stack</td></tr><tr><th scope="row">Order</th><td>Merges from the bottom up</td><td>Merge the earlier ones first</td></tr><tr><th scope="row">If an early one changes</th><td>Rebase the stack</td><td>Sync rebases the later ones</td></tr></tbody></table><p class="source">Source: GitHub and GitLab documentation, late 2026</p></div>
+  <aside class="notes" data-minutes="2">A stack means that each pull request builds on the one before, so you don’t wait for a review before you go on. On GitHub the merge rules of the main branch apply to each one in the stack, and a stack can’t cross forks. You don’t need any of this for three pull requests. Doing them one after another works everywhere.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What splitting costs</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Cost</th><th scope="col">What helps</th></tr></thead><tbody><tr><th scope="row">Three descriptions and three waits</th><td>One reviewer for all three</td></tr><tr><th scope="row">A fix in the first moves the others</th><td>Merge the first one early</td></tr><tr><th scope="row">Nobody sees the whole picture</th><td>A link to the plan in each one</td></tr><tr><th scope="row">More test runs</th><td>Usually worth it. Check your bill</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">If people have tried this and given up, one of these is why. The first is the worst, and it’s about people, not tools: three pull requests with three slow reviewers take longer than one. Ask one person to take all of them on the same day.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>One huge change that did work</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">What</b><h3>Bun moved to Rust</h3><p>Half a million lines of Zig became over a million.</p></li><li><b class="tag">How</b><h3>Tests did the reading</h3><p>A suite with more than a million checks.</p></li><li><b class="tag">Still</b><h3>19 quiet changes</h3><p>Small differences that slipped in with the port.</p></li></ul><p class="source">Source: InfoQ, September 2026, from the project’s own account</p></div>
+  <aside class="notes" data-minutes="2">This is from 2026. Nobody read a million lines. They relied on a huge test suite, automated reviewers, and fuzzing, and the released version also fixed 128 old bugs. Critics asked whether tests can be enough at that size, and it’s a fair question. My reading: it’s the first two steps of this talk at a giant scale. Their pinning was already done. If yours isn’t, you can’t copy it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: when to split</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Situation</th><th scope="col">What I’d do</th><th scope="col">What would change my mind</th></tr></thead><tbody><tr><th scope="row">Old code has to change shape</th><td>Always three</td><td>A test suite I’d bet on</td></tr><tr><th scope="row">A new feature on its own</th><td>By layer, or not at all</td><td>Two teams have to approve it</td></tr><tr><th scope="row">A mechanical change by a tool</th><td>One, however large</td><td>Hand edits mixed in</td></tr><tr><th scope="row">An agent’s surprise rewrite</th><td>Send it back for a plan</td><td>It’s a prototype</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The last one feels rude and it isn’t. The agent doesn’t mind doing it again. Your reviewer minds a lot.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">One tangled change, then three clean ones.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">A small billing file with duplicated code. We want a discount on quotes, and somebody tidied up on the way.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>The tidy-up, in one line</h3><pre>Before, for each line of the bill:
+  t = t + price * qty
+
+After:
+<mark>  sum(round(price * qty, 2) ...)</mark>
+python3 split.py</pre></div><ol class="steps"><li>Show the tangled change: its test passes</li><li>Would you have stopped at that line?</li><li>Then build the same work in three steps</li></ol></div>
+  <aside class="notes" data-minutes="2">Give people ten seconds with the exhibit. Some will see it, and in a real diff it’s one of 38 changed lines. The script makes a temporary Git repository, commits the tangled version, and then builds the stack. The bug is there on purpose. It’s a kind of change that looks like good housekeeping. The slide shortens the code.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script prints, shortened</h3><pre>everything at once   +19 -19  pass
+
+1 pin                +7  -0   pass
+<mark>2 reshape, first try +13 -16  FAIL</mark>2 reshape, fixed     +13 -16  pass
+3 add the discount   +5  -2   pass</pre></div><ol class="steps"><li>The tangled one is green</li><li>The second step fails a pinned test</li><li>It rounded each line, not the total</li></ol></div>
+  <aside class="notes" data-minutes="3">The tangled change passed because its only test was about the discount. In the stack, the second step claims that nothing changes, and the pinned test says otherwise. The part people wanted to discuss, the discount, is five lines added and two removed. At the end, the script compares both versions of the billing file, and the only difference left is the rounding. This was run with Python 3.13 and Git 2.43.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">A green test can miss the point</th><td>How often this happens to you</td></tr><tr><th scope="row">The claim made the bug visible</th><td>That three is always the right number</td></tr><tr><th scope="row">Same feature, easier to read</th><td>The hours it takes on real code</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">It’s a toy, with a bug that I planted. What carries over is how it was found. Nobody had to be clever. The second pull request promised something, and a test checked the promise. The pinned test only worked because it had prices with odd decimals, so choosing the cases still matters.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Take your largest open one</h3><pre>What did this code do before?
+Which test proves it still does?
+Which part did somebody ask for?
+<mark>What else changed?</mark></pre></div><ol class="steps"><li>Try to answer from the pull request</li><li>If you can’t, ask for three</li><li>Merge the pinned tests first</li></ol></div>
+  <aside class="notes" data-minutes="1">The fourth question is the one to put to the agent as well: list every change in behaviour that wasn’t asked for. It’ll often tell you.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Pin</h3><i>First</i><p>Record what the code does today.</p></li><li><h3>Reshape</h3><i>Second</i><p>Change nothing, and prove it.</p></li><li><h3>Change</h3><i>Last</i><p>Now show the part that people should discuss.</p></li></ul></div>
+  <p class="ask">What did the last big rewrite you approved change without saying so?</p>
+  <aside class="notes" data-minutes="1">Three things to take away, and they’re the three pull requests. If people remember one: one question each.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What’s the largest pull request you’ve sent back?</em></h2></div>
+  <aside class="notes" data-minutes="5">If nobody starts, ask the question on the slide. Likely questions: does an AI reviewer solve this (it helps with bugs, and doesn’t know what you wanted), what about squashing at merge (fine, as long as they were reviewed apart), what if the old code has no tests (that’s what the first one is for), and what if the pinned behaviour is wrong (fix it in a fourth one).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://github.com/ocaml/ocaml/pull/14369">OCaml, pull request 14369 and its discussion</a></li><li><a href="https://google.github.io/eng-practices/review/developer/small-cls.html">Google, Small CLs</a></li><li><a href="https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/">SmartBear, best practices for code review</a></li><li><a href="https://arxiv.org/abs/2601.15195">Where do AI coding agents fail?</a></li><li><a href="https://arxiv.org/abs/2203.05045">Do small code changes merge faster?</a></li><li><a href="https://arxiv.org/abs/2605.22526">Refactoring Runaway, tangled changes by agents</a></li><li><a href="https://docs.github.com/en/pull-requests/get-started/about-stacked-prs">GitHub, about stacked pull requests</a></li><li><a href="https://docs.gitlab.com/user/project/merge_requests/stacked_diffs/">GitLab, stacked diffs</a></li><li><a href="https://www.infoq.com/news/2026/09/bun-ai-rewrite-zig-rust-4-months/">InfoQ, Bun’s rewrite after four months</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

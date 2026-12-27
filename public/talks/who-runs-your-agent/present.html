@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Runs Your Agent?</title>
+<meta name="description" content="How to draw the line between what a hosting platform does for an agent and what you still have to do yourself.">
+<meta property="og:title" content="Who Runs Your Agent?">
+<meta property="og:description" content="How to draw the line between what a hosting platform does for an agent and what you still have to do yourself.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/who-runs-your-agent/">
+  <meta property="og:url" content="https://raghib.io/talks/who-runs-your-agent/">
+  <meta property="og:image" content="https://raghib.io/talks/who-runs-your-agent/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/who-runs-your-agent/social.png">
+</head>
+<body data-footer="Who Runs Your Agent?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agent architecture</p>
+    <h1>Who Runs Your Agent? <em>What managed hosting takes, and what stays yours</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A cloud with a pulse line"><path class="shape" d="M110 320C30 320 20 225 80 205C70 110 180 75 225 135C280 95 350 145 330 210C395 235 380 320 310 320Z"/><path class="ink" d="M95 245H155L185 185L220 285L245 245H305"/></svg>
+  <aside class="notes" data-minutes="1">The promise: by the end, people can take any hosting offer for agents and draw the line between what the platform does and what they still have to do. I use several platforms as examples, and none of them is the answer for everyone.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Where the line is <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo I restart a small agent server and we see what it remembers. It is a test you can run against any host.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>You can rent the server. <em>You still own what the agent does</em></h2></div>
+  <aside class="notes" data-minutes="1">Managed hosting takes real work off your hands. But when an agent sends the wrong refund, nobody will accept that the platform was fully managed. This talk is about seeing that line before you sign, and not after the first incident.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why an agent isn’t a normal web app</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Long</b><h3>It works for minutes or hours</h3><p>And then waits for a person until Monday.</p></li><li><b class="tag">Memory</b><h3>It keeps things</h3><p>Files, notes, and a half-finished plan.</p></li><li><b class="tag">Code</b><h3>It runs what it wrote</h3><p>Nobody has reviewed that code.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A normal web app answers in milliseconds and forgets you. That is easy to scale: start more copies. An agent breaks all of those assumptions. The third point is the one that worries me most. If the model writes a script and runs it, you want that to happen somewhere it can’t reach another customer’s data.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two ways to run it</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Managed hosting</th><th scope="col">Your own containers</th></tr></thead><tbody><tr><th scope="row">Who scales and patches it?</th><td>The platform</td><td>You</td></tr><tr><th scope="row">Who isolates the users?</th><td>The platform, per session</td><td>You</td></tr><tr><th scope="row">Who picks the network rules?</th><td>You, within what it offers</td><td>You</td></tr><tr><th scope="row">Who is called when it is wrong?</th><td>You</td><td>You</td></tr></tbody></table><p class="source">Source: Agent Framework docs, Hosting, for the choice. The rows are my summary.</p></div>
+  <aside class="notes" data-minutes="2">Your own containers could be Kubernetes, a container service, or a virtual machine. Read the last row aloud. The platform can tell you that the agent is running. Only you can tell whether it is right. The Agent Framework docs describe the choice in one question: who operates the infrastructure?</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“You own the code that runs inside the sandbox” <em>The platform owns what is around it</em></h2><p class="source">Source: Foundry docs, Hosted agents</p></div>
+  <aside class="notes" data-minutes="1">The quote is from the Foundry docs on hosted agents. The next sentence says that the platform owns the endpoint, identity, scaling, and session state around it. I like this because it is a vendor drawing the line clearly. Look for a sentence like this in the docs of any host you consider. If you can’t find one, ask.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three questions to carry through the talk</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Restart</b><h3>What does it remember?</h3><p>After a crash, a release, or a quiet weekend.</p></li><li><b class="tag">Reach</b><h3>What can it touch?</h3><p>Which systems, with whose permission.</p></li><li><b class="tag">Return</b><h3>How do I go back?</h3><p>To yesterday’s version, or to another host.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">These three cover most of what goes wrong later. The demo answers the first. As we go through the pieces, keep asking them for the platform you use now.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Where the line is</h2><p class="sub">Take the hosting apart, one job at a time.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the details. First the whole line, then each piece.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The line, job by job</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Job</th><th scope="col">The platform</th><th scope="col">You</th></tr></thead><tbody><tr><th scope="row">Scaling</th><td>Starts and stops sandboxes</td><td>Set size and time limits</td></tr><tr><th scope="row">Isolation</th><td>Keeps sessions apart</td><td>Don’t mix users in one session</td></tr><tr><th scope="row">Identity</th><td>Gives the agent an identity</td><td>Decide what it may access</td></tr><tr><th scope="row">State</th><td>Keeps files for a while</td><td>Decide what has to last</td></tr><tr><th scope="row">Traces</th><td>Collects them</td><td>Read them, and act</td></tr><tr><th scope="row">Quality</th><td>Nothing</td><td>Test before and after each release</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">This is the slide to photograph. The middle column is typical and not universal, so check each row for your platform. Notice the pattern: the platform does the mechanism, and you make the decision. The last row is empty on purpose. Some platforms sell evaluation tools, but what counts as a good answer is still yours to define.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What happens when a user arrives</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A user’s request reaches an endpoint, which starts a sandbox for that session. The sandbox calls the model and tools. When idle, it stops, and its files are kept."><rect class="node" x="10" y="200" width="230" height="120" rx="10"/><text x="125" y="270">User</text><rect class="node" x="370" y="200" width="260" height="120" rx="10"/><text x="500" y="270">Endpoint</text><rect class="node hot" x="770" y="200" width="360" height="120" rx="10"/><text class="on-hot" x="950" y="270">Session sandbox</text><rect class="node" x="1290" y="60" width="360" height="120" rx="10"/><text x="1470" y="130">Model and tools</text><rect class="node" x="1290" y="340" width="360" height="120" rx="10"/><text x="1470" y="410">Saved files</text><path class="wire" d="M240 260H366"/><path class="wire" d="M630 260H766"/><path class="wire" d="M1130 240H1210V120H1286"/><path class="wire" d="M1130 280H1210V400H1286"/><path class="wire stop" d="M950 320V440"/><text class="small" x="950" y="485">Idle: the sandbox stops</text></svg><p class="source">Sources: Foundry docs, Hosted agents; AWS docs, AgentCore Runtime sessions</p></div>
+  <aside class="notes" data-minutes="2">The common design is one small sandbox for each session. It starts when the user arrives and stops when they go quiet. Two users don’t share memory or files. That is quite different from a web server, where one process serves everyone. It also means that anything you keep in memory has a short life.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How long a session lives</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">Foundry hosted agents</th><th scope="col">AgentCore Runtime</th></tr></thead><tbody><tr><th scope="row">Kept apart by</th><td>A virtual machine per session</td><td>A micro virtual machine per session</td></tr><tr><th scope="row">Stops when idle</th><td>After 15 minutes, by default</td><td>After 15 minutes, by default</td></tr><tr><th scope="row">Can you change it?</th><td>2 to 240 minutes</td><td>Check the docs</td></tr><tr><th scope="row">Longest life</th><td>Deleted after 30 idle days</td><td>8 hours, or 14 days on Instances</td></tr></tbody></table><p class="source">Sources: Foundry docs, Hosted agents; AWS docs, AgentCore Runtime sessions, December 2026</p></div>
+  <aside class="notes" data-minutes="2">I picked these two because both publish the numbers. They are not measured in the same way: the 30 days is how long saved session state is kept without use, while the 8 hours is how long the compute can run. So don’t rank them on that row. Google’s Agent Runtime is a third example. It takes any framework that fits in a container, but the page I read gives no session numbers. Check all of these again before you speak.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three kinds of memory</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Working</b><h3>In the process</h3><p>Gone when it stops. Treat it as scratch paper.</p></li><li><b class="tag">Session</b><h3>Files the host keeps</h3><p>Comes back with the session, until it expires.</p></li><li><b class="tag">Lasting</b><h3>Your own database</h3><p>Yours to back up, search, and delete.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">People say the agent remembers without saying where. Go through the state in your agent and put each item in one of these boxes. A half-written draft can be in the second. An approval, a payment, or a customer’s preference belongs in the third. The third is also where a request to delete someone’s data has to work.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Identity: it gets its own</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Own</b><h3>A dedicated identity</h3><p>Created for the agent, not shared with the project.</p></li><li><b class="tag">Empty</b><h3>Little access at first</h3><p>You grant each outside system yourself.</p></li><li><b class="tag">User</b><h3>Not passed on by default</h3><p>Your code may never see who is asking.</p></li></ul><p class="source">Source: Foundry docs, Hosted agents</p></div>
+  <aside class="notes" data-minutes="1.5">These three are how the Foundry docs describe their hosted agents, as an example. The third one surprises people. The platform doesn’t forward the caller’s token to your code. So if two users have different rights, your code has to handle that. Ask every host the same thing: when my agent calls a system, whose permission is used?</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Network: decide where it may go</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Watch</b><h3>Log what would be blocked</h3><p>Run like this for a week first.</p></li><li><b class="tag">Block</b><h3>Refuse everything else</h3><p>Allow a short list of addresses.</p></li><li><b class="tag">Prove</b><h3>Test from inside</h3><p>A test from your laptop proves nothing.</p></li></ul><p class="source">Source: Foundry blog, Control where your hosted agent connects, 2026. The one-week trial is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">An agent that can reach any address can send your data to any address. Some hosts now let you set this outside the agent’s code. The Foundry version has the first two as modes, called audit and enforced, and their advice is to test from the deployed agent. With your own containers, you would do the same with network rules or a proxy.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Releases: can you go back?</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Fixed</b><h3>Each release is a new version</h3><p>The old one stays as it was.</p></li><li><b class="tag">Pinned</b><h3>You choose what is live</h3><p>Otherwise the newest one may take over.</p></li><li><b class="tag">Tested</b><h3>Try it before the switch</h3><p>On real cases, with the new version only.</p></li></ul><p class="source">Source: Foundry docs, Deploy a hosted agent, and Hosted agents</p></div>
+  <aside class="notes" data-minutes="1.5">With agents, a release isn’t only code. A new prompt or model is a release too. The Foundry docs describe fixed versions, and also say that the endpoint follows the newest one unless you pin it. They don’t split traffic between versions, so a gradual rollout would be yours to build. Look up the same three things for your host.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>You often pay for the size you asked for, <em>not for what you used</em></h2><p class="source">Source: Foundry docs, Hosted agents</p></div>
+  <aside class="notes" data-minutes="1">This is how the Foundry docs describe their billing: by the processor and memory allocated to each session, while it runs, including the idle time before it stops. Models and tools are billed separately. So the idle limit is a cost setting. A long limit on a large sandbox is paid waiting. Other hosts count differently, so work out one normal day for each before you compare.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the idle limit costs</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A session works for two minutes, then waits. With a 15-minute limit you pay for 17 minutes. With a 5-minute limit you pay for 7."><rect class="node" x="10" y="60" width="260" height="120" rx="10"/><text x="140" y="130">2 min of work</text><rect class="node hot" x="390" y="60" width="560" height="120" rx="10"/><text class="on-hot" x="670" y="130">15 min idle, still billed</text><rect class="node" x="1330" y="60" width="320" height="120" rx="10"/><text x="1490" y="130">17 min paid</text><rect class="node" x="10" y="340" width="260" height="120" rx="10"/><text x="140" y="410">2 min of work</text><rect class="node" x="390" y="340" width="260" height="120" rx="10"/><text x="520" y="410">5 min idle</text><rect class="node" x="1330" y="340" width="320" height="120" rx="10"/><text x="1490" y="410">7 min paid</text><path class="wire" d="M270 120H386"/><path class="wire" d="M950 120H1326"/><path class="wire" d="M270 400H386"/><path class="wire" d="M650 400H1326"/></svg><p class="source">My own example, for a host that bills idle time. Not a price.</p></div>
+  <aside class="notes" data-minutes="2">A made-up example to show the shape of it. The user asks one thing and leaves. With the longer limit you pay for seventeen minutes, and with the shorter one for seven. But a short limit means more restarts, and someone who comes back waits for the sandbox to start. Look at how long your users really pause before you choose.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What is still your job on every host</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Job</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">Secrets kept out of images and settings</th><td>The platform runs what you give it</td></tr><tr><th scope="row">Updating your libraries</th><td>They are inside your container</td></tr><tr><th scope="row">Choosing which tools it has</th><td>The host can’t know which are risky</td></tr><tr><th scope="row">Testing the answers</th><td>Running isn’t the same as right</td></tr><tr><th scope="row">A plan for when it is down</th><td>The host will have bad days too</td></tr></tbody></table><p class="source">Source: Foundry docs for the first. The others are my view.</p></div>
+  <aside class="notes" data-minutes="2">Read this list to anyone who says that managed means finished. The first one is direct advice from the Foundry docs: no secrets in container images or environment variables. The second is easy to forget, because the platform patches its part and you may assume it patched yours.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Staying free to move</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Core</b><h3>Plain code in the middle</h3><p>The agent shouldn’t know who hosts it.</p></li><li><b class="tag">Edge</b><h3>A thin layer for each host</h3><p>Endpoints, identity, and settings.</p></li><li><b class="tag">Pinned</b><h3>Fixed library versions</h3><p>Host libraries still change quickly.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">You won’t move often, but you want to be able to. Keep the host’s own library at the edge, in one file. An example of why: on 26 December 2026, the documented import for one Python host library no longer worked with its newest release candidate, because the class had moved to another package. That was a release candidate, so it is allowed to change. It is still a reason to pin versions.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>A test for any host</h3><pre>agent_server.py  a tiny agent
+  keeps notes in memory
+  and in a file
+
+<mark>probe.py  asks what it remembers</mark></pre></div><ol class="steps"><li>Start the server and probe it</li><li>Restart it</li><li>Probe it again</li><li>Compare the two answers</li></ol></div>
+  <aside class="notes" data-minutes="1">Both files are in the demo folder and need only the standard library. The server is as small as it can be, and has no model. I’m testing the host’s side of the line and not the agent. Here my own machine is the host.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Restart it</h2></div>
+  <div class="body"><div class="exhibit"><h3>python probe.py, twice</h3><pre>anna, 2: memory 2, disk 2
+ben, 1:  memory 1, disk 1
+
+   -- restart the server --
+
+anna, 2: memory 2, disk 4
+<mark>ben, 1:  memory 1, disk 2</mark></pre></div><ol class="steps"><li>Anna and Ben don’t mix</li><li>Memory starts again from zero</li><li>The file remembers</li></ol></div>
+  <aside class="notes" data-minutes="3">The slide shows two lines from each run, in short form. Before the restart, both places agree. After it, memory has started again, and the file carries on. Ben is the check that sessions stay apart. Ask the room which of the two their agent uses for approvals. I ran this on 26 December 2026.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Run the same test on a real host</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Quiet</b><h3>Wait past the idle limit</h3><p>Then ask again in the same session.</p></li><li><b class="tag">Release</b><h3>Deploy a new version</h3><p>Does the old session continue, and on which one?</p></li><li><b class="tag">Gone</b><h3>Start a new session</h3><p>What should be there, and what shouldn’t?</p></li></ul><p class="source">The demo was run on one local machine only. It hasn’t been run on a cloud host.</p></div>
+  <aside class="notes" data-minutes="2.5">The local version shows the idea. This is the version that tells you something. To use it, put the two files in a container, deploy it to a test project, and point the probe at the address. You will have to adapt the address and add sign-in for your host. It hasn’t been run on a cloud host.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Memory was lost</th><td>A restart is normal, so plan for it</td><td>How often your host restarts</td></tr><tr><th scope="row">The file survived</th><td>Storage must be outside the process</td><td>That your host keeps files forever</td></tr><tr><th scope="row">Users stayed apart</th><td>The code kept them apart</td><td>That the host would do it for you</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">The third row matters. Here my code separates Anna and Ben by a name in the request, and anyone could claim to be Anna. A host with a sandbox for each session gives you a much stronger wall, but you still have to tie the session to a signed-in user.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: which I’d choose</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">If</th><th scope="col">I’d choose</th><th scope="col">I’d change my mind if</th></tr></thead><tbody><tr><th scope="row">It runs code the model wrote</th><td>Managed, for the isolation</td><td>We already run strong sandboxes</td></tr><tr><th scope="row">A small team, first agent</th><td>Managed</td><td>It needs a network we can’t offer it</td></tr><tr><th scope="row">Strict rules on location</th><td>Whichever passes the review</td><td>A managed region gets approved</td></tr><tr><th scope="row">We run containers well already</th><td>Our own</td><td>Isolation takes too much work</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">My first question is whether the agent runs code that a model wrote. If it does, isolation is hard to build well, and I would rather rent it. If it only calls a few APIs, a normal container service may be enough, and you know how to run it already.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Ask your host, or yourself</h3><pre>What is lost on a restart?
+Whose permission does it use?
+Where can it send data?
+<mark>How do I go back a version?</mark></pre></div><ol class="steps"><li>Find each answer in the docs</li><li>Test the first one</li><li>Write down who owns each gap</li></ol></div>
+  <aside class="notes" data-minutes="1">Four questions, one page. If an answer isn’t in the docs, that is worth knowing too. The last step is the useful one: every gap needs a name next to it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Managed hosting removes server work. It doesn’t remove responsibility.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Draw the line for scaling, identity, state, network, and releases.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Restart it in the middle of a job, and see what it remembers.</p></li></ul></div>
+  <p class="ask">What would your agent forget if it restarted now?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. If someone says “nothing”, ask how they know.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which job did you think the platform was doing?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A common question is about cost: which is cheaper? It depends on how long sessions wait and what your team’s time costs, so I won’t give a number. Another is about being locked in. Keep the host’s code at the edge, and moving is a job of days or weeks, not a rewrite. That estimate is a guess, so say so.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents">Foundry docs, Hosted agents</a></li><li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/deploy-hosted-agent">Foundry docs, Deploy a hosted agent</a></li><li><a href="https://devblogs.microsoft.com/foundry/egress-controls-hosted-agent">Foundry blog, Control where your hosted agent connects</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html">AWS docs, AgentCore Runtime sessions</a></li><li><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime">Google Cloud docs, Agent Runtime</a></li><li><a href="https://learn.microsoft.com/en-us/agent-framework/hosting/">Agent Framework docs, Hosting</a></li><li><a href="https://www.youtube.com/watch?v=6ZIx1lmpI2w">Reactor recording that prompted this talk, Hosted Agents</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

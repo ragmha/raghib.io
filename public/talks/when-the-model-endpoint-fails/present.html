@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Model Endpoint Fails</title>
+<meta name="description" content="Three public AI outages taken apart, and how to design an app that keeps working through the next one.">
+<meta property="og:title" content="When the Model Endpoint Fails">
+<meta property="og:description" content="Three public AI outages taken apart, and how to design an app that keeps working through the next one.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/when-the-model-endpoint-fails/">
+  <meta property="og:url" content="https://raghib.io/talks/when-the-model-endpoint-fails/">
+  <meta property="og:image" content="https://raghib.io/talks/when-the-model-endpoint-fails/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/when-the-model-endpoint-fails/social.png">
+</head>
+<body data-footer="When the model endpoint fails">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Running AI systems in production</p>
+    <h1>When the model endpoint fails <em>What breaks, what degrades, what we say</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Cloud with a heartbeat line"><path class="shape" d="M110 320C30 320 20 225 80 205C70 110 180 75 225 135C280 95 350 145 330 210C395 235 380 320 310 320Z"/><path class="ink" d="M95 245H155L185 185L220 285L245 245H305"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise: by the end they can say what their product still does with the model switched off, and what they would tell users. The cases come from three different providers, and everything in the talk is public.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Three public incidents, and a design that survives them <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes in four parts. Interrupt whenever you like. The last five minutes are kept for questions.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The model stops answering. <em>What does your product still do?</em></h2></div>
+  <aside class="notes" data-minutes="1">Leave the question up. Ask one person to answer for their own product. Most people start describing how they would fail over. That answers a different question: how to bring the model back. Today starts with what works while it is gone.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Have three answers ready</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Breaks</b><h3>What stops completely?</h3><p>Features that can do nothing useful without the model.</p></li><li><b class="tag">Degrades</b><h3>What works, but worse?</h3><p>Features that finish the job with less help.</p></li><li><b class="tag">Say</b><h3>What do users hear?</h3><p>One honest sentence, and who sends it.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Write these down per feature, before an outage, because nobody writes well during one. We will come back to all three.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where the model sits decides the damage</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A request can go through the model before it is saved, or be saved first with the model as a side step."><rect class="node" x="10" y="60" width="250" height="120" rx="10"/><text x="135" y="130">Request</text><rect class="node hot" x="520" y="60" width="250" height="120" rx="10"/><text class="on-hot" x="645" y="130">Model</text><rect class="node" x="1030" y="60" width="250" height="120" rx="10"/><text x="1155" y="130">Save</text><rect class="node" x="10" y="360" width="250" height="120" rx="10"/><text x="135" y="430">Request</text><rect class="node" x="520" y="360" width="250" height="120" rx="10"/><text x="645" y="430">Save</text><rect class="node hot" x="1030" y="360" width="250" height="120" rx="10"/><text class="on-hot" x="1155" y="430">Model</text><path class="wire" d="M260 120H516"/><path class="wire" d="M770 120H1026"/><path class="wire" d="M260 420H516"/><path class="wire" d="M770 420H1026"/><text class="small" x="645" y="235">Model first: an outage loses the work</text><text class="small" x="645" y="535">Save first: an outage loses the extra</text></svg></div>
+  <aside class="notes" data-minutes="2.5">Two versions of the same feature: a support ticket with an AI summary. In the top row the request waits for the model, and then gets saved. If the model fails, the ticket is lost. In the bottom row the ticket is safe before the model is called. Same feature, same model, very different outage.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Half broken is harder than down</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Fully down</th><th scope="col">Failing on and off</th></tr></thead><tbody><tr><th scope="row">Do alerts fire?</th><td>Usually, quickly</td><td>Often late, because some calls work</td></tr><tr><th scope="row">What do retries do?</th><td>Fail, then give up</td><td>Hide the problem and add load</td></tr><tr><th scope="row">What do users say?</th><td>“It’s broken”</td><td>“It’s slow today”</td></tr><tr><th scope="row">When do you fail over?</th><td>A clear decision</td><td>An argument</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">Ask who has a written threshold for calling a dependency down when a third of the calls still work. This table is a summary of how I see it, so challenge it.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Three public incidents</h2><p class="sub">Three providers, one pattern</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now real cases. Each comes from the provider’s own published review. The point is what they share, not who had the worst day.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three providers, three kinds of failure</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Incident</th><th scope="col">What callers saw</th><th scope="col">What set it off</th></tr></thead><tbody><tr><th scope="row">OpenAI, Dec 2024</th><td>Everything down, over four hours</td><td>A new telemetry service</td></tr><tr><th scope="row">Anthropic, Aug–Sep 2025</th><td>Worse answers, with no error</td><td>Routing and compiler bugs</td></tr><tr><th scope="row">Azure OpenAI, Sep 2026</th><td>Some calls failed, for six hours</td><td>A deployment that cleared caches</td></tr></tbody></table><p class="source">Sources: OpenAI, Anthropic, and Azure incident reviews</p></div>
+  <aside class="notes" data-minutes="2.5">Three shapes of failure. OpenAI was simply down for about four hours and twenty minutes. Anthropic had three overlapping bugs that made some answers worse for weeks, and the API kept returning success. Azure OpenAI in Sweden Central failed on and off for just under six hours. None of them was an attack, and all three followed ordinary engineering changes.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One of them, step by step</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Caches were cleared, lookups went to the backend at twenty times normal traffic, connections ran out, health checks failed, and instances restarted, which reduced capacity again."><rect class="node" x="10" y="60" width="290" height="120" rx="10"/><text x="155" y="130">Caches cleared</text><rect class="node" x="450" y="60" width="270" height="120" rx="10"/><text x="585" y="130">20x lookups</text><rect class="node" x="870" y="60" width="360" height="120" rx="10"/><text x="1050" y="130">No connections left</text><rect class="node hot" x="450" y="360" width="270" height="120" rx="10"/><text class="on-hot" x="585" y="430">Restart loop</text><rect class="node" x="870" y="360" width="360" height="120" rx="10"/><text x="1050" y="430">Health check fails</text><path class="wire" d="M300 120H446"/><path class="wire" d="M720 120H866"/><path class="wire" d="M1050 180V356"/><path class="wire" d="M870 420H724"/><path class="wire" d="M585 360V184"/><text class="small" x="155" y="225">Planned deployment</text><text class="small" x="860" y="535">Less capacity, more retries</text></svg><p class="source">Source: Azure status history, review 7QL5-Z50</p></div>
+  <aside class="notes" data-minutes="2.5">The Azure case, because its loop is easy to build yourself. A deployment cleared caches. Existing defects sent most lookups past the cache to a backend, at around twenty times normal traffic. Connections ran out. The health check needed the database, so healthy instances that could not reach it were restarted. That removed capacity and added retries, and round it went. Recovery began when the database was taken out of the health check.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What they have in common</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Trigger</b><h3>An ordinary change</h3><p>A deployment, a telemetry agent, a routing tweak. Nobody attacked anything.</p></li><li><b class="tag">Blind spot</b><h3>The key signal was missing</h3><p>Load on the control plane, answer quality, or open connections.</p></li><li><b class="tag">Recovery</b><h3>The fix was blocked</h3><p>By overload, by restarts, or by not being able to reproduce it.</p></li></ul><p class="source">Sources: the three incident reviews. The grouping is my reading.</p></div>
+  <aside class="notes" data-minutes="2">Match each to the cases. OpenAI’s checks watched CPU and memory, not the load on the Kubernetes API, and engineers then could not reach the control plane to undo the change. Anthropic’s evaluations did not catch the drop users were reporting. The Azure team lacked good connection metrics. The grouping is mine.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Restart a process because it is stuck. <em>Not because something else is slow</em></h2><p class="source">See: Azure Architecture Center, Health Endpoint Monitoring pattern</p></div>
+  <aside class="notes" data-minutes="1">This is the cheapest lesson here. Liveness should answer one question: is this process stuck? Readiness can look at dependencies, because failing it only takes the instance out of traffic. If your liveness probe calls the model or the database, you have built the loop from the last diagram.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>The outage with no error code</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Scale</b><h3>16% in the worst hour</h3><p>That share of Claude Sonnet 4 requests went to the wrong servers.</p></li><li><b class="tag">Miss</b><h3>Standard tests looked fine</h3><p>The published review says evaluations didn’t capture what users reported.</p></li><li><b class="tag">Your job</b><h3>Test answers in production</h3><p>Run a few known questions on a schedule and compare.</p></li></ul><p class="source">Source: Anthropic, A postmortem of three recent issues, 2025</p></div>
+  <aside class="notes" data-minutes="1.5">A status code says the call worked. It doesn’t say the answer is good. Keep a small set of questions with known answers, run them every hour against the live endpoint, and alert on a drop. It costs little and works with every provider. It would also catch your own prompt mistakes.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Design the degraded path first</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The app saves the work, then a circuit breaker decides whether to call the model. If the breaker is open, the app shows a fallback."><rect class="node" x="10" y="60" width="230" height="120" rx="10"/><text x="125" y="130">Request</text><rect class="node hot" x="370" y="60" width="290" height="120" rx="10"/><text class="on-hot" x="515" y="130">Save the work</text><rect class="node" x="790" y="60" width="240" height="120" rx="10"/><text x="910" y="130">Breaker</text><rect class="node" x="1300" y="60" width="250" height="120" rx="10"/><text x="1425" y="130">Model</text><rect class="node" x="1260" y="360" width="330" height="120" rx="10"/><text x="1425" y="430">Plain fallback</text><path class="wire" d="M240 120H366"/><path class="wire" d="M660 120H786"/><path class="wire" d="M1030 120H1296"/><path class="wire" d="M1030 120H1145V420H1256"/><text class="small" x="515" y="235">Core workflow, no model needed</text><text class="small" x="1165" y="85">Closed</text><text class="small" x="1050" y="425">Open</text></svg><p class="source">See: Azure Architecture Center, Circuit Breaker pattern</p></div>
+  <aside class="notes" data-minutes="2">Three decisions. Save first, so the core job never depends on the model. Put a circuit breaker in front of the call, so a failing endpoint is left alone and users don’t wait for timeouts. And decide what the fallback says. A breaker without a designed fallback just produces errors faster.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Decide it feature by feature</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Feature</th><th scope="col">Model off means</th><th scope="col">What the user sees</th></tr></thead><tbody><tr><th scope="row">Ticket summary</th><td>Degrades</td><td>The full ticket, with no summary</td></tr><tr><th scope="row">Search with AI answers</th><td>Degrades</td><td>Ordinary search results</td></tr><tr><th scope="row">Draft a reply</th><td>Degrades</td><td>Templates to edit</td></tr><tr><th scope="row">Chat assistant</th><td>Breaks</td><td>“Not available now”, and a person to contact</td></tr></tbody></table><p class="source">Example features for this talk</p></div>
+  <aside class="notes" data-minutes="2">Do this with a product owner in the room. An engineer can list the calls, but the product owner can say what counts as good enough. These are example features, so replace them with your own. The last row is honest: some features do break, and that is fine if the page says so.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A second endpoint: what it buys</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Second endpoint</th><th scope="col">Helps when</th><th scope="col">What it costs you</th></tr></thead><tbody><tr><th scope="row">Same model, other region</th><td>One region fails</td><td>Quota and testing in both</td></tr><tr><th scope="row">Same model, other cloud</th><td>One platform has the bug</td><td>Two contracts, small API differences</td></tr><tr><th scope="row">Another provider</th><td>A whole provider fails</td><td>A second set of prompts and evaluations</td></tr><tr><th scope="row">Small model you host</th><td>All providers fail</td><td>Weaker answers, and GPUs to run</td></tr></tbody></table><p class="source">Row 2: Anthropic postmortem, 2025. The other rows are my own summary.</p></div>
+  <aside class="notes" data-minutes="2">There is evidence for row two. Two of the three Anthropic bugs did not affect the same models on Amazon Bedrock or Google Vertex AI. Row three is the one people underestimate: a prompt tuned for one model often behaves differently on another, so an untested fallback is a new incident. Check data location rules on every row.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“Global” may not mean <em>“fails over for you”</em></h2><p class="source">Example: Azure docs, Deployment types for Foundry Models</p></div>
+  <aside class="notes" data-minutes="1">Read what your provider’s routing options promise. One example: Azure’s documentation for Global Standard says that if the primary region is interrupted, traffic first sent there is affected. The word described where data may be processed and how much quota you get. Ask every provider and every gateway the same question: which failures do you reroute, and how fast?</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: when I’d skip it</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Extra</b><h3>AI isn’t the core job</h3><p>If work still finishes without the model, build the fallback first.</p></li><li><b class="tag">Untested</b><h3>Nobody will rehearse it</h3><p>A failover that has never run is a guess with a monthly bill.</p></li><li><b class="tag">Rules</b><h3>The data can’t go there</h3><p>Check processing location and contract before choosing a backup.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The other side: if the model is the product, as with a voice agent or a coding tool, a second endpoint is worth paying for early.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Tell users three things</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Now</b><h3>What works, what doesn’t</h3><p>“You can create tickets. AI summaries are missing.”</p></li><li><b class="tag">Safe</b><h3>What happened to their work</h3><p>“Nothing you saved is lost. Summaries will follow.”</p></li><li><b class="tag">Next</b><h3>When you’ll speak again</h3><p>“Next update at 14:00, even if nothing changes.”</p></li></ul><p class="source">Example wording for this talk</p></div>
+  <aside class="notes" data-minutes="1.5">The quotes are examples I wrote for a made-up support product. Two rules: only promise what you have tested, and give a time for the next update instead of a time for the fix, because you usually don’t know when your provider will be back.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>degrade.py, on this laptop</h3><pre>A fake model endpoint
+200 tickets per run
+Healthy, flaky, then down
+<mark>The same app, two designs</mark></pre></div><ol class="steps"><li>Start with the endpoint healthy</li><li>Make two calls in three fail</li><li>Turn it off completely</li><li>Compare what users got</li></ol></div>
+  <aside class="notes" data-minutes="1">The script uses only the Python standard library and no real model, so it runs offline and favours nobody. Run it with python3 demo/degrade.py. It finishes in a few seconds, which leaves time to read the output together.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Before</h2></div>
+  <div class="body"><div class="exhibit"><h3>Summary first, four quick tries</h3><pre>for _ in range(4):
+    try:
+        call_model(url)
+        return "full"
+    except URLError:
+        pass
+<mark>return "error"  # ticket lost</mark></pre></div><ol class="steps"><li>The ticket waits for the model</li><li>A failure is retried at once</li><li>Four failures lose it</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This looks reasonable in code review. It retries, it catches the error. The problem is the order: nothing is saved until the model answers. The other version saves first, tries once, and stops calling after five failures in a row.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What users got, out of 200</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Endpoint and design</th><th scope="col">Full / no summary / lost</th><th scope="col">Calls to the model</th></tr></thead><tbody><tr><th scope="row">Flaky, before</th><td>200 / 0 / 0</td><td>600</td></tr><tr><th scope="row">Flaky, after</th><td>66 / 134 / 0</td><td>200</td></tr><tr><th scope="row">Down, before</th><td>0 / 0 / 200</td><td>800</td></tr><tr><th scope="row">Down, after</th><td>0 / 200 / 0</td><td>8</td></tr></tbody></table><p class="source">Measured with demo/degrade.py. In the flaky run exactly one call in three succeeds.</p></div>
+  <aside class="notes" data-minutes="2.5">Healthy gives 200 full tickets for both, so it is not on the slide. Start with the bottom two rows. With the endpoint off, the old design lost every ticket and sent 800 calls. The new one saved every ticket and sent 8. Let people read that before moving on.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Retries hid the flaky endpoint <em>and tripled the load on it</em></h2><p class="source">Measured with demo/degrade.py</p></div>
+  <aside class="notes" data-minutes="3">Go back to the first two rows. The old design looks better: every ticket has its summary. It got there with 600 calls for 200 tickets, against a service that was struggling. If every caller does that, you get the loop from the case. My version is kinder to the provider and gives users less. A sensible middle is one retry with a growing, random delay, and a queue that adds missing summaries later. The failures here follow a fixed pattern, so a real endpoint will give different numbers.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Ten minutes with the model off</h3><pre>1. Point the model at a dead port
+2. Use the product for ten minutes
+3. Write down what broke
+<mark>4. Fix the worst one first</mark></pre></div><ol class="steps"><li>Do it in a test environment</li><li>Bring the product owner</li><li>Read what your liveness probe calls</li><li>Schedule five known questions</li></ol></div>
+  <aside class="notes" data-minutes="1">None of this needs a budget or a new vendor. The ten-minute walk with the model off is the most useful item, because it produces the feature table from earlier.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Remember</h3><i>One idea</i><p>Design for degraded service before you pay for failover.</p></li><li><h3>Decide</h3><i>With your team</i><p>For each feature: does it break or degrade, and what does the page say?</p></li><li><h3>Run</h3><i>This week</i><p>Disable the endpoint in test. Count lost work.</p></li></ul></div>
+  <p class="ask">If the model fails on and off, what breaks, what degrades, and what do we say?</p>
+  <aside class="notes" data-minutes="1">Spoken version: design for degraded service before committing to a second region. If the model is unavailable, users should still finish the core workflow. Test that with the endpoint disabled, and use the result to decide whether failover is worth the cost.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which feature would you switch off first?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. If nobody starts, use the question on the slide. Likely ones: would a gateway fix this? It can route to a healthy endpoint, if you deployed and tested one. Which provider is most reliable? I don’t rank them here. Three good teams published three honest reviews, and the useful part is what you copy.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://status.openai.com/incidents/ctrsv3lwd797/write-up">OpenAI, incident write-up, 11 December 2024</a></li><li><a href="https://anthropic.com/engineering/a-postmortem-of-three-recent-issues">Anthropic, A postmortem of three recent issues</a></li><li><a href="https://azure.status.microsoft/en-us/status/history/">Azure status history (search for 7QL5-Z50)</a></li><li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker">Azure Architecture Center, Circuit Breaker pattern</a></li><li><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring">Azure Architecture Center, Health Endpoint Monitoring</a></li><li><a href="https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/deployment-types">Azure docs, Deployment types for Foundry Models</a></li><li><a href="https://www.youtube.com/watch?v=3nveXKuAYdg">Related recording: Azure Incident Retrospective</a></li><li><a href="demo/degrade.py">Demo script for this talk</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

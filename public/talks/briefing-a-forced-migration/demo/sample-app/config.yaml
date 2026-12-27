@@ -1,0 +1,4 @@
+# Example settings for the scanner.
+summary_model: claude-sonnet-4-5-20250929
+transcribe_model: whisper-1
+judge_model: claude-opus-5-5

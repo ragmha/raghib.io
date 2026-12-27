@@ -5,4 +5,5 @@ date: 2026-12-27
 kind: talk
 deck: html
 slides: 30
+topic: security
 ---

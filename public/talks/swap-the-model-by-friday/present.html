@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can You Swap the Model by Friday?</title>
+<meta name="description" content="What breaks when you move an app to another vendor’s model, and how to build so that the move takes days and not months.">
+<meta property="og:title" content="Can You Swap the Model by Friday?">
+<meta property="og:description" content="What breaks when you move an app to another vendor’s model, and how to build so that the move takes days and not months.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/swap-the-model-by-friday/">
+  <meta property="og:url" content="https://raghib.io/talks/swap-the-model-by-friday/">
+  <meta property="og:image" content="https://raghib.io/talks/swap-the-model-by-friday/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/swap-the-model-by-friday/social.png">
+</head>
+<body data-footer="Can you swap the model by Friday?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Building with models</p><h1>Can You Swap the Model by Friday? <em>What breaks, and how to be ready</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Hexagon with three connected paths"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: you’ll know which parts of an app break when the model behind it changes, and which of them you can fix before you need to. The vendors in this talk are examples. The method works with any of them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>What breaks, and in what order <span>21 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo runs one small app against three stand-in vendors, and two of the three break it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>It’s Monday. Your model goes away on Friday. <em>What do you do first?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask the room. Some will say “change the model name”. Somebody who has done it will laugh. A week is an exaggeration, because vendors give more notice than that. But a price change, an outage or a new rule may give you none.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Every model has an end date</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Vendor</th><th scope="col">Notice, in its docs</th><th scope="col">A recent example</th></tr></thead><tbody><tr><th scope="row">OpenAI</th><td>6 months or more, with exceptions</td><td>GPT-4o ends 14 January 2027</td></tr><tr><th scope="row">Anthropic</th><td>60 days or more</td><td>Claude Opus 4.5 ends 22 January 2027</td></tr><tr><th scope="row">Google</th><td>Earliest date listed, exact date later</td><td>Gemini 2.0 Flash ended 1 June 2026</td></tr></tbody></table><p class="source">Sources: OpenAI, Anthropic and Google deprecation pages</p></div>
+  <aside class="notes" data-minutes="2">These come from each vendor’s own deprecation page, read in December 2026. They change every month, so check them before you rely on them. OpenAI lists shorter notice for specialized and preview models. The message isn’t that one vendor is worse. It’s that the model you test today is on loan.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Reasons to move that aren’t in the calendar</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Price</b><h3>A cheaper one is enough</h3><p>Or yours just got more expensive.</p></li><li><b class="tag">Place</b><h3>Data has to stay here</h3><p>A new customer, a new country.</p></li><li><b class="tag">Trouble</b><h3>The service is down</h3><p>And your users don’t care why.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Ask who has had one of these. The deprecation date is the polite version, because it comes with a warning. The three on this slide don’t. That’s why I think of swapping as a skill to practise and not as a project to plan.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Same prompts, newer model: <em>100% became 98%, and the build went red.</em></h2><p class="source">Source: Prompt Migration, arXiv 2507.05573, July 2025</p></div>
+  <aside class="notes" data-minutes="2">A company called Tursio wrote up what happened when its prompts met newer models from the same vendor. Its regression tests had passed completely on the old model. They passed 98% on one new model and 97.3% on another. That sounds small. It was enough to stop their releases, and the first migration took a couple of months. After they built a proper test set it took a couple of weeks.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The model name is one line. <em>Everything that assumed that model isn’t.</em></h2></div>
+  <aside class="notes" data-minutes="1">That’s the sentence I’d like people to take home. The rest of the talk goes through those assumptions, from the ones that crash at once to the ones that nobody notices for a month.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>What breaks, and in what order</h2><p class="sub">Three layers: the call, the shape, and the behaviour.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. The first layer is loud and easy. The last is quiet and hard.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three layers between you and the model</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Your app calls through three layers: the call and its settings, the shape of the answer, and the behaviour. Only then comes the model."><rect class="node" x="10" y="190" width="186" height="120" rx="10"/><text x="103" y="260">Your app</text><text class="small" x="103" y="365">What users see</text><rect class="node" x="397" y="190" width="150" height="120" rx="10"/><text x="472" y="260">Call</text><text class="small" x="472" y="365">Settings, tools</text><rect class="node" x="748" y="190" width="150" height="120" rx="10"/><text x="824" y="260">Shape</text><text class="small" x="824" y="365">Is it valid?</text><rect class="node hot" x="1100" y="190" width="203" height="120" rx="10"/><text class="on-hot" x="1201" y="260">Behaviour</text><text class="small" x="1201" y="365">Is it right?</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Model</text><text class="small" x="1548" y="365">The part you swap</text><path class="wire" d="M196 250H393"/><path class="wire" d="M547 250H744"/><path class="wire" d="M898 250H1096"/><path class="wire" d="M1303 250H1500"/></svg></div>
+  <aside class="notes" data-minutes="2">Read it from left to right. A wrong setting gives you an error, so you find it in a minute. A wrong shape breaks your parser, so you find it in a day. Wrong behaviour looks fine and is wrong. That’s the coloured box, and it’s where the time goes.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The call: settings that don’t travel</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Setting</th><th scope="col">What one developer found</th></tr></thead><tbody><tr><th scope="row">Temperature</th><td>Refused by some OpenAI reasoning models</td></tr><tr><th scope="row">Forcing a tool call</th><td>Refused by Claude with extended thinking on</td></tr><tr><th scope="row">Lists with no item type</th><td>Refused by the Gemini API</td></tr><tr><th scope="row">Prompt caching</th><td>Automatic for some, marked by hand for others</td></tr></tbody></table><p class="source">Source: Robert Gambee, The Hidden Incompatibilities Between LLM Providers</p></div>
+  <aside class="notes" data-minutes="2">Robert Gambee collected these while supporting several vendors. They date quickly, so check your own list. The point is the pattern: each vendor accepts nearly the same request, and nearly is the problem. The good news is that most of these fail with an error message.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“It speaks the same API” <em>isn’t the same as “it does the same thing”.</em></h2></div>
+  <aside class="notes" data-minutes="1">Many vendors accept requests in OpenAI’s format, so you can change the address and the key and it runs. That’s a great way to try a model. It’s also where the quiet failures live, because a field can be accepted and then ignored. The next slide shows what two vendors say about their own.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What two compatibility layers say about themselves</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">Claude</th><th scope="col">Gemini</th></tr></thead><tbody><tr><th scope="row">What is it for?</th><td>Mainly to test and compare</td><td>In beta. Call Gemini directly if you can</td></tr><tr><th scope="row">Ignored without an error</th><td>The strict flag, reasoning effort, seed</td><td>Unlisted image settings</td></tr><tr><th scope="row">System messages</th><td>All moved to the start</td><td>Not documented</td></tr><tr><th scope="row">Prompt caching</th><td>Not supported</td><td>Through an extra field</td></tr></tbody></table><p class="source">Sources: Claude docs, OpenAI SDK compatibility; Gemini docs, OpenAI compatibility</p></div>
+  <aside class="notes" data-minutes="2">Look at the second row. You ask for strict output, you get no error, and the output isn’t guaranteed to match. Both vendors document this openly, so it isn’t a trick. But nobody reads the page after the first call works.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>The shape: is the answer in the form you need?</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Wrapped</b><h3>Text around the data</h3><p>“Sure, here it is”, and then the JSON.</p></li><li><b class="tag">Typed</b><h3>40 becomes “40 EUR”</h3><p>Correct for a person, wrong for your code.</p></li><li><b class="tag">Missing</b><h3>A field left out</h3><p>Because it had nothing to put there.</p></li></ul><p class="source">XML example: When Your LLM Reaches End-of-Life, arXiv 2604.27082</p></div>
+  <aside class="notes" data-minutes="1.5">These are the everyday ones. Strict output modes prevent most of them, where they exist and are switched on. In one published comparison, two models were dropped early because they couldn’t give reliable XML, before anybody looked at how good the answers were. Your format is a test the model has to pass.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>The behaviour: valid, and different</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Eager</b><h3>It acts where the old one asked</h3><p>A late order becomes a refund.</p></li><li><b class="tag">Careful</b><h3>It refuses or hedges</h3><p>More “I can’t help with that”.</p></li><li><b class="tag">Slow</b><h3>It thinks longer</h3><p>Right answer, after the user has left.</p></li></ul><p class="source">Latency and style: arXiv 2604.27082. The wording and the first example are mine.</p></div>
+  <aside class="notes" data-minutes="1.5">Nothing here throws an error. The JSON is perfect and the decision is different. That same comparison dropped one model for being too slow and another version for its style, although their answers were fine. So measure three things: is it right, how long did it take, and how often did it decline.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where to put the knowledge about a vendor</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Place</th><th scope="col">What happens at the swap</th></tr></thead><tbody><tr><th scope="row">Spread through the app</th><td>You search for it, and miss some</td></tr><tr><th scope="row">In one profile per vendor</th><td>You write one new profile</td></tr><tr><th scope="row">In a gateway</th><td>One team does it for everybody</td></tr><tr><th scope="row">In the prompt</th><td>You find out from your users</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A profile is a small table: which settings it accepts, how to ask for a shape, how to force a tool, what it costs. A gateway does the same job for many teams, and it’s a good idea when you have many teams. It also becomes one more thing that can be down. Start with the table.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What to own, whoever makes the model</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Check</b><h3>Validate every answer</h3><p>In your code, not by trusting a flag.</p></li><li><b class="tag">Tools</b><h3>Your names, your rules</h3><p>One definition, translated per vendor.</p></li><li><b class="tag">Cases</b><h3>Your own examples</h3><p>With the answers you want.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">These three survive every swap. Notice that the prompt isn’t on the list. I treat the prompt as something that belongs to a pair: this job, on this model. The examples belong to the job alone. If I could save only one file from a burning building, I’d take the cases.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Rewriting the prompt <em>may not be what saves you.</em></h2><p class="source">Sources: arXiv 2604.27082 and arXiv 2507.05573</p></div>
+  <aside class="notes" data-minutes="1.5">In the published comparison, they tried a person, a vendor’s tool and an automatic optimizer on the prompts. None gave a significant improvement over the prompt they already had. Tursio found the opposite: clearer prompts brought one model back to 100%. So don’t assume either. Test the old prompt first, and change it only where cases fail.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A swap in five steps</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Run your cases on the new model with the old prompt. Fix the call, then the shape, then the behaviour. Give it a small share of traffic. If cases fail, go back."><rect class="node" x="10" y="190" width="150" height="120" rx="10"/><text x="85" y="260">Run</text><text class="small" x="143" y="365">Old prompt, new model</text><rect class="node" x="352" y="190" width="203" height="120" rx="10"/><text x="454" y="260">Fix calls</text><text class="small" x="454" y="365">Errors first</text><rect class="node" x="748" y="190" width="203" height="120" rx="10"/><text x="849" y="260">Fix shape</text><text class="small" x="849" y="365">Then the checks</text><rect class="node hot" x="1143" y="190" width="169" height="120" rx="10"/><text class="on-hot" x="1227" y="260">Compare</text><text class="small" x="1227" y="365">Case by case</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Share</text><text class="small" x="1554" y="365">A little traffic</text><path class="wire" d="M160 250H348"/><path class="wire" d="M555 250H744"/><path class="wire" d="M951 250H1139"/><path class="wire" d="M1312 250H1500"/><path class="wire" d="M1227 190V90H454V186"/><text class="small" x="840" y="65">Worse on a case that matters? Fix or stop</text></svg></div>
+  <aside class="notes" data-minutes="1.5">The order matters. There’s no point in judging answers while half of the calls fail. The coloured step is a comparison case by case: which ones got better, which got worse. My talk on approving a new model goes deeper into that. A small share means one in a hundred users, with a way back in one click.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Things people forget to move</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Item</th><th scope="col">Why it hurts</th></tr></thead><tbody><tr><th scope="row">Stored embeddings</th><td>A new embedding model means a new index</td></tr><tr><th scope="row">Fine-tuning</th><td>It stays with the old model</td></tr><tr><th scope="row">Prompt cache</th><td>Starts empty, so day one costs more</td></tr><tr><th scope="row">Limits and quotas</th><td>Your new account starts low</td></tr><tr><th scope="row">Long conversations</th><td>Saved tool calls in the old format</td></tr></tbody></table><p class="source">My checklist</p></div>
+  <aside class="notes" data-minutes="1.5">Go through this as a checklist. The first row is the most expensive one: vectors from two different models can’t be compared, so you index everything again. The fourth is the most annoying, because it isn’t technical. Ask for the higher limit months before you need it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How ready do you want to be?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Level</th><th scope="col">What you have</th><th scope="col">A swap takes</th></tr></thead><tbody><tr><th scope="row">Locked in</th><td>One vendor, no cases</td><td>Unknown</td></tr><tr><th scope="row">Prepared</th><td>Cases, checks and one profile</td><td>Days</td></tr><tr><th scope="row">Warm</th><td>A second model tested every week</td><td>Hours</td></tr><tr><th scope="row">Live</th><td>Two vendors in use</td><td>Minutes, and double the work</td></tr></tbody></table><p class="source">The times are estimates and my view</p></div>
+  <aside class="notes" data-minutes="1.5">The times are my estimates, not measurements. Most teams should aim for the second row, and move one important feature to the third. The last row sounds great, and it means every change is tested twice, forever. Being swappable has a price. Pay it where an outage would hurt.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: when I wouldn’t bother</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Situation</th><th scope="col">What I’d do</th></tr></thead><tbody><tr><th scope="row">A prototype</th><td>Use one vendor and everything it offers</td></tr><tr><th scope="row">A feature only one vendor has</th><td>Use it, and write down the dependency</td></tr><tr><th scope="row">A model you run yourself</th><td>Nobody can retire it. Test upgrades anyway</td></tr><tr><th scope="row">Anything customers rely on</th><td>Be prepared, at least</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The risk in a talk like this is that people go home and build a big layer that hides every vendor. Then they can use only what all vendors share, which is the least interesting part. Keep the layer thin, and break it on purpose when the feature is worth it.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">One app, three vendors, eight requests.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">The vendors are stand-ins that copy documented differences. They aren’t real models.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>What each stand-in does</h3><pre>A  accepts everything
+B  won’t be forced to call a tool,
+   ignores strict, says “40 EUR”
+C  won’t accept a temperature,
+   wraps its JSON in text
+<mark>The app was written for A.</mark></pre></div><ol class="steps"><li>Run the app as it was written</li><li>Run the same app with a profile and a check</li><li>Watch for the one that’s still wrong</li></ol></div>
+  <aside class="notes" data-minutes="2">The command is python3 swap.py. Be clear with the room: these are three small functions that I wrote, with fixed answers. They copy differences that real vendors document. So this measures the app and says nothing about any vendor.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>Eight requests on each</h3><pre>app        vendor  right error wrong
+as written   A       8     0     0
+as written   B       0     8     0
+as written   C       0     8     0
+portable     A       8     0     0
+portable     B       8     0     0
+<mark>portable     C       7     0     1</mark></pre></div><ol class="steps"><li>Everything fails at once on B and C</li><li>A profile and a check fix fifteen of sixteen</li><li>The last one is valid, and wrong</li></ol></div>
+  <aside class="notes" data-minutes="3">The second and third rows look terrible, and they’re the good kind of failure: loud, on day one. The last row is the one to talk about. Every check passed, and vendor C turned “sort it out” into a refund of 100. No adapter will find that. Only a case with the right answer does. This was run on Python 3.13 on 27 December 2026.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>How it works</h2></div>
+  <div class="body"><div class="exhibit"><h3>The thin layer</h3><pre>settings = PROFILE[vendor]
+for _ in range(2):
+  reply = call(text, **settings)
+  args = read_json(reply)
+<mark>  if valid(args): return args</mark>  settings["example"] = EXAMPLE
+return "ask a person"</pre></div><ol class="steps"><li>The profile holds what the vendor accepts</li><li>The check is ours, for every vendor</li><li>One repair, and then a person</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Shortened from the file. That’s the whole layer: a table, a check and one second try that includes an example. The second try is what fixes “40 EUR”. The last line matters too. If it still isn’t valid, stop. Don’t loop until something passes.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Most of a swap is ordinary code</th><td>How any real vendor behaves today</td></tr><tr><th scope="row">Loud failures are cheap to fix</th><td>How often the quiet kind happens</td></tr><tr><th scope="row">Your own cases find the quiet one</th><td>How many cases you need</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1">Eight cases with fixed answers is a teaching example. Real models also give different answers to the same question, so run each case a few times.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>A fire drill, in one hour</h3><pre>Pick one feature.
+Pick a second model.
+Run ten real requests on it.
+Calls refused:
+Answers in the wrong shape:
+<mark>Valid, but wrong:</mark></pre></div><ol class="steps"><li>Don’t fix anything yet</li><li>Write down what broke, by layer</li><li>Then you know what a swap would cost you</li></ol></div>
+  <aside class="notes" data-minutes="1">An hour is enough to find out if you’re a week away or a quarter away. Don’t send customer data to a vendor you haven’t cleared. Use made-up requests if you’re not sure.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Own</h3><i>In your code</i><p>The checks, the tools and the cases.</p></li><li><h3>Contain</h3><i>In one place</i><p>A small profile for each vendor.</p></li><li><h3>Practise</h3><i>Every few months</i><p>Swap one feature before you have to.</p></li></ul></div>
+  <p class="ask">If your model went away on Friday, who would notice first: you or your users?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. The model is the part you rent. The cases are the part you own.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What in your app only works with one model?</em></h2></div>
+  <aside class="notes" data-minutes="5">Likely questions: isn’t a gateway the answer (it helps with the call, and not with behaviour), should prompts be shared between models (start with the same one and split only when cases say so), and what about agents that run for many steps (same three layers, but small differences add up, so test whole runs).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://developers.openai.com/api/docs/deprecations">OpenAI, Deprecations</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Anthropic, Model deprecations</a></li><li><a href="https://ai.google.dev/gemini-api/docs/deprecations">Google, Gemini deprecations</a></li><li><a href="https://arxiv.org/abs/2507.05573">Prompt Migration: Stabilizing GenAI Applications</a></li><li><a href="https://arxiv.org/abs/2604.27082">When Your LLM Reaches End-of-Life</a></li><li><a href="https://dev.to/rgambee/the-hidden-incompatibilities-between-llm-providers-51d">Robert Gambee, The Hidden Incompatibilities Between LLM Providers</a></li><li><a href="https://platform.claude.com/docs/en/api/openai-sdk">Claude docs, OpenAI SDK compatibility</a></li><li><a href="https://ai.google.dev/gemini-api/docs/openai">Gemini docs, OpenAI compatibility</a></li><li><a href="https://www.youtube.com/watch?v=UGjk3Uk0MxM">Inspired by Pamela Fox, The Model Swap Workshop</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

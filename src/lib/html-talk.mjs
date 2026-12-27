@@ -8,6 +8,7 @@ import { fromHtml } from 'hast-util-from-html'
 import { chromium } from 'playwright'
 import { EXIT, visit } from 'unist-util-visit'
 import { parse, stringify } from 'yaml'
+import { TALK_TOPICS } from './talk-topics.mjs'
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const TYPES = {
@@ -162,7 +163,7 @@ function relinkDeck(html, file) {
 
 /**
  * @param {string} source
- * @param {{ root?: string, site?: string, slug?: string, date?: string, kind?: string }} [options]
+ * @param {{ root?: string, site?: string, slug?: string, date?: string, kind?: string, topic?: string }} [options]
  */
 export async function addTalk(source, {
   root = '.',
@@ -170,6 +171,7 @@ export async function addTalk(source, {
   slug = basename(resolve(source)),
   date,
   kind,
+  topic,
 } = {}) {
   if (!SLUG.test(slug)) throw new Error(`"${slug}" is not a valid address. Use lowercase letters, digits, and hyphens.`)
   if (!await exists(join(source, 'index.html'))) throw new Error(`${source} has no index.html`)
@@ -181,11 +183,16 @@ export async function addTalk(source, {
 
   const published = String(date ?? previous.date ?? new Date().toISOString().slice(0, 10))
   const format = kind ?? previous.kind ?? 'talk'
+  const section = topic ?? previous.topic
   const day = new Date(published)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(published) || Number.isNaN(day.valueOf()) || !day.toISOString().startsWith(published)) {
     throw new Error(`"${published}" is not a date. Use YYYY-MM-DD.`)
   }
   if (!['talk', 'workshop'].includes(format)) throw new Error(`"${format}" is not a kind. Use talk or workshop.`)
+
+  if (section !== undefined && !Object.hasOwn(TALK_TOPICS, section)) {
+    throw new Error(`"${section}" is not a topic. Use one of: ${Object.keys(TALK_TOPICS).join(', ')}.`)
+  }
 
   const html = await readFile(join(source, 'index.html'), 'utf8')
   // Build beside the target, so a broken deck never replaces a working one.
@@ -238,10 +245,11 @@ export async function addTalk(source, {
       description: deck.description,
       date: published,
       kind: format,
+      ...(section && { topic: section }),
       deck: 'html',
       slides: deck.slides,
     }, { lineWidth: 0 })}---\n`)
-    return { slug, ...deck }
+    return { slug, topic: section, ...deck }
   } finally {
     await rm(staging, { recursive: true, force: true })
   }

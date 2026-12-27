@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Should an Agent Start Without Being Asked?</title>
+<meta name="description" content="What may wake an agent, when it should ask first, when it should stay quiet, and how it earns more freedom.">
+<meta property="og:title" content="When Should an Agent Start Without Being Asked?">
+<meta property="og:description" content="What may wake an agent, when it should ask first, when it should stay quiet, and how it earns more freedom.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/when-should-an-agent-start/">
+  <meta property="og:url" content="https://raghib.io/talks/when-should-an-agent-start/">
+  <meta property="og:image" content="https://raghib.io/talks/when-should-an-agent-start/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/when-should-an-agent-start/social.png">
+</head>
+<body data-footer="When Should an Agent Start">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agents that start by themselves</p>
+    <h1>When Should an Agent Start <em>without being asked?</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A hexagon with three lines meeting in the middle"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">The promise: you leave with a small set of rules for what may wake an agent, when it should ask first, and when it should keep quiet. This is about the start. What it may do once it is running is a talk about permissions.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>7.5 min</span></li><li>Wake, ask, or stay quiet <span>18.5 min</span></li><li class="live">Demo <span>8.5 min</span></li><li>Closing and takeaways <span>10 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The demo is one day with twelve events, and the rules decide what happens with each one.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An agent that waits is easy to ignore. <em>An agent that interrupts is easy to switch off</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask who has muted a bot at work. Then ask if anything useful was in there. Most of us have muted something useful because of everything around it. That is the risk with an agent that starts by itself: you don’t get many chances.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What can wake an agent</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Clock</b><h3>A time</h3><p>Every morning at eight, or once next week.</p></li><li><b class="tag">Event</b><h3>Something happened</h3><p>A build failed, an invoice is late.</p></li><li><b class="tag">Guess</b><h3>It thinks you need help</h3><p>From what you are doing right now.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">These three are very different. With a clock you decided when. With an event you decided what. With a guess the agent decides, and that is where most of the trouble is. When someone says “proactive agent”, ask which of the three they mean.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>This is already a normal feature</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">What the docs say</th><th scope="col">Why it matters here</th></tr></thead><tbody><tr><th scope="row">Tasks start on a schedule, an API call, or a GitHub event</th><td>Clock and event, not guess</td></tr><tr><th scope="row">What a task does through your accounts appears as you</th><td>People will think you wrote it</td></tr><tr><th scope="row">The stored prompt can’t act as approval</th><td>Starting isn’t permission</td></tr><tr><th scope="row">All connectors are included by default</th><td>Remove what the task doesn’t need</td></tr></tbody></table><p class="source">Source: Claude Code docs, Automate work with scheduled tasks, December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">One example, from the Claude Code documentation, where this is a research preview. ChatGPT has scheduled tasks too. I like the third row a lot: the fact that a task was stored earlier is not a yes to whatever it wants to do now. The second row is the one people forget until a colleague replies to a message they never wrote.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Half of the offers were false alarms. <em>And those were the better models</em></h2><p class="source">Source: Lu and others, Proactive Agent, 2024. Share of offers that weren’t wanted</p></div>
+  <aside class="notes" data-minutes="1.5">In a 2024 paper called Proactive Agent, models watched what a person was doing and offered help. GPT-4o raised a false alarm 52 percent of the time, Claude 3.5 Sonnet 55 percent, and a model trained for exactly this about 50. These models are old and newer work does better. But the shape of the problem is the same: offering help is easy, and offering it at the right moment is not.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Wake, ask, or stay quiet</h2><p class="sub">Three answers, and quiet is one of them.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">We start with an idea that is older than most of the tools in this room.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three answers, not two</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="An event goes through a gate with rules. The gate decides to act, to ask, or to stay quiet and write it down."><rect class="node" x="20" y="220" width="260" height="120" rx="10"/><text x="150" y="290">Event</text><rect class="node hot" x="500" y="220" width="300" height="120" rx="10"/><text class="on-hot" x="650" y="290">Rules</text><rect class="node" x="1200" y="30" width="300" height="120" rx="10"/><text x="1350" y="100">Act</text><rect class="node" x="1200" y="220" width="300" height="120" rx="10"/><text x="1350" y="290">Ask</text><rect class="node" x="1200" y="410" width="300" height="120" rx="10"/><text x="1350" y="480">Quiet</text><path class="wire" d="M280 280H496"/><path class="wire" d="M800 260L1196 95"/><path class="wire" d="M800 280H1196"/><path class="wire" d="M800 300L1196 465"/></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The usual design has two answers: do it or don’t. The third one in the middle, ask, is what makes it bearable. And quiet doesn’t mean nothing happened. It means the agent writes down that it saw something and chose not to speak, so that you can check later if it was right.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>How sure are you, <em>and what does a wrong guess cost?</em></h2><p class="source">Source: Eric Horvitz, Principles of Mixed-Initiative User Interfaces, 1999</p></div>
+  <aside class="notes" data-minutes="1.5">This comes from Eric Horvitz in 1999. He worked on a program that read your email and offered to put a meeting in your calendar. The idea: when it is unlikely that you want it, do nothing. When it is likely, do it. In between, ask. And the lines move. If a wrong action is expensive, you need to be more sure before you act.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where the lines go</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">How sure</th><th scope="col">A mistake is easy to undo</th><th scope="col">A mistake is hard to undo</th></tr></thead><tbody><tr><th scope="row">Not sure</th><td>Quiet</td><td>Quiet</td></tr><tr><th scope="row">Fairly sure</th><td>Ask</td><td>Ask</td></tr><tr><th scope="row">Very sure</th><td>Act, then say so</td><td>Ask</td></tr></tbody></table><p class="source">Based on Horvitz, 1999. The table is my view</p></div>
+  <aside class="notes" data-minutes="1.5">Six boxes, and only one of them says act. That is deliberate. Being very sure doesn’t help if you can’t take it back. I would start with exactly this table and change it one kind of event at a time.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Where does “sure” come from?</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Count</b><h3>Your own history</h3><p>How often did people accept this kind of offer?</p></li><li><b class="tag">Rule</b><h3>You just know</h3><p>A failed build on main always matters.</p></li><li><b class="tag">Model</b><h3>It gives a number</h3><p>Compare it with what happened before you trust it.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">I would use them in the order shown here. Counting accepted offers is boring and very good. A model will happily say it is 90 percent sure, but that number means nothing until you have compared it with a few hundred real answers.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What does it cost to be wrong?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Mistake</th><th scope="col">Who pays</th><th scope="col">How you notice</th></tr></thead><tbody><tr><th scope="row">It speaks when nobody needs it</th><td>Everyone who reads it</td><td>They mute it</td></tr><tr><th scope="row">It stays quiet when it matters</th><td>Whoever finds out later</td><td>You only know if you look</td></tr><tr><th scope="row">It acts and is wrong</th><td>Whoever cleans up</td><td>Quickly, and loudly</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The second row is the dangerous one, because nobody complains about a message they never got. So you have to go and look for it. Once a week, take the things the agent decided to ignore and read twenty of them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“Every page should be actionable” <em>Google’s rule for waking people</em></h2><p class="source">Source: Google, Site Reliability Engineering, Monitoring Distributed Systems</p></div>
+  <aside class="notes" data-minutes="1.5">This is from Google’s book on running services. They also write that they can react with a sense of urgency only a few times a day before they get tired. People who run services learned this the hard way with alarms, long before agents. An agent that starts by itself is an alarm that can also write paragraphs. Use the same rule: if there is nothing for me to do, don’t wake me.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Five reasons to stay quiet, part one</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Me</b><h3>I caused this</h3><p>Its own comment must never wake it again.</p></li><li><b class="tag">Again</b><h3>I’m already on it</h3><p>The same alarm twice is one problem.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The first one is a real trap. The agent comments on a pull request, the comment is an event, the event wakes the agent, and it comments again. In the demo you will see how far that goes. The fix is a single line, and it has to be there from day one.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Five reasons to stay quiet, part two</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Unsure</b><h3>I could be wrong</h3><p>Write it down, don’t say it.</p></li><li><b class="tag">Late</b><h3>It can wait</h3><p>Put it in the morning summary.</p></li><li><b class="tag">Spent</b><h3>I have had my turn</h3><p>Three messages a day, then silence.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The last one is a budget for attention. If an agent may speak three times a day, it has to choose. That is good for the agent and even better for you. Three is my number, so change it. What matters is that there is one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What an offer should look like</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Say</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">What I saw</th><td>“The invoice to Acme is 9 days late”</td></tr><tr><th scope="row">What I would do</th><td>“I’d send the usual reminder”</td></tr><tr><th scope="row">What happens if you do nothing</th><td>“Nothing. I’ll ask again on Monday”</td></tr><tr><th scope="row">How to stop this</th><td>“Don’t ask about Acme”</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Four lines, and the person can answer with one tap. The third line is the important one. Silence must be a safe answer. If doing nothing means the agent goes ahead, then it didn’t ask, it announced. The last line gives people something better than muting everything.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Silence <em>is not a yes</em></h2></div>
+  <aside class="notes" data-minutes="1">I want this one to stay on the screen for a moment. “I’ll go ahead in ten minutes unless you stop me” sounds polite. But people are in meetings, on a plane, asleep. For something you can undo, fine. For anything else, wait for an answer.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>How it earns more freedom</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Level</th><th scope="col">The person is</th><th scope="col">Move up when</th></tr></thead><tbody><tr><th scope="row">1 Writes it down</th><td>Reading a log</td><td>The notes are right</td></tr><tr><th scope="row">2 Tells you</th><td>Informed</td><td>People act on what it says</td></tr><tr><th scope="row">3 Offers</th><td>Deciding each time</td><td>Most offers are accepted</td></tr><tr><th scope="row">4 Does it, then tells you</th><td>Checking afterwards</td><td>Almost nothing is undone</td></tr></tbody></table><p class="source">Levels are my view. The idea builds on Feng, McDonald and Zhang, 2025</p></div>
+  <aside class="notes" data-minutes="2">Each kind of event has its own level. The agent can be at four for failed builds and at one for invoices. Feng and colleagues at the University of Washington make a similar point: how much freedom an agent has is a design decision, and it is separate from how capable it is. A better model doesn’t move up by itself.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>And how it loses it</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Drop</b><h3>Two bad ones, one level down</h3><p>Do it automatically, without a meeting.</p></li><li><b class="tag">Mute</b><h3>Muted means stopped</h3><p>Don’t find another channel to speak in.</p></li><li><b class="tag">Expire</b><h3>Every task has an end date</h3><p>Someone has to want it again.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Moving up needs a decision by a person. Moving down shouldn’t need one. And the third box: most scheduled jobs I would worry about are the ones nobody remembers setting up. Give each one an owner and a date when it stops.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>One day, 12 events</h3><pre>02:10  disk filling
+08:30  build failed
+<mark>08:41  comment added, by the agent</mark>09:20  invoice late
+11:15  refund request</pre></div><ol class="steps"><li>Run the day through the rules</li><li>Look at every quiet one</li><li>Turn one rule off</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Python, no model, nothing to install. I set by hand how sure the agent is, and I marked which ones a person would have wanted. Five of the twelve are on the slide. Ask the room about the refund at 11:15: act, ask, or quiet?</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The day</h2></div>
+  <div class="body"><div class="exhibit"><h3>python wake.py</h3><pre>02:10 disk filling   act
+02:14 disk filling   quiet
+08:30 build failed   act
+08:41 comment added  quiet
+<mark>11:15 refund request ask</mark>15:10 test is flaky  ask</pre><p class="source">Source: demo/wake.py, 6 of 12 lines</p></div><ol class="steps"><li>The second disk alarm is the same one</li><li>Its own comment doesn’t wake it</li><li>95% sure, and it still asks</li></ol></div>
+  <aside class="notes" data-minutes="2.5">The refund is the interesting line. It is 95 percent sure, which is more than for the failed build. But money that has left is hard to get back, so it asks. How sure it is and how bad a mistake would be are two separate questions.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The count</h2></div>
+  <div class="body"><div class="exhibit"><h3>Everything, or the rules</h3><pre>              starts wanted missed
+everything        12      7      0
+with the rules     6      6      1
+
+own comments, rule on    1
+<mark>own comments, rule off  50</mark></pre><p class="source">Source: demo/wake.py. My own events and labels</p></div><ol class="steps"><li>Half the messages</li><li>One useful thing was missed</li><li>Without the rule, it talks to itself</li></ol></div>
+  <aside class="notes" data-minutes="2.5">Six starts and all of them wanted. One was missed: the full calendar at ten o’clock, because the agent wasn’t sure enough. That is the price. And at the bottom, the same agent without the rule about its own comments. It reached fifty because I put a stop at fifty.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Simple rules halved the noise</th><td>Start with rules, not a model</td><td>I wrote both the events and the rules</td></tr><tr><th scope="row">One useful event was missed</th><td>Read the quiet list</td><td>It is easy to forget</td></tr><tr><th scope="row">The loop only stopped at my limit</th><td>Always have a hard stop</td><td>Real loops can go through two agents</td></tr></tbody></table><p class="source">Source: demo/wake.py</p></div>
+  <aside class="notes" data-minutes="2">Twelve events that I invented can’t prove that these rules are right for you. Use the script the other way round: put in a day of your own events, mark which ones you wanted, and see what the rules do. The last cell is worth a moment. Two agents that answer each other are harder to spot than one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: where I’d start</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Kind of wake-up</th><th scope="col">I’d allow</th><th scope="col">I’d avoid</th></tr></thead><tbody><tr><th scope="row">Clock</th><td>A summary, once a day</td><td>An empty “nothing new” message</td></tr><tr><th scope="row">Event</th><td>Things a person set up by name</td><td>“Watch everything”</td></tr><tr><th scope="row">Guess</th><td>Only as a note I can read later</td><td>Speaking up while I type</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">I would leave guessing out of a first version completely. Clock and event already cover a lot, and people understand why the agent spoke. “It’s eight o’clock” and “the build failed” are reasons. “I thought you might need help” is not one yet.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Keep three numbers</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Taken</b><h3>Offers accepted</h3><p>Below half, and it should speak less.</p></li><li><b class="tag">Undone</b><h3>Actions taken back</h3><p>Each one is worth reading.</p></li><li><b class="tag">Muted</b><h3>People who left</h3><p>The honest review of your agent.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Half is a line I picked, so pick your own. If you only track one, track mutes. People are polite in a survey and honest with the mute button.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For one agent you already have</h3><pre>What woke it last week?
+How often did someone act on it?
+<mark>Can it wake itself?</mark>Who owns it, and until when?</pre></div><ol class="steps"><li>List every start, with the reason</li><li>Delete the one nobody used</li><li>Test the loop on purpose</li></ol></div>
+  <aside class="notes" data-minutes="1">If you can’t answer the first question because there is no log, that is your first task. To test the loop, let the agent write a comment in a test repository and watch if it starts again.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Ask</h3><i>When unsure</i><p>And always when it can’t be undone.</p></li><li><h3>Quiet</h3><i>Is an answer</i><p>Write it down, and read the list each week.</p></li><li><h3>Earn</h3><i>One level at a time</i><p>Up by a decision, down by itself.</p></li></ul></div>
+  <p class="ask">What may wake your agent at night?</p>
+  <aside class="notes" data-minutes="1">Leave the question up.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which of your bots have you muted?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">Likely question: can’t the model just decide when to speak? It can suggest, and research shows it getting better. I would still keep the hard rules outside it: its own events, repeats, things that can’t be undone. Another: what about urgent things at night? Then it is an alarm. Use the alarm system and its on-call list, and let the agent add what it knows.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.erichorvitz.com/chi99horvitz.pdf">Eric Horvitz, Principles of Mixed-Initiative User Interfaces</a></li><li><a href="https://arxiv.org/abs/2410.12361">Lu and others, Proactive Agent</a></li><li><a href="https://arxiv.org/abs/2602.01532">Fu and others, PRISM (newer work on when to speak)</a></li><li><a href="https://arxiv.org/abs/2506.12469">Feng, McDonald and Zhang, Levels of Autonomy for AI Agents</a></li><li><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google, Site Reliability Engineering, Monitoring</a></li><li><a href="https://code.claude.com/docs/en/routines">Claude Code docs, Scheduled tasks</a></li><li><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt">OpenAI Help, Scheduled tasks in ChatGPT</a></li><li><a href="https://www.youtube.com/watch?v=cjiIvQqN5eI">Starting point: Proactive Agent Engineering (video)</a></li><li><a href="https://www.youtube.com/watch?v=v3u8xc0zLec">Starting point: Kath Korevec, Google Labs, Proactive Agents (video)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build vs Buy</title>
+<meta name="description" content="Four questions and one number for deciding what to build now that the first version costs almost nothing.">
+<meta property="og:title" content="Build vs Buy">
+<meta property="og:description" content="Four questions and one number for deciding what to build now that the first version costs almost nothing.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/build-vs-buy/">
+  <meta property="og:url" content="https://raghib.io/talks/build-vs-buy/">
+  <meta property="og:image" content="https://raghib.io/talks/build-vs-buy/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/build-vs-buy/social.png">
+</head>
+<body data-footer="Build vs Buy">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Strategy and cost</p>
+    <h1>Build vs Buy <em>When building is cheap</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Three bars, each taller than the last"><path class="shape" d="M40 370V240H130V370ZM155 370V150H245V370ZM270 370V50H360V370Z"/><path class="ink" d="M85 300V310M200 210V310M315 110V310"/></svg>
+  <aside class="notes" data-minutes="1">The promise: people leave with four questions and one number that settle most build or buy arguments. Building is fun. This talk is about knowing what you sign up for when you do.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>8 min</span></li><li>Four questions before you build <span>20.5 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>9 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The demo is a small cost model you can fill in with your own numbers.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“We could build that in a weekend.” <em>Yes. And then it’s yours</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Both halves are true now. Two years ago the first half was usually wrong, and that settled the argument. Today a small team with agents really can have something working by Monday. So the argument moves to the second half: who fixes it in March, who answers when it’s down, and who remembers why it works that way?</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What got cheaper, and what didn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Part of the job</th><th scope="col">With agents</th></tr></thead><tbody><tr><th scope="row">Writing the first version</th><td>Much cheaper</td></tr><tr><th scope="row">Knowing what to build</th><td>About the same</td></tr><tr><th scope="row">Finding the cases nobody wrote down</th><td>About the same</td></tr><tr><th scope="row">Being on call</th><td>The same</td></tr><tr><th scope="row">Leaving it later</th><td>You decide how hard</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">This is my own reading, not a measurement. Agents help most where the job is typing. They help less where the job is knowing. The last row can go either way: your own system can be easy to leave if the data is in plain tables, or impossible to leave if one person understood it and that person has gone.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>35% of teams say they have replaced <em>at least one bought tool with their own</em></h2><p class="source">Source: Retool, Build vs. Buy Report 2026. Retool sells a tool for building.</p></div>
+  <aside class="notes" data-minutes="1.5">This is from Retool’s survey of 817 builders in late 2025. Be careful with it. Retool sells a platform for building internal tools, and some of the people asked were its customers. So I wouldn’t quote it as a fact about all companies. I would say this: among people who already build, it is no longer unusual.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why people build anyway</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Speed</b><h3>31%: faster than IT</h3><p>They didn’t want to wait.</p></li><li><b class="tag">Fit</b><h3>25%: the tool falls short</h3><p>What they pay for doesn’t do the job.</p></li><li><b class="tag">Process</b><h3>18%: IT takes too long</h3><p>The approval, not the work.</p></li></ul><p class="source">Source: Retool, 2026. Reasons for building outside IT, 488 answers.</p></div>
+  <aside class="notes" data-minutes="1.5">These are the reasons people gave for building outside of IT, 488 of them, in the same survey. Notice what isn’t here: nobody’s first answer is the licence fee. People build because they are stuck. If that’s the reason, sometimes the right fix is a faster approval, or one integration, and not a new system.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Four questions before you build</h2><p class="sub">What makes it cheap to start is not what makes it cheap to keep.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now two real cases, then the questions, then the bill.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: a framework in a week</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Cloudflare’s vinext</th><th scope="col">February 2026</th></tr></thead><tbody><tr><th scope="row">What it is</th><td>A new version of the Next.js framework’s interface</td></tr><tr><th scope="row">Time</th><td>Under a week</td></tr><tr><th scope="row">Cost</th><td>About $1,100 in tokens</td></tr><tr><th scope="row">Coverage, by their count</th><td>94% of the interface</td></tr><tr><th scope="row">Days later</th><td>Seven security flaws reported, two critical</td></tr></tbody></table><p class="source">Sources: Cloudflare, Vercel’s CEO as reported by OfficeChai, February 2026</p></div>
+  <aside class="notes" data-minutes="2">One engineer directed the agents, and it worked. Cloudflare were open that it was experimental and not tested with heavy traffic. Two days after the announcement, the head of Vercel said his team had reported seven security problems. Vercel makes Next.js, so they had an interest, but another security company, Hacktron, checked it too and confirmed 24 problems, some of them the same. Every line of this slide is good news about building, except the last one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One rule nobody had written down</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Anna asks for her page. The cache stores it. Ben asks for the same address and gets Anna’s page."><rect class="node" x="10" y="40" width="300" height="120" rx="10"/><text x="160" y="110">Anna, logged in</text><rect class="node" x="10" y="400" width="300" height="120" rx="10"/><text x="160" y="470">Ben, logged in</text><rect class="node hot" x="680" y="220" width="320" height="120" rx="10"/><text class="on-hot" x="840" y="290">Shared cache</text><rect class="node" x="1330" y="220" width="320" height="120" rx="10"/><text x="1490" y="290">Private data</text><path class="wire" d="M310 100H480V255H676"/><path class="wire" d="M310 460H480V305H676"/><path class="wire" d="M1326 280H1004"/><text class="small" x="500" y="75">asks first</text><text class="small" x="560" y="495">gets Anna’s page</text></svg><p class="source">Source: Hacktron, Hacking Cloudflare’s vinext, 2026</p></div>
+  <aside class="notes" data-minutes="2">This is one of the flaws Hacktron found. The original framework doesn’t share cached answers when a request carries a login. That rule wasn’t in the documentation. The new version stored answers by address, without looking at the login. So whoever asked first could have their data shown to everyone after them. The names are mine. The code was right by the specification. The specification was missing a sentence.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“You rebuild what you can see. <em>You do not rebuild what you cannot see.”</em></h2><p class="source">Source: PentesterLab, What You Don’t See, March 2026</p></div>
+  <aside class="notes" data-minutes="1">This line is from PentesterLab, writing about the same case. They call the hidden fixes scars. A mature product is full of them: odd rules that exist because something went wrong once. When you buy, you pay for the scars. When you build, you collect your own.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why it could be done at all</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Spec</b><h3>It was written down</h3><p>A well-documented interface, known to the models.</p></li><li><b class="tag">Tests</b><h3>Thousands of them</h3><p>Some came from the original project.</p></li><li><b class="tag">Steering</b><h3>One person who knew</h3><p>They set the design and corrected mistakes.</p></li></ul><p class="source">Source: Cloudflare, How we rebuilt Next.js with AI in one week, 2026</p></div>
+  <aside class="notes" data-minutes="1.5">Cloudflare list these themselves: a documented interface, a thorough test suite, a solid base to build on, and a model that could cope. Ask whether your project has them. An internal approval system usually has no specification and no tests, and the person who knows the rules is on holiday. That makes it harder than a framework, not easier.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The headline, and what happened</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Klarna</th><th scope="col">What the CEO said</th></tr></thead><tbody><tr><th scope="row">The headline, 2024</th><td>“We just shut down Salesforce”</td></tr><tr><th scope="row">Replaced by a model?</th><td>“We did not replace SaaS with an LLM”</td></tr><tr><th scope="row">What they built</th><td>An internal stack, “using Neo4j and other things”</td></tr><tr><th scope="row">What it was for</th><td>Bringing their data together</td></tr></tbody></table><p class="source">Sources: TechCrunch and diginomica, March 2025</p></div>
+  <aside class="notes" data-minutes="1.5">This case is often told as AI replacing a software company. The chief executive corrected that himself in March 2025. They built a system to bring their data together, on top of a database they didn’t write. He also doubted that others would follow. So the most famous example of building is a mix: build the part that joins your data, and buy the parts under it.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four questions, in order</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Does it make us different? If no, buy. Can we check it is right? If no, buy. Who is on call? If nobody, buy. Can we leave? If yes to all, build."><rect class="node" x="10" y="60" width="330" height="120" rx="10"/><text x="175" y="130">Our difference?</text><rect class="node" x="450" y="60" width="330" height="120" rx="10"/><text x="615" y="130">Can we check?</text><rect class="node" x="890" y="60" width="330" height="120" rx="10"/><text x="1055" y="130">Who is on call?</text><rect class="node hot" x="1330" y="60" width="320" height="120" rx="10"/><text class="on-hot" x="1490" y="130">Build</text><rect class="node" x="450" y="370" width="330" height="120" rx="10"/><text x="615" y="440">Buy</text><path class="wire" d="M340 120H446"/><path class="wire" d="M780 120H886"/><path class="wire" d="M1220 120H1326"/><path class="wire" d="M175 180V430H446"/><path class="wire" d="M615 180V366"/><path class="wire" d="M1055 180V430H784"/><text class="small" x="393" y="95">Yes</text><text class="small" x="833" y="95">Yes</text><text class="small" x="1273" y="95">A name</text><text class="small" x="215" y="285">No</text><text class="small" x="655" y="285">No</text><text class="small" x="1115" y="285">Nobody</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Start on the left. Does this make us different from our competitors? If not, buy it. Can we tell when it is wrong? If not, buy it, because someone else has already found the mistakes. Is there a named person who will answer when it breaks? If not, buy it. The fourth question is for both paths, so it isn’t in the drawing: how do we leave? Ask it before you sign, and before you build.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Most software is plumbing. <em>You want it to work, and never to think about it</em></h2><p class="source">Idea: Martin Fowler, Utility Vs Strategic Dichotomy. The wording is mine.</p></div>
+  <aside class="notes" data-minutes="1.5">Martin Fowler wrote about this in 2010. He calls it utility and strategic software, and compares utility software to sewage pipes: you want it to work reliably. The test is whether the business function makes you different, not whether the software is clever. He guesses that the strategic part may be as small as 5%. Cheap building doesn’t change which part that is. It only makes it more tempting to build the rest.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Five requests, sorted</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Request</th><th scope="col">I would</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">Payroll</th><td>Buy</td><td>The rules change, and mistakes hurt people</td></tr><tr><th scope="row">Login</th><td>Buy</td><td>Everyone attacks it</td></tr><tr><th scope="row">A dashboard on our own data</th><td>Build</td><td>Small, easy to check, easy to drop</td></tr><tr><th scope="row">How we price an order</th><td>Build</td><td>It’s what makes us different</td></tr><tr><th scope="row">Ticket tracking</th><td>Buy, then add to it</td><td>The gap is usually one screen</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Ask the room before you show the answers. The last one gets the most argument. There is a public story of a startup that built its own ticket system with AI and went back to a bought one because looking after it took developers away from their work. It’s one anonymous account, so treat it as a story and not as evidence. These are my examples.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two answers aren’t enough</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Thin</b><h3>Build only the layer you need</h3><p>A screen or a report on top of a bought system.</p></li><li><b class="tag">Open</b><h3>Run something open</h3><p>Others fix it, and you still operate it.</p></li><li><b class="tag">Trial</b><h3>Build it to learn</h3><p>Then buy, knowing exactly what you need.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">My favourite is the third one. Building a rough version for a week is a cheap way to find out what you want. Use it for ten days, write down what you missed, and take that list to the vendors. You will ask much better questions. Then throw the rough version away, which is the hard part.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Is agent-written code harder to keep?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Study</th><th scope="col">What it found</th></tr></thead><tbody><tr><th scope="row">100 repositories, six months</th><td>Files written by agents were changed less often</td></tr><tr><th scope="row">182 repositories, one year</th><td>Agent-written lines needed 45% to 51% more bug fixes</td></tr><tr><th scope="row">18 models, long upkeep tasks</th><td>Most broke something in over 75% of tasks</td></tr></tbody></table><p class="source">Sources: Sawada et al. Xia and Miller. Chen et al., SWE-CI. All 2026.</p></div>
+  <aside class="notes" data-minutes="2">The evidence is young and it doesn’t fully agree. In the first study, agent files got fewer changes, and the authors warn this could also mean that nobody used them or dared to touch them. In the second, total upkeep was about the same but more of it was fixing bugs. In the third, only two models got through more than half of the tasks without breaking something that worked before. So plan for upkeep, and don’t let anyone tell you it’s free.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The bill that comes later</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">If you build</th><th scope="col">If you buy</th></tr></thead><tbody><tr><th scope="row">Fixes, updates, and being on call</th><td>Price rises when you renew</td></tr><tr><th scope="row">Security reviews and access rules</th><td>A security review of the vendor</td></tr><tr><th scope="row">Teaching new colleagues</th><td>Features that don’t quite fit</td></tr><tr><th scope="row">Tokens, at a price that moves</th><td>Extra seats you don’t use</td></tr><tr><th scope="row">The day its author leaves</th><td>The day the vendor closes it</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Neither column is free. When someone compares a licence fee with a week of work, both numbers are too low. The licence fee leaves out the work of fitting in with the tool, and the week leaves out the next three years. Computing magazine described one organisation that saved 2,500 dollars a month on licences and spent 12,500 on tokens.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Write the way out first</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Data</b><h3>Get it all out</h3><p>Test the export before you rely on it.</p></li><li><b class="tag">Owner</b><h3>Two people, by name</h3><p>One is a risk, not an owner.</p></li><li><b class="tag">Date</b><h3>Decide again in a year</h3><p>Keep, replace, or switch it off.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">This goes for both choices. It fits on one page, and it should exist before the first line of code or the signature. The third one matters most for things you build, because nobody sends you a renewal notice for your own software. Put the date in a calendar.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>60 people, 3 years, made-up prices</h3><pre>Buy:   $30 per person a month
+Build: 400 hours by hand
+<mark>Build: 40 hours with agents,
+plus $1,000 in tokens</mark>Care:  14 hours a month</pre></div><ol class="steps"><li>Three ways to get one tool</li><li>Guess which is cheapest</li><li>Then change one number</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The file is demo/break_even.py. All of the inputs are at the top and all of them are made up, so change them live if somebody objects. An hour costs 100 dollars. Building also pays for hosting and a yearly security review. Ask for guesses before you run it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>python break_even.py</h3><pre>buy                  76,000
+build by hand       109,000
+<mark>build with agents    74,000</mark>first version free   69,000</pre><p class="source">Source: demo/break_even.py. All inputs are made up.</p></div><ol class="steps"><li>Agents took 35,000 off</li><li>And building only just wins</li><li>A free first version saves 5,000 more</li></ol></div>
+  <aside class="notes" data-minutes="3">Read the marked line. The first version went from 40,000 to 5,000, which is a huge change. And the result is still nearly a tie with buying. Now the last line: suppose the first version costs nothing at all. It only improves by another 5,000. Once building is this cheap, making it cheaper hardly matters. What is left is the upkeep.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Break-even</h2></div>
+  <div class="body"><div class="exhibit"><h3>Care hours a month, with agents</h3><pre>hours    build    cheaper
+    4   38,000    build
+    8   52,400    build
+   12   66,800    build
+<mark>   16   81,200    buy</mark>   24  110,000    buy</pre><p class="source">Source: demo/break_even.py. All inputs are made up.</p></div><ol class="steps"><li>Buying costs 76,000</li><li>The line is at 14.6 hours</li><li>That’s under two days a month</li></ol></div>
+  <aside class="notes" data-minutes="2">This is the number to argue about. In this example, building wins if looking after the tool takes less than 14.6 hours a month. That is less than two working days, shared by everybody who touches it. Ask the room: does your team know how many hours it spends on any tool it built? Most don’t, and that is the first thing to go and measure.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">The first version stopped mattering</th><td>Argue about upkeep</td><td>For big systems it still counts</td></tr><tr><th scope="row">A tie, near 14 hours</th><td>Small changes flip the answer</td><td>Your prices will differ</td></tr><tr><th scope="row">More people favour building</th><td>Seats cost more, upkeep less so</td><td>More people also ask for more</td></tr></tbody></table><p class="source">Source: demo/break_even.py. All inputs are made up.</p></div>
+  <aside class="notes" data-minutes="1.5">The model leaves out the biggest thing on both sides: what your engineers would have done instead. It also leaves out the cost of a security failure, because I can’t give you an honest number for that. A spreadsheet can tell you that a choice is close. It can’t tell you what your company should be good at.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: where I’d draw the line</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Situation</th><th scope="col">I’d do this</th><th scope="col">I’d change my mind if</th></tr></thead><tbody><tr><th scope="row">It holds money, health, or logins</th><td>Buy</td><td>It’s our actual product</td></tr><tr><th scope="row">It joins our own systems</th><td>Build</td><td>A vendor already connects them</td></tr><tr><th scope="row">Only one person wants it</th><td>Let them build it</td><td>A second team starts to rely on it</td></tr><tr><th scope="row">Nobody will own it</th><td>Neither</td><td>A name appears</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">The third row is where I am more relaxed than many people. A small tool for one person is fine, and a good way to learn. The danger is the day a second team depends on it and nobody notices. That’s when it needs an owner, or an end.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For one tool you built</h3><pre>1. Count the hours it took
+   last month
+2. Write down who owns it
+<mark>3. Compare with the price
+   of buying it</mark></pre></div><ol class="steps"><li>Ask everybody who touched it</li><li>Include the questions in chat</li><li>Then do your next idea</li></ol></div>
+  <aside class="notes" data-minutes="1">Do this before the next build or buy meeting, not in it. One real number from your own team is worth more than my whole model.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Don’t ask what it costs to build. Ask what it costs to keep.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Build what makes you different and what you can check. Buy the rest.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Log the hours you spend on one tool you built, for a month.</p></li></ul></div>
+  <p class="ask">Which tool did you build that you should have bought?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. Then ask the opposite one: which tool did you buy that you should have built?</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What would it cost to keep?</em></h2></div>
+  <aside class="notes" data-minutes="5">A likely question: won’t agents do the upkeep as well? They already do some of it, and they will do more. Lower the care hours in the model and see. But somebody still decides what is right, reads the change, and answers the phone. Another: what about vendors who raise prices? That’s a good reason to test your way out. Being able to build is also a strong argument at renewal.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://retool.com/blog/ai-build-vs-buy-report-2026">Retool, The build vs. buy shift, 2026</a></li><li><a href="https://blog.cloudflare.com/vinext">Cloudflare, How we rebuilt Next.js with AI in one week</a></li><li><a href="https://officechai.com/ai/after-cloudflare-created-vercels-next-js-in-a-week-using-ai-vercel-discloses-7-bugs-in-the-new-framework">OfficeChai, Vercel discloses 7 bugs in the new framework</a></li><li><a href="https://www.hacktron.ai/blog/hacking-cloudflare-vinext">Hacktron, Hacking Cloudflare’s vinext</a></li><li><a href="https://pentesterlab.com/blog/what-you-dont-see">PentesterLab, What You Don’t See</a></li><li><a href="https://techcrunch.com/2025/03/04/klarna-ceo-doubts-that-other-companies-will-replace-salesforce-with-ai">TechCrunch, Klarna’s CEO on replacing Salesforce</a></li><li><a href="https://www.diginomica.com/those-shutting-down-salesforce-and-workday-rumors-klarna-no-we-didnt-replace-saas-llm-admits-ceo">diginomica, on Klarna, Salesforce, and Workday</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://www.martinfowler.com/bliki/UtilityVsStrategicDichotomy.html">Martin Fowler, Utility Vs Strategic Dichotomy</a></li><li><a href="https://www.computing.co.uk/news-network/2026/what-users-really-replace-with-ai">Computing, What users are really replacing with AI</a></li><li><a href="https://digg.com/ai/soly2aa3">Digg, Startups revert to Linear after custom AI tools fail</a></li><li><a href="https://arxiv.org/abs/2605.06464">Sawada et al., Does Agent-generated Code Require Maintenance?</a></li><li><a href="https://arxiv.org/abs/2607.09902">Xia and Miller, The Post-Merge Fate of Agentic Code</a></li><li><a href="https://arxiv.org/abs/2603.03823">Chen et al., SWE-CI</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

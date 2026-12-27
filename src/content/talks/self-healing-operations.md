@@ -3,6 +3,7 @@ title: "Self-Healing Operations"
 description: "A diagram-led introduction to AI-assisted modernization and safer operations with GitHub and Azure."
 date: "2026-11-12"
 kind: "talk"
+topic: "operations"
 paginate: true
 lang: en-US
 style: |

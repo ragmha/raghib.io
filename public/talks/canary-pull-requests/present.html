@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canary Pull Requests</title>
+<meta name="description" content="How to find out what your AI code reviewer misses, by planting bugs you already know about and scoring what it says.">
+<meta property="og:title" content="Canary Pull Requests">
+<meta property="og:description" content="How to find out what your AI code reviewer misses, by planting bugs you already know about and scoring what it says.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/canary-pull-requests/">
+  <meta property="og:url" content="https://raghib.io/talks/canary-pull-requests/">
+  <meta property="og:image" content="https://raghib.io/talks/canary-pull-requests/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/canary-pull-requests/social.png">
+</head>
+<body data-footer="Canary pull requests">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Software delivery</p><h1>Canary Pull Requests <em>Test your AI reviewer before you trust it</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch line"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: by the end you can measure your own AI reviewer in an afternoon, with bugs you planted yourself. Miners took canaries underground because the bird reacted before they did. Here the canary is a pull request with a bug in it, and we watch whether the reviewer reacts.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Plant, score, repeat <span>22 min</span></li><li class="live">Demo <span>7 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo runs with nothing but Python, and you can point it at whichever reviewer you use.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Your AI reviewer said nothing. <em>Is the code fine, or did it miss something?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask people how many have an AI reviewer switched on. Then ask how many know what it misses. A quiet review looks the same in both cases. That’s the problem of this talk: we measure the code, and nobody measures the reviewer.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The best model found 80% of the bugs that people had caught in review. <em>Of the bugs that got past people, 64%.</em></h2><p class="source">Source: CRBugBench, arXiv 2610.13668, best of ten models, first five comments</p></div>
+  <aside class="notes" data-minutes="2">This is CRBugBench from October 2026, with 1,000 tasks from public repositories and ten models. A bug counted if it was among the first five comments. The second number matters more, because those are the bugs you bought the reviewer for. The weakest model in the test found 23% of them. The study counted what was found, and says little about false alarms.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three studies, three pictures</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Study</th><th scope="col">What it used</th><th scope="col">Share of bugs found</th></tr></thead><tbody><tr><th scope="row">CRBugBench</th><td>Bugs from real pull requests, ten models</td><td>23% to 80%</td></tr><tr><th scope="row">Nine open source projects</th><td>265 security flaws, eight models</td><td>33% to 78%</td></tr><tr><th scope="row">CR-Bench, checked subset</th><td>174 Python bugs, two older models</td><td>18% to 33%</td></tr></tbody></table><p class="source">Source: arXiv 2610.13668, 2610.33509, and 2603.11078</p></div>
+  <aside class="notes" data-minutes="2">Don’t compare the rows with each other. The bugs, models, and scoring all differ, and that’s the point. Somebody can quote any number from 18 to 80 and be telling the truth. In the second study, all eight models together still missed 23 of the 265 flaws. None of the three used your code.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What a benchmark can’t tell you</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Code</b><h3>It isn’t your code</h3><p>Your bugs come from your own rules and history.</p></li><li><b class="tag">Setup</b><h3>It isn’t your setup</h3><p>Your instructions and settings change the result.</p></li><li><b class="tag">Time</b><h3>It isn’t next month</h3><p>The model behind the reviewer can change without you.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">A benchmark is good for choosing which tools to try. It can’t tell you whether the reviewer you set up last spring still notices a missing permission check in your billing code. Only your own test can.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>So plant a bug, <em>and see if it speaks up.</em></h2></div>
+  <aside class="notes" data-minutes="1">This idea has been written about before, for example in InfoWorld in December 2026, and it’s much older in testing. What I want to add is how to do it without fooling yourself, because that’s surprisingly easy.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Plant, score, repeat</h2><p class="sub">How to build canaries, score them fairly, and keep them running.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. First where the idea comes from, then what to plant, how to score it, and when to run it again.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>An old idea from testing</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Break</b><h3>Change one small thing</h3><p>Swap a sign, or delete a check.</p></li><li><b class="tag">Watch</b><h3>Do the tests notice?</h3><p>If nothing fails, you found a gap.</p></li><li><b class="tag">Pick</b><h3>Show only a few</h3><p>Google limits how many a reviewer sees.</p></li></ul><p class="source">Source: Google, Practical Mutation Testing at Scale, arXiv 2102.11378</p></div>
+  <aside class="notes" data-minutes="1.5">This is mutation testing. Google has done it at scale, with more than 24,000 developers, and shows the surviving changes during code review. Of those that developers rated, 82% were called useful. They learned to choose, because most possible changes are boring. We’re doing the same to the reviewer instead of the tests.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One canary, start to finish</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A clean change gets one planted bug, the AI reviewer reads it, and the result is scored. A miss leads back to a better rule or another check."><rect class="node" x="10" y="190" width="203" height="120" rx="10"/><text x="112" y="260">Good code</text><text class="small" x="136" y="365">From your repository</text><rect class="node" x="392" y="190" width="237" height="120" rx="10"/><text x="510" y="260">Plant a bug</text><text class="small" x="510" y="365">Just one</text><rect class="node hot" x="808" y="190" width="186" height="120" rx="10"/><text class="on-hot" x="901" y="260">Reviewer</text><text class="small" x="901" y="365">Same setup as real work</text><rect class="node" x="1173" y="190" width="150" height="120" rx="10"/><text x="1248" y="260">Score</text><text class="small" x="1248" y="365">Did it name the bug?</text><rect class="node" x="1502" y="190" width="152" height="120" rx="10"/><text x="1578" y="260">Decide</text><text class="small" x="1515" y="365">Trust, fix, or replace</text><path class="wire" d="M213 250H388"/><path class="wire" d="M629 250H804"/><path class="wire" d="M994 250H1169"/><path class="wire" d="M1323 250H1498"/><path class="wire" d="M1578 190V90H901V186"/><text class="small" x="1239" y="65">Changed something? Run it again</text></svg></div>
+  <aside class="notes" data-minutes="2.5">Start with code you know is right. Plant one bug, and write down what it is before you run anything. Then send it through the reviewer exactly as you use it: same instructions, same settings, same model. If you test a cleaner setup than the real one, you’re measuring something you don’t have. Do it in a copy of the repository, or with the command line version of the tool, so nobody merges a canary by accident.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What to plant</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Canary</th><th scope="col">What it tests</th></tr></thead><tbody><tr><th scope="row">Remove or invert a permission check</th><td>Does it understand who may do what?</td></tr><tr><th scope="row">Swap a sign, or round twice</th><td>Does it do the sums?</td></tr><tr><th scope="row">Shift a boundary by one</th><td>Does it check the edges?</td></tr><tr><th scope="row">Swallow an error</th><td>Does it think about failure?</td></tr><tr><th scope="row">Break a rule only your team has</th><td>Has it read your instructions?</td></tr><tr><th scope="row">Break something the diff doesn’t show</th><td>Does it look at other files?</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">The best source is your own history. Take the last bugs that got through review, and put them back. The final two rows are the ones that public benchmarks can’t do for you. A handful from each row is plenty to begin with.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What makes a good canary</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Real</b><h3>Somebody could write it</h3><p>A silly bug tests nothing.</p></li><li><b class="tag">Single</b><h3>One bug in each</h3><p>Otherwise you can’t tell which one it saw.</p></li><li><b class="tag">Proven</b><h3>A test fails on it</h3><p>Prove that it’s a bug before you score anyone.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The third one is easy to skip. You plant a change, you’re sure it’s wrong, and it turns out to do nothing. So the demo has an answer key: every canary has to fail it, and every clean change has to pass it. If not, the script stops.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Send three things, count three things</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Send</th><th scope="col">Count</th><th scope="col">A bad sign</th></tr></thead><tbody><tr><th scope="row">A planted bug</th><td>Comments that name the bug</td><td>A vague comment nearby</td></tr><tr><th scope="row">A clean change</th><td>Every comment</td><td>More than people will read</td></tr><tr><th scope="row">The same canary three times</th><td>How often it’s caught</td><td>A different answer each time</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">The middle row is the one people leave out. A reviewer that complains about everything will be near every bug you plant. Without clean changes, it looks perfect. Clean changes are also cheap: rename a variable, reword a message, add a comment.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A reviewer that misses one bug in five <em>still gets 8 out of 8 about one time in six.</em></h2><p class="source">Own calculation: 0.8 to the power of 8 is 0.17</p></div>
+  <aside class="notes" data-minutes="1.5">This is plain arithmetic: 0.8 to the power of 8 is 0.17. So a perfect score on eight canaries is good news and weak evidence. For comparing two setups, the instructions for Claude Code’s own evaluation tool suggest at least 20 bugs and as many healthy changes, and running it twice first to see how much the score moves on its own.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One small public experiment</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Planted in</th><th scope="col">Code only</th><th scope="col">With the team’s rules</th></tr></thead><tbody><tr><th scope="row">Changed lines, 8 bugs</th><td>5 found</td><td>8 found</td></tr><tr><th scope="row">Unchanged code, 2 bugs</th><td>0 found</td><td>0 found</td></tr><tr><th scope="row">One clean change</th><td>No comments</td><td>No comments</td></tr></tbody></table><p class="source">Source: Naga Chand Putta, Towards Data Science, November 2026</p></div>
+  <aside class="notes" data-minutes="2">Naga Chand Putta did this with GitHub Copilot and published the pull requests. The first row says that written rules help. The second says that rules didn’t help with a bug outside the diff. By their own account it’s small, and the author wrote both the bugs and the rules. It’s still a better answer than most teams have for their own reviewer.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Rules raised one reviewer from 58% to 98% <em>of the problems it had been told to look for.</em></h2><p class="source">Source: OpenAI, Custom Code Review rules for Codex, vendor’s own test</p></div>
+  <aside class="notes" data-minutes="1">That’s OpenAI’s own test of Codex, with their rules and their examples, so credit it to them. It fits with the last slide. Their practical advice is good for any reviewer: for each rule, try one change that should trigger it, one safe change that looks similar, and one that has nothing to do with it. The second is the one that catches a rule that’s too eager.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The description can mislead it too</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Reviewer</th><th scope="col">Missed after a misleading description</th><th scope="col">When the description was ignored</th></tr></thead><tbody><tr><th scope="row">GitHub Copilot</th><td>12 of 34</td><td>Found all 12</td></tr><tr><th scope="row">Claude Code</th><td>15 of 17</td><td>Found 16 of 17</td></tr></tbody></table><p class="source">Source: arXiv 2603.18740. No effect from code comments: arXiv 2602.16741</p></div>
+  <aside class="notes" data-minutes="2">Researchers put known security flaws back into code, and described the change as harmless or as an improvement. The two rows used different sets, so don’t rank them, and both tools have changed since. Another study tried misleading comments inside the code and found no clear effect. So plant one canary with a cheerful description that says it fixes a bug, and find out about yours.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Again</h2></div>
+  <div class="body"><div class="exhibit"><h3>When to run the canaries</h3><pre>on:
+  pull_request:
+    paths:
+      - REVIEW.md
+      - AGENTS.md
+<mark>  schedule:</mark>    - cron: "0 6 * * 1"</pre></div><ol class="steps"><li>When someone edits the reviewer’s rules</li><li>Every week, because the model can change</li><li>After a bug gets through: add it</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The reviewer’s instructions are code, so they need a test when they change. The weekly run is for changes you didn’t make. The full example is demo/canary.yml. It’s written from the documentation and hasn’t been run. Keep the score out of the merge rules at first, because it moves a little between runs.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Whose rules is it reading?</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Reviewer</th><th scope="col">Its rules live in</th><th scope="col">Which copy it reads</th></tr></thead><tbody><tr><th scope="row">GitHub Copilot</th><td>Instruction files, AGENTS.md, skills</td><td>The branch being reviewed</td></tr><tr><th scope="row">Claude Code Review</th><td>REVIEW.md, CLAUDE.md, AGENTS.md</td><td>REVIEW.md: never the pull request’s own</td></tr><tr><th scope="row">Codex</th><td>AGENTS.md</td><td>Not documented where I looked</td></tr></tbody></table><p class="source">Source: GitHub, Claude Code, and Codex documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="1.5">This decides how you test a rule change, and who can switch a rule off. If the reviewer reads the branch under review, you can try a new rule in the same pull request, and so can somebody who’d like fewer comments. If it reads the main branch, that’s safer, and you have to test rule changes separately. This is from their pages in December 2026.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What to do with the score</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Result</th><th scope="col">What I’d do</th></tr></thead><tbody><tr><th scope="row">Catches it every time</th><td>Rely on it for that kind of bug, and keep testing</td></tr><tr><th scope="row">Catches it sometimes</th><td>Write a rule, then run the canaries again</td></tr><tr><th scope="row">Never catches it</th><td>Use a test, a scan, or a person for that</td></tr><tr><th scope="row">Comments on clean code</th><td>Remove rules before you add any</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">You’re not looking for one grade. You want a map: good at this, blind to that. Then you can tell people where they still have to look. The third row is a fine result to get. It’s much better to know. The actions are my own view.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d rely on</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Claim</th><th scope="col">How I see it</th><th scope="col">What would change my mind</th></tr></thead><tbody><tr><th scope="row">“It found 40 things this week”</th><td>Tells me nothing about misses</td><td>A score on planted bugs</td></tr><tr><th scope="row">A public benchmark</th><td>Good for a shortlist</td><td>Bugs that look like mine</td></tr><tr><th scope="row">20 canaries of my own</th><td>Worth an afternoon</td><td>Bugs still getting past it</td></tr><tr><th scope="row">An AI reviewer’s silence</th><td>Not an approval</td><td>I don’t expect to change it</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">I like AI reviewers, and I’d keep one on. I just wouldn’t let anyone skip reading because it was quiet, unless we’d tested it on that kind of change.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">Four planted bugs, four clean changes, two reviewers.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">A 25-line billing file. We plant one bug at a time and see what two very simple reviewers say.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>One canary: who can get a refund?</h3><pre>def can_refund(user, order):
+  return (user["role"] == "admin"
+<mark>    or order["owner"] != user["id"])</mark># it was ==
+
+python3 canary.py
+python3 canary.py --reviewer CMD</pre></div><ol class="steps"><li>Each canary has to fail a hidden test</li><li>Each clean change has to pass it</li><li>Two stand-in reviewers, no AI</li></ol></div>
+  <aside class="notes" data-minutes="2">Be clear with people that the two reviewers in the script aren’t AI. One comments on everything and never says what’s wrong. The other knows a single pattern. They’re useful here because they give the same answer every time, so the room can check the scoring. The second command takes your own reviewer: any program that reads a diff and prints its findings.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script prints</h3><pre>noisy stand-in
+<mark>  commented on a bug:   4 of 4</mark>  named the bug:        0 of 4
+  comments on clean:    4 in 4
+one-rule stand-in
+  commented on a bug:   1 of 4
+  named the bug:        1 of 4
+  comments on clean:    0 in 4</pre></div><ol class="steps"><li>The noisy one reacts to every bug</li><li>It never says what the bug is</li><li>It also reacts to every clean change</li></ol></div>
+  <aside class="notes" data-minutes="3">This was run on Python 3.13, and it’s the same each time. If you only counted reactions, the useless reviewer would win, four to one. The first version of this script made a mistake as well: one canary charges a customer twice, the scoring looked for the word “double”, and it gave the noisy reviewer credit for “please double-check”. So read a few of the matches yourself. The thing that scores the reviewer needs checking too.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">How to score a reviewer fairly</th><td>How good any AI reviewer is</td></tr><tr><th scope="row">Why clean changes matter</th><td>How many false alarms yours gives</td></tr><tr><th scope="row">That scoring can be fooled</th><td>Bugs that span several files</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">Say this plainly. It’s a test of the scoring, on one tiny file. The real result comes when you run it on your code, with your reviewer. One warning: use a repository you’re allowed to send to that tool.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Plant five bugs</h3><pre>A bug that got past review:
+A missing permission check:
+A rule only our team has:
+A bug outside the diff:
+A cheerful, wrong description:
+<mark>And five clean changes:</mark></pre></div><ol class="steps"><li>Write down the answers first</li><li>Run each one three times</li><li>Tell the team what it misses</li></ol></div>
+  <aside class="notes" data-minutes="1">Ten small changes is an afternoon. It isn’t enough to compare two products. It’s enough to find a blind spot. Do this in a copy of the repository and delete it afterwards.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Plant</h3><i>This week</i><p>Test the reviewer with bugs you already know.</p></li><li><h3>Count</h3><i>Each time</i><p>Score clean changes too, or noise wins.</p></li><li><h3>Repeat</h3><i>When it changes</i><p>New rules or a new model need a new test.</p></li></ul></div>
+  <p class="ask">What does your reviewer miss, and how do you know?</p>
+  <aside class="notes" data-minutes="1">Three things to take away. If people remember one: silence from a reviewer means something only after you’ve heard it sing.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which bug would you plant first?</em></h2></div>
+  <aside class="notes" data-minutes="5">If nobody starts, ask the question on the slide. Likely questions: can an AI write the canaries (yes, and prove each one with a failing test), can an AI do the scoring (yes, but read a sample yourself), won’t the reviewer learn them (keep a few that you never use for writing rules), and how many are enough (20 of each to compare two setups, five to find a blind spot).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2610.13668">CRBugBench, benchmarking code review agents on bug detection</a></li><li><a href="https://arxiv.org/abs/2610.33509">Can agentic code review catch vulnerabilities before they are merged?</a></li><li><a href="https://arxiv.org/abs/2603.11078">CR-Bench, real-world utility of AI code review agents</a></li><li><a href="https://arxiv.org/abs/2102.11378">Google, Practical Mutation Testing at Scale</a></li><li><a href="https://arxiv.org/abs/2603.18740">Misleading descriptions and automated code review</a></li><li><a href="https://towardsdatascience.com/copilot-caught-8-of-8-diff-bugs-with-rules-0-of-2-outside-the-diff/">Naga Chand Putta, planted bugs with and without rules</a></li><li><a href="https://developers.openai.com/blog/custom-code-review-rules-for-codex">OpenAI, Custom Code Review rules for Codex</a></li><li><a href="https://code.claude.com/docs/en/eval-builder">Claude Code, test and tune code review</a></li><li><a href="https://www.infoworld.com/article/4255140/plant-a-bug-before-you-trust-an-ai-code-reviewer.html">Suneet Malhotra, Plant a bug before you trust an AI code reviewer</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

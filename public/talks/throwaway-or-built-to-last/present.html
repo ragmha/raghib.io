@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Throwaway or Built to Last?</title>
+<meta name="description" content="Decide how long code should live before an agent writes it, and hold the two kinds to different standards.">
+<meta property="og:title" content="Throwaway or Built to Last?">
+<meta property="og:description" content="Decide how long code should live before an agent writes it, and hold the two kinds to different standards.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/throwaway-or-built-to-last/">
+  <meta property="og:url" content="https://raghib.io/talks/throwaway-or-built-to-last/">
+  <meta property="og:image" content="https://raghib.io/talks/throwaway-or-built-to-last/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/throwaway-or-built-to-last/social.png">
+</head>
+<body data-footer="Throwaway or built to last?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Software delivery</p><h1>Throwaway or Built to Last? <em>Decide before the agent writes it</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch line"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: one question to ask before an agent writes any code, and two different sets of rules depending on the answer.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Decide, label, and hold to it <span>21 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo is a small check that fails the build when temporary code has been around too long.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“It’s only temporary.” <em>How old is the oldest temporary thing you run?</em></h2></div>
+  <aside class="notes" data-minutes="1">Let people answer. Somebody always has a number with “years” in it. Agents make this sharper, because a temporary thing now takes ten minutes to make, so there are many more of them.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Code can live for minutes or for decades. <em>That’s a factor of about 100,000.</em></h2><p class="source">Source: Software Engineering at Google, chapter 1</p></div>
+  <aside class="notes" data-minutes="1.5">This is from the book Software Engineering at Google. They define software engineering as programming integrated over time. A script that runs once and a system that runs for twenty years are both called code, and almost no advice is right for both. Most arguments about quality are two people thinking of different lifespans.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two honest sides</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Someone says</th><th scope="col">They’re thinking of</th></tr></thead><tbody><tr><th scope="row">“Nobody needs to read this code”</th><td>A tool for one person, for one week</td></tr><tr><th scope="row">“Never ship what you haven’t read”</th><td>A system other people depend on</td></tr><tr><th scope="row">“Quality doesn’t matter any more”</th><td>Code that’s cheaper to rewrite than to fix</td></tr><tr><th scope="row">“Quality matters more than ever”</th><td>Code that’s expensive to rewrite</td></tr></tbody></table><p class="source">Vibe coding: Andrej Karpathy, quoted by Simon Willison, March 2025</p></div>
+  <aside class="notes" data-minutes="2">When Andrej Karpathy gave vibe coding its name, the example was throwaway weekend projects. People then took it to work. Both sides here are right about their own row. Max Kanat-Alexander makes a similar split between disposable and durable software, in a talk I’ve put in the sources. I want to add something practical: a date.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What changed with agents</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Making</b><h3>Nearly free</h3><p>So we make more of it.</p></li><li><b class="tag">Keeping</b><h3>Still costs people</h3><p>Somebody has to understand it later.</p></li><li><b class="tag">Deciding</b><h3>Gets skipped</h3><p>It looks finished from the first minute.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The third one is the real change. A rough prototype used to look rough, and that protected us, because nobody would put it in front of a customer. Now the prototype has a nice interface, a readme and tests. Nothing about it says “I was a guess”. So we have to say it ourselves.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Looking finished <em>is not the same as being meant to last.</em></h2></div>
+  <aside class="notes" data-minutes="1">That’s the whole problem in one line. The rest of the talk is what to do about it: decide first, write the decision down, and let a machine remind you.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Decide, label, and hold to it</h2><p class="sub">One question, two rulebooks, and a way to move between them.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The decision comes first</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Someone wants code. First decide how long it lives. Then the agent writes it with the right rules. When the date comes, delete it or promote it."><rect class="node" x="10" y="190" width="150" height="120" rx="10"/><text x="85" y="260">Need</text><text class="small" x="85" y="365">Someone asks</text><rect class="node hot" x="352" y="190" width="203" height="120" rx="10"/><text class="on-hot" x="454" y="260">How long?</text><text class="small" x="454" y="365">A person decides</text><rect class="node" x="748" y="190" width="150" height="120" rx="10"/><text x="822" y="260">Build</text><text class="small" x="822" y="365">With the right rules</text><rect class="node" x="1090" y="190" width="220" height="120" rx="10"/><text x="1200" y="260">Date comes</text><text class="small" x="1200" y="365">A machine reminds you</text><rect class="node" x="1502" y="190" width="152" height="120" rx="10"/><text x="1578" y="260">Choose</text><text class="small" x="1541" y="365">Delete, or promote</text><path class="wire" d="M160 250H348"/><path class="wire" d="M555 250H744"/><path class="wire" d="M898 250H1086"/><path class="wire" d="M1310 250H1498"/></svg></div>
+  <aside class="notes" data-minutes="2">The coloured box takes ten seconds, and it’s nearly always skipped. The last box is the one that people don’t believe in. They’ll say: we never delete anything. That’s because nothing ever asks them to. A date asks.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four questions that decide it</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Ask</th><th scope="col">Throwaway</th><th scope="col">Built to last</th></tr></thead><tbody><tr><th scope="row">Who depends on it?</th><td>You, or nobody</td><td>Other people or systems</td></tr><tr><th scope="row">What does it touch?</th><td>Made-up or public data</td><td>Money, access, personal data</td></tr><tr><th scope="row">Could you rewrite it in a day?</th><td>Yes</td><td>No, or you wouldn’t know how</td></tr><tr><th scope="row">What if it’s wrong?</th><td>You try again</td><td>Someone else pays</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">One answer on the right is enough to make it built to last. The second row is a hard rule for me: a one-hour script that touches personal data isn’t throwaway, however short its life. The code can be deleted. The damage can’t.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two rulebooks</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Rule</th><th scope="col">Throwaway</th><th scope="col">Built to last</th></tr></thead><tbody><tr><th scope="row">Read the code?</th><td>Only what touches data</td><td>All of it, by someone who’ll own it</td></tr><tr><th scope="row">Tests</th><td>Try it and look</td><td>Written down, and run on every change</td></tr><tr><th scope="row">New packages</th><td>Whatever works</td><td>Chosen, pinned, few</td></tr><tr><th scope="row">Structure</th><td>Don’t care</td><td>So the next change is easy</td></tr><tr><th scope="row">Ends when</th><td>The date comes</td><td>Someone retires it on purpose</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Give the left column permission to be bad. That’s what makes the right column believable. If you ask for tests and documentation on a script for Friday, people learn to ignore your rules, and then they ignore them where it matters.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Say it</h2></div>
+  <div class="body"><div class="exhibit"><h3>Two lines for the agent</h3><pre>Throwaway. Ends 15 January.
+One file, no tests, fake data only.
+
+Built to last. Owner: payments.
+<mark>Follow the patterns in this folder.</mark>Tests first. No new packages
+without asking me.</pre></div><ol class="steps"><li>The agent can’t guess how long it should live</li><li>Without a word from you, it picks something in between</li><li>In between is the worst of both</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Agents are helpful, so for a small script they often add settings, error handling and a readme. And for a large system they add one more file that works. Tell them which game you’re playing. These are examples of wording.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Temporary code needs three things</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Date</b><h3>When it ends</h3><p>A real one, and not “soon”.</p></li><li><b class="tag">Owner</b><h3>Who gets asked</h3><p>A person, or a team that exists.</p></li><li><b class="tag">Fence</b><h3>What it can’t reach</h3><p>No live data, and nothing depends on it.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">If any of the three is missing, it isn’t temporary. It’s just unfinished. The fence is the one that agents break most easily, because an agent that needs a function will find it wherever it lives, also in the folder called experiments.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Between 20% and 50% of “fix this later” notes <em>disappeared because the code around them did.</em></h2><p class="source">Source: Zampetti and others, MSR 2018</p></div>
+  <aside class="notes" data-minutes="1.5">A study of five open-source projects looked at how comments like “temporary hack” go away. In many cases nobody fixed anything. The class or the method was simply removed. I find that encouraging. Deleting is a perfectly good way to pay back debt, and it’s the only one that throwaway code needs.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What we know about code that agents wrote</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Study</th><th scope="col">Finding</th></tr></thead><tbody><tr><th scope="row">302,600 commits, five assistants</th><td>23% of the problems they added are still there</td></tr><tr><th scope="row">508 files by agents, 508 by people</th><td>People made 83% of later changes to agents’ files</td></tr><tr><th scope="row">Trial with 151 developers, 2025</th><td>No significant harm to later changes</td></tr><tr><th scope="row">36 long tasks, 15 agents</th><td>Structure got worse in 77% of the runs</td></tr></tbody></table><p class="source">Sources: arXiv 2603.28592, 2605.06464, 2507.00788 and 2603.24755</p></div>
+  <aside class="notes" data-minutes="1.5">Read the third row slowly, because it goes against the mood of this talk. In a controlled trial, code written with an assistant was no harder for other people to change later. The fourth had agents extend their own code again and again with nobody steering. So the difference may be the person, and not the tool. The evidence is young and mixed. Say so.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What “built to last” means now</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Understood</b><h3>Someone can explain it</h3><p>Without asking the agent.</p></li><li><b class="tag">Changeable</b><h3>The next change is small</h3><p>Because the last one left room.</p></li><li><b class="tag">Checked</b><h3>A machine says no</h3><p>Before a person has to.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">None of this is new. What’s new is that code can arrive without the first one. When a person wrote it slowly, understanding came for free. Now you have to ask for it. My test is simple: could you fix it at night, with the agent switched off?</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Asking for quality helped at the start. <em>It didn’t stop the slide.</em></h2><p class="source">Source: SlopCodeBench, arXiv 2603.24755. The advice is mine.</p></div>
+  <aside class="notes" data-minutes="1.5">In that last study, telling agents to care about quality made the first version up to a third less wordy and less tangled. The decline over many rounds is still there. An instruction sets the starting point. To hold a line over months you need a check that runs every time, and a person who looks at the shape of the thing.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Moving from throwaway to built to last</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Don’t</th><th scope="col">Do</th></tr></thead><tbody><tr><th scope="row">Rename the folder</th><td>Keep the lesson and rewrite the code</td></tr><tr><th scope="row">Add tests to whatever is there</th><td>Write down what it must do, then build that</td></tr><tr><th scope="row">Let it move by being used</th><td>Make it a decision with a name on it</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">This is called promotion, and it’s where most trouble starts. Somebody likes the prototype, and by Thursday it has users. The good news is that rewriting is cheap now. The prototype has done its job: you know what you want. Give the agent that knowledge as a description, and start clean, with the other rulebook.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Keep the expensive part small</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Core</b><h3>A few things that last</h3><p>Rules, data, the way parts talk to each other.</p></li><li><b class="tag">Edge</b><h3>Many things that don’t</h3><p>Screens, scripts, reports, glue.</p></li><li><b class="tag">Between</b><h3>A clear line</h3><p>The edge may use the core, never the reverse.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">If you can only be careful about ten percent of your code, choose which ten percent. A strong core lets you be careless at the edge, because a broken report can’t corrupt an order. The direction of the arrows is a rule that a machine can check, and that’s our demo.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>When the label is wrong</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Sign</th><th scope="col">What it tells you</th></tr></thead><tbody><tr><th scope="row">The date has been moved twice</th><td>It’s built to last. Promote it</td></tr><tr><th scope="row">Someone asks for a new feature</th><td>It has users. Promote it</td></tr><tr><th scope="row">Nobody can say who’d miss it</th><td>It was throwaway. Delete it</td></tr><tr><th scope="row">Everything is “built to last”</th><td>Nobody is really deciding</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Labels will be wrong, and that’s fine, because now you can see it. I’d allow moving the date once. The second time it’s an answer. The last row is a smell: if a team has no throwaway code at all, they’re either very disciplined or not being honest.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: where I’d be strict</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Situation</th><th scope="col">My rule</th></tr></thead><tbody><tr><th scope="row">A script for myself</th><td>No rules, except about data</td></tr><tr><th scope="row">Something I show a colleague</th><td>A date on it</td></tr><tr><th scope="row">Something a colleague uses</th><td>Decide that same day</td></tr><tr><th scope="row">Anything with money or access</th><td>Built to last from the first line</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The third row is the important one. The moment somebody else relies on your code, its life changes, and that’s when to decide. A month later you’ll have three users and no choice.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">A build that remembers what you said.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">Four small files, one label each, and a check that reads them.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>The first line of every file</h3><pre>billing.py  durable     payments
+rates.py    2027-01-15  ana
+chart.py    2027-03-31  ben
+helpers.py  (no label)
+
+<mark>billing.py imports rates.py</mark></pre></div><ol class="steps"><li>What should the check say today?</li><li>And what will it say on 1 February?</li></ol></div>
+  <aside class="notes" data-minutes="2">The command is python3 shelf_life.py repo with a date. The label is a comment on the first line. rates.py is a quick guess at exchange rates that somebody made for a Friday demo. Then somebody, or some agent, used it in billing. Ask the room to find the problems before you run it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>The same files, two dates</h3><pre>27 December 2026
+billing.py: depends on throwaway rates
+helpers.py: has no shelf life
+
+1 February 2027
+billing.py: depends on throwaway rates
+helpers.py: has no shelf life
+<mark>rates.py: expired, ask ana</mark></pre></div><ol class="steps"><li>It finds the wrong dependency at once</li><li>It asks for a label where there’s none</li><li>And it speaks up when the date passes</li></ol></div>
+  <aside class="notes" data-minutes="3">Nobody changed a file between the two runs. Time did that. It’s the only check I know that fails because you did nothing, and that’s exactly its job. The first line is the serious one: money is being calculated with a guess. The slide shortens the last message. I ran it on Python 3.13.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>How it works</h2></div>
+  <div class="body"><div class="exhibit"><h3>Three rules, forty lines</h3><pre>if not label:
+  "has no shelf life"
+if label.date &lt; today:
+  "expired, ask " + label.owner
+if durable and uses(throwaway):
+<mark>  "depends on throwaway"</mark></pre></div><ol class="steps"><li>Run it on every change, and once a week</li><li>The answer to “expired” is delete or promote</li><li>Moving the date is allowed, and it’s visible</li></ol></div>
+  <aside class="notes" data-minutes="1.5">A sketch of the logic, not the exact code. Run it weekly too, because throwaway code often sits in a place where nobody makes changes. When somebody moves a date, it shows up in the diff, with a name. That’s all the process you need.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">A decision can be a line in a file</th><td>Whether the decision was right</td></tr><tr><th scope="row">A machine can keep a promise for you</th><td>Links that aren’t imports, such as a web call</td></tr><tr><th scope="row">Direction matters: core never uses edge</th><td>What to do about ten years of old code</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1">For old code, don’t label everything. Start with new files, and add a label when you touch an old one.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Look at the last five things an agent made</h3><pre>How long should it live?
+Who gets asked?
+Who already depends on it?
+<mark>Which one is pretending?</mark></pre></div><ol class="steps"><li>Put a date on the temporary ones</li><li>Delete one today</li><li>Promote the one that’s pretending</li></ol></div>
+  <aside class="notes" data-minutes="1">There’s nearly always one that’s pretending: made as a test, used as a product. Deal with that one first. Deleting something feels better than you’d think.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Decide</h3><i>Before it’s written</i><p>How long should this live?</p></li><li><h3>Label</h3><i>In the code</i><p>A date and an owner, or “durable”.</p></li><li><h3>Hold</h3><i>By machine</i><p>Core never depends on throwaway.</p></li></ul></div>
+  <p class="ask">Which of your temporary things is no longer temporary?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. Being careless is fine, if you chose it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What would you delete if nobody asked why?</em></h2></div>
+  <aside class="notes" data-minutes="5">Likely questions: isn’t everything throwaway now that agents can rewrite it (only if you can say what it has to do, and nobody depends on how it does it), who decides (whoever asks for the code, and the owner confirms), and does this work outside code (yes, for documents, dashboards and prompts too).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://abseil.io/resources/swe-book/html/ch01.html">Software Engineering at Google, chapter 1</a></li><li><a href="https://simonwillison.net/2025/Mar/19/vibe-coding/">Simon Willison, Not all AI-assisted programming is vibe coding</a></li><li><a href="https://aserebre.win.tue.nl/MSR2018-Fiorella.pdf">Zampetti and others, on how debt notes are removed</a></li><li><a href="https://arxiv.org/abs/2603.28592">Debt Behind the AI Boom</a></li><li><a href="https://arxiv.org/abs/2605.06464">To What Extent Does Agent-generated Code Require Maintenance?</a></li><li><a href="https://arxiv.org/abs/2507.00788">Borg and others, a trial of AI-assisted code and later changes</a></li><li><a href="https://arxiv.org/abs/2603.24755">SlopCodeBench</a></li><li><a href="https://www.youtube.com/watch?v=bU5gDVyu_28">Inspired by Max Kanat-Alexander, Does Code Quality Still Matter?</a></li><li><a href="https://www.youtube.com/watch?v=oeknLUsN_GE">Also: Dmitry Buykin, Maintaining It Didn’t Get Cheaper</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

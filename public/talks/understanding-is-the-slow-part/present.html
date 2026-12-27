@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understanding Is the Slow Part</title>
+<meta name="description" content="Agents write faster than you can follow. A two-minute habit that shows whether you still understand a change, and how to choose where that matters.">
+<meta property="og:title" content="Understanding Is the Slow Part">
+<meta property="og:description" content="Agents write faster than you can follow. A two-minute habit that shows whether you still understand a change, and how to choose where that matters.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/understanding-is-the-slow-part/">
+  <meta property="og:url" content="https://raghib.io/talks/understanding-is-the-slow-part/">
+  <meta property="og:image" content="https://raghib.io/talks/understanding-is-the-slow-part/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/understanding-is-the-slow-part/social.png">
+</head>
+<body data-footer="Understanding Is the Slow Part">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Engineering with AI</p>
+    <h1>Understanding Is the Slow Part <em>How to stay able to explain your own system</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">The promise: people leave with a two-minute habit that shows whether they still understand a change, and a way to decide where that matters. This isn’t a talk against agents. It is about the part that they don’t speed up.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Spend it where it matters <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The demo is a small change where all the tests pass. I’ll ask you to predict what it does before we run it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The agent finished in four minutes. <em>When did you finish?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">The four minutes are only an example. Think of the last change an agent wrote for you. The code appeared quickly. Then you had to read it, or decide not to. Ask the room: who has merged something this month that they couldn’t explain to a colleague?</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What you lose without noticing</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Code</b><h3>Technical debt</h3><p>The code is hard to change. You know this one.</p></li><li><b class="tag">People</b><h3>Cognitive debt</h3><p>The team no longer shares a picture of the system.</p></li><li><b class="tag">Reasons</b><h3>Intent debt</h3><p>Nobody wrote down why it is like this.</p></li></ul><p class="source">Source: M.-A. Storey, From Technical Debt to Cognitive and Intent Debt, 2026</p></div>
+  <aside class="notes" data-minutes="2">These three names come from Margaret-Anne Storey, a software engineering researcher, in a 2026 paper. The first one sits in the code, and tools can find it. The second sits in people’s heads, and no tool shows it. Her point is that agents can lower the first and raise the second at the same time. Clean code that nobody understands is still a problem.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A program dies when the team <em>that understood it is gone</em></h2><p class="source">After Peter Naur, Programming as Theory Building, 1985</p></div>
+  <aside class="notes" data-minutes="1.5">This isn’t new. Peter Naur wrote about it in 1985. He said the real product of programming is not the code. It is the understanding in the heads of the people who built it. He called it a theory. His test for a dead program was simple: it may still run, but nobody can answer a request for change in a sensible way. The question for us is whether a program can be born dead.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A real case: learning a new library</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Setup</b><h3>52 developers, one task</h3><p>Half could use an AI assistant. Half wrote by hand.</p></li><li><b class="tag">Quiz</b><h3>50% against 67%</h3><p>The group with AI understood less afterwards.</p></li><li><b class="tag">Time</b><h3>About two minutes faster</h3><p>Too small a difference to be sure of.</p></li></ul><p class="source">Source: Anthropic, How AI assistance impacts the formation of coding skills, 2026</p></div>
+  <aside class="notes" data-minutes="2">Anthropic ran this experiment, on its own kind of product, and published it in January 2026. People learned a Python library, then took a quiz. The biggest gap was in debugging questions. Be fair about the limits: a small group, one hour, one library, and a chat assistant and not an agent. It measured understanding right after the task, not months later.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Spend it where it matters</h2><p class="sub">You can’t understand everything. Choose.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">You won’t read every line, and you never did. So let’s decide on purpose.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>It mattered how people used it. <em>Asking kept the learning. Handing over didn’t</em></h2><p class="source">Source: Anthropic, 2026. Groups of 2 to 7 people, so a hint and not a proof.</p></div>
+  <aside class="notes" data-minutes="2">In the same study, the researchers looked at how people worked. Those who handed over the whole task scored under 40 percent. Those who asked questions about ideas, or asked for an explanation after the code was written, scored 65 percent or more. These groups were tiny, between two and seven people each, so treat it as a hint. But it fits: the ones who kept thinking kept the understanding.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three signs you understand it</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Explain</b><h3>What it is for</h3><p>Which real need does this part serve?</p></li><li><b class="tag">Justify</b><h3>Why it is this way</h3><p>And what you decided against.</p></li><li><b class="tag">Change</b><h3>What happens if</h3><p>You can predict the effect before you run it.</p></li></ul><p class="source">Source: Naur, 1985, and Storey, 2026</p></div>
+  <aside class="notes" data-minutes="2">These three are Naur’s, in my words. The third is the most useful, because you can test it in two minutes. If I say what will happen, and it happens, my picture is good. If I’m surprised, it isn’t. Storey says the same: a change that does something nobody expected is a reliable sign of cognitive debt. So surprise is something you can measure.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Predict before you run</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Read the change, write a prediction, run it, and compare. A match means go on. A surprise means go back and read again."><rect class="node" x="10" y="220" width="230" height="120" rx="10"/><text x="125" y="290">Change</text><rect class="node hot" x="370" y="220" width="260" height="120" rx="10"/><text class="on-hot" x="500" y="290">Predict</text><rect class="node" x="760" y="220" width="200" height="120" rx="10"/><text x="860" y="290">Run</text><rect class="node" x="1090" y="220" width="250" height="120" rx="10"/><text x="1215" y="290">Compare</text><rect class="node" x="1450" y="220" width="200" height="120" rx="10"/><text x="1550" y="290">Merge</text><path class="wire" d="M240 280H366"/><path class="wire" d="M630 280H756"/><path class="wire" d="M960 280H1086"/><path class="wire" d="M1340 280H1446"/><path class="wire" d="M1215 340V460H125V344"/><text class="small" x="670" y="510">Surprised? Read again</text></svg></div>
+  <aside class="notes" data-minutes="2">This is the habit that I want you to take home. Before you run the change, write down what it will do in one awkward case. Then run it. The arrow underneath is the important one. A surprise doesn’t mean the code is wrong. It means that you don’t know what the code does, and that is worth finding out while it is still small.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Not every change deserves it</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Kind of change</th><th scope="col">How deep</th><th scope="col">Who</th></tr></thead><tbody><tr><th scope="row">Money, access, data loss</th><td>Explain it without notes</td><td>Two people</td></tr><tr><th scope="row">Something others build on</th><td>Predict the hard cases</td><td>The owner</td></tr><tr><th scope="row">Inside one small part</th><td>Read the tests</td><td>The author</td></tr><tr><th scope="row">A throwaway script</th><td>Check the output</td><td>Nobody else</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">If everything needs deep understanding, nothing will get it. So sort first, by what happens if you are wrong. The top row is rare in most teams, perhaps a few changes a week. Those deserve an hour. The bottom row deserves nothing beyond a look at the result. The mistake is to treat them all the same, in either direction.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Reading faster isn’t the answer. <em>Past 400 lines, we miss more</em></h2><p class="source">Source: SmartBear, Best practices for code review</p></div>
+  <aside class="notes" data-minutes="2">SmartBear studied code review at Cisco, and still gives this advice: 200 to 400 lines at a time, under 500 lines an hour, and no more than an hour. It is an old study, and they sell a review tool. But I don’t know a reason why our eyes have become faster since. If an agent writes 2,000 lines, that is a whole day of careful reading. So the size of the change is the thing to control.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Make the change easy to follow</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Small</b><h3>One idea each</h3><p>Ask for five small changes, not one big one.</p></li><li><b class="tag">Reason</b><h3>Why comes with it</h3><p>What was tried, and what was rejected.</p></li><li><b class="tag">Path</b><h3>A reading order</h3><p>Start here, then here, skip the rest.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">You can ask the agent for all three. It wrote the code, so let it also cut it up, and point out the risky part. But check the explanation against the code, because it can be wrong in a convincing way. The reasons are the most valuable. The code tells you what it does. It never tells you what was rejected.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Let the agent test you</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Ask</b><h3>Questions, not a summary</h3><p>“Ask me three things about this change.”</p></li><li><b class="tag">Answer</b><h3>Without looking</h3><p>Then check your answers against the code.</p></li><li><b class="tag">Fix</b><h3>What you got wrong</h3><p>Read that part again, or make it simpler.</p></li></ul><p class="source">My suggestion. Anthropic’s 2026 study points the same way.</p></div>
+  <aside class="notes" data-minutes="2">A summary makes you feel that you understand. A question shows if you do. The study I mentioned points the same way: people who used the assistant to check their own understanding did well. If you fail your own question, there are two fixes. Read more, or ask for simpler code. The second is often better.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The better the automation, <em>the harder the moment you take over</em></h2><p class="source">After L. Bainbridge, Ironies of Automation, 1983</p></div>
+  <aside class="notes" data-minutes="1.5">Lisanne Bainbridge wrote about this in 1983, about factories and aircraft. She called it the ironies of automation. The machine does the easy part, so people lose practice. Then it fails, on the hardest day, and we expect the person to step in and be better than ever. Replace the machine with an agent, and the person with whoever is on call tonight.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>You also get tired</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Watching</b><h3>14% more mental effort</h3><p>For people who had to oversee AI closely.</p></li><li><b class="tag">Tools</b><h3>Three, then it drops</h3><p>People felt less productive with four or more.</p></li><li><b class="tag">Load</b><h3>19% more overload</h3><p>Too much information to take in.</p></li></ul><p class="source">Source: BCG survey, reported by Fortune, March 2026</p></div>
+  <aside class="notes" data-minutes="2">Boston Consulting Group asked 1,488 workers in the United States. They call the feeling “AI brain fry”. It is a survey, so people reported on themselves, and it can’t prove the cause. But if you have ever ended a day with six agents running and no idea what you did, you know it. Understanding needs a rested head. That is a limit on how many agents one person can follow.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Rules I’d set for myself</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Few</b><h3>Two agents at a time</h3><p>More only if I don’t have to understand the result.</p></li><li><b class="tag">Blocks</b><h3>Check at set times</h3><p>Not each time one of them calls for me.</p></li><li><b class="tag">Stop</b><h3>Nothing important when tired</h3><p>The risky change can wait until morning.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">Two is not a number from research. The idea behind it is: count the agents whose work you have to understand, not the agents that are running. Ten that format files cost you nothing.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Two tidy changes to a checkout</h3><pre>1. Try again when the bank is slow
+2. One helper makes every payment id
+
+tests, old code: pass
+<mark>tests, new code: pass</mark></pre></div><ol class="steps"><li>Read both changes</li><li>Both are reasonable</li><li>All the tests pass</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The files are demo/shop.py and demo/predict.py. The bank is a stand-in, and no money moves. The bank charges once for each payment id, so the same id twice is safe. The first change retries when the bank answers too late. The second moves the making of ids into one helper. An agent could have written either one. I wrote these two for the talk.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Predict</h2></div>
+  <div class="body"><div class="exhibit"><h3>The change, a little shortened</h3><pre># before
+retry(lambda:
+  charge(f"order-{order}", 40))
+
+# after
+<mark>retry(lambda:
+  charge(f"pay-{next(ids)}", 40))</mark></pre></div><ol class="steps"><li>The bank is slow twice</li><li>How many times do we charge?</li><li>Write your number down</li></ol></div>
+  <aside class="notes" data-minutes="2">Give the room thirty seconds, and ask for hands: once, twice, three times. Don’t give a hint. If it’s quiet, say that the money moves before the answer is lost. The point isn’t to catch people out. It is to feel the difference between reading the code and predicting it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Run it</h2></div>
+  <div class="body"><div class="exhibit"><h3>python predict.py 1 1 1</h3><pre>                        you  real
+old code, slow twice     1     1
+new code, bank answers   1     1
+<mark>new code, slow twice     1     3</mark></pre></div><ol class="steps"><li>The customer pays three times</li><li>Each retry makes a new id</li><li>Both changes were fine alone</li></ol></div>
+  <aside class="notes" data-minutes="2.5">With the old code, every retry used the same id, so the bank knew it was the same payment. With the new code, the id is made inside the retry, so each try looks like a new payment. The tests only covered the case where the bank answers. I ran this on 27 December 2026.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Tests passed, money was wrong</th><td>Tests cover what someone thought of</td><td>That tests are useless</td></tr><tr><th scope="row">A prediction failed</th><td>Where your picture has a hole</td><td>That you’d always pick the right case</td></tr><tr><th scope="row">Two good changes, one bug</th><td>The risk is between the parts</td><td>That an agent did it</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">I built this bug, so it proves that this can happen and not how often. The last row matters. People make this mistake too. The difference is speed: when more changes arrive each day, there are more meetings between changes, and fewer people who saw both. After you find it, write the test for the slow bank. Then nobody has to remember.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: what I’d protect</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Own</b><h3>A name on each part</h3><p>Someone who can explain it without notes.</p></li><li><b class="tag">Practise</b><h3>Fix one bug by hand</h3><p>Every week, in a part you own.</p></li><li><b class="tag">Say</b><h3>“I don’t get this yet”</h3><p>It must be a normal thing to say.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The third is the hardest. If a team only praises speed, nobody will admit that they’re lost, and you’ll hear about it during an outage. A lead can change that by saying it first.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>For one risky change</h3><pre>What will it do if a call is slow?
+What if it runs twice?
+What did we decide against?
+<mark>Write the answers first</mark></pre></div><ol class="steps"><li>Predict, then run</li><li>Turn each surprise into a test</li><li>Write down one reason</li></ol></div>
+  <aside class="notes" data-minutes="1">Pick a change that touches money, access, or data. The three questions work for most of them. It takes two minutes if you understand the change. If it takes an hour, that was the hour you needed.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Agents write code quickly. Nobody understands it quickly. Plan time for that.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Sort changes by what happens if you’re wrong. Go deep on few.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Predict one hard case before you run it.</p></li></ul></div>
+  <p class="ask">Which part of your system can nobody explain any more?</p>
+  <aside class="notes" data-minutes="1">Give people a moment. Most teams have one, and everyone in the team knows which it is.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which part can nobody explain?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question is whether this matters if the agent can explain the code whenever you ask. It helps. But you need enough understanding to notice a wrong explanation, and to know what to ask. Another is about speed: do agents make people faster at all? METR first measured experienced developers as 19 percent slower. Their 2026 update points towards faster, but they call it an unreliable signal.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://arxiv.org/abs/2603.22106">M.-A. Storey, From Technical Debt to Cognitive and Intent Debt</a></li><li><a href="https://gist.github.com/onlurking/fc5c81d18cfce9ff81bc968a7f342fb1">Peter Naur, Programming as Theory Building</a></li><li><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">Anthropic, How AI assistance impacts the formation of coding skills</a></li><li><a href="https://arxiv.org/abs/2601.20245">The same study as a paper</a></li><li><a href="https://gwern.net/doc/sociology/technology/1983-bainbridge.pdf">Lisanne Bainbridge, Ironies of Automation</a></li><li><a href="https://fortune.com/2026/03/10/ai-brain-fry-workplace-productivity-bcg-study/">Fortune, “AI brain fry” and the BCG survey</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://smartbear.com/learn/code-review/best-practices-for-peer-code-review/">SmartBear, Best practices for code review</a></li><li><a href="https://metr.org/blog/2026-02-24-uplift-update/">METR, Update on developer productivity</a></li><li><a href="https://www.youtube.com/watch?v=WkBPX-oDMnA">AI Engineer talk that prompted this one: Understanding is the new bottleneck</a></li><li><a href="https://www.youtube.com/watch?v=6zJIyE-Wy_8">AI Engineer talk: I’ve never felt so tired</a></li><li><a href="https://www.youtube.com/watch?v=so9l_MwS2yg">AI Engineer talk: Your Attention Is the Bottleneck</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

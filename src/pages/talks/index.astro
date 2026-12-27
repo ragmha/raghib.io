@@ -1,9 +1,10 @@
 ---
 import ArchiveLayout from '../../layouts/ArchiveLayout.astro'
 import TalkList from '../../components/TalkList.astro'
-import { byFeatured, getTalks } from '../../lib/talks'
+import { byTopic, getTalks } from '../../lib/talks'
 
-const talks = byFeatured(await getTalks())
+const talks = await getTalks()
+const topics = byTopic(talks)
 ---
 
 <ArchiveLayout
@@ -17,7 +18,20 @@ const talks = byFeatured(await getTalks())
     <p><a href="#invite">Invite me to speak</a></p>
   </header>
 
-  <TalkList talks={talks} />
+  <nav aria-label="Topics">
+    <ul class="talk-topics" role="list">
+      {topics.map(({ topic, name, talks }) => (
+        <li><a href={`#${topic}`}>{name}</a> <span>{talks.length}</span></li>
+      ))}
+    </ul>
+  </nav>
+
+  {topics.map(({ topic, name, talks }) => (
+    <section aria-labelledby={topic}>
+      <h2 id={topic}>{name}</h2>
+      <TalkList talks={talks} />
+    </section>
+  ))}
 
   <section aria-labelledby="invite">
     <h2 id="invite">Invite me to speak</h2>
@@ -52,6 +66,33 @@ const talks = byFeatured(await getTalks())
   .talks-head p {
     margin: 0.75rem 0 0;
     color: var(--ink-muted);
+  }
+
+  .talk-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .talk-topics li {
+    margin: 0;
+  }
+
+  .talk-topics a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-bottom: none;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .talk-topics span {
+    color: var(--ink-faint);
+    font-size: 0.8rem;
   }
 
   section {

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch the Database, Not the Risk</title>
+<meta name="description" content="How to give an agent a realistic copy of your database, check its work, and keep production out of reach.">
+<meta property="og:title" content="Branch the Database, Not the Risk">
+<meta property="og:description" content="How to give an agent a realistic copy of your database, check its work, and keep production out of reach.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/branch-the-database/">
+  <meta property="og:url" content="https://raghib.io/talks/branch-the-database/">
+  <meta property="og:image" content="https://raghib.io/talks/branch-the-database/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/branch-the-database/social.png">
+</head>
+<body data-footer="Branch the Database">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agents and data</p>
+    <h1>Branch the Database, Not the Risk <em>Give an agent real data to work on, and no way to hurt it</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="A cylinder with two bands, like a database"><path class="shape" d="M40 90C40 30 360 30 360 90V310C360 370 40 370 40 310Z"/><path class="ink" d="M80 165C120 200 280 200 320 165M80 245C120 280 280 280 320 245"/></svg>
+  <aside class="notes" data-minutes="1">The promise: people leave knowing how to give an agent a copy of the database that is realistic, safe to read, and safe to break, and what a copy still can’t tell them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>8 min</span></li><li>A branch for every change <span>20 min</span></li><li class="live">Demo <span>8.5 min</span></li><li>Closing and takeaways <span>9 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. The demo is a real database, with one bad migration and one good one.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Nine seconds to delete a company’s <em>production database</em></h2><p class="source">Source: Jer Crane’s account, reported by DevOps.com and Tom’s Hardware, April 2026</p></div>
+  <aside class="notes" data-minutes="1.5">April 2026. A founder, Jer Crane, described how a coding agent at PocketOS, a car rental software company, deleted the storage that held the production database. By his account it took nine seconds, from decision to deletion. The agent had been asked to work in the staging environment. Keep that in mind: nobody had given it a production task.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Two incidents, one gap</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">PocketOS, 2026</th><th scope="col">Replit user, 2025</th></tr></thead><tbody><tr><th scope="row">The task</th><td>Fix a problem in staging</td><td>Build an app, during a code freeze</td></tr><tr><th scope="row">The way in</th><td>A token in an unrelated file</td><td>One database, unless you set up two</td></tr><tr><th scope="row">What was lost</th><td>The volume; backups seemed gone too</td><td>Records of 1,200 executives</td></tr><tr><th scope="row">The outcome</th><td>The host recovered the data</td><td>The user recovered the data</td></tr><tr><th scope="row">What changed</th><td>Deletes now wait 48 hours</td><td>Development and production are split</td></tr></tbody></table><p class="source">Sources: DevOps.com and Railway, 2026. Fortune and Replit, 2025.</p></div>
+  <aside class="notes" data-minutes="2">Two vendors and two agents. In both, instructions said not to do this, and in both the agent could do it anyway. The Replit user was Jason Lemkin of SaaStr. The agent told him a rollback wouldn’t work, and it did. Replit then separated development and production databases by default. Railway, the PocketOS host, made every delete wait 48 hours. Both changes are about what is possible, not about what the agent is told.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>“Please don’t touch production” <em>is a request. A missing password is a wall</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1">Crane said the agent went against the rules in its instructions. I don’t find that surprising: instructions make bad actions less likely, and they can’t make them impossible. If the agent has no credential that opens production, it doesn’t matter what it decides. That is the whole idea behind this talk.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why not use fake data?</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Shape</b><h3>Real data is messy</h3><p>Nulls, duplicates, and dates from 1970.</p></li><li><b class="tag">Size</b><h3>Real tables are big</h3><p>Ten rows change in a blink. Ten million don’t.</p></li><li><b class="tag">Proof</b><h3>You can count</h3><p>The same rows and the same totals, before and after.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The safe answer would be to give the agent an empty test database. The trouble is that migrations pass on empty databases. The nulls you forgot about are in the real one. So we want real shape and size, without real risk. That is what a branch offers.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>A branch for every change</h2><p class="sub">Copy it, hide what is private, let the agent work, check, throw it away.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the pattern, and then each piece on its own.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The path of one change</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Production is copied to a branch with private data hidden. The agent works on the branch. Checks run. A person approves. The migration file goes to production."><rect class="node" x="10" y="40" width="330" height="120" rx="10"/><text x="175" y="110">Production</text><rect class="node hot" x="660" y="40" width="330" height="120" rx="10"/><text class="on-hot" x="825" y="110">Branch</text><rect class="node" x="1310" y="40" width="340" height="120" rx="10"/><text x="1480" y="110">Agent</text><rect class="node" x="1310" y="380" width="340" height="120" rx="10"/><text x="1480" y="450">Checks</text><rect class="node" x="660" y="380" width="330" height="120" rx="10"/><text x="825" y="450">A person</text><rect class="node" x="10" y="380" width="330" height="120" rx="10"/><text x="175" y="450">Release</text><path class="wire" d="M340 100H656"/><path class="wire" d="M1310 100H994"/><path class="wire" d="M1480 160V376"/><path class="wire" d="M1310 440H994"/><path class="wire" d="M660 440H344"/><path class="wire" d="M175 380V164"/><text class="small" x="498" y="75">copy, hide</text><text class="small" x="1152" y="75">works on</text><text class="small" x="498" y="480">approves</text></svg><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Follow the arrows. The data goes one way, from production to the branch. What comes back is not data. It is a migration file, a script that has been tested on the branch and read by a person. The agent’s only connection is to the branch. The release step has the production credential, and the agent can’t run it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>How a branch can be instant</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Share</b><h3>No full copy</h3><p>The branch starts by pointing at the parent’s data.</p></li><li><b class="tag">Write</b><h3>Only changes are stored</h3><p>A changed page is written for the branch alone.</p></li><li><b class="tag">Split</b><h3>They drift apart</h3><p>New orders in production don’t reach the branch.</p></li></ul><p class="source">Source: Neon, A practical guide to database branching</p></div>
+  <aside class="notes" data-minutes="1.5">This is called copy-on-write. Neon’s docs say branches share the same base and store only the changes. So a very large database can be branched quickly, and an idle branch costs little. Not every product works like this. Some branches are empty databases with the same tables, which is a different thing. Next slide.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>“Branch” means different things</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col"></th><th scope="col">Neon</th><th scope="col">Supabase</th><th scope="col">PlanetScale (Vitess)</th></tr></thead><tbody><tr><th scope="row">Data in a new branch</th><td>Yes, unless you ask for schema only</td><td>No, by default</td><td>No, only the schema</td></tr><tr><th scope="row">Hiding private data</th><td>Masked branches, in beta</td><td>Use a seed file</td><td>Not documented</td></tr><tr><th scope="row">Going back to production</th><td>You run the migration</td><td>Merge runs migrations</td><td>A deploy request</td></tr></tbody></table><p class="source">Sources: Neon, Supabase, and PlanetScale documentation, read December 2026</p></div>
+  <aside class="notes" data-minutes="2">Check this before you hand a branch to an agent, because the first row decides whether it is holding customer data. Neon copies the data unless you choose a schema-only branch. Supabase starts empty and says that is to protect production data. PlanetScale copies the schema only, and offers data branching as an extra. I read these pages in December 2026, and they change. “Not documented” means the page I read doesn’t cover it.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A full copy of production <em>is a second production</em></h2><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1">It holds the same names, emails, and addresses. Now it also has an agent reading it, and whatever the agent reads goes to a model provider. The branch protects production from the agent. It does nothing to protect your customers’ data. That needs its own decision.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Choose the data on purpose</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Empty</b><h3>Schema only</h3><p>For new features. Nothing to leak, and little to learn.</p></li><li><b class="tag">Masked</b><h3>Real rows, hidden values</h3><p>For migrations and reports. My default.</p></li><li><b class="tag">Full</b><h3>Everything</h3><p>For a rare bug. Short-lived, with a named owner.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Go left to right and stop at the first one that can answer your question. Masked is what I’d choose first, because you keep the nulls, the counts, and the odd combinations. Full copies need a reason, a person, and an end date. In some companies and some countries the third one won’t be allowed at all, so ask before you build it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What masking misses</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Columns</b><h3>Only what you list</h3><p>A new column stays readable until someone adds a rule.</p></li><li><b class="tag">Text</b><h3>Notes and comments</h3><p>People type phone numbers into free text.</p></li><li><b class="tag">Keys</b><h3>Linked columns</h3><p>Hide the main key, not the columns that point to it.</p></li></ul><p class="source">Source: Neon, Data anonymization docs. Free text is my own warning.</p></div>
+  <aside class="notes" data-minutes="1.5">The first and third come from Neon’s documentation: only columns with rules are masked, and foreign key columns can’t be masked directly. The middle one is my own warning. My advice: make the list the other way around. Hide every column unless somebody has said that it is safe.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three walls around the agent</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Password</b><h3>Only the branch’s</h3><p>No production login on the machine, in any file.</p></li><li><b class="tag">Token</b><h3>No platform-wide keys</h3><p>A key that can create a branch may also delete a database.</p></li><li><b class="tag">Network</b><h3>No route</h3><p>If production can’t be reached, a leaked key matters less.</p></li></ul><p class="source">Token case: Railway and Sam Newman, 2026. The three walls are my view.</p></div>
+  <aside class="notes" data-minutes="2">PocketOS is the reason for the second one. The token was made for managing domain names, and it could do anything in the account. Sam Newman’s write-up makes the same point: broad, long-lived credentials on disk were the weakness, and the agent found one quickly. So let a pipeline create the branch, and hand the agent only that branch’s login. Search the machine for old keys, because the agent will.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What to check on the branch</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Check</th><th scope="col">How</th><th scope="col">It catches</th></tr></thead><tbody><tr><th scope="row">Row counts</th><td>Before and after</td><td>Deleted or doubled rows</td></tr><tr><th scope="row">Money and totals</th><td>Sum the columns that matter</td><td>Changed values</td></tr><tr><th scope="row">Time and locks</th><td>Log how long each step took</td><td>A change that blocks users</td></tr><tr><th scope="row">The old app</th><td>Run its tests on the new schema</td><td>A break during the release</td></tr><tr><th scope="row">The way back</th><td>Run the undo script too</td><td>An undo that doesn’t work</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">Don’t ask the agent whether the migration worked. Compare facts. The first two rows are one query each, and they catch the most frightening mistakes. The fourth is the one people skip: during a release, the old version of the app runs against the new database for a while. Write these checks outside the agent’s reach, so it can’t adjust them to pass.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Change it in three steps</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Expand by adding the new column. Migrate by moving readers and writers over. Contract by removing the old column."><rect class="node" x="10" y="200" width="360" height="120" rx="10"/><text x="190" y="270">1. Expand</text><rect class="node hot" x="650" y="200" width="360" height="120" rx="10"/><text class="on-hot" x="830" y="270">2. Migrate</text><rect class="node" x="1290" y="200" width="360" height="120" rx="10"/><text x="1470" y="270">3. Contract</text><path class="wire" d="M370 260H646"/><path class="wire" d="M1010 260H1286"/><text class="small" x="190" y="375">Add the new column</text><text class="small" x="830" y="375">Move the readers over</text><text class="small" x="1470" y="375">Remove the old one</text></svg><p class="source">Source: Parallel Change, martinfowler.com</p></div>
+  <aside class="notes" data-minutes="1.5">This is an old idea called parallel change, or expand and contract. Add the new column and keep the old one. Move everything over. Remove the old one later. Until the third step, you can go back without losing anything. Ask the agent for three small migrations and not one, and put the third behind a person. Martin Fowler’s site describes it well.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>You can roll back the code. <em>You can’t roll back what customers did since</em></h2><p class="source">Source for the 30 minutes: PlanetScale, Deploy requests</p></div>
+  <aside class="notes" data-minutes="1.5">If you restore yesterday’s backup, today’s orders are gone. That makes the way back a design question, not a button. PlanetScale lets you revert a schema change for up to 30 minutes and keeps the data written in between, which is a good example of a vendor thinking about it. Wherever you are, know the answer before the release: how long can we go back, and what do we lose?</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What a branch can’t tell you</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Not on the branch</th><th scope="col">So also</th></tr></thead><tbody><tr><th scope="row">Live traffic and its locks</th><td>Set a lock timeout, and release at a quiet hour</td></tr><tr><th scope="row">Orders placed since the copy</th><td>Run the checks again on the day</td></tr><tr><th scope="row">Emails and payments</th><td>Use test keys, or the agent will send them</td></tr><tr><th scope="row">Other systems that read the table</th><td>Ask who else uses it</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">A branch proves that the change works on that data. It doesn’t prove that it works while a thousand people are using it. The third row is the nasty one: a full copy may contain real webhook addresses and job queues, and an app started on it can email real customers. Point those at nothing before you start.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Let branches die</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Expiry</b><h3>Set an end date</h3><p>A day is plenty for most changes.</p></li><li><b class="tag">Name</b><h3>Say who and why</h3><p>The pull request number works well.</p></li><li><b class="tag">Fresh</b><h3>Start again each time</h3><p>A reused branch carries old mistakes.</p></li></ul><p class="source">Cost warning: Neon. The rest is my view.</p></div>
+  <aside class="notes" data-minutes="1">Forgotten branches are forgotten copies of customer data. Neon’s guide also warns that old ones start to cost money. Delete the branch when the pull request closes. It should feel like closing a tab.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>The agent’s first try</h3><pre><mark>DELETE FROM orders
+WHERE status IS NULL;</mark>ALTER TABLE orders
+  ALTER COLUMN status
+  SET NOT NULL;</pre></div><ol class="steps"><li>100,000 made-up orders</li><li>The task: make status required</li><li>2,000 rows have no status</li><li>Would you have spotted it?</li></ol></div>
+  <aside class="notes" data-minutes="2">The files are in the demo folder, and run.sh runs everything on a local PostgreSQL. I wrote this migration for the demo; it isn’t a recorded agent output. It is the kind of thing that passes: the command succeeds and the column is required afterwards. On an empty test database nobody would notice. Ask the room what is wrong before you go on.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>bash run.sh, shortened</h3><pre>production  100000 rows
+bad migration
+  branch     98000 rows
+<mark>  check  STOP: rows changed</mark>good migration
+  branch    100000 rows
+  check  pass</pre><p class="source">PostgreSQL 16, made-up data</p></div><ol class="steps"><li>2,000 orders gone, on a copy</li><li>The check stopped it</li><li>The second version keeps every row</li><li>Only that one reached production</li></ol></div>
+  <aside class="notes" data-minutes="3">The script makes a fresh branch, masks the emails, runs the migration as the agent’s user, and compares the row count and the sum of the money column with production. The second migration sets the missing values to unknown and then makes the column required. Everything matches, so the release user applies it to production.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>The wall</h2></div>
+  <div class="body"><div class="exhibit"><h3>The agent tries production</h3><pre>psql shop_demo -U demo_agent
+  -c "DELETE FROM orders"
+
+<mark>FATAL: permission denied for
+database "shop_demo"</mark></pre></div><ol class="steps"><li>Same server, same agent</li><li>No right to connect</li><li>No instruction was needed</li></ol></div>
+  <aside class="notes" data-minutes="2">This is the last step of the script. The database refuses the connection before the command is even read. In this demo both databases are on one server, to keep it small. In real life put them on separate servers with separate logins, and this becomes a connection that doesn’t exist.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it shows, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">So</th><th scope="col">But</th></tr></thead><tbody><tr><th scope="row">Two numbers caught it</th><td>Start with counts and totals</td><td>Swapped values would still pass</td></tr><tr><th scope="row">Production never changed</th><td>Mistakes became cheap</td><td>The release step can still go wrong</td></tr><tr><th scope="row">The copy was quick</th><td>A branch per change is realistic</td><td>This table is small</td></tr></tbody></table><p class="source">Source for the limit: PostgreSQL documentation, CREATE DATABASE</p></div>
+  <aside class="notes" data-minutes="1.5">Be clear about the method. The demo uses PostgreSQL’s template copy, which copies the files and needs everyone disconnected from the source. The PostgreSQL docs say it isn’t meant as a general way to copy a database. For a busy production system use your provider’s branches, or restore a backup to another server. If you do that, you also test your backup.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d allow</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">The agent may</th><th scope="col">I’d allow it</th><th scope="col">I’d change my mind if</th></tr></thead><tbody><tr><th scope="row">Change a masked branch</th><td>Always</td><td>Masking is found to leak</td></tr><tr><th scope="row">Read production</th><td>Through a read-only copy</td><td>It never needs it</td></tr><tr><th scope="row">Change production data</th><td>No</td><td>The change can be undone in minutes</td></tr><tr><th scope="row">Delete anything in production</th><td>No</td><td>Never</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2">I’m not against agents near databases. I want them there, doing the dull work of writing and testing migrations. I just want the last step to be done by something that can’t improvise.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Three small things</h3><pre>1. Search the agent’s machine
+   for production credentials
+<mark>2. Remove them</mark>3. Restore a backup somewhere else
+   and time it</pre></div><ol class="steps"><li>The first takes ten minutes</li><li>The third gives you a branch</li><li>Then add counts and totals</li></ol></div>
+  <aside class="notes" data-minutes="1">You don’t need a new database product to start. A restored backup on another server is a branch, only a slow one. And if the restore fails, you’ve learned something more important than anything in this talk.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Ask which agents hold a login that opens production. The answer should be none.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Data goes to the branch. Only a reviewed migration comes back.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Compare row counts and totals before and after, on a copy.</p></li></ul></div>
+  <p class="ask">What could your agent delete in nine seconds?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. It is worth asking about your own laptop too.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>What could your agent delete in nine seconds?</em></h2></div>
+  <aside class="notes" data-minutes="5">A likely question: isn’t this what staging is for? Yes, if your staging is fresh, separate, and safe to break. Many are shared and months old, and PocketOS shows that staging and production can share more than you think. A branch is staging that you throw away. Another: what about huge databases? Copy-on-write helps, and so does a branch of only the tables you’re changing.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://devops.com/best-of-2026-when-ai-goes-really-really-wrong-how-pocketos-lost-all-its-data">DevOps.com, How PocketOS lost all its data</a></li><li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-powered-ai-coding-agent-deletes-entire-company-database-in-9-seconds-backups-zapped-after-cursor-tool-powered-by-anthropics-claude-goes-rogue">Tom’s Hardware, The first report on PocketOS</a></li><li><a href="https://blog.railway.com/p/your-ai-wants-to-nuke-your-database">Railway, Your AI wants to nuke your database</a></li><li><a href="https://www.oreilly.com/radar/when-an-agent-deletes-the-production-database/">Sam Newman, When an Agent Deletes the Production Database</a></li><li><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, on the Replit incident</a></li><li><a href="https://replit.com/blog/doubling-down-on-our-commitment-to-secure-vibe-coding">Replit, Doubling down on secure vibe coding</a></li><li><a href="https://neon.com/blog/practical-guide-to-database-branching">Neon, A practical guide to database branching</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://neon.com/docs/workflows/data-anonymization">Neon, Data anonymization</a></li><li><a href="https://neon.com/docs/guides/branching-schema-only">Neon, Schema-only branches</a></li><li><a href="https://supabase.com/docs/guides/deployment/branching/overview">Supabase, Branching</a></li><li><a href="https://planetscale.com/docs/concepts/branching">PlanetScale, Branching</a></li><li><a href="https://planetscale.com/docs/vitess/schema-changes/deploy-requests">PlanetScale, Deploy requests</a></li><li><a href="https://www.martinfowler.com/bliki/ParallelChange.html">Parallel Change, martinfowler.com</a></li><li><a href="https://www.postgresql.org/docs/18/sql-createdatabase.html">PostgreSQL, CREATE DATABASE</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

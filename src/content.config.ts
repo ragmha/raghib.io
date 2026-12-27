@@ -2,6 +2,9 @@ import { defineCollection, z } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { projectSnapshot } from './content/project-snapshot'
 import { createWritingSchema, rstackSchema } from './lib/writing-schema'
+import { TALK_TOPICS } from './lib/talk-topics.mjs'
+
+type TalkTopic = keyof typeof TALK_TOPICS
 
 const writing = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/writing' }),
@@ -39,6 +42,7 @@ const talks = defineCollection({
     description: z.string().min(1),
     date: z.coerce.date(),
     kind: z.enum(['talk', 'workshop']),
+    topic: z.enum(Object.keys(TALK_TOPICS) as [TalkTopic, ...TalkTopic[]]),
     locked: z.boolean().default(false),
     deck: z.enum(['marp', 'html']).default('marp'),
     slides: z.number().int().positive().optional(),

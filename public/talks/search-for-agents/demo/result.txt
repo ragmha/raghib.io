@@ -1,0 +1,38 @@
+1180 functions, Python 3.13.18
+
+name    where is copytree defined                             words 15  meaning 1  both 2
+name    nlargest                                              words 1  meaning 1  both 1
+name    get_close_matches                                     words 1  meaning 1  both 1
+name    what does getmro return                               words 1  meaning 1  both 1
+name    compare_digest vs token_hex                           words 1  meaning 2  both 1
+name    mkdtemp arguments                                     words 1  meaning 1  both 1
+name    guess_extension                                       words 2  meaning 2  both 2
+name    cmp_to_key                                            words 1  meaning 1  both 1
+name    standard_b64decode                                    words 1  meaning 2  both 1
+name    monthrange                                            words 1  meaning 1  both 1
+meaning delete a folder and everything inside it              words 11  meaning 24  both 4
+meaning read a password without showing it on screen          words 3  meaning 1  both 1
+meaning make a long paragraph fit in 70 columns               words 2  meaning 3  both 2
+meaning cut a sentence short and put dots at the end          words 1026  meaning 2  both 27
+meaning remember results so the same call is not computed tw  words 189  meaning 5  both 26
+meaning middle value of a list of numbers                     words 1  meaning 1  both 1
+meaning how spread out are my numbers                         words 43  meaning 96  both 39
+meaning find out if a program is installed                    words 886  meaning 8  both 26
+meaning put a list in random order                            words 67  meaning 1  both 21
+meaning unguessable string for a password reset link          words 80  meaning 6  both 21
+mixed   random pick with weights and k results                words 1  meaning 2  both 1
+mixed   wait for a Thread to finish                           words 3  meaning 9  both 2
+mixed   safely quote a string for the shell                   words 1  meaning 1  both 1
+mixed   terminal size in columns and lines                    words 1  meaning 1  both 1
+mixed   turn a string into a Path that is absolute            words 7  meaning 2  both 4
+mixed   Popen wait until the child process ends               words 1  meaning 1  both 1
+mixed   put an item in the Queue without waiting              words 2  meaning 2  both 3
+mixed   remove common leading spaces dedent                   words 1  meaning 1  both 1
+mixed   zip extract every file                                words 23  meaning 7  both 13
+mixed   leap year check                                       words 1  meaning 2  both 1
+
+Right answer in the first five
+name    words 9/10  meaning 10/10  both 10/10
+meaning words 3/10  meaning 6/10  both 4/10
+mixed   words 8/10  meaning 8/10  both 9/10
+all     words 20/30  meaning 24/30  both 23/30

@@ -1,0 +1,5 @@
+[
+  {"id": "private-storage", "type": "storage", "field": "public_access", "allow": [false], "effect": "deny"},
+  {"id": "allowed-region", "type": "*", "field": "region", "allow": ["eu-north", "eu-west"], "effect": "deny"},
+  {"id": "owner-tag", "type": "*", "field": "owner", "allow": "any", "effect": "audit"}
+]

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data, Meaning, Interface</title>
+<meta name="description" content="Where data lives, where meaning is defined, and where people ask, whichever products you use.">
+<meta property="og:title" content="Data, Meaning, Interface">
+<meta property="og:description" content="Where data lives, where meaning is defined, and where people ask, whichever products you use.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/data-meaning-interface/">
+  <meta property="og:url" content="https://raghib.io/talks/data-meaning-interface/">
+  <meta property="og:image" content="https://raghib.io/talks/data-meaning-interface/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/data-meaning-interface/social.png">
+</head>
+<body data-footer="Data, Meaning, Interface">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Enterprise data and demos</p>
+    <h1>Data, Meaning, Interface <em>Three layers behind every data agent</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Database cylinder"><path class="shape" d="M40 90C40 30 360 30 360 90V310C360 370 40 370 40 310Z"/><path class="ink" d="M80 165C120 200 280 200 320 165M80 245C120 280 280 280 320 245"/></svg>
+  <aside class="notes" data-minutes="1">Set the promise. By the end, people can draw three boxes for any data and AI product, and say which box a problem belongs to. Product names change every year. The boxes don’t.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>One layer at a time <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Forty-five minutes. Bring a pen. After the introduction I’ll ask people to draw their own system in three boxes, and the demo shows what happens when the middle box is empty.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Three teams, one question, <em>three different numbers</em></h2></div>
+  <aside class="notes" data-minutes="1">How many active customers do we have? Sales counts orders. The app team counts logins. Finance counts invoices. All of them are right by their own rule. Ask who has sat in that meeting.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three layers</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Data</b><h3>Where facts live</h3><p>Tables, files, and events, with owners and access rules.</p></li><li><b class="tag">Meaning</b><h3>What the facts are called</h3><p>“Active customer” is written down once, with its rule.</p></li><li><b class="tag">Interface</b><h3>Where people ask</h3><p>A report, an app, a chat, or an agent.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Data is what happened. Meaning is what we agreed to call it. Interface is where somebody meets it. Most product diagrams show the first and the third. The one in the middle is often in somebody’s head, or copied into forty reports.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Where most systems are today</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Three interfaces each read the data directly, and each has its own copy of the rule."><rect class="node" x="10" y="30" width="300" height="120" rx="10"/><text x="160" y="100">Report</text><rect class="node" x="10" y="210" width="300" height="120" rx="10"/><text x="160" y="280">App</text><rect class="node" x="10" y="390" width="300" height="120" rx="10"/><text x="160" y="460">Agent</text><rect class="node hot" x="560" y="30" width="340" height="120" rx="10"/><text class="on-hot" x="730" y="100">Its own rule</text><rect class="node hot" x="560" y="210" width="340" height="120" rx="10"/><text class="on-hot" x="730" y="280">Its own rule</text><rect class="node hot" x="560" y="390" width="340" height="120" rx="10"/><text class="on-hot" x="730" y="460">Its own rule</text><rect class="node" x="1290" y="210" width="364" height="120" rx="10"/><text x="1472" y="280">Data</text><path class="wire" d="M310 90H556"/><path class="wire" d="M310 270H556"/><path class="wire" d="M310 450H556"/><path class="wire" d="M900 90H1100V240H1286"/><path class="wire" d="M900 270H1286"/><path class="wire" d="M900 450H1100V300H1286"/></svg></div>
+  <aside class="notes" data-minutes="2">Three coloured boxes should worry you. Each holds the same rule, written by a different person in a different year. With reports this was annoying. With an agent it gets worse, because the agent may invent its rule fresh for every question.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>A real case: one number, two meanings</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Ground software sends thruster figures in pound-force seconds. The navigation software reads them as newton seconds, and the spacecraft flies too low."><rect class="node" x="10" y="210" width="360" height="120" rx="10"/><text x="190" y="280">Ground software</text><rect class="node hot" x="650" y="210" width="360" height="120" rx="10"/><text class="on-hot" x="830" y="280">Navigation</text><rect class="node" x="1290" y="210" width="364" height="120" rx="10"/><text x="1472" y="280">Too close to Mars</text><path class="wire" d="M370 270H646"/><path class="wire" d="M1010 270H1286"/><text class="small" x="190" y="175">Pound-force seconds</text><text class="small" x="830" y="175">Read as newton seconds</text><text class="small" x="1472" y="375">Lost on 23 September 1999</text></svg><p class="source">Source: NASA Safety Center, The Mars Climate Orbiter Mishap, 2009</p></div>
+  <aside class="notes" data-minutes="2">The Mars Climate Orbiter was lost in 1999. One program wrote thruster data in pound-force units. The other expected newtons. The numbers arrived safely, and the meaning didn’t travel with them. Every figure was off by a factor of 4.45. NASA also names other causes, such as weak checks and an overloaded team.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The data was fine. <em>The meaning was missing.</em></h2></div>
+  <aside class="notes" data-minutes="1">That’s the sentence to keep. A pipeline can deliver every row on time and still deliver the wrong thing. The next part takes each layer in turn and asks the same three questions: what lives here, who owns it, and what goes wrong.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>One layer at a time</h2><p class="sub">Data, then meaning, then interface</p></div>  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">From the bottom up. We’ll spend the most time in the middle.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Data: keep it in one place</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Holds</b><h3>Facts and access rules</h3><p>Who may read which rows is decided here.</p></li><li><b class="tag">Owner</b><h3>The team that makes it</h3><p>They know when it’s late or broken.</p></li><li><b class="tag">Fails when</b><h3>It gets copied</h3><p>Each copy has its own age and its own permissions.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The important word is access. If permissions live in the interface, every new interface has to rebuild them, and one of them will get it wrong. Put them with the data and every door gets the same answer.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Meaning: write it down once</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Holds</b><h3>Names and rules</h3><p>Measures, units, relations, and what counts.</p></li><li><b class="tag">Owner</b><h3>The business</h3><p>Engineers store it. They shouldn’t decide it.</p></li><li><b class="tag">Fails when</b><h3>Nobody may change it</h3><p>People go around it, and you have copies again.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">This layer goes by many names: semantic layer, metrics layer, ontology, or data dictionary. The core is the same. A word people use, with one rule behind it that a machine can run. A wiki page is a good start. It isn’t enough, because no query reads it.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>One rule</h2></div>  <div class="body"><div class="exhibit"><h3>A metric as a file</h3><pre>metric: active_customers
+owner: sales operations
+rule: ordered in the last 90 days
+exclude: test accounts
+unit: customers
+<mark>changed: 2026-11-02, was 120 days</mark></pre></div><ol class="steps"><li>A person can read it</li><li>A program can run it</li><li>The history shows who changed it</li></ol></div>
+  <aside class="notes" data-minutes="2">This is made-up syntax, close to what several tools use. The last line is the one people leave out. When a number jumps, the first question is whether the business changed or the rule did.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The middle layer in four products</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Product</th><th scope="col">What you write</th><th scope="col">Read by</th></tr></thead><tbody><tr><th scope="row">dbt Semantic Layer</th><td>Metrics in YAML files</td><td>Its integrations, as generated SQL</td></tr><tr><th scope="row">Databricks metric views</th><td>Measures and dimensions in SQL</td><td>Dashboards, Genie, outside BI tools</td></tr><tr><th scope="row">Snowflake semantic views</th><td>Verified questions beside the model</td><td>Cortex Analyst</td></tr><tr><th scope="row">Microsoft Fabric</th><td>Semantic models, ontology (preview)</td><td>Reports and data agents</td></tr></tbody></table><p class="source">Source: dbt, Databricks, Snowflake, and Microsoft Fabric docs, read December 2026</p></div>
+  <aside class="notes" data-minutes="2">Four vendors, one idea. The differences are who can read it from outside and how you keep it in version control. Ask those two questions of any product. In this list, the Fabric ontology was still marked as a preview in December 2026.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Can the rule move with you?</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Today</b><h3>Mostly not</h3><p>Each product keeps definitions in its own format.</p></li><li><b class="tag">Coming</b><h3>A shared format</h3><p>Open Semantic Interchange has a first open version.</p></li><li><b class="tag">Now</b><h3>Keep the source yourself</h3><p>Text files in your repository, loaded into the tool.</p></li></ul><p class="source">Source: dbt Labs, The OSI spec, January 2026; dbt docs, About MetricFlow</p></div>
+  <aside class="notes" data-minutes="2">dbt Labs, Snowflake, Databricks, and Salesforce are among those working on Open Semantic Interchange. The first version is public under an open source licence. dbt’s docs now call the format Apache Ossie. I’d watch it and not wait for it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Interface: keep it thin</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Holds</b><h3>Layout and words</h3><p>How to ask, and how to show the answer.</p></li><li><b class="tag">Owner</b><h3>The product team</h3><p>They can change it every week without fear.</p></li><li><b class="tag">Fails when</b><h3>It holds a rule</h3><p>The next screen won’t have it.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">A good test: could you delete this interface and rebuild it in a month without losing any business knowledge? If not, some meaning has leaked upwards. Look in chart filters, in front-end code, and in system prompts.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A prompt is an interface</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Tempting</b><h3>Paste the rules in</h3><p>It works in the demo, for one agent.</p></li><li><b class="tag">Later</b><h3>Five agents, five copies</h3><p>Nobody knows which one is current.</p></li><li><b class="tag">Better</b><h3>Let it look the rule up</h3><p>The agent calls the metric by its name.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">This is the new version of the old problem. System prompts are filling up with business rules. A prompt is fine for tone and for routing. The rule for revenue belongs in the middle layer, where a report uses the same one.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What to aim for</h2></div>  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A report, an app and an agent all ask one shared meaning layer, which reads the data and keeps its access rules."><rect class="node" x="10" y="30" width="300" height="120" rx="10"/><text x="160" y="100">Report</text><rect class="node" x="10" y="210" width="300" height="120" rx="10"/><text x="160" y="280">App</text><rect class="node" x="10" y="390" width="300" height="120" rx="10"/><text x="160" y="460">Agent</text><rect class="node hot" x="620" y="210" width="360" height="120" rx="10"/><text class="on-hot" x="800" y="280">Shared meaning</text><rect class="node" x="1290" y="210" width="364" height="120" rx="10"/><text x="1472" y="280">Data</text><path class="wire" d="M310 90H460V240H616"/><path class="wire" d="M310 270H616"/><path class="wire" d="M310 450H460V300H616"/><path class="wire" d="M980 270H1286"/><text class="small" x="800" y="175">One rule per word</text><text class="small" x="1472" y="175">Access rules stay here</text></svg></div>
+  <aside class="notes" data-minutes="2">The same boxes as before, with one in the middle where there were three. A protocol such as MCP can be the wire between the agent and that box. It carries the question. It doesn’t decide what the words mean, so having MCP is not the same as having this layer.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view: what I’d build first</h2></div>  <div class="body"><ul class="points"><li><b class="tag">First</b><h3>Ten words, not a platform</h3><p>I’d agree on the ten terms people argue about.</p></li><li><b class="tag">Then</b><h3>Text files in a repo</h3><p>I’d pick a product after the rules exist.</p></li><li><b class="tag">Never</b><h3>Rules only in a prompt</h3><p>I’d treat that as a bug to move, not a design.</p></li></ul><p class="source">My view, not a measured result.</p></div>
+  <aside class="notes" data-minutes="1.5">The strongest counter-argument is that a product forces the discussion that a text file lets people avoid. If your teams won’t sit down without a project, buy the tool first.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>When you can skip it</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Small</b><h3>One team, one report</h3><p>The rule already has only one home.</p></li><li><b class="tag">Early</b><h3>You’re still exploring</h3><p>Fix the words once they stop changing.</p></li><li><b class="tag">Simple</b><h3>The words are clear</h3><p>“Invoices sent today” needs no meeting.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">A middle layer has a cost: someone has to own it and answer questions about it. For a single dashboard that’s too much. The sign that you need it is the second interface, not the tenth.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Where is meaning defined? <em>If the answer is “it depends”, start there.</em></h2></div>
+  <aside class="notes" data-minutes="1.5">The question this talk started from was whether you can draw where the data lives, where meaning is defined, and where users interact. Take a minute now and draw it. Most people get stuck on the second box, and that’s the useful part.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>  <div class="body"><div class="exhibit"><h3>What is in the script</h3><pre>1,000 made-up customers
+25 of them are test accounts
+One question, three places
+<mark>python3 one_definition.py</mark></pre></div><ol class="steps"><li>A report, an app, and an agent</li><li>First with a rule each</li><li>Then with one shared rule</li></ol></div>
+  <aside class="notes" data-minutes="1">The script is in the demo folder and needs only Python. The agent here is a stand-in with a fixed guess, so the result is the same each time. Ask for guesses: how far apart will the three numbers be?</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Active customers, counted three ways</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Place</th><th scope="col">Its own rule</th><th scope="col">Answer</th></tr></thead><tbody><tr><th scope="row">Report</th><td>Ordered in 90 days</td><td>249</td></tr><tr><th scope="row">App</th><td>Logged in within 30 days</td><td>172</td></tr><tr><th scope="row">Agent</th><td>Guessed: ordered in a year</td><td>1,000</td></tr></tbody></table><p class="source">Source: demo/one_definition.py in this deck, made-up data</p></div>
+  <aside class="notes" data-minutes="3">Run the first part. The same table gives three answers, and the largest is almost six times the smallest. No query failed. Ask which one people would put in front of their board, and why.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>One rule, then one change</h2></div>  <div class="body"><table class="compare"><thead><tr><th scope="col">Place</th><th scope="col">90 days, no tests</th><th scope="col">60 days, no tests</th></tr></thead><tbody><tr><th scope="row">Report</th><td>243</td><td>162</td></tr><tr><th scope="row">App</th><td>243</td><td>162</td></tr><tr><th scope="row">Agent</th><td>243</td><td>162</td></tr></tbody></table><p class="source">Source: demo/one_definition.py in this deck, made-up data</p></div>
+  <aside class="notes" data-minutes="2">Now the shared rule. All three agree on 243. The report drops from 249 because it had been counting test accounts, and nobody had noticed. Then the business changes 90 days to 60. One line changes, and all three move together.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What it showed</h2></div>  <div class="body"><ul class="points"><li><b class="tag">Agree</b><h3>One rule, one number</h3><p>The places can’t drift apart any more.</p></li><li><b class="tag">Reveal</b><h3>A hidden mistake</h3><p>Six test accounts had been counted all along.</p></li><li><b class="tag">Not proved</b><h3>That the rule is right</h3><p>Everyone can now be wrong together.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">The last point is honest and important. A shared rule makes a mistake consistent. That’s still better, because you fix it once. But it means the rule needs an owner and a review, just like code.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>  <div class="body"><div class="exhibit"><h3>Fill in one row per word</h3><pre>word     rule       owner
+active   ?          ?
+revenue  ?          ?
+churn    ?          ?
+<mark>Two rules for one word? Start here</mark></pre></div><ol class="steps"><li>Pick ten words from real meetings</li><li>Find every place each rule is written</li><li>Name one owner per word</li><li>Point one agent at the shared rule</li></ol></div>
+  <aside class="notes" data-minutes="1">The second step takes longest and teaches the most. Search the reports, the app code, and the system prompts. The word with the most copies is the one to fix first.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>  <div class="body"><ul class="levels"><li><h3>In the hallway</h3><i>30 seconds</i><p>Write each business word down once, and let every tool read it.</p></li><li><h3>At a whiteboard</h3><i>2 minutes</i><p>Access rules sit with data, meaning in the middle, layout on top.</p></li><li><h3>At a keyboard</h3><i>One proof point</i><p>Change one rule and see how many places move.</p></li></ul></div>  <p class="ask">Which word has the most definitions where you work?</p>
+  <aside class="notes" data-minutes="1">Leave the question up and let two people answer. The answers are usually the best part of the talk.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which of the three boxes was hardest to draw?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A common question is whether models will soon be good enough to work out the meaning by themselves. They can guess well from names. They can’t know that finance changed the rule in November unless that is written somewhere they can read.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>  <div class="body"><ul class="sources"><li><a href="https://www.youtube.com/watch?v=Kb0rqQCMKcY">Reactor recording, How Copilot, Fabric IQ, Fabric Apps, and Your Data Fit Together</a></li><li><a href="https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf">NASA Safety Center, The Mars Climate Orbiter Mishap</a></li><li><a href="https://docs.getdbt.com/docs/build/about-metricflow">dbt docs, About MetricFlow</a></li><li><a href="https://www.getdbt.com/blog/the-osi-spec-updates">dbt Labs, The OSI spec</a></li><li><a href="https://docs.databricks.com/aws/en/uc-semantics/metric-views/">Databricks docs, Metric views</a></li><li><a href="https://docs.snowflake.com/en/user-guide/views-semantic/verified-query-repository">Snowflake docs, Verified Query Repository</a></li><li><a href="https://learn.microsoft.com/en-us/fabric/iq/overview">Microsoft Fabric docs, What is Fabric IQ?</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

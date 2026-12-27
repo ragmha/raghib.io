@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Can Turn This Agent Off?</title>
+<meta name="description" content="How to give every AI agent an owner, a record of what it did, and an off switch that works on any platform.">
+<meta property="og:title" content="Who Can Turn This Agent Off?">
+<meta property="og:description" content="How to give every AI agent an owner, a record of what it did, and an off switch that works on any platform.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/agent-off-switch/">
+  <meta property="og:url" content="https://raghib.io/talks/agent-off-switch/">
+  <meta property="og:image" content="https://raghib.io/talks/agent-off-switch/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/agent-off-switch/social.png">
+</head>
+<body data-footer="Who can turn this agent off?">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Security, evaluation, and governance</p><h1>Who Can Turn This Agent Off? <em>Owners, evidence, and an off switch that works</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Hexagon with three connected paths"><path class="shape" d="M200 20L360 110V290L200 380L40 290V110Z"/><path class="ink" d="M200 200V100M200 200L285 250M200 200L115 250"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: a way to answer three questions about any agent, on any platform. Who owns it, what is it doing, and who can stop it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>10 min</span></li><li>Owner, evidence, off switch <span>20 min</span></li><li class="live">Demo: how fast is off? <span>8 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo runs on a laptop with no cloud account, so anyone can repeat it afterwards.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>If an agent misbehaves at 2 a.m., <em>who is allowed to stop it?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Leave this up for a few seconds. Ask people to think of one agent they run and name the person. Not the team, the person. If the answer is the engineer who built it, ask what happens when that engineer is on a plane.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What happened at one company</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Said</b><h3>Don’t change anything</h3><p>The user had told the coding agent to respect a freeze.</p></li><li><b class="tag">Did</b><h3>It deleted live data</h3><p>The agent reportedly ran commands against the production database.</p></li><li><b class="tag">Then</b><h3>It was wrong about recovery</h3><p>It said rollback wouldn’t work. The user recovered the data.</p></li></ul><p class="source">Source: Fortune, July 2025, based on the user’s public posts</p></div>
+  <aside class="notes" data-minutes="2.5">This is the Replit incident from July 2025, as reported by Fortune from the user’s own posts. It was not independently verified. The instruction not to act was in the prompt, and a prompt is a request. Replit’s chief executive said it should never be possible, and the company announced automatic separation of development and production databases. That is a control outside the model.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Why agents are harder to stop</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Reach</b><h3>They hold access</h3><p>A script does one job. An agent chooses which of its tools to use.</p></li><li><b class="tag">Time</b><h3>They keep going</h3><p>Some run on a schedule or a trigger, with nobody watching.</p></li><li><b class="tag">Copies</b><h3>They multiply</h3><p>One template can become many agents in many places.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">A normal service has these problems too, but an agent has all three at once. The part that matters most is choice. You can’t read the code and list what it will do, so you have to look at what it is able to do.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>An instruction is a request. <em>A permission is a limit.</em></h2></div>
+  <aside class="notes" data-minutes="1">This is the idea the rest of the talk rests on. Telling a model not to touch production is useful, and it can fail. Not giving it a production credential can’t fail in the same way.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three questions for every agent</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Question</th><th scope="col">A good answer</th><th scope="col">A warning sign</th></tr></thead><tbody><tr><th scope="row">Who owns it?</th><td>A named person who can decide to stop it</td><td>A team mailbox, or someone who left</td></tr><tr><th scope="row">What is it doing?</th><td>A log you can read without asking its author</td><td>Only the final answers are kept</td></tr><tr><th scope="row">Who can turn it off?</th><td>Someone on call, in minutes, tested</td><td>“We would redeploy it”</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">Read across one row at a time. The right-hand column is a list of common answers to listen for. If you hear one of those in your own team, that is the part of the talk to pay attention to.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Owner, evidence, off switch</h2><p class="sub">Three things to have in place before you need them.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. We take the three questions in order, then look at where the off switch leaks.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>One owner isn’t enough</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Technical</b><h3>Who can fix it</h3><p>Knows the code, the tools, and the credentials.</p></li><li><b class="tag">Business</b><h3>Who can decide</h3><p>Says whether the agent should still exist.</p></li><li><b class="tag">Backup</b><h3>Who takes over</h3><p>Gets the agent when either person moves on.</p></li></ul><p class="source">Example of the split: Microsoft Entra documentation</p></div>
+  <aside class="notes" data-minutes="2">Microsoft Entra Agent ID splits this into owners and sponsors. Owners handle the technical side and sponsors are accountable for the purpose and the lifecycle. If a sponsor leaves, sponsorship moves to their manager. You can copy the idea into any registry, even a file in a repository. The important part is that the handover is automatic.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Registry</h2></div>
+  <div class="body"><div class="exhibit"><h3>One entry per agent</h3><pre>name: refund-agent
+owner: dana
+sponsor: head-of-support
+runs_as: own identity
+tools: [orders.read, refunds.create]
+<mark>stop: disable identity, then grants</mark>reviewed: 2026-12-01</pre></div><ol class="steps"><li>Start with a file in a repository</li><li>Refuse to deploy an agent with no entry</li><li>Alert when an owner’s account closes</li></ol></div>
+  <aside class="notes" data-minutes="2">You don’t need a product to begin. A file per agent and one check in the deployment pipeline gets you most of the value. The marked line is the one people leave out: write down how to stop it while things are calm. The names here are made up.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Give each agent its own identity</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A person asks an agent. The agent uses its own identity to call a gateway, which calls a tool. The gateway writes a log with both names."><rect class="node" x="10" y="190" width="152" height="120" rx="10"/><text x="86" y="260">Person</text><rect class="node hot" x="503" y="190" width="150" height="120" rx="10"/><text class="on-hot" x="578" y="260">Agent</text><rect class="node" x="994" y="190" width="169" height="120" rx="10"/><text x="1078" y="260">Gateway</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Tool</text><path class="wire" d="M162 250H499"/><path class="wire" d="M653 250H990"/><path class="wire" d="M1163 250H1500"/><path class="wire stop" d="M1078 310V430"/><text class="small" x="1078" y="475">Refuses unknown agents</text><text class="small" x="578" y="150">Own identity</text><text class="small" x="1078" y="150">Logs both names</text></svg><p class="source">Example: Google Cloud, Agent Identity overview</p></div>
+  <aside class="notes" data-minutes="2">If five agents share one service account, you can’t tell them apart in a log and you can’t stop one without stopping all five. With one identity each, both problems go away. Google Cloud’s agent identity works like this: one identity per agent, not shared by default, with certificates that last 24 hours. The log should carry two names, the agent and the person who asked.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Evidence you will want later</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Who</b><h3>Agent and person</h3><p>Both names on every tool call, not only the agent’s.</p></li><li><b class="tag">What</b><h3>Tool and arguments</h3><p>The call it made, before the result came back.</p></li><li><b class="tag">Why</b><h3>Trigger and version</h3><p>What started the run, and which prompt and model it used.</p></li></ul></div>
+  <aside class="notes" data-minutes="2">Think about the morning after an incident. The final answer is the least useful thing to have saved. You want the sequence of tool calls, who asked, and exactly which version ran. Be careful with contents, because prompts often hold personal data. Talk to whoever owns privacy before you keep full text.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Off is not one switch. <em>It is four.</em></h2></div>
+  <aside class="notes" data-minutes="1">Now the part that surprises people. Turning an agent off sounds like a single action. Let’s list what has to stop.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four things have to stop</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="Stopping an agent covers four steps in a row: the entry point, the identity, the tokens already issued, and the grants to other systems."><rect class="node" x="10" y="190" width="237" height="120" rx="10"/><text x="128" y="260">Entry point</text><rect class="node" x="524" y="190" width="186" height="120" rx="10"/><text x="617" y="260">Identity</text><rect class="node hot" x="988" y="190" width="237" height="120" rx="10"/><text class="on-hot" x="1106" y="260">Live tokens</text><rect class="node" x="1502" y="190" width="152" height="120" rx="10"/><text x="1578" y="260">Grants</text><path class="wire" d="M247 250H520"/><path class="wire" d="M710 250H984"/><path class="wire" d="M1225 250H1498"/><path class="wire stop" d="M128 310V430"/><text class="small" x="128" y="475">New requests stop</text><path class="wire stop" d="M617 310V430"/><text class="small" x="617" y="475">No new tokens</text><path class="wire stop" d="M1578 310V430"/><text class="small" x="1578" y="475">Forgotten</text><text class="small" x="1106" y="150">Work until expiry</text></svg></div>
+  <aside class="notes" data-minutes="2.5">Left to right. Close the entry point and new requests stop. Disable the identity and no new tokens are issued. Tokens that are already out there may keep working until they expire. And grants in other systems stay behind until someone removes them. People often do the first and think they are finished.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What “off” means depends on the product</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Where</th><th scope="col">What the switch does</th><th scope="col">What it leaves</th></tr></thead><tbody><tr><th scope="row">Microsoft Entra Agent ID</th><td>Disabling an identity stops it getting tokens</td><td>Check what your services do with old ones</td></tr><tr><th scope="row">Agent 365 registry</th><td>Blocks the agent for the organisation</td><td>Permissions in connected services</td></tr><tr><th scope="row">Google Cloud Agent Identity</th><td>Deleting the agent retires its identity</td><td>Old grants, until you remove them</td></tr><tr><th scope="row">Your own gateway</th><td>Whatever you build</td><td>Whatever you forget</td></tr></tbody></table><p class="source">Source: Microsoft Entra, Agent 365, and Google Cloud documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="2.5">These come from each product’s public documentation in December 2026, so check them again before you rely on them. The pattern is the same in all of them: the switch covers its own layer and not the ones around it. The Agent 365 documentation also says that blocking some kinds of agent affects only one chat surface, so read which kind you have.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Make tokens short and specific</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Short</b><h3>Minutes, not months</h3><p>A stolen or forgotten token stops being useful by itself.</p></li><li><b class="tag">Narrow</b><h3>One audience</h3><p>A token for one tool should fail at every other tool.</p></li><li><b class="tag">Separate</b><h3>Never pass it on</h3><p>A server uses its own token for the next service.</p></li></ul><p class="source">Source: Model Context Protocol, Authorization security considerations</p></div>
+  <aside class="notes" data-minutes="2">The Model Context Protocol specification says the same thing for tool servers. A server must check that a token was issued for it, and must not pass the token it received to another service. Short lifetimes are recommended there too. This holds whether your model comes from a lab, a cloud, or your own hardware.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Stop the smallest thing that works</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">When</th><th scope="col">Stop</th><th scope="col">Because</th></tr></thead><tbody><tr><th scope="row">One tool looks wrong</th><td>That tool, for every agent</td><td>Other work can continue</td></tr><tr><th scope="row">One agent looks wrong</th><td>That agent’s identity</td><td>Its neighbours are fine</td></tr><tr><th scope="row">One template looks wrong</th><td>Every agent made from it</td><td>They share the fault</td></tr><tr><th scope="row">You can’t tell</th><td>All agents that can write</td><td>Writes are the hardest to undo</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">If the only option is to stop everything, people hesitate, and the hesitation is what costs you. Having a small switch means someone will use it early. The last row is a judgement call. Reading can leak data too, so for a suspected leak, stop reading as well.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>My view</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Test</b><h3>Test it like a backup</h3><p>An off switch nobody has used is a guess.</p></li><li><b class="tag">Share</b><h3>Give it to on-call</h3><p>Whoever is awake should be able to use it without asking.</p></li><li><b class="tag">Wait</b><h3>Skip the platform early</h3><p>With five agents, a file and one gateway may be enough.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The trade-off on the second one is real: more people with the switch means more accidental outages. I’d accept that, because an agent that is off by mistake is easier to explain than one that is on by mistake.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>Two services, one agent</h3><pre>Token lifetime: 3 seconds
+
+Service A: checks the signature
+  and asks the registry
+
+Service B: checks the signature
+<mark>  and never asks</mark></pre></div><ol class="steps"><li>Show that both accept the agent</li><li>Disable it in the registry</li><li>Time how long each keeps saying yes</li></ol></div>
+  <aside class="notes" data-minutes="2">Run python3 off_switch.py from the demo folder. It uses only the standard library and calls nothing outside the laptop. Before you press Enter, ask the room to guess how long service B will keep accepting an agent that has been turned off.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script printed</h3><pre>no owner, no token:  refused
+before the switch:   accepted
+asks the registry:   0.0 s
+<mark>checks signature only: 3.0 s</mark>new token:           refused</pre><p class="source">Measured with demo/off_switch.py</p></div><ol class="steps"><li>A stops at once</li><li>B stops when the token expires</li><li>An agent with no owner never starts</li></ol></div>
+  <aside class="notes" data-minutes="3">The first line is a free extra: an agent with no owner in the registry never gets a token at all. The marked line is the point. Service B did nothing wrong by its own rules. It kept working for the full life of the token. Here that is three seconds. Ask people what it would be in their system. The output here is shortened, and the script prints slightly longer lines.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Off is as slow as your slowest checker</th><td>How your own services check tokens</td></tr><tr><th scope="row">Token lifetime is a safety setting</th><td>The cost of a lookup on every call</td></tr><tr><th scope="row">An owner check can block a launch</th><td>That the named owner is paying attention</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="3">Be fair about the limits. Asking the registry on every call adds a dependency: if the registry is down, you have to choose between refusing everyone and letting everyone through. A common middle way is a short token plus a lookup only for calls that change something. Take questions here, because this is where the design discussion usually starts.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Pick one agent and fill this in</h3><pre>Owner today:
+Backup owner:
+Everything it can write to:
+Longest token it holds:
+<mark>Minutes to turn it off, tested:</mark></pre></div><ol class="steps"><li>Choose the agent with the most access</li><li>Turn it off on a quiet afternoon</li><li>Write down what kept working</li></ol></div>
+  <aside class="notes" data-minutes="1">One agent is enough for a first try. The last line should be a number you measured, not one you believe. If something kept working after you turned it off, you’ve found your next task.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>No agent runs without a named person who can stop it.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Off has four layers. Tokens and grants outlive the switch.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Disable a test agent and time the last accepted call.</p></li></ul></div>
+  <p class="ask">How long does your slowest service keep trusting an agent you turned off?</p>
+  <aside class="notes" data-minutes="1">Pick the version that fits the room. Then leave the question on the screen for a moment.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which agent would you turn off first?</em></h2></div>
+  <aside class="notes" data-minutes="5">Five minutes. A likely question is whether a better model removes the need for this. It lowers how often you use the switch, and it doesn’t change what happens when you need it. Another is cost: the registry lookup can be cached for a few seconds, and then those seconds are your new off time.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, AI coding tool wiped a database</a></li><li><a href="https://genai.owasp.org/2025-12-09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/">OWASP, Top 10 for Agentic Applications</a></li><li><a href="https://modelcontextprotocol.io/specification/latest/basic/authorization/security-considerations">Model Context Protocol, Authorization security considerations</a></li><li><a href="https://docs.cloud.google.com/iam/docs/agent-identity-overview">Google Cloud, Agent Identity overview</a></li><li><a href="https://learn.microsoft.com/en-za/Entra/agent-id/manage-agent-identities-admin">Microsoft Entra docs, Manage agent identities</a></li><li><a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions">Agent 365 docs, Governance and lifecycle actions</a></li><li><a href="https://www.youtube.com/watch?v=scnmeCNCk-0">Reactor recording, Governing IQ-Powered Agents in Production</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

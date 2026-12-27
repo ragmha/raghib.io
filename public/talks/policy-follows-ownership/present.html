@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules That Follow Ownership</title>
+<meta name="description" content="How to apply repository policy from service ownership and criticality without keeping a second copy of the service catalog.">
+<meta property="og:title" content="Rules That Follow Ownership">
+<meta property="og:description" content="How to apply repository policy from service ownership and criticality without keeping a second copy of the service catalog.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/policy-follows-ownership/">
+  <meta property="og:url" content="https://raghib.io/talks/policy-follows-ownership/">
+  <meta property="og:image" content="https://raghib.io/talks/policy-follows-ownership/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/policy-follows-ownership/social.png">
+</head>
+<body data-footer="Rules that follow ownership">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead"><p class="eyebrow">Software delivery</p><h1>Rules That Follow Ownership <em>Repository policy from the catalog you already have</em></h1><p class="by">Raghib Hasan</p></div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Circle with a branch line"><path class="shape" d="M200 20A180 180 0 1 1 199 20Z"/><path class="ink" d="M145 285V115M145 235C145 190 255 205 255 125"/></svg>
+  <aside class="notes" data-minutes="1">Welcome people. The promise for the next 45 minutes: a way to give your most important repositories stricter rules without keeping a second list by hand. The idea works with any catalog and any code host that lets you label a repository.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>One source, many rules <span>22 min</span></li><li class="live">Demo <span>7 min</span></li><li>Closing and takeaways <span>7 min</span></li></ol></div>
+  <aside class="notes" data-minutes="0.5">Four parts. The demo is a dry run on a laptop. It prints what it would send and calls nothing.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Which of your repositories could stop the business? <em>Do its rules know that?</em></h2></div>
+  <aside class="notes" data-minutes="1">Ask people to picture that repository. Then ask how many approvals it needs, and how many the team wiki needs. If the answer is the same, then either the wiki is slowed down for no reason or the important one is exposed.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Two lists, one truth</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Catalog</b><h3>Knows what matters</h3><p>Owner, criticality, and where a service is in its life.</p></li><li><b class="tag">Code host</b><h3>Can say no</h3><p>Approvals, scans, and who can push.</p></li><li><b class="tag">Gap</b><h3>Nobody joins them</h3><p>So rules follow a list of names that someone typed.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Each system is good at its own job. The catalog can’t block a merge, and the code host doesn’t know that payments is more important than the wiki. What usually fills the gap is a spreadsheet, or a list of repository names inside a rule.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A small demo that makes the point</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Before</b><h3>A direct commit</h3><p>A repository marked critical accepted a change straight to main.</p></li><li><b class="tag">Change</b><h3>One targeted rule</h3><p>Pull requests required wherever criticality is high.</p></li><li><b class="tag">After</b><h3>The same push failed</h3><p>Nobody had touched that repository’s own settings.</p></li></ul><p class="source">Source: Bring Organizational Context into GitHub, October 2026 livestream</p></div>
+  <aside class="notes" data-minutes="2">This comes from a livestream with speakers from GitHub and Port, the company behind a service catalog. They sell both halves, so take the framing with care. The step worth copying is the middle one. The rule names a fact about the repository, not the repository.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The catalog holds the fact. The host enforces the rule. <em>Connect them. Don’t keep two copies by hand.</em></h2></div>
+  <aside class="notes" data-minutes="1">A synced copy is fine if nobody can edit it. A second list that a person maintains will be wrong within a quarter, and you won’t know which one to believe. The quarter is my own view, not a measurement.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Three ways to aim a rule</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Aim by</th><th scope="col">Works when</th><th scope="col">Breaks when</th></tr></thead><tbody><tr><th scope="row">A list of names</th><td>You have a few repositories</td><td>Someone adds one and forgets the list</td></tr><tr><th scope="row">A naming pattern</th><td>Everyone follows the pattern</td><td>A team or a service is renamed</td></tr><tr><th scope="row">A fact about the service</th><td>The fact has an owner</td><td>The fact is missing or old</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">Every row breaks somewhere. The third breaks in a way that you can see: you can count repositories with no owner. You can’t count the ones that somebody forgot to add to a list.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>One source, many rules</h2><p class="sub">Which facts to copy, what they switch on, and how they go wrong.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">This is the main part. The path from catalog to rule first, then the facts, the rules, and the failure cases.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>From a fact to a blocked merge</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="A catalog feeds a sync, which sets a read-only property on the repository. A rule reads the property and decides whether a merge can go ahead."><rect class="node" x="10" y="190" width="169" height="120" rx="10"/><text x="94" y="260">Catalog</text><text class="small" x="110" y="365">People edit here</text><rect class="node" x="389" y="190" width="150" height="120" rx="10"/><text x="464" y="260">Sync</text><text class="small" x="464" y="365">Copies, never decides</text><rect class="node" x="748" y="190" width="186" height="120" rx="10"/><text x="842" y="260">Property</text><text class="small" x="842" y="365">Read-only in the host</text><rect class="node hot" x="1144" y="190" width="150" height="120" rx="10"/><text class="on-hot" x="1219" y="260">Rule</text><text class="small" x="1219" y="365">Reads the fact</text><rect class="node" x="1504" y="190" width="150" height="120" rx="10"/><text x="1579" y="260">Merge</text><text class="small" x="1541" y="365">Allowed or refused</text><path class="wire" d="M179 250H385"/><path class="wire" d="M539 250H744"/><path class="wire" d="M934 250H1140"/><path class="wire" d="M1294 250H1500"/></svg></div>
+  <aside class="notes" data-minutes="2">Follow one change. Someone marks a service as critical in the catalog. The sync copies that to a property on its repository. The rule was already watching that property, so stricter checks apply to the next pull request. Nobody opened the repository’s settings. The arrows go one way on purpose.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Copy three facts, not thirty</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Owner</b><h3>Who answers for it</h3><p>A team that exists, not a person who left.</p></li><li><b class="tag">Weight</b><h3>How much it matters</h3><p>A small number of levels, with a test for each.</p></li><li><b class="tag">Stage</b><h3>Where it is in its life</h3><p>Experimental, in production, or on the way out.</p></li></ul><p class="source">Source: Backstage descriptor format documentation</p></div>
+  <aside class="notes" data-minutes="2">Copy a fact only if a rule uses it. Backstage, an open source catalog, requires an owner and a lifecycle for each component. Its standard format has no field for criticality, so you’d have to add one as a label or annotation. Do check what your own catalog calls these things before you start mapping.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Borrow a scale instead of inventing one</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Level</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row">Critical plus</th><td>Failure has serious, visible effects for users</td></tr><tr><th scope="row">Critical</th><td>Failure is visible, usually less severe</td></tr><tr><th scope="row">Sheddable plus</th><td>Partial outages are acceptable</td></tr><tr><th scope="row">Sheddable</th><td>Frequent partial outages are expected</td></tr></tbody></table><p class="source">Source: Google, Site Reliability Engineering, “Handling overload”</p></div>
+  <aside class="notes" data-minutes="1.5">These are from Google’s book on site reliability. They were made for requests during an overload, not for repositories, so I’m borrowing the shape. The authors found four levels enough to describe almost every service, and each level has a consequence attached. Two may be enough for you.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Write the test for “critical” <em>before anyone picks a level.</em></h2></div>
+  <aside class="notes" data-minutes="1">Otherwise every team is critical, or no team is, depending on whether the label brings budget or paperwork. A usable test is something like: if this is down for an hour, do customers notice? Put it in the catalog beside the field.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What each fact switches on</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Fact</th><th scope="col">Rule</th></tr></thead><tbody><tr><th scope="row">Anything in the catalog</th><td>Changes go through a pull request</td></tr><tr><th scope="row">High criticality</th><td>Two approvals, one from the owner, and a scan</td></tr><tr><th scope="row">Experimental</th><td>Only the first row</td></tr><tr><th scope="row">On the way out</th><td>Security fixes only, with a named approver</td></tr><tr><th scope="row">No owner or no level</th><td>Stricter than normal, until someone fills it in</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">The last row is the design choice that matters. If a missing fact means no rule, then forgetting to fill it in is the easiest way to avoid the rules. Make unknown slightly uncomfortable, and the catalog gets filled in. These rules are my opinion, so argue with them.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same idea on two hosts</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Step</th><th scope="col">GitHub</th><th scope="col">GitLab</th></tr></thead><tbody><tr><th scope="row">Carry the fact</th><td>Custom property</td><td>Compliance framework label</td></tr><tr><th scope="row">Aim the rule</th><td>Ruleset with a property filter</td><td>Policy scope</td></tr><tr><th scope="row">Try it first</th><td>Evaluate mode</td><td>Warn mode</td></tr><tr><th scope="row">Plan</th><td>Team or Enterprise</td><td>Ultimate</td></tr></tbody></table><p class="source">Source: GitHub and GitLab documentation, December 2026</p></div>
+  <aside class="notes" data-minutes="2">Different words, same shape: a label on the project, and a rule that looks for the label. If your host has neither, a scheduled script that applies settings from the catalog gets you most of the way. The cost is that somebody can change a setting between two runs. Check plans and names again before you rely on them.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>If the catalog writes the property</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Good</b><h3>Nobody edits the copy</h3><p>The value is read-only on the code host.</p></li><li><b class="tag">Limit</b><h3>A fixed prefix</h3><p>Each source gets a prefix, and you can’t change it later.</p></li><li><b class="tag">Risk</b><h3>Remove the app, lose them</h3><p>Uninstalling it removes all its properties.</p></li></ul><p class="source">Source: GitHub documentation on external custom properties, public preview</p></div>
+  <aside class="notes" data-minutes="2">GitHub has this in public preview, under the name external custom properties. Port has a ready-made integration, and you can build your own app for another catalog. The third card is the one to think about. A rule that looks for a value finds nothing if the value is gone, so uninstalling an app could switch off your protection. Keep a baseline rule that doesn’t depend on any property.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Rule</h2></div>
+  <div class="body"><div class="exhibit"><h3>Aimed at a fact, in trial mode</h3><pre>"enforcement": "evaluate",
+"repository_property": {
+  "include": [{
+    "name": "criticality",
+    "source": "custom",
+<mark>    "property_values": ["high"]</mark>  }]}</pre></div><ol class="steps"><li>The rule names no repository</li><li>Trial mode reports and blocks nothing</li><li>Change one word to enforce it</li></ol></div>
+  <aside class="notes" data-minutes="1.5">This is part of a GitHub ruleset. The full file is in the demo folder. I composed it from the documentation and haven’t applied it to a live organization, so try it on a test one first. The line to notice is the highlighted one: it holds a fact, not a name.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three ways it goes wrong</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Missing</b><h3>No fact, no rule</h3><p>A new repository starts with nothing filled in.</p></li><li><b class="tag">Old</b><h3>The team moved on</h3><p>The owner field names a team that was dissolved.</p></li><li><b class="tag">Lowered</b><h3>Someone picks “low”</h3><p>The quickest way round a rule is to change the label.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">The third one is new, and you create it yourself. When a label starts to decide who can merge, it turns into an access control. Treat a change from high to low the way you’d treat a change to permissions.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Who may change a fact</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Change</th><th scope="col">Who decides</th><th scope="col">What to keep</th></tr></thead><tbody><tr><th scope="row">New owner</th><td>Both teams accept</td><td>Date and both names</td></tr><tr><th scope="row">Raise the level</th><td>The owning team</td><td>Nothing extra</td></tr><tr><th scope="row">Lower the level</th><td>Someone outside the team</td><td>The reason</td></tr><tr><th scope="row">Skip a rule</th><td>Whoever owns the rule</td><td>An end date</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">The asymmetry is deliberate. Making your own rules stricter shouldn’t need permission. Making them looser should need one person who doesn’t benefit from it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Roll it out in three steps</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Count</b><h3>Find the empty fields</h3><p>How many repositories have no owner?</p></li><li><b class="tag">Watch</b><h3>Run in trial mode</h3><p>See who’d be blocked, and tell them first.</p></li><li><b class="tag">Enforce</b><h3>Start with a few</h3><p>The critical ones, then the rest.</p></li></ul></div>
+  <aside class="notes" data-minutes="1.5">Counting comes first because it’s often the real project. You may find that the rules were easy and that nobody can say who owns a fifth of the code. That number is made up. Bring your own.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>With twenty repositories, use a list. <em>This starts to pay off when nobody can recite them.</em></h2></div>
+  <aside class="notes" data-minutes="1">Don’t build a sync for a problem you can solve by hand in an afternoon. Moving parts have to be watched, and this one fails quietly. The number twenty is my own view.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: what I’d rely on</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Control</th><th scope="col">How I see it</th><th scope="col">What weakens it</th></tr></thead><tbody><tr><th scope="row">A baseline for every repository</th><td>First, and it needs no facts</td><td>Exceptions nobody reviews</td></tr><tr><th scope="row">Rules aimed at criticality</th><td>Worth it for the top few</td><td>Levels without a test</td></tr><tr><th scope="row">One-way sync</th><td>Yes, and alert when it stops</td><td>People editing the copy</td></tr><tr><th scope="row">Owner as an approver</th><td>The best use of the catalog</td><td>Teams with one member</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">If I could have only one, I’d take the baseline. It’s dull, and it still works when the catalog is wrong.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Demo</h2><p class="sub">Change one fact, watch the rules move.</p></div>
+  <p class="part" aria-hidden="true">3</p>
+  <aside class="notes" data-minutes="0.5">Four repositories, three policies, and one change in the catalog.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Setup</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the catalog says</h3><pre>payments-api  high   production
+team-wiki     low    production
+price-lab     low    experimental
+<mark>old-reports   ?      production</mark></pre></div><ol class="steps"><li>Sync, and see what each one gets</li><li>Mark price-lab as high</li><li>Sync again</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Run python3 sync.py from the demo folder. The names are made up. It’s a dry run, so it prints the policy for each repository and sends nothing. Ask the room what should happen to old-reports, which has no owner and no level. There’s no right answer, but there has to be one.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Result</h2></div>
+  <div class="body"><div class="exhibit"><h3>What the script printed, shortened</h3><pre>payments-api  approvals 2, scan yes
+team-wiki     approvals 0, scan no
+price-lab     approvals 0, scan no
+old-reports   approvals 1, scan yes
+price-lab becomes critical
+<mark>price-lab     approvals 2, scan yes</mark>
+Nothing changed</pre></div><ol class="steps"><li>Unknown got stricter rules, not none</li><li>One edit in the catalog moved the policy</li><li>A second run sent nothing</li></ol></div>
+  <aside class="notes" data-minutes="2.5">One edit, made in the place where people already keep that fact, and the policy followed. Policies add up and the strictest value wins, which is also how GitHub combines rulesets. The empty last run matters too. If a sync sends something every time, you can’t tell a real change from noise.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What the demo shows, and doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">Policy can follow a fact</th><td>That your facts are right</td></tr><tr><th scope="row">Unknown can be a safe state</th><td>How a live host reports a refusal</td></tr><tr><th scope="row">One place to edit is enough</th><td>What happens when the sync stops</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="2">The first row is the honest limit of this whole talk. If the catalog is wrong, you’ve automated the mistake. The last row is worth a test: stop the sync for a day, and see whether anyone gets an alert.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>Answer these for ten repositories</h3><pre>Who owns it?
+Does that team still exist?
+If it’s down for an hour, who notices?
+How many approvals does it need?
+<mark>Do the last two answers match?</mark></pre></div><ol class="steps"><li>Pick ten at random, not the famous ones</li><li>Fix the owners first</li><li>Then try one rule in trial mode</li></ol></div>
+  <aside class="notes" data-minutes="1">Random matters. Everyone knows the state of the famous repositories. The problem is in the ones that nobody has thought about for a year.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Decide</h3><i>Today</i><p>Aim rules at facts about a service, not at names.</p></li><li><h3>Check</h3><i>This week</i><p>Count the repositories with no owner and no level.</p></li><li><h3>Then</h3><i>Next</i><p>Make unknown stricter than normal, never looser.</p></li></ul></div>
+  <p class="ask">What does your setup do with a repository nobody owns?</p>
+  <aside class="notes" data-minutes="1">Three things to take away. If people remember one, make it the last. How you treat the unknown case decides whether the rest works.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Who in your company gets to call a service critical?</em></h2></div>
+  <aside class="notes" data-minutes="5">If nobody starts, ask the question on the slide. Likely questions: we have no catalog (start with a file listing owners in each repository), what about a repository with many services (use the highest level, or split the rules by path), and can an agent fill in the gaps (it can suggest an owner from the history, and a person confirms).</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://docs.github.com/en/organizations/managing-organization-settings/sync-external-custom-properties">GitHub, Sync external custom properties</a></li><li><a href="https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization">GitHub, Rulesets for repositories in your organization</a></li><li><a href="https://docs.gitlab.com/user/application_security/policies/merge_request_approval_policies/">GitLab, Merge request approval policies</a></li><li><a href="https://docs.gitlab.com/user/compliance/compliance_frameworks/">GitLab, Compliance frameworks</a></li><li><a href="https://backstage.io/docs/features/software-catalog/descriptor-format">Backstage, Descriptor format</a></li><li><a href="https://sre.google/sre-book/handling-overload/">Google, Site Reliability Engineering, Handling overload</a></li><li><a href="https://www.youtube.com/watch?v=QIi1GvtkT34">GitHub and Port speakers, Bring Organizational Context into GitHub (recording)</a></li></ul></div>
+  <aside class="notes" data-minutes="0">Not presented. Kept here so people can check the claims and read further.</aside>
+</section>
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

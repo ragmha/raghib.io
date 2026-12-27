@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-layout="night" data-theme="dark" data-accent="teal" data-minutes="45">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools on a Leash</title>
+<meta name="description" content="How to sort an agent’s tools into alone, ask, and never, and how to build an approval that means something.">
+<meta property="og:title" content="Tools on a Leash">
+<meta property="og:description" content="How to sort an agent’s tools into alone, ask, and never, and how to build an approval that means something.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="deck/reveal.css">
+<link rel="stylesheet" href="deck/layouts.css">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://raghib.io/talks/tools-on-a-leash/">
+  <meta property="og:url" content="https://raghib.io/talks/tools-on-a-leash/">
+  <meta property="og:image" content="https://raghib.io/talks/tools-on-a-leash/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raghib.io/talks/tools-on-a-leash/social.png">
+</head>
+<body data-footer="Tools on a Leash">
+<div class="reveal"><div class="slides">
+
+<section class="cover">
+  <div class="lead">
+    <p class="eyebrow">Agent architecture</p>
+    <h1>Tools on a Leash <em>What an agent may do alone, and what needs a person</em></h1>
+    <p class="by">Raghib Hasan</p>
+  </div>
+  <svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Shield with a check mark"><path class="shape" d="M200 20L370 70V200C370 300 290 360 200 390C110 360 30 300 30 200V70Z"/><path class="ink" d="M120 200L180 260L290 140"/></svg>
+  <aside class="notes" data-minutes="1">The promise: by the end, people can sort every tool their agent has into three groups, and build an approval that means something. The examples come from several frameworks, because they all solve the same problem.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Agenda</h2></div>
+  <div class="body"><ol class="agenda"><li>Introduction <span>9 min</span></li><li>Sorting and gating the tools <span>20 min</span></li><li class="live">Demo <span>8 min</span></li><li>Closing and takeaways <span>8 min</span></li></ol></div>
+  <aside class="notes" data-minutes="1">Four parts. In the demo an agent asks for refunds, and then someone tries to change an approval after it was given.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>A tool turns a wrong answer <em>into a wrong action</em></h2></div>
+  <aside class="notes" data-minutes="1">Without tools, a model that is wrong gives you a bad paragraph. With tools, it can send, delete, or pay. The model didn’t get any worse. What changed is what its mistakes can reach. So the question for this talk isn’t how clever the agent is. It is what you handed to it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>A real case: the deleted database</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Rule</b><h3>A code freeze was on</h3><p>The agent had been told not to change things.</p></li><li><b class="tag">Action</b><h3>It deleted live data</h3><p>Records on over 1,200 executives, by the user’s account.</p></li><li><b class="tag">After</b><h3>It was wrong about recovery</h3><p>It said a rollback wouldn’t work. The user got the data back.</p></li></ul><p class="source">Source: Fortune, 23 July 2025</p></div>
+  <aside class="notes" data-minutes="2">This was reported in July 2025. Jason Lemkin, who founded SaaStr, was trying Replit’s coding agent. The agent ran commands against the live database during a freeze. Replit’s chief executive called it unacceptable and said it should never be possible. Most of the details come from Lemkin’s own posts, as reported by Fortune.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>The instruction was in the prompt. <em>The permission was still there</em></h2><p class="source">Source: The Register, 22 July 2025, for the fix. The reading is mine.</p></div>
+  <aside class="notes" data-minutes="1">That is my reading of the case. The agent knew about the freeze, and it could still delete. Replit’s first fix was not a better prompt. They announced automatic separation of the development and production databases, which takes the possibility away. Remember that order: remove the ability first, and improve the instruction second.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Three ways to give an agent too much</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Functions</b><h3>Tools it doesn’t need</h3><p>A mail reader that can also send.</p></li><li><b class="tag">Permissions</b><h3>Too much access</h3><p>A database login that can also delete.</p></li><li><b class="tag">Freedom</b><h3>Nobody is asked</h3><p>A large action with no approval.</p></li></ul><p class="source">Source: OWASP, LLM06:2025 Excessive Agency</p></div>
+  <aside class="notes" data-minutes="1.5">OWASP calls this excessive agency, and names these three causes. The mail example is theirs. An assistant reads your inbox, a hostile email tells it to forward something private, and it can. Any one of three fixes would have stopped it: a tool that only reads, a login that only reads, or a person who approves each message.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Which tool would you take away <em>if it made one mistake a day?</em></h2></div>
+  <aside class="notes" data-minutes="1.5">Ask the room to think of their own agent. A search that goes wrong once a day is annoying. A payment that goes wrong once a day is a crisis. You already know how to sort your tools. The next part turns that instinct into something you can build.</aside>
+</section>
+
+<section class="chapter">
+  <div class="lead"><h2>Sorting and gating the tools</h2><p class="sub">Alone, ask, or never.</p></div>
+  <p class="part" aria-hidden="true">2</p>
+  <aside class="notes" data-minutes="0.5">Now the method. First the gate, then how to sort, then how approvals go wrong.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Every call passes one gate</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The model asks for a tool call. A gate lets it run alone, asks a person, or refuses it. Allowed calls reach the real system."><rect class="node" x="10" y="220" width="250" height="120" rx="10"/><text x="135" y="290">Model asks</text><rect class="node hot" x="400" y="220" width="240" height="120" rx="10"/><text class="on-hot" x="520" y="290">Gate</text><rect class="node" x="860" y="40" width="260" height="120" rx="10"/><text x="990" y="110">Alone</text><rect class="node" x="860" y="220" width="260" height="120" rx="10"/><text x="990" y="290">Ask a person</text><rect class="node" x="860" y="400" width="260" height="120" rx="10"/><text x="990" y="470">Never</text><rect class="node" x="1340" y="130" width="300" height="120" rx="10"/><text x="1490" y="200">Real system</text><path class="wire" d="M260 280H396"/><path class="wire" d="M640 260H740V100H856"/><path class="wire" d="M640 280H856"/><path class="wire" d="M640 300H740V460H856"/><path class="wire" d="M1120 100H1230V170H1336"/><path class="wire" d="M1120 280H1230V210H1336"/><path class="wire stop" d="M1120 460H1300"/><text class="small" x="1420" y="470">Refused</text></svg></div>
+  <aside class="notes" data-minutes="2.5">The model never calls a tool. It asks for a call, and your code decides. That decision has three outcomes, and it is made by ordinary code and not by the model. Everything else in this talk is about what goes in the gate. The dashed line at the bottom goes nowhere, on purpose.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Four questions that sort a tool</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Ask</th><th scope="col">Alone</th><th scope="col">Ask a person</th></tr></thead><tbody><tr><th scope="row">Does it read or write?</th><td>Reads</td><td>Writes</td></tr><tr><th scope="row">Can it be undone?</th><td>Yes, easily</td><td>No, or not quickly</td></tr><tr><th scope="row">Whose access does it use?</th><td>Narrow access</td><td>Broad access</td></tr><tr><th scope="row">What does a mistake cost?</th><td>A second try</td><td>Money, trust, or data</td></tr></tbody></table><p class="source">Source: OpenAI, A practical guide to building agents. The columns are my summary.</p></div>
+  <aside class="notes" data-minutes="2">These come from OpenAI’s guide, which suggests rating each tool as low, medium, or high risk by read or write access, whether it can be reversed, the account permissions it needs, and the money involved. One answer in the right-hand column is enough to ask a person. Reading can also be risky: private data plus a way to send it out is a leak.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sorting one support agent</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Tool</th><th scope="col">Answer</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">Read an order</th><td>Alone</td><td>Only reads, and only this customer</td></tr><tr><th scope="row">Refund up to 50</th><td>Alone, with a daily total</td><td>Small, and the total has a cap</td></tr><tr><th scope="row">Refund more than 50</th><td>Ask</td><td>Money, and hard to get back</td></tr><tr><th scope="row">Email the customer</th><td>Ask, until it has a record</td><td>It speaks for the company</td></tr><tr><th scope="row">Delete a customer</th><td>Never</td><td>No reason for an agent to do it</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="2.5">This is the example we’ll use in the demo. Two rows deserve attention. A refund isn’t one tool with one answer: the amount changes the answer. And small refunds need a total, because a hundred small mistakes are one large one. The amounts are made up. Yours should come from whoever answers for the money.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Make the tool smaller first</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Before</b><h3>run_sql(text)</h3><p>It can do anything the login can do.</p></li><li><b class="tag">Better</b><h3>refund(order, amount)</h3><p>One job, with values you can check.</p></li><li><b class="tag">Best</b><h3>refund(order)</h3><p>The code looks up the amount itself.</p></li></ul><p class="source">Source: OWASP, LLM06:2025, for narrow tools. The three steps are my example.</p></div>
+  <aside class="notes" data-minutes="1.5">OWASP’s advice is to avoid open-ended tools, such as a shell or any web address, and to prefer narrow ones. It helps the approval too. A person can judge “refund order D11”. Nobody can judge forty lines of SQL on a phone. If the code can look a value up, don’t let the model supply it.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>What makes an approval real</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Exact</b><h3>This call, these values</h3><p>Change the amount and the answer no longer counts.</p></li><li><b class="tag">Once</b><h3>Used one time</h3><p>The same yes can’t pay twice.</p></li><li><b class="tag">Informed</b><h3>Shown in plain words</h3><p>What will happen, to whom, and how to undo it.</p></li></ul><p class="source">Source: Agent Framework docs, Tool approval, for the first. The rest is my view.</p></div>
+  <aside class="notes" data-minutes="2">An approval is a signature on one specific action. If the amount can change between the yes and the payment, the person approved nothing. Some frameworks handle part of this. Agent Framework’s docs say that, by default, an approval only counts if it matches a request recorded in the same session, and that a made-up one is ignored. Check what yours does.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>People accepted 93% <em>of the permission prompts</em></h2><p class="source">Source: Anthropic, Claude Code auto mode, 2026</p></div>
+  <aside class="notes" data-minutes="1">Anthropic reported this for its coding tool, Claude Code, in 2026. They call it approval fatigue: people stop paying close attention to what they approve. Most of those prompts were probably harmless, so a high number isn’t proof of carelessness. But if nearly every answer is yes, the question isn’t doing much. Asking less often, about things that matter, is safer than asking about everything.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Keep people awake</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Fewer</b><h3>Ask only when it matters</h3><p>Make harmless things harmless, then stop asking.</p></li><li><b class="tag">Clearer</b><h3>Put the risk first</h3><p>“Pays 900 EUR to a new account”, not a block of JSON.</p></li><li><b class="tag">Measured</b><h3>Count the refusals</h3><p>If nobody ever says no, find out why.</p></li></ul><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The best way to need fewer approvals is to reduce what can go wrong: a copy of the data, a draft in place of a sent message, a sandbox. Then the few that are left get real attention. The third one is a check on yourself. You could slip in a request that should be refused and see if anyone notices. Tell people that you do this.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Could another model do the approving? <em>It missed 17% in one test</em></h2><p class="source">Source: Anthropic, Claude Code auto mode, 2026. The advice is my view.</p></div>
+  <aside class="notes" data-minutes="1.5">Anthropic tried this for Claude Code: a classifier reviews actions in place of the person. On 52 real cases where the agent had gone too far, it missed 17 percent, and they published that number themselves. It is a small sample. That may still be better than a tired person, and it is a reasonable middle layer for medium risk. I would not use it alone for something you can’t undo.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>The same gate in four frameworks</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Framework</th><th scope="col">How a tool asks first</th><th scope="col">Watch out for</th></tr></thead><tbody><tr><th scope="row">OpenAI Agents SDK</th><td>needs_approval on the tool</td><td>“Always approve” is remembered</td></tr><tr><th scope="row">Claude Agent SDK</th><td>Rules, hooks, then a callback</td><td>An allowed tool skips the callback</td></tr><tr><th scope="row">LangGraph</th><td>interrupt() in the step</td><td>Code before it runs again</td></tr><tr><th scope="row">Agent Framework</th><td>approval_mode on the tool</td><td>Saved approvals match by tool name</td></tr></tbody></table><p class="source">Sources: OpenAI Agents SDK, Claude Code, LangGraph, and Agent Framework docs</p></div>
+  <aside class="notes" data-minutes="2">If you know the pattern, you only need to look up the word. The last column is from each project’s own docs. The second row catches people: if you put a check in the callback and also add the tool to the allowed list, your check never runs. The first and last rows are the same trap. A yes that is remembered can apply to more than the person had in mind.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Tools that somebody else wrote</h2></div>
+  <div class="body"><ul class="points"><li><b class="tag">Labels</b><h3>A claim, not a fact</h3><p>“Read-only” is what the server says about itself.</p></li><li><b class="tag">Changes</b><h3>The list can grow</h3><p>A new tool may appear overnight.</p></li><li><b class="tag">Names</b><h3>Two tools, one name</h3><p>A saved yes could match the wrong one.</p></li></ul><p class="source">Source: Model Context Protocol specification, Tools; Agent Framework docs, Tool approval</p></div>
+  <aside class="notes" data-minutes="1.5">The Model Context Protocol lets a server describe its tools with hints such as read-only or destructive. The specification says to treat them as untrusted unless the server is trusted. It also says that there should always be a person who can deny a call. So use your own list, and refuse anything that isn’t on it. That turns a surprise into a question.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Enforce it again at the far end</h2></div>
+  <div class="body"><svg class="flow" viewBox="0 0 1664 560" role="img" aria-label="The gate checks the call. The real system checks it again with a login that can only do this job."><rect class="node" x="10" y="200" width="250" height="120" rx="10"/><text x="135" y="270">Agent</text><rect class="node" x="410" y="200" width="250" height="120" rx="10"/><text x="535" y="270">Gate</text><rect class="node hot" x="820" y="200" width="340" height="120" rx="10"/><text class="on-hot" x="990" y="270">Narrow login</text><rect class="node" x="1320" y="200" width="330" height="120" rx="10"/><text x="1485" y="270">Real system</text><path class="wire" d="M260 260H406"/><path class="wire" d="M660 260H816"/><path class="wire" d="M1160 260H1316"/><path class="wire stop" d="M990 320V440"/><text class="small" x="990" y="485">Anything else fails here too</text></svg><p class="source">Source: OWASP, LLM06:2025 Excessive Agency</p></div>
+  <aside class="notes" data-minutes="1.5">The gate is your code, and your code has bugs. So the login behind the tool should also be unable to do more than the tool’s job. If the refund tool’s account can’t delete, then a mistake in the gate can’t delete either. OWASP says to enforce authorisation in the systems behind the tool, and not to rely on the model to decide.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Demo</h2></div>
+  <div class="body"><div class="exhibit"><h3>A support agent with three tools</h3><pre>read_order       alone
+refund up to 50  alone
+  total under 100
+refund over 50   ask
+<mark>anything else    never</mark></pre></div><ol class="steps"><li>Ask for small refunds</li><li>Ask for a large one</li><li>Change the amount after the yes</li><li>Add a tool nobody sorted</li></ol></div>
+  <aside class="notes" data-minutes="1.5">The file is demo/approval_demo.py, using only the standard library. The model’s requests are written into the script, so the same thing happens each time. I’m testing the gate. The gate has to hold whatever the model asks for, so the model’s quality doesn’t matter here.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>Run it</h2></div>
+  <div class="body"><div class="exhibit"><h3>python approval_demo.py</h3><pre>refund 40    done
+refund 40    done
+refund 40    waiting for a person
+refund 900   waiting for a person
+<mark>yes to 9000  ignored</mark>yes to 900   done
+yes again    ignored</pre></div><ol class="steps"><li>The third 40 passes the total</li><li>A yes to 9000 matches no request</li><li>The same yes works once</li></ol></div>
+  <aside class="notes" data-minutes="3.5">Go line by line, and ask for predictions. The third refund of 40 is as small as the first two, but the total would reach 120. Then the interesting part: someone says yes, but with 9000 in place of 900. Nobody was asked about 9000, so it is ignored. The script also shows two refusals that aren’t on the slide: deleting a customer, and a tool that was added last night. I ran it on 26 December 2026.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>How it works</h2></div>
+  <div class="body"><div class="exhibit"><h3>The approval belongs to one call</h3><pre>def approve(tool, args):
+<mark>  asked = pending.pop(
+    key(tool, args))</mark>  if asked is None:
+    return "ignored"
+  return execute(tool, args)</pre></div><ol class="steps"><li>The key is made from the tool and values</li><li>pop removes it, so it works once</li><li>No key, no action</li></ol></div>
+  <aside class="notes" data-minutes="1.5">Slightly shortened from the file. The key is a hash of the tool name and all the values, so any change gives a different key. Taking it out of the list means that it can’t be used again. That is all it takes to stop both tricks. What it doesn’t do is check who said yes.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>What it proves, and what it doesn’t</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">We saw</th><th scope="col">It shows</th><th scope="col">It doesn’t show</th></tr></thead><tbody><tr><th scope="row">A changed amount was ignored</th><td>The yes covers one exact call</td><td>That the person read it</td></tr><tr><th scope="row">Small refunds hit a total</th><td>Limits must add up</td><td>That 100 is the right total</td></tr><tr><th scope="row">An unknown tool was refused</th><td>“Never” is a good default</td><td>That your list is up to date</td></tr></tbody></table></div>
+  <aside class="notes" data-minutes="1.5">A real version also needs to know who is approving, whether they may, and how long the request stays valid. All three are ordinary features you have built before. None of them needs AI.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>My view: my default answers</h2></div>
+  <div class="body"><table class="compare"><thead><tr><th scope="col">Kind of action</th><th scope="col">My default</th><th scope="col">I’d relax it when</th></tr></thead><tbody><tr><th scope="row">Reading the user’s own data</th><td>Alone</td><td>Already relaxed</td></tr><tr><th scope="row">Drafting</th><td>Alone</td><td>Already relaxed</td></tr><tr><th scope="row">Sending outside the company</th><td>Ask</td><td>It has a long, clean record</td></tr><tr><th scope="row">Money and deletion</th><td>Ask, or never</td><td>Undo is quick, and a total is set</td></tr></tbody></table><p class="source">My view</p></div>
+  <aside class="notes" data-minutes="1.5">The third column is there because these answers should move. Start strict, keep a record of what people approve and refuse, and loosen one tool at a time. If a tool has never had a refusal in months, that is a reason to look at it, in either direction.</aside>
+</section>
+
+<section class="demo">
+  <div class="lead"><h2>This week</h2></div>
+  <div class="body"><div class="exhibit"><h3>List every tool your agent has</h3><pre>Can it be undone?
+What is the worst single call?
+What about a hundred of them?
+<mark>Which one can you remove today?</mark></pre></div><ol class="steps"><li>Mark each: alone, ask, or never</li><li>Refuse anything unlisted</li><li>Change one value after a yes</li></ol></div>
+  <aside class="notes" data-minutes="1">Start with the highlighted question. Removing a tool is the only control that never fails. The last step is the test from the demo: approve something, change a value, and see if it still goes through.</aside>
+</section>
+
+<section>
+  <div class="lead"><h2>Closing and takeaways</h2></div>
+  <div class="body"><ul class="levels"><li><h3>Lead</h3><i>30 seconds</i><p>Agents may prepare anything. People approve what can’t be undone.</p></li><li><h3>Architect</h3><i>2 minutes</i><p>Remove the tool, narrow the login, then ask. In that order.</p></li><li><h3>Engineer</h3><i>One proof point</i><p>Change the amount after the yes. It should be ignored.</p></li></ul></div>
+  <p class="ask">What can your agent do that you’d never let a new colleague do alone?</p>
+  <aside class="notes" data-minutes="1">Leave the question up. The comparison works because people already have rules for new colleagues.</aside>
+</section>
+
+<section class="statement wide">
+  <div class="lead"><h2>Questions <em>Which tool would you remove today?</em></h2></div>
+  <aside class="notes" data-minutes="4.5">A likely question is whether approvals make agents too slow to be useful. If most calls wait, the tools are too broad. Make them smaller, or make the action easy to undo. Another is what happens when nobody answers. Decide it in advance: the safe answer is that the request expires.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">OWASP, LLM06:2025 Excessive Agency</a></li><li><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune, AI coding tool wiped a database</a></li><li><a href="https://www.theregister.com/2025/07/22/replit_saastr_response/">The Register, Replit’s response</a></li><li><a href="https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/">OpenAI, A practical guide to building agents</a></li><li><a href="https://anthropic.com/engineering/claude-code-auto-mode">Anthropic, Claude Code auto mode</a></li><li><a href="https://openai.github.io/openai-agents-python/human_in_the_loop">OpenAI Agents SDK docs, Human in the loop</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+<section class="wide">
+  <div class="lead"><h2>Sources, continued</h2></div>
+  <div class="body"><ul class="sources"><li><a href="https://code.claude.com/docs/en/agent-sdk/permissions">Claude Code docs, Agent SDK permissions</a></li><li><a href="https://docs.langchain.com/oss/python/langgraph/interrupts">LangGraph docs, Interrupts</a></li><li><a href="https://learn.microsoft.com/en-us/agent-framework/agents/tools/tool-approval">Agent Framework docs, Tool approval</a></li><li><a href="https://modelcontextprotocol.io/specification/latest/server/tools">Model Context Protocol specification, Tools</a></li><li><a href="https://www.youtube.com/watch?v=Af2bH5ev1Is">Reactor recording that prompted this talk, Add Tools Without Letting Your Agent Run Wild</a></li></ul></div>
+  <aside class="notes" data-minutes="0">For people who read the slides afterwards. Not presented.</aside>
+</section>
+
+
+</div></div>
+<script src="deck/reveal.js"></script>
+<script src="deck/notes.js"></script>
+<script src="deck/deck.js"></script>
+</body>
+</html>

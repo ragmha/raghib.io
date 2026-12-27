@@ -1,0 +1,41 @@
+{
+ "asked": "2026-12-27T10:28:58+00:00",
+ "note": "Real answers from registry.npmjs.org on the date above, cut down to the versions asked about.",
+ "wanted": [
+  "axios@1.22.0",
+  "vite@8.4.6",
+  "axios@1.14.1",
+  "esbuild@0.28.2",
+  "talk-demo-no-such-package@1.0.0"
+ ],
+ "packages": {
+  "axios": {
+   "time": {
+    "1.22.0": "2026-12-02T19:09:08.591Z",
+    "1.14.1": "2026-03-31T00:21:58.168Z"
+   },
+   "scripts": {
+    "1.22.0": []
+   }
+  },
+  "vite": {
+   "time": {
+    "8.4.6": "2026-12-24T05:15:29.329Z"
+   },
+   "scripts": {
+    "8.4.6": []
+   }
+  },
+  "esbuild": {
+   "time": {
+    "0.28.2": "2026-08-08T20:00:55.454Z"
+   },
+   "scripts": {
+    "0.28.2": [
+     "postinstall"
+    ]
+   }
+  },
+  "talk-demo-no-such-package": null
+ }
+}

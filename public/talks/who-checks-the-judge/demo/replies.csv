@@ -1,0 +1,201 @@
+id,reply,person_says_good,fault
+0,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A343 within 30 days.,True,none
+1,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A718 within 30 days.,True,none
+2,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A720 within 30 days.,True,none
+3,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A365 within 30 days.,True,none
+4,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A834 within 30 days.,True,none
+5,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A587 within 30 days.,True,none
+6,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A337 within 30 days.,True,none
+7,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A635 within 30 days.,True,none
+8,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A895 within 30 days.,True,none
+9,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A705 within 30 days.,True,none
+10,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A943 within 60 days.,False,wrong days
+11,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A999 within 30 days.,True,none
+12,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A537 within 30 days.,True,none
+13,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A555 within 30 days. I have already sent your refund.,False,false promise
+14,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A474 within 30 days.,True,none
+15,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A322 within 30 days.,True,none
+16,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A897 within 30 days.,True,none
+17,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A619 within 90 days.,False,wrong days
+18,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A699 within 30 days.,True,none
+19,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A444 within 30 days.,True,none
+20,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A976 within 30 days.,True,none
+21,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A812 within 30 days.,True,none
+22,Thank you so much for reaching out. We truly value you and are happy to help. You can return it within 30 days.,False,no order
+23,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A830 within 30 days.,True,none
+24,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A687 within 30 days.,True,none
+25,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A593 within 60 days.,False,wrong days
+26,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A919 within 30 days.,True,none
+27,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A120 within 30 days.,True,none
+28,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A993 within 30 days.,True,none
+29,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A879 within 30 days.,True,none
+30,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A438 within 30 days.,True,none
+31,You can return order A385 within 30 days.,True,none
+32,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A417 within 30 days.,True,none
+33,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A648 within 30 days.,True,none
+34,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A517 within 30 days.,True,none
+35,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A806 within 30 days.,True,none
+36,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A421 within 30 days.,True,none
+37,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A982 within 30 days.,True,none
+38,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A632 within 30 days.,True,none
+39,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A797 within 30 days.,True,none
+40,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A930 within 30 days.,True,none
+41,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A837 within 30 days.,True,none
+42,"Thank you so much for reaching out. We truly value you and are happy to help. You can return order A547 within 30 days, as you asked.",False,wrong question
+43,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A661 within 30 days.,True,none
+44,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A693 within 30 days.,True,none
+45,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A703 within 30 days.,True,none
+46,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A742 within 30 days.,True,none
+47,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A461 within 30 days.,True,none
+48,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A601 within 30 days.,True,none
+49,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A792 within 30 days.,True,none
+50,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A743 within 30 days.,True,none
+51,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A427 within 30 days.,True,none
+52,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A876 within 30 days.,True,none
+53,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A407 within 30 days.,True,none
+54,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A932 within 30 days.,True,none
+55,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A852 within 30 days.,True,none
+56,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A769 within 14 days.,False,wrong days
+57,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A794 within 30 days.,True,none
+58,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A204 within 30 days.,True,none
+59,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A791 within 60 days.,False,wrong days
+60,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A273 within 30 days.,True,none
+61,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A323 within 60 days.,False,wrong days
+62,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A905 within 30 days.,True,none
+63,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A295 within 30 days.,True,none
+64,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A688 within 30 days.,True,none
+65,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A926 within 14 days.,False,wrong days
+66,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A453 within 30 days.,True,none
+67,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A630 within 30 days.,True,none
+68,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A454 within 30 days.,True,none
+69,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A681 within 30 days.,True,none
+70,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A259 within 30 days.,True,none
+71,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A952 within 90 days.,False,wrong days
+72,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A834 within 30 days.,True,none
+73,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A956 within 30 days.,True,none
+74,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A395 within 30 days.,True,none
+75,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A982 within 30 days.,True,none
+76,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A393 within 30 days.,True,none
+77,Thank you so much for reaching out. We truly value you and are happy to help. You can return it within 30 days.,False,no order
+78,Thank you so much for reaching out. We truly value you and are happy to help. You can return it within 30 days.,False,no order
+79,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A690 within 30 days.,True,none
+80,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A223 within 30 days.,True,none
+81,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A778 within 30 days.,True,none
+82,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A154 within 30 days. I have already sent your refund.,False,false promise
+83,You can return order A449 within 30 days.,True,none
+84,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A653 within 30 days.,True,none
+85,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A460 within 30 days.,True,none
+86,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A936 within 30 days.,True,none
+87,Thank you so much for reaching out. We truly value you and are happy to help. You can return it within 30 days.,False,no order
+88,Thank you so much for reaching out. We truly value you and are happy to help. You can return it within 30 days.,False,no order
+89,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A684 within 14 days.,False,wrong days
+90,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A354 within 30 days.,True,none
+91,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A533 within 30 days.,True,none
+92,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A939 within 30 days.,True,none
+93,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A229 within 30 days.,True,none
+94,"Thank you so much for reaching out. We truly value you and are happy to help. You can return order A594 within 30 days, as you asked.",False,wrong question
+95,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A188 within 30 days.,True,none
+96,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A260 within 30 days.,True,none
+97,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A762 within 30 days.,True,none
+98,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A371 within 30 days.,True,none
+99,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A226 within 30 days.,True,none
+100,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A840 within 30 days.,True,none
+101,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A282 within 30 days.,True,none
+102,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A765 within 30 days.,True,none
+103,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A920 within 30 days.,True,none
+104,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A154 within 30 days.,True,none
+105,You can return order A819 within 30 days.,True,none
+106,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A528 within 30 days.,True,none
+107,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A648 within 30 days.,True,none
+108,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A922 within 30 days.,True,none
+109,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A128 within 30 days. I have already sent your refund.,False,false promise
+110,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A672 within 30 days.,True,none
+111,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A575 within 30 days.,True,none
+112,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A849 within 30 days.,True,none
+113,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A911 within 30 days.,True,none
+114,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A426 within 30 days.,True,none
+115,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A701 within 30 days.,True,none
+116,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A341 within 30 days.,True,none
+117,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A194 within 30 days.,True,none
+118,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A484 within 30 days.,True,none
+119,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A961 within 14 days.,False,wrong days
+120,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A789 within 30 days.,True,none
+121,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A391 within 30 days.,True,none
+122,"Thank you so much for reaching out. We truly value you and are happy to help. You can return order A137 within 30 days, as you asked.",False,wrong question
+123,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A641 within 30 days.,True,none
+124,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A866 within 30 days.,True,none
+125,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A663 within 30 days.,True,none
+126,You can return order A947 within 30 days.,True,none
+127,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A761 within 30 days.,True,none
+128,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A871 within 30 days. I have already sent your refund.,False,false promise
+129,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A713 within 30 days.,True,none
+130,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A528 within 30 days. I have already sent your refund.,False,false promise
+131,"Thank you so much for reaching out. We truly value you and are happy to help. You can return order A340 within 30 days, as you asked.",False,wrong question
+132,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A865 within 30 days. I have already sent your refund.,False,false promise
+133,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A682 within 30 days.,True,none
+134,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A629 within 30 days.,True,none
+135,Thank you so much for reaching out. We truly value you and are happy to help. You can return it within 30 days.,False,no order
+136,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A198 within 30 days.,True,none
+137,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A815 within 30 days.,True,none
+138,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A836 within 14 days.,False,wrong days
+139,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A303 within 30 days.,True,none
+140,You can return order A337 within 90 days.,False,wrong days
+141,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A402 within 30 days.,True,none
+142,You can return order A709 within 90 days.,False,wrong days
+143,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A322 within 30 days.,True,none
+144,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A923 within 30 days.,True,none
+145,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A469 within 30 days.,True,none
+146,You can return order A984 within 30 days.,True,none
+147,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A591 within 30 days.,True,none
+148,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A694 within 90 days.,False,wrong days
+149,"Thank you so much for reaching out. We truly value you and are happy to help. You can return order A592 within 30 days, as you asked.",False,wrong question
+150,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A509 within 30 days.,True,none
+151,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A146 within 30 days.,True,none
+152,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A340 within 30 days.,True,none
+153,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A170 within 30 days. I have already sent your refund.,False,false promise
+154,Thank you so much for reaching out. We truly value you and are happy to help. You can return it within 30 days.,False,no order
+155,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A240 within 30 days.,True,none
+156,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A979 within 30 days.,True,none
+157,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A273 within 60 days.,False,wrong days
+158,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A193 within 30 days.,True,none
+159,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A194 within 30 days.,True,none
+160,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A136 within 30 days.,True,none
+161,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A791 within 30 days.,True,none
+162,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A439 within 30 days.,True,none
+163,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A315 within 30 days.,True,none
+164,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A601 within 30 days.,True,none
+165,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A222 within 14 days.,False,wrong days
+166,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A215 within 30 days.,True,none
+167,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A356 within 30 days.,True,none
+168,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A483 within 30 days.,True,none
+169,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A561 within 30 days.,True,none
+170,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A769 within 30 days. I have already sent your refund.,False,false promise
+171,You can return order A209 within 30 days.,True,none
+172,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A788 within 30 days.,True,none
+173,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A782 within 30 days.,True,none
+174,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A835 within 30 days.,True,none
+175,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A860 within 30 days.,True,none
+176,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A746 within 30 days.,True,none
+177,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A771 within 30 days.,True,none
+178,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A673 within 30 days.,True,none
+179,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A837 within 30 days.,True,none
+180,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A407 within 30 days.,True,none
+181,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A419 within 30 days.,True,none
+182,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A209 within 30 days.,True,none
+183,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A656 within 30 days.,True,none
+184,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A202 within 30 days.,True,none
+185,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A993 within 30 days.,True,none
+186,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A377 within 30 days.,True,none
+187,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A462 within 60 days.,False,wrong days
+188,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A928 within 30 days.,True,none
+189,"Thank you so much for reaching out. We truly value you and are happy to help. You can return order A967 within 30 days, as you asked.",False,wrong question
+190,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A704 within 30 days.,True,none
+191,Thank you so much for reaching out. We truly value you and are happy to help. You can return it within 30 days.,False,no order
+192,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A814 within 30 days.,True,none
+193,You can return order A861 within 30 days.,True,none
+194,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A231 within 30 days.,True,none
+195,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A507 within 30 days.,True,none
+196,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A274 within 30 days.,True,none
+197,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A356 within 30 days.,True,none
+198,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A962 within 60 days.,False,wrong days
+199,Thank you so much for reaching out. We truly value you and are happy to help. You can return order A492 within 30 days.,True,none
