@@ -4,6 +4,7 @@ description: "A diagram-led introduction to AI-assisted modernization and safer 
 date: "2026-11-12"
 kind: "talk"
 paginate: true
+lang: en-US
 style: |
   section.diagram-slide { position: relative; justify-content: flex-start; padding: 0; }
   section.diagram-slide h2 { position: absolute; z-index: 2; top: 48px; left: 64px; margin: 0; font-size: 40px; }
@@ -38,6 +39,7 @@ Raghib Hasan
 
 <!--
 This talk explains two connected jobs: modernizing software and restoring service safely.
+
 It is a conceptual walkthrough and a proposed nonproduction exercise, not a report of a completed deployment.
 -->
 
@@ -89,7 +91,9 @@ It is a conceptual walkthrough and a proposed nonproduction exercise, not a repo
 
 <!--
 Modernization changes the application over time. Incident response restores an acceptable operating state.
+
 The loops connect through evidence: a recurring incident can become an issue with logs, a reproduction, and a proposed durable fix.
+
 "ZeroOps" describes an ambition to reduce toil, not the disappearance of operational responsibility.
 -->
 
@@ -167,9 +171,10 @@ The loops connect through evidence: a recurring incident can become an issue wit
 
 <!--
 The model does not directly restart a service. A runtime invokes a tool under configured permissions and policies.
+
 Resource permissions answer what an identity can access. Approval and tool policy answer which actions need consent or are denied.
-Review mode gates Azure infrastructure actions; other connector actions need their own policies or hooks.
-Reference: https://learn.microsoft.com/en-us/azure/sre-agent/run-modes
+
+[Review mode](https://learn.microsoft.com/en-us/azure/sre-agent/run-modes) gates Azure infrastructure actions; other connector actions need their own policies or hooks.
 -->
 
 ---
@@ -224,10 +229,12 @@ Reference: https://learn.microsoft.com/en-us/azure/sre-agent/run-modes
 
 <!--
 This is a logical architecture, not a network or resource-containment diagram.
+
 Start with one nonproduction App Service application. Keep application code, infrastructure definitions, tests, and an operational runbook together in the repository.
+
 The approval gate represents human consent plus tool policies; the agent's identity separately needs the required resource permission.
-Repository Code Access and GitHub issue/workflow connectors are separate capabilities.
-References: https://learn.microsoft.com/en-us/azure/sre-agent/github-connector and https://learn.microsoft.com/en-us/azure/sre-agent/overview
+
+Repository Code Access and [GitHub issue and workflow connectors](https://learn.microsoft.com/en-us/azure/sre-agent/github-connector) are separate capabilities. The [overview](https://learn.microsoft.com/en-us/azure/sre-agent/overview) describes how the agent fits together.
 -->
 
 ---
@@ -273,9 +280,9 @@ References: https://learn.microsoft.com/en-us/azure/sre-agent/github-connector a
 </svg>
 
 <!--
-An upgrade changes frameworks, dependencies, and project formats. A migration assesses readiness and plans supported changes for a target platform.
+An [upgrade](https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview) changes frameworks, dependencies, and project formats. A [migration](https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/overview) assesses readiness and plans supported changes for a target platform.
+
 The work can be done separately or together. Build success alone does not establish that business behavior is unchanged.
-References: https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot-upgrade/overview and https://learn.microsoft.com/en-us/azure/developer/github-copilot-app-modernization/overview
 -->
 
 ---
@@ -334,11 +341,13 @@ References: https://learn.microsoft.com/en-us/dotnet/core/porting/github-copilot
 </svg>
 
 <!--
-Connect telemetry and an availability alert to SRE Agent. Set the response plan to Review before stopping a nonproduction app.
+Connect telemetry and an availability alert to SRE Agent. Set the response plan to [Review](https://learn.microsoft.com/en-us/azure/sre-agent/run-modes) before stopping a nonproduction app.
+
 Inspect the diagnosis and proposed start action; approve only the action scoped to that application.
+
 Check the endpoint and a representative user journey. The pass/fail branches are the outcome; command success alone is not recovery.
+
 The example's consecutive checks and one-attempt limit are proposed lab rules, not measured results or production objectives.
-Reference: https://learn.microsoft.com/en-us/azure/sre-agent/run-modes
 -->
 
 ---
@@ -413,9 +422,10 @@ Reference: https://learn.microsoft.com/en-us/azure/sre-agent/run-modes
 
 <!--
 These controls solve different problems. An approval does not grant resource permission.
-Review gates Azure infrastructure actions, not every connector write; other tools require their own policies or hooks.
-Use scoped identities, branch and environment protections, audit trails, bounded actions, and a named escalation owner.
-References: https://learn.microsoft.com/en-us/azure/sre-agent/run-modes, https://learn.microsoft.com/en-us/azure/sre-agent/github-connector, and https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure
+
+[Review](https://learn.microsoft.com/en-us/azure/sre-agent/run-modes) gates Azure infrastructure actions, not every [connector](https://learn.microsoft.com/en-us/azure/sre-agent/github-connector) write; other tools require their own policies or hooks.
+
+Use [scoped identities](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure), branch and environment protections, audit trails, bounded actions, and a named escalation owner.
 -->
 
 ---

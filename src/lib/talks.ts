@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { getCollection, type CollectionEntry } from 'astro:content'
 import { Marp } from '@marp-team/marp-core'
 import { extractCoverSlide } from './talk-preview'
+import { renderTalkWriteup, type TalkWriteup } from './talk-writeup'
 import theme from '../styles/talk-theme.css?raw'
 
 export type Talk = CollectionEntry<'talks'>
@@ -10,12 +11,8 @@ export async function getTalks(): Promise<Talk[]> {
   return (await getCollection('talks')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 }
 
-// The page loads Marp's browser polyfill itself, so locked decks get it too.
-export async function renderDeck(talk: Talk): Promise<string> {
-  const marp = new Marp({ html: true, script: false })
-  marp.themeSet.default = marp.themeSet.add(theme)
-  const { html, css } = marp.render(await readFile(talk.filePath!, 'utf8'))
-  return `<style>${css}</style>${html}`
+export async function renderWriteup(talk: Talk): Promise<TalkWriteup> {
+  return renderTalkWriteup(await readFile(talk.filePath!, 'utf8'), theme)
 }
 
 export async function renderCoverSlide(talk: Talk): Promise<string> {

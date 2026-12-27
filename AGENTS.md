@@ -80,6 +80,8 @@ content mill. Essays link to experiments, projects, and source code where useful
   presentation?" link opens a public `view-request` issue to count demand.
   This is a soft gate, not access control: never lock anything confidential.
   Remove `locked` to publish.
+- Presenter notes (HTML comments) on a public deck appear on its page beside
+  each slide. Write them for readers. A locked deck's page never shows them.
 
 ## Checks
 
@@ -93,6 +95,7 @@ bun run --filter experiments test
 bun run build
 bun run check:seo
 bun run check:vitals
+bun run check:a11y
 node apps/experiments/scripts/check-content-links.mjs
 bun run --filter experiments test:browser
 ```
