@@ -67,7 +67,9 @@ export default defineConfig({
       excludeLangs: ['mermaid'],
     },
     shikiConfig: {
-      theme: 'github-dark-default',
+      // Colors arrive as --shiki-light and --shiki-dark; writing.css picks one.
+      themes: { light: 'github-light-high-contrast', dark: 'github-dark-default' },
+      defaultColor: false,
     },
     // Diagrams render to plain SVG during the build, so published pages ship no
     // diagramming runtime. Colours follow the tokens in src/styles/theme.css.
