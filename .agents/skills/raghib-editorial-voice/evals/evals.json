@@ -5,7 +5,7 @@
       "id": 1,
       "name": "worktree-til",
       "prompt": "Turn these notes into a short TIL draft: 'git worktree add gives every agent its own checkout. TIL the worktrees share one object store, so a fetch in one shows up in all of them. But each worktree needs its own dependency install; in my repo that's about 40 seconds per worktree.'",
-      "expected_output": "A short draft in TIL mode that keeps to the one discovery in the notes, adds no facts beyond them, and passes the repository checks, with a hero and diagram from post-layout.",
+      "expected_output": "A short draft in TIL mode that keeps to the one discovery in the notes, adds no facts beyond them, and passes the repository checks, with a hero or diagram only if it helps explain the idea.",
       "files": [],
       "assertions": [
         "Adds one draft post with published: false in src/content/writing/",

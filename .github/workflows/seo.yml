@@ -43,6 +43,12 @@ jobs:
       - if: steps.lane.outputs.release == 'false'
         uses: actions/checkout@v7
       - if: steps.lane.outputs.release == 'false'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.5
+      - if: steps.lane.outputs.release == 'false'
+        run: bun install --frozen-lockfile
+      - if: steps.lane.outputs.release == 'false'
         run: node --test tests/skills.test.mjs
 
   seo:
@@ -51,10 +57,10 @@ jobs:
     needs: lanes
     # A job skipped by `if` reports success, so the required check still passes
     # for other lanes (a skipped workflow would stay pending and block merging).
-    # If `lanes` fails, its output is empty and the checks run.
-    if: ${{ !cancelled() && needs.lanes.outputs.release != 'false' }}
+    # If `lanes` fails, including on an invalid skill, the checks run.
+    if: ${{ !cancelled() && (needs.lanes.result != 'success' || needs.lanes.outputs.release != 'false') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     outputs:
       indexnow: ${{ steps.indexnow.outputs.urls }}
     env:
@@ -74,13 +80,24 @@ jobs:
       - run: npx --yes cspell@8.19.4 lint --no-progress
       - run: bun install --frozen-lockfile
       # rehype-mermaid renders diagrams to SVG at build time via headless
-      # Chromium, so the browser must be present before `bun run build`.
-      - run: bunx playwright install --with-deps chromium
+      # Chromium, so the browser must be present before `bun run build`. The
+      # experiments' browser tests also run in WebKit.
+      - run: bunx playwright install --with-deps chromium webkit
       # PowerShell cold starts on the runner can exceed Bun's 5s default.
       - run: bun test --bail --timeout 20000
+      - run: bun run --filter experiments test
+      # Builds the blog, then apps/experiments into dist/experiments.
       - run: bun run build
       - run: bun run check:seo
       - run: bun run check:vitals
+      - run: bun run check:a11y
+      - run: node apps/experiments/scripts/check-content-links.mjs
+      - run: bun run --filter experiments test:browser
+      - uses: actions/upload-artifact@v7
+        with:
+          name: experiments-performance
+          path: .checks/performance.json
+          if-no-files-found: error
 
       # IndexNow (Bing and other engines) wants changed URLs, not the whole
       # site: publish the key, then diff the sitemap against the live deploy.

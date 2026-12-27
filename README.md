@@ -27,42 +27,85 @@ Open [http://localhost:4321](http://localhost:4321).
 ```bash
 bun dev                      # local development
 bun run check                # Astro and TypeScript checks
-bun run build                # static production build
+bun run build                # experiments, then the blog, into dist/
 bun run check:seo             # audit the fresh production build (requires Chromium)
 bun run check:vitals          # controlled mobile LCP/CLS regression checks
+bun run check:a11y            # axe-core WCAG 2.2 AA scan of every built page, light and dark
 bun run generate:social-card  # regenerate public/social-card.png
 bun run sync:projects         # refresh projects from the selected GitHub star list
 bun test --bail               # unit and publication-contract tests
+bun run --filter experiments dev           # experiments at localhost:4321/experiments/
+bun run --filter experiments test          # experiments unit tests
+bun run --filter experiments test:browser  # after a build; needs Chromium and WebKit
 ```
 
 ## Projects
 
-The Projects page is generated from the public repositories in the
+The Projects page leads with selected projects defined in
+`src/content/project-snapshot.ts`, followed by public repositories in the
 `blog-projects` star list on the ragmha account. The list itself is private,
 so run `bun run sync:projects` with `gh` authenticated as that account to refresh
 `src/content/github-projects.json`, then commit and redeploy. Per-project
 overrides (description, demo/extra links) live in
 `src/content/project-snapshot.ts` and survive future syncs.
+The same file owns the selected projects and their order; syncing the star list
+does not remove them or duplicate them. Repository identities (owner/name) are
+compared case-insensitively after removing trailing slashes and a `.git` suffix,
+with selected entries taking precedence. Distinct repositories must have unique
+project names, also case-insensitively; any name
+collision between distinct repositories fails site checks and builds rather than
+hiding a project.
 
 ## Experiments
 
-The browser apps now live at [lab.raghib.io](https://lab.raghib.io/) and are
-maintained independently in [ragmha/lab](https://github.com/ragmha/lab).
-That repository owns their source, tests, benchmark data, reproduction kit,
-and deployment instructions:
+This repository is a Bun workspace. The blog is the root package; the browser
+experiments are [`apps/experiments`](apps/experiments/README.md), an Astro app
+with its own pages, tests, data, and reproduction kits. Its history from
+[ragmha/lab](https://github.com/ragmha/lab) is merged here.
 
-- [Local chess](https://lab.raghib.io/chess/)
-- [What’s Under the Prompt?](https://lab.raghib.io/context-autopsy/)
-- [Where Did the Time Go?](https://lab.raghib.io/session-flame/)
-- [Token Diet](https://lab.raghib.io/token-diet/)
+`bun run build` builds the experiments with `base: '/experiments'`, then the
+blog, and copies them into `dist/experiments/`, so one GitHub Pages deployment
+serves both: `/experiments/` and every `/experiments/<name>/` are real pages,
+not redirects. The SEO and vitals checks audit the blog's pages, including
+every link into `/experiments/`. Experiment pages have their own unit, browser,
+and performance tests and stay out of the sitemap.
 
-The site navigation links to the lab. Native Astro redirects in
-`astro.config.mjs` send `/experiments/` and each old `/experiments/<name>/`
-page URL there. On this static site Astro emits HTML redirects;
-no redirect JavaScript is required. Redirect pages are excluded from the
-sitemap and skipped by the SEO and vitals checks. App code, data, and downloads
-live only in the lab repository.
-The blog's shared theme, layouts, fonts, and writing documentation remain here.
+Writing frontmatter can declare `lab: <lab-slug>`. This renders a companion
+experiment link. Only declare a
+pairing when the experiment actually accompanies that post; shared topics are
+not enough. The experiment's reciprocal field is `writing: <writing-slug>` in
+`apps/experiments/src/data/content-links.json`. `/content-links.json` publishes
+`{writings: [{slug, lab?}]}` for published posts only; the experiments publish
+`{labs: [{slug, writing?}]}` at `/experiments/content-links.json`. After a
+build, `node apps/experiments/scripts/check-content-links.mjs` fails on missing
+or non-reciprocal pairs.
+Cross-repository checks can fetch those manifests or use local build snapshots.
+Check both destinations and reciprocal declarations when updating either side.
+
+## Talks
+
+`/talks/` lists talks and workshops written as [Marp](https://marp.app) decks
+in `src/content/talks/*.md` (frontmatter: `title`, `description`, `date`,
+`kind: talk | workshop`, optional `locked`). Each public deck has an embedded
+slideshow and an **Open presentation** link to `/talks/<slug>/present.html`,
+with arrow-key navigation, fullscreen (`F`), and presenter notes (`P`).
+The standalone presentation's light/dark toggle shares the site's saved preference.
+Slides fade in over 200ms; reduced-motion mode disables the animation.
+PDF and PowerPoint exports stay static.
+**Slides and notes** below the player pairs each slide with its presenter notes,
+so write those comments for readers: Markdown paragraphs separated by blank
+lines, with inline links. A locked deck's page publishes no notes. Presentations use
+the site theme from `src/styles/talk-theme.css`; the standalone view is noindex.
+After `astro build`,
+`scripts/export-talks.mjs` writes `<slug>.pdf` and an image-only `<slug>.pptx`
+next to each public deck for the Download menu.
+
+A deck marked `locked: true` keeps its full slides on request. Its page shows
+the cover slide and a one-slide PDF preview; a separate "Can I view this
+presentation?" link opens a prefilled public issue
+(`.github/ISSUE_TEMPLATE/view-request.yml`, label `view-request`). Compare the
+page's views with `gh issue list -l view-request` to see the demand.
+`astro dev` always shows locked decks. Remove `locked` to publish.
 
 ## Writing and project writeups
 
@@ -70,6 +113,9 @@ Every writing post uses `src/pages/writing/[slug].astro`, `WritingLayout.astro`,
 and `src/styles/writing.css` for the same header, metadata, contents navigation,
 and reading layout. Keep content in MDX rather than duplicating page markup;
 headings supply the contents list without imposing the same outline on every post.
+Code examples get keyboard-accessible Copy controls using the native clipboard
+API. Success and failure are announced inline; manual selection still works
+without JavaScript or clipboard permission. Diagrams are not copy targets.
 Posts and project writeups name no employer or employer product and carry no
 disclaimer; `tests/no-employer.test.mjs` enforces it.
 
@@ -78,18 +124,56 @@ writeup at `/project/<project-name>/writings/`, authored as MDX in
 `src/content/project-writeups/`; set `published: true` when it's ready to go
 live. Writeups are separate from the Writing archive/RSS feed.
 
+Writing posts and project writeups can credit the skills, agents, and workflows
+they actually used with release-pinned frontmatter:
+
+```yaml
+rstack:
+  version: v0.2.0
+  uses: [skills/diagnose, skills/tdd, skills/triage]
+```
+
+This renders a **Built with rstack** box after the article. Inline Markdown such
+as `[diagnose](rstack:skills/diagnose)` links to the same release in
+`ragmha/rstack`. Every shorthand reference must appear in `rstack.uses`;
+missing versions and unlisted references fail the build. Versions must be
+`v<major>.<minor>.<patch>`. Skills use `skills/<name>` directories; agents use
+`agents/<name>.md` or `agents/<name>.agent.md`; workflows use
+`workflows/<name>.md`, `.yml`, or `.yaml`. Names contain only lowercase letters,
+digits, and hyphens. Links use `tree` for skill directories and `blob` for files.
+`bun scripts/rstack-urls.mjs` expands the frontmatter links for the weekly link
+check. Only declare resources present in the selected release.
+
+A post can end with one to three hand-picked follow-ups, each with a line on why
+it comes next:
+
+```yaml
+readNext:
+  - post: tool-access-is-not-permission-to-act
+    why: "Four ways to separate reading from acting, and what each costs."
+```
+
+This renders a **Read next** list after the article. `post` is the file name
+without `.mdx`. The build fails if a published post points at a missing or
+unpublished post, repeats one, or links to itself. Narration ignores frontmatter,
+so editing these lines needs no new audio.
+
+`/start-here/` is an ordered reading path. Its steps, posts and reasons live in
+`src/lib/start-here.ts`, with the same build-time checks as `readNext`.
+
 A post can open with a full-bleed cover image. Put the image in
 `src/assets/covers/` and add it to the frontmatter:
 
 ```yaml
 cover:
   src: ../../assets/covers/my-post.jpg
-  alt: "What the image shows"
+  alt: 'What the image shows'
 ```
 
-Every post needs at least one Mermaid or Excalidraw diagram. Choose its type
-with [diagram-design](https://github.com/cathrynlavery/diagram-design), as
-described in `.agents/skills/post-layout/SKILL.md`.
+Use a Mermaid or Excalidraw diagram when it helps readers understand the idea;
+plain writing is enough when it does not. Choose a diagram type with
+[diagram-design](https://github.com/cathrynlavery/diagram-design), as described
+in `.agents/skills/post-layout/SKILL.md`.
 
 Rendered diagrams live in `public/diagrams/`; editable `.excalidraw` sources live
 in `src/assets/diagrams/`. Edit a source in Excalidraw, or write element
@@ -157,15 +241,17 @@ the input, small decision model and example routes without requiring JavaScript.
 The hero inherits the site's theme. Because it is about 580 KB, it is served
 as `/decision-hero.svg` and inlined after load, so it doesn't delay the title.
 To verify it in a browser, start the dev server and run
-`DECISION_HERO_TEST_URL=http://localhost:4329/writing/decide-cheaply-generate-carefully/ node --test tests/decision-hero.browser.mjs`.
+`DECISION_HERO_TEST_URL=http://localhost:4329/writing/decide-cheaply-generate-carefully/ FLOW_HERO_TEST_URL=http://localhost:4329/writing/test-app-behavior-without-rendering-ui/ node --test tests/decision-hero.browser.mjs`.
+This also checks the bookmark hero's mobile outcome labels in both themes,
+with artwork loaded or unavailable and with JavaScript disabled.
 
-Every other post opens with the same cover anatomy: an isometric illustration
-above the title, a two-line thesis and a short note. Each post gets its own
-invented machine whose working is the explanation, drawn by a scene function in
-`src/lib/flow-hero.mjs` from a shared workshop kit and fitted to the frame
-automatically. `hero` is required frontmatter. For a new post, write a new
-scene and add a `flowHeroes` entry that paraphrases the post without adding
-claims, then set `hero: "<name>"`.
+An isometric hero can help explain some posts. When you choose one, its
+illustration appears above the title with a two-line thesis and a short note.
+Give it a unique invented machine whose working explains the idea, drawn by a
+scene function in `src/lib/flow-hero.mjs` from the shared workshop kit and
+fitted to the frame automatically. Add a `flowHeroes` entry that paraphrases
+the post without adding claims, then set `hero: "<name>"` in frontmatter.
+`hero` is optional; omit it when an illustration would not help.
 
 JetBrains Mono uses `font-display: optional` and width-matched fallback text to
 avoid rewrapping content after the first paint. On slow first visits, the system
@@ -207,6 +293,7 @@ bun test --bail --timeout 20000
 bun run build
 bun run check:seo
 bun run check:vitals
+bun run check:a11y
 ```
 
 The audit reads the generated HTML in Chromium with page scripts disabled.
@@ -222,6 +309,8 @@ drafts must not leak into the build. An intentionally empty writing archive is
 valid. Editable `.excalidraw` originals belong outside `public/`.
 
 Published writing needs a title, description, date, and nonempty body.
+An optional `updated` date, on or after `date`, shows next to the publication
+date and sets `dateModified` and the sitemap `lastmod`.
 Whitespace and HTML comments alone do not count as a body. The body check
 looks for content outside comments; it does not sanitize or render HTML.
 Use `published: false` for writing drafts; project writeups default to unpublished.

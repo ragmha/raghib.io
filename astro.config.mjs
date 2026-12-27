@@ -1,27 +1,23 @@
-import { copyFile, readFile, readdir, writeFile } from 'node:fs/promises'
+import { copyFile, cp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import rehypeMermaid from 'rehype-mermaid'
 import sitemap from '@astrojs/sitemap'
 import rehypeParts from './src/lib/rehype-parts.mjs'
 import rehypeInlineDiagrams from './src/lib/rehype-inline-diagrams.mjs'
+import rehypeRstackLinks from './src/lib/rehype-rstack-links.mjs'
 import { readPublication } from './scripts/lib/seo-publications.mjs'
 
 const writingDir = 'src/content/writing'
 const postDates = new Map()
 for (const file of (await readdir(writingDir)).filter((file) => /\.mdx?$/.test(file))) {
   const post = readPublication(await readFile(`${writingDir}/${file}`, 'utf8'), 'writing', file)
-  if (post) postDates.set(`/writing/${file.replace(/\.mdx?$/, '')}/`, post.datePublished)
+  if (post) postDates.set(`/writing/${file.replace(/\.mdx?$/, '')}/`, post.dateModified ?? post.datePublished)
 }
 
 export default defineConfig({
   site: 'https://raghib.io',
   redirects: {
-    '/experiments/': 'https://lab.raghib.io/',
-    '/experiments/chess/': 'https://lab.raghib.io/chess/',
-    '/experiments/context-autopsy/': 'https://lab.raghib.io/context-autopsy/',
-    '/experiments/session-flame/': 'https://lab.raghib.io/session-flame/',
-    '/experiments/token-diet/': 'https://lab.raghib.io/token-diet/',
     '/writing/keep-shipping-copilot-budget-limits-part-1/': '/writing/keep-shipping-budget-limits-part-1/',
   },
   image: {
@@ -31,8 +27,12 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // Tag and topic archives are noindex: they only repeat post summaries.
-      filter: (page) => !/^\/(about|writing\/(tag|topic))(\/|$)/.test(new URL(page).pathname),
+      // Archives and presentation views repeat content from their primary pages.
+      filter: (page) => {
+        const path = new URL(page).pathname
+        return !/^\/(about|writing\/(tag|topic))(\/|$)/.test(path)
+          && !/^\/talks\/[^/]+\/present\.html$/.test(path)
+      },
       serialize: (item) => ({ ...item, lastmod: postDates.get(new URL(item.url).pathname) ?? item.lastmod }),
     }),
     {
@@ -47,6 +47,17 @@ export default defineConfig({
             copyFile(new URL('sitemap-0.xml', dir), new URL('sitemap.xml', dir)),
             writeFile(new URL('sitemap.txt', dir), `${urls.join('\n')}\n`),
           ])
+        },
+      },
+    },
+    {
+      // `bun run build` builds apps/experiments first; ship it at /experiments/.
+      name: 'experiments',
+      hooks: {
+        'astro:build:done': async ({ dir }) => {
+          const target = new URL('experiments/', dir)
+          await rm(target, { recursive: true, force: true })
+          await cp(new URL('./apps/experiments/dist/', import.meta.url), target, { recursive: true })
         },
       },
     },
@@ -105,6 +116,7 @@ export default defineConfig({
         },
       ],
       rehypeParts,
+      rehypeRstackLinks,
       rehypeInlineDiagrams,
     ],
   },

@@ -20,6 +20,7 @@ const topics = groupPosts(posts, (post) => post.data.topics)
   itemLabel="piece"
   description="Essays and practical explorations of software, AI, systems, and responsible technology."
 >
+  <p>New here? <a href="/start-here/">Start with these posts on AI agents</a>.</p>
   {posts.length > 0 ? (
     <PostList
       posts={posts.map((post) => ({

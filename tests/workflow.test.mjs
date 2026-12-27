@@ -18,7 +18,15 @@ test('site audits pass before the main-branch artifact can deploy', () => {
   const job = workflow.jobs.seo
   const steps = job.steps
   const upload = steps.findIndex(step => step.uses?.startsWith('actions/upload-pages-artifact'))
-  for (const command of ['bun test --bail --timeout 20000', 'bun run build', 'bun run check:seo', 'bun run check:vitals']) {
+  for (const command of [
+    'bun test --bail --timeout 20000',
+    'bun run --filter experiments test',
+    'bun run build',
+    'bun run check:seo',
+    'bun run check:vitals',
+    'node apps/experiments/scripts/check-content-links.mjs',
+    'bun run --filter experiments test:browser',
+  ]) {
     const index = steps.findIndex(step => step.run === command)
     assert.ok(index >= 0 && index < upload, `${command} must pass before artifact upload`)
   }
@@ -29,7 +37,7 @@ test('site audits pass before the main-branch artifact can deploy', () => {
 
 test('release checks skip only PRs that stay outside the release lane', () => {
   assert.equal(workflow.jobs.seo.needs, 'lanes')
-  assert.equal(workflow.jobs.seo.if, "${{ !cancelled() && needs.lanes.outputs.release != 'false' }}")
+  assert.equal(workflow.jobs.seo.if, "${{ !cancelled() && (needs.lanes.result != 'success' || needs.lanes.outputs.release != 'false') }}", 'a failed skill check still runs the required job')
   const script = workflow.jobs.lanes.steps[0].run
   const output = join(process.cwd(), `.test-lanes-${process.pid}`)
   const lane = (pr, files) => {
@@ -57,6 +65,7 @@ test('skills-only PRs still validate every SKILL.md', () => {
   const check = lanes.steps.find(step => step.run === 'node --test tests/skills.test.mjs')
   assert.equal(check?.if, "steps.lane.outputs.release == 'false'")
   assert.ok(lanes.steps.some(step => step.uses?.startsWith('actions/checkout') && step.if === check.if), 'the skills are checked out first')
+  assert.ok(lanes.steps.findIndex(step => step.run === 'bun install --frozen-lockfile' && step.if === check.if) < lanes.steps.indexOf(check), 'the YAML parser is installed first')
   assert.equal(lanes.permissions.contents, 'read')
 })
 
@@ -145,7 +154,7 @@ test('IndexNow pings only after the deploy and cannot fail or stall it', () => {
 
 test('link check creates an issue once, edits it only when findings change, and closes it once links work', () => {
   const linkWorkflow = parse(readFileSync(new URL('../.github/workflows/link-check.yml', import.meta.url), 'utf8'))
-  const script = linkWorkflow.jobs.links.steps.find(step => step.run).run
+  const script = linkWorkflow.jobs.links.steps.find(step => step.run?.includes('broken.txt')).run
   const directory = join(process.cwd(), `.test-link-check-${process.pid}`)
   rmSync(directory, { recursive: true, force: true })
   try {
@@ -155,6 +164,7 @@ test('link check creates an issue once, edits it only when findings change, and 
     const log = join(directory, 'calls.txt')
     writeFileSync(log, '')
     const mocks = `
+      bun() { printf '%s\\n' 'https://github.com/ragmha/rstack/tree/v0.2.0/skills/diagnose'; }
       curl() { printf '%s' "$MOCK_STATUS"; }
       gh() {
         case "$2" in
@@ -177,7 +187,7 @@ test('link check creates an issue once, edits it only when findings change, and 
         env: { ...process.env, MOCK_STATUS: status, MOCK_ISSUE: issue, MOCK_BODY: body, MOCK_LOG: log },
       },
     )
-    const finding = '- `404` https://example.com/broken'
+    const finding = '- `404` https://example.com/broken\n- `404` https://github.com/ragmha/rstack/tree/v0.2.0/skills/diagnose'
 
     assert.equal(run('200').status, 0)
     assert.equal(readFileSync(log, 'utf8'), '')

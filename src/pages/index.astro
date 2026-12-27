@@ -26,6 +26,8 @@ const topics = groupPosts(posts, (post) => post.data.topics)
     </p>
   </div>
 
+  <p class="start-here">New here? <a href="/start-here/">Start with these posts on AI agents</a>.</p>
+
   {topics.length > 0 && (
     <nav class="topic-strip" aria-label="Topics">
       <span>Gone deep on:</span>
@@ -52,6 +54,10 @@ const topics = groupPosts(posts, (post) => post.data.topics)
 </SiteLayout>
 
 <style>
+  .start-here {
+    margin: 0 0 1.5rem;
+  }
+
   .topic-strip {
     display: flex;
     flex-wrap: wrap;

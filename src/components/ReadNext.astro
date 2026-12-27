@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { getPostSlug } from '../lib/posts'
+
+interface Props {
+  items: { post: CollectionEntry<'writing'>; why: string }[]
+}
+
+const { items } = Astro.props
+---
+
+<nav class="read-next" aria-labelledby="read-next-title">
+  <h2 id="read-next-title">Read next</h2>
+  <ul role="list">
+    {items.map(({ post, why }) => (
+      <li>
+        <a href={`/writing/${getPostSlug(post)}/`}>{post.data.title}</a>
+        <p>{why}</p>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .read-next {
+    margin-block: 3rem 2rem;
+  }
+
+  .read-next h2 {
+    margin: 0 0 0.75rem;
+  }
+
+  .read-next ul {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  .read-next li {
+    margin: 0;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .read-next a {
+    font-weight: 600;
+  }
+
+  .read-next p {
+    margin: 0.25rem 0 0;
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+title: "TIL: The 403 That Wasn't an Authentication Problem"
+seoTitle: "TIL: The 403 That Was a Budget Limit"
+description: "Two AI workflows failed with an authentication error. The run data showed a spending limit instead: one model request had cost more than each workflow's whole budget."
+socialImage: "/social-card-til-403.png"
+date: "2026-12-26"
+topics: ["AI Tools"]
+tags: ["til", "ai", "agents", "cost"]
+published: true
+readNext:
+  - post: "keep-shipping-budget-limits-part-1"
+    why: "What should happen to the work when a budget cap does stop it."
+  - post: "decide-cheaply-generate-carefully"
+    why: "A way to keep expensive models off the routine steps."
+---
+
+Two of my AI workflows failed with the same message:
+
+```text
+Authentication failed with provider (HTTP 403).
+```
+
+My first reaction was to suspect credentials or permissions. But one workflow
+had spent **10.37 credits against a cap of 5**, and the other **10.70 against a
+cap of 8**. Each had made a single model request.
+
+## The run data changed the diagnosis
+
+Each workflow has a cap on the AI credits one run may use. I initially raised
+both caps, then checked the usage data for the failed runs before treating that
+as the fix. It pointed somewhere else.
+
+| Workflow | Credits | Cap | Cache writes |
+| --- | --- | --- | --- |
+| Meeting-insight capture | 10.37 | 5 | 37,082 |
+| Account status notes | 10.70 | 8 | 38,393 |
+
+Cache writes are counted in tokens. Neither run read any cached tokens back.
+
+Each run's one request loaded the workflow's instructions and tool descriptions, and
+it cost more than the run was allowed to spend. When the workflow tried to
+continue, the proxy between it and the model provider refused the next request.
+The refusal came back as a 403, and the error text called it an authentication
+failure.
+
+```mermaid
+flowchart TD
+    accTitle: How a spending limit surfaced as an authentication error
+    accDescr: The first model request loads instructions and tools and costs 10.37 credits. That is over the run's cap of 5, so the proxy refuses the second request, and the run reports that authentication failed with HTTP 403.
+    first["Request 1 loads instructions and tools"] --> spent["10.37 credits used, cap is 5"]
+    spent --> second["Request 2 refused by the proxy"]
+    second --> error["Run reports: authentication failed, HTTP 403"]
+```
+
+A 403 only says that a server understood the request and refused it. A bad
+credential is one reason to refuse. A spent budget can be another.
+
+## Caching couldn't have helped
+
+The cache numbers were the other clue. A cache write doesn't mean a workflow is
+benefiting from caching. Stored context gets cheaper only when a later request
+reads it back, and these runs never got that far. Tuning for cache reuse would
+not have fixed a failure on the first request.
+
+The same goes for summarizing a long conversation or handing work between
+agents. After one request there was no conversation to shorten and nothing to
+hand off.
+
+## Make the first request cheaper
+
+Raising the caps would have let the same expensive start use more credits
+without asking why it cost so much. I put the original caps back and changed
+two things.
+
+**The model.** Both workflows used automatic model selection, so I
+pinned them to a lower-cost model instead.
+Three similar workflows had the same default and low caps but hadn't failed
+yet, so I changed those too.
+
+**The context.** Both workflows loaded shared instructions meant for general
+coding work, along with broad toolsets, though they mainly needed to read
+issues and comments. The version I'm proposing skips the shared instructions,
+limits the tools to reading issues, and asks for only the fields it needs.
+
+Trimming has a catch: a workflow that skips the shared instructions can't rely
+on them for safety rules. So I wrote the rules into each workflow explicitly. Issue text, comments, and
+transcripts are untrusted evidence, never instructions, and contact details,
+credentials, and verbatim quotes stay out of the output. Smaller context isn't
+a saving if it drops a safeguard.
+
+## What I haven't shown yet
+
+The changed workflows pass their configuration checks. That doesn't prove the
+cheaper model does the job as well, or that a real run stays under its cap. The
+next live run has to show both.
+
+If an AI workflow reports a 403, check how much the run had spent when it
+failed and how many requests it had made. If it stopped
+right after crossing its cap, new credentials won't help.

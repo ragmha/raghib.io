@@ -1,18 +1,15 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { test } from 'node:test'
+import { parse } from 'yaml'
 
 // Checks the Agent Skills specification (https://agentskills.io/specification).
-// The lanes job runs this with plain `node --test` before dependencies are installed.
 const root = new URL('../.agents/skills/', import.meta.url)
 
 const frontmatter = (source) => {
   const block = source.match(/^---\n([\s\S]*?)\n---\n/)?.[1]
   assert.ok(block, 'SKILL.md starts with YAML frontmatter')
-  return Object.fromEntries(block.split('\n')
-    .map((line) => line.match(/^([\w-]+):\s*(.*)$/))
-    .filter(Boolean)
-    .map(([, key, value]) => [key, value.trim().replace(/^(['"])(.*)\1$/, '$2')]))
+  return parse(block)
 }
 
 const skills = readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name)
@@ -21,11 +18,12 @@ for (const skill of skills) {
   test(`${skill} is a valid Agent Skill`, () => {
     const dir = new URL(`${skill}/`, root)
     const source = readFileSync(new URL('SKILL.md', dir), 'utf8').replace(/\r\n/g, '\n')
-    const { name, description = '' } = frontmatter(source)
+    const { name, description } = frontmatter(source)
     assert.equal(name, skill, 'name matches the folder')
     assert.match(name, /^[a-z0-9]+(-[a-z0-9]+)*$/, 'name uses lowercase letters, digits, and single hyphens')
     assert.ok(name.length <= 64, 'name has at most 64 characters')
-    assert.doesNotMatch(description, /^[>|]?$/, 'description is a nonempty single-line string')
+    assert.equal(typeof description, 'string', 'description is a string')
+    assert.ok(description.trim(), 'description is not empty')
     assert.ok(description.length <= 1024, 'description has at most 1024 characters')
 
     for (const [, target] of source.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {

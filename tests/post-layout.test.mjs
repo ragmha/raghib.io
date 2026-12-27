@@ -4,7 +4,6 @@ import { test } from 'node:test'
 
 // Rules from .agents/skills/post-layout.
 const MAX_CODE_LINES = 150
-const DIAGRAM = /^\s*```mermaid|\/diagrams\/[\w-]+\.svg/m
 const MERMAID = /^\s*```mermaid\r?\n([\s\S]*?)^\s*```/gm
 const PORTRAIT_MAX_WIDTH = 456
 const PORTRAIT_MIN_FONT = 24
@@ -24,13 +23,25 @@ const dir = new URL('../src/content/writing/', import.meta.url)
 const diagrams = new URL('../public/diagrams/', import.meta.url)
 const excalidrawSources = new URL('../src/assets/diagrams/', import.meta.url)
 
-for (const file of readdirSync(dir).filter(name => name.endsWith('.mdx'))) {
-  test(`${file} has a diagram and keeps long code in a companion repo`, () => {
-    const source = readFileSync(new URL(file, dir), 'utf8')
-    const lines = codeLines(source)
+const assertCodeLimit = source => {
+  const lines = codeLines(source)
+  assert.ok(lines <= MAX_CODE_LINES, `${lines} code lines; move the runnable project to a companion repository`)
+}
 
-    assert.match(source, DIAGRAM, 'add a Mermaid or Excalidraw diagram')
-    assert.ok(lines <= MAX_CODE_LINES, `${lines} code lines; move the runnable project to a companion repository`)
+test('a plain post without a hero or diagram is allowed', () => {
+  const source = `---
+title: "A plain essay"
+---
+
+A short essay with no visuals.
+`
+  assert.doesNotThrow(() => assertCodeLimit(source))
+})
+
+for (const file of readdirSync(dir).filter(name => name.endsWith('.mdx'))) {
+  test(`${file} keeps tutorial code within the companion-repository limit`, () => {
+    const source = readFileSync(new URL(file, dir), 'utf8')
+    assertCodeLimit(source)
   })
 
   test(`${file} diagrams have text alternatives and stay readable on phones`, () => {
@@ -38,7 +49,7 @@ for (const file of readdirSync(dir).filter(name => name.endsWith('.mdx'))) {
 
     // The site theme styles only flowcharts; accTitle and accDescr name the SVG for screen readers.
     for (const [, block] of source.matchAll(MERMAID)) {
-      assert.match(block, /^\s*flowchart\b/, 'use a Mermaid flowchart')
+      assert.match(block, /^\s*(?:%%\{.*\}%%\s*)?flowchart\b/, 'use a Mermaid flowchart')
       assert.match(block, /^\s*accTitle:/m, 'add accTitle to the Mermaid diagram')
       assert.match(block, /^\s*accDescr\s*[:{]/m, 'add accDescr to the Mermaid diagram')
     }
