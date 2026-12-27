@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { sep } from 'node:path'
 import { test } from 'node:test'
+import { fromHtml } from 'hast-util-from-html'
 
 // Posts are independent writing: no employer, employer product, or disclaimer.
 // Code blocks and URLs are skipped so companion-repo links still work.
@@ -16,14 +18,74 @@ const ALLOWED = {
 }
 
 const prose = (text) => text
-  .replace(/^```[\s\S]*?^```/gm, '')
+  .replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, '')
   .replace(/\]\([^)]*\)/g, ']')
   .replace(/https?:\/\/\S+/g, '')
   // A readNext target is a post's URL slug, like the link paths above.
   .replace(/^  - post: (["']?)[a-z0-9-]+\1$/gm, '')
 
+// Markdown emphasis disappears on the page, so it must not hide a name.
+const unmarked = (text) => text.replace(/[*_~]|(?<!`)`(?!`)/g, '')
+
+// Elements that do not break a line, so a word can run across them.
+const INLINE = new Set('a abbr b bdi bdo cite code del em font i ins kbd mark q s small span strong sub sup u var wbr'.split(' '))
+
+// HTML decks: slide text, speaker notes, comments, and spoken labels. Code,
+// styles, and file names are skipped. A text/template script holds Markdown slides.
+// Text is returned as it reads on the line and also piece by piece, because
+// styles can put inline elements on lines of their own.
+const deckText = (html) => {
+  const lines = ['']
+  const pieces = []
+  const read = (node, raw) => {
+    if (node.type === 'comment') return pieces.push(node.value)
+    if (node.type === 'text') {
+      const value = raw ? node.value : node.value.replace(/\s+/g, ' ')
+      lines[lines.length - 1] += value
+      return pieces.push(value)
+    }
+    if (node.tagName === 'script' && !/^text\/(template|x-markdown)$/.test(node.properties.type)) return
+    if (['style', 'pre'].includes(node.tagName)) return lines.push('')
+    const { alt, ariaLabel, title, content, dataNotes } = node.properties ?? {}
+    pieces.push(...[alt, ariaLabel, title, content, dataNotes].filter(Boolean))
+    const breaks = node.type === 'element' && !INLINE.has(node.tagName)
+    if (breaks) lines.push('')
+    // Markdown slides keep their line breaks, which mark code blocks.
+    const markdown = raw || ['script', 'textarea'].includes(node.tagName)
+    for (const child of [...(node.children ?? []), ...(node.content?.children ?? [])]) read(child, markdown)
+    if (breaks) lines.push('')
+  }
+  read(fromHtml(html), false)
+  return [...lines, ...pieces].filter((text) => text.trim()).join('\n')
+}
+
+test('the deck check reads what a visitor can and skips code', () => {
+  const text = deckText('<!-- note --><style>.css{}</style><script>code</script><pre><code>snippet</code></pre><script type="text/template">markdown</script><p aria-label = label data-notes="notes">slide</p><img src="file.png" ALT=\'picture\'>')
+  assert.deepEqual([...new Set(text.split('\n'))].sort(), ['label', 'markdown', 'notes', 'picture', 'slide'].concat(' note ').sort())
+})
+
+test('indented code blocks in Markdown slides are skipped', () => {
+  const slide = '<script type="text/template">\n  ## Slide\n  ```\n  azure login\n  ```\n  After</script>'
+  assert.doesNotMatch(prose(deckText(slide)), BANNED)
+  assert.match(prose(deckText(slide.replace('After', 'Azure'))), BANNED)
+})
+
+test('Markdown emphasis does not hide a name', () => {
+  for (const markdown of ['VS **Code**', 'Git_Hub_', 'VS `Code`']) {
+    assert.match(unmarked(prose(deckText(`<script type="text/template">${markdown}</script>`))), BANNED, markdown)
+  }
+})
+
+test('the deck check reads words that run across inline elements', () => {
+  for (const html of ['<p>VS <em>Code</em></p>', '<p>VS&nbsp;Code</p>', '<p>Git<strong>Hub</strong></p>', '<p>Git<!-- x -->Hub</p>', '<b>Azure</b><b>cloud</b>']) {
+    assert.match(deckText(html), BANNED, html)
+  }
+  assert.doesNotMatch(deckText('<p>Git</p><p>Hub</p>'), BANNED)
+})
+
 const dir = new URL('../src/content/writing/', import.meta.url)
 const talks = new URL('../src/content/talks/', import.meta.url)
+const decks = new URL('../public/talks/', import.meta.url)
 const sources = [
   ...readdirSync(dir)
     .filter((name) => name.endsWith('.mdx'))
@@ -31,14 +93,20 @@ const sources = [
   ...readdirSync(talks)
     .filter((name) => name.endsWith('.md'))
     .map((name) => [`talks/${name}`, new URL(name, talks)]),
+  // Every page and Markdown file a deck ships, since slides can load either.
+  ...(existsSync(decks) ? readdirSync(decks, { recursive: true }) : [])
+    .filter((path) => /\.(html?|md)$/i.test(path))
+    .map((path) => [`talks/${path}`, new URL(path.split(sep).map(encodeURIComponent).join('/'), decks)]),
   ['flow-hero.mjs', new URL('../src/lib/flow-hero.mjs', import.meta.url)],
 ]
 
 for (const [name, url] of sources) {
   test(`${name} names no employer or employer product`, () => {
-    let text = prose(readFileSync(url, 'utf8'))
-    if (ALLOWED[name]) text = text.replace(ALLOWED[name], '')
-    const hit = text.match(BANNED)
+    const source = readFileSync(url, 'utf8')
+    const text = prose(/\.html?$/i.test(name) ? deckText(source) : source)
+    let words = unmarked(text)
+    if (ALLOWED[name]) words = words.replace(ALLOWED[name], '')
+    const hit = words.match(BANNED)
     assert.equal(hit?.[0], undefined, `remove "${hit?.[0]}"`)
     assert.doesNotMatch(
       text,

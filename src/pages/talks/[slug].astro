@@ -1,7 +1,7 @@
 ---
 import WritingLayout from '../../layouts/WritingLayout.astro'
 import { formatDate } from '../../lib/posts'
-import { getTalks, renderCoverSlide, renderWriteup, viewRequestUrl, type Talk } from '../../lib/talks'
+import { countSlides, getTalks, renderCoverSlide, renderWriteup, talkEvents, talkLinks, viewRequestUrl, type Talk } from '../../lib/talks'
 
 export async function getStaticPaths() {
   return (await getTalks()).map((talk) => ({ params: { slug: talk.id }, props: { talk } }))
@@ -13,20 +13,25 @@ interface Props {
 
 const { talk } = Astro.props
 const { title, description, date, kind, locked } = talk.data
-const writeup = await renderWriteup(talk)
-const slides = writeup.slides.length
-const hasNotes = writeup.slides.some(({ notes }) => notes.length > 0)
+const events = talkEvents(talk)
+// The page already shows the slides and a download menu.
+const links = (await talkLinks(talk)).filter(({ label }) => label !== 'Slides' && label !== 'PDF')
+const isHtml = talk.data.deck === 'html'
+const writeup = isHtml ? undefined : await renderWriteup(talk)
+const slides = await countSlides(talk)
+const hasNotes = writeup?.slides.some(({ notes }) => notes.length > 0)
 // Dev shows locked decks so they can be written; production shows the cover and request flow.
 const showDeck = !locked || import.meta.env.DEV
 // ponytail: a public cover works as the poster; the remaining slides stay locked.
 const cover = locked && !showDeck ? await renderCoverSlide(talk) : undefined
 const downloads = [
   ['PDF', 'pdf'],
-  ['PowerPoint', 'pptx'],
+  ...(isHtml ? [] : [['PowerPoint', 'pptx']]),
 ]
+const image = isHtml ? { path: `/talks/${talk.id}/social.png`, alt: `Cover slide for ${title}` } : undefined
 ---
 
-<WritingLayout title={title} description={description}>
+<WritingLayout title={title} description={description} image={image}>
   <div class="shell shell-solo">
     <main id="main" class="post-layout">
       <header class="post-head">
@@ -37,10 +42,28 @@ const downloads = [
         <p class="post-lede">{description}</p>
         <dl class="post-facts">
           <div><dt>Format:</dt><dd>{kind}</dd></div>
-          <div><dt>When:</dt><dd><time datetime={date.toISOString()}>{formatDate(date)}</time></dd></div>
+          <div><dt>Published:</dt><dd><time datetime={date.toISOString()}>{formatDate(date)}</time></dd></div>
+          {events.length > 0 && (
+            <div>
+              <dt>Given at:</dt>
+              <dd>
+                {events.map(({ name, location, date, url, video }) => (
+                  <span class="talk-event">
+                    {url ? <a href={url}>{name}</a> : name}, {location}, {formatDate(date)}
+                    {video && <> · <a href={video}>Watch</a></>}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          )}
           <div><dt>Slides:</dt><dd>{slides}</dd></div>
           {locked && <div><dt>Access:</dt><dd>On request</dd></div>}
         </dl>
+        {links.length > 0 && (
+          <ul class="talk-links" role="list">
+            {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        )}
         {!locked && (
           <details class="talk-download">
             <summary>Download</summary>
@@ -64,7 +87,9 @@ const downloads = [
         <>
           <div class="talk-present">
             <a href={`/talks/${talk.id}/present.html`}>Open presentation</a>
-            <p>Arrow keys to navigate. F for fullscreen. P for presenter notes.</p>
+            <button class="talk-share" type="button" hidden>Copy link to this slide</button>
+            <span class="talk-share-status" role="status" />
+            <p>Arrow keys to navigate. F for fullscreen. {isHtml ? 'S' : 'P'} for presenter notes.</p>
           </div>
           <iframe
             class="talk-player"
@@ -75,22 +100,24 @@ const downloads = [
             allow="fullscreen"
             allowfullscreen
           />
-          <section class="talk-writeup" aria-labelledby="talk-writeup-title">
-            <h2 id="talk-writeup-title">{hasNotes ? 'Slides and notes' : 'Slides'}</h2>
-            <style is:inline set:html={writeup.css} />
-            <ol class="talk-deck" role="list">
-              {writeup.slides.map(({ slide, notes }) => (
-                <li>
-                  <Fragment set:html={slide} />
-                  {notes.length > 0 && (
-                    <div class="talk-notes">
-                      {notes.map((note) => <p set:html={note} />)}
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </section>
+          {writeup && (
+            <section class="talk-writeup" aria-labelledby="talk-writeup-title">
+              <h2 id="talk-writeup-title">{hasNotes ? 'Slides and notes' : 'Slides'}</h2>
+              <style is:inline set:html={writeup.css} />
+              <ol class="talk-deck" role="list">
+                {writeup.slides.map(({ slide, notes }) => (
+                  <li>
+                    <Fragment set:html={slide} />
+                    {notes.length > 0 && (
+                      <div class="talk-notes">
+                        {notes.map((note) => <p set:html={note} />)}
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
         </>
       ) : (
         <section class="talk-locked" aria-labelledby="talk-ask-title">
@@ -115,9 +142,39 @@ const downloads = [
   if (deck) browser(deck)
   const cover = document.querySelector<HTMLElement>('.talk-cover-slide')
   if (cover) browser(cover)
+
+  const player = document.querySelector<HTMLIFrameElement>('.talk-player')
+  const share = document.querySelector<HTMLButtonElement>('.talk-share')
+  const status = document.querySelector<HTMLElement>('.talk-share-status')
+  if (player && share && status) {
+    share.hidden = false
+    share.addEventListener('click', async () => {
+      const deck = player.contentWindow as (Window & {
+        Reveal?: { getIndices(): { h: number; v?: number }; getConfig(): { hashOneBasedIndex?: boolean } }
+      }) | null
+      const url = new URL(player.src)
+      url.hash = deck?.location.hash ?? ''
+      // reveal.js updates its address up to a second late, so ask it directly.
+      if (deck?.Reveal) {
+        const { h, v } = deck.Reveal.getIndices()
+        const first = deck.Reveal.getConfig().hashOneBasedIndex ? 1 : 0
+        url.hash = `/${h + first}${v ? `/${v + first}` : ''}`
+      }
+      try {
+        await navigator.clipboard.writeText(url.href)
+        status.textContent = 'Copied!'
+      } catch {
+        status.textContent = `Copy failed. The link is ${url.href}`
+      }
+    })
+  }
 </script>
 
 <style>
+  .talk-event {
+    display: block;
+  }
+
   .talk-present {
     margin-bottom: 1rem;
   }
@@ -127,6 +184,24 @@ const downloads = [
     align-items: center;
     min-height: 44px;
     font-weight: 600;
+  }
+
+  .talk-share {
+    min-height: 44px;
+    margin-left: 1.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .talk-share-status {
+    margin-left: 0.75rem;
+    color: var(--ink-muted);
+    font-size: 0.8rem;
   }
 
   .talk-present p {

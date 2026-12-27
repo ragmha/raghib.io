@@ -6,6 +6,7 @@ interface Props {
   description?: string
   noindex?: boolean
   article?: ArticleMetadata
+  image?: { path: string; alt: string }
 }
 
 const { noindex = false } = Astro.props

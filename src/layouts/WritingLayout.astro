@@ -12,6 +12,7 @@ interface Props {
   description?: string
   noindex?: boolean
   article?: ArticleMetadata
+  image?: { path: string; alt: string }
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   description,
   noindex = false,
   article,
+  image,
 } = Astro.props
 
 ---
@@ -26,7 +28,7 @@ const {
 <!doctype html>
 <html lang="en">
   <head>
-    <SeoHead title={title} description={description} noindex={noindex} article={article} />
+    <SeoHead title={title} description={description} noindex={noindex} article={article} image={image} />
     <ThemeInit />
   </head>
   <body>

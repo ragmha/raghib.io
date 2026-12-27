@@ -1,6 +1,8 @@
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { getCollection, type CollectionEntry } from 'astro:content'
 import { Marp } from '@marp-team/marp-core'
+import { getPostSlug, getPublishedPosts } from './posts'
 import { extractCoverSlide } from './talk-preview'
 import { renderTalkWriteup, type TalkWriteup } from './talk-writeup'
 import theme from '../styles/talk-theme.css?raw'
@@ -9,6 +11,40 @@ export type Talk = CollectionEntry<'talks'>
 
 export async function getTalks(): Promise<Talk[]> {
   return (await getCollection('talks')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+}
+
+// Featured talks lead the list, newest first within each group.
+export function byFeatured(talks: Talk[]): Talk[] {
+  return [...talks].sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
+}
+
+export function talkEvents(talk: Talk): Talk['data']['events'] {
+  return [...talk.data.events].sort((a, b) => b.date.valueOf() - a.date.valueOf())
+}
+
+export async function countSlides(talk: Talk): Promise<number> {
+  return talk.data.slides ?? (await renderWriteup(talk)).slides.length
+}
+
+export type TalkLinkLabel = 'Watch' | 'Slides' | 'PDF' | 'Code' | 'Write-up'
+
+// Links a talk has besides its page. A missing one is left out.
+export async function talkLinks(talk: Talk): Promise<Array<{ label: TalkLinkLabel; href: string }>> {
+  const { deck, locked, code, writeup } = talk.data
+  const slugs = (await getPublishedPosts()).map(getPostSlug)
+  if (writeup && !slugs.includes(writeup)) throw new Error(`${talk.id}: no published post called "${writeup}"`)
+  const demo = `public/talks/${talk.id}/demo`
+  // The site has no folder listings, so a deck's demo links to its source.
+  const demoCode = deck === 'html' && existsSync(demo)
+    ? `https://github.com/ragmha/raghib.io/tree/main/${demo}`
+    : undefined
+  const links: Array<{ label: TalkLinkLabel; href?: string }> = [
+    { label: 'Slides', href: locked ? undefined : `/talks/${talk.id}/present.html` },
+    { label: 'PDF', href: locked ? undefined : `/talks/${talk.id}/${talk.id}.pdf` },
+    { label: 'Code', href: code ?? demoCode },
+    { label: 'Write-up', href: writeup && `/writing/${writeup}/` },
+  ]
+  return links.flatMap(({ label, href }) => href ? [{ label, href }] : [])
 }
 
 export async function renderWriteup(talk: Talk): Promise<TalkWriteup> {

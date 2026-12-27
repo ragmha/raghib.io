@@ -5,6 +5,7 @@ node_modules/
 /coverage
 .checks/
 .copilot-export-fixture-*/
+.talk-*/
 
 # Astro
 .astro/

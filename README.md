@@ -100,12 +100,56 @@ After `astro build`,
 `scripts/export-talks.mjs` writes `<slug>.pdf` and an image-only `<slug>.pptx`
 next to each public deck for the Download menu.
 
+Optional frontmatter adds to a talk's entry and page:
+
+```yaml
+featured: true # listed first; three to five talks at most
+events: # only where the talk was given
+  - name: Example Conf
+    location: Helsinki
+    date: 2027-02-03
+    url: https://example.com/schedule # optional
+    video: https://example.com/recording # optional
+code: https://github.com/ragmha/example
+writeup: slug-of-a-published-post
+```
+
+An HTML deck with a
+`demo/` folder links to it on GitHub unless `code` is set.
+
 A deck marked `locked: true` keeps its full slides on request. Its page shows
 the cover slide and a one-slide PDF preview; a separate "Can I view this
 presentation?" link opens a prefilled public issue
 (`.github/ISSUE_TEMPLATE/view-request.yml`, label `view-request`). Compare the
 page's views with `gh issue list -l view-request` to see the demand.
 `astro dev` always shows locked decks. Remove `locked` to publish.
+
+### HTML decks
+
+A talk can also be a self-contained [reveal.js](https://revealjs.com) folder:
+an `index.html` with a title and description, plus its assets, linked by
+relative paths. The deck must expose its initialized instance as
+`window.Reveal`. The classic `reveal.js` script does this; with the ES module or
+a `new Reveal()` instance, set `window.Reveal = deck` yourself. To add or update
+one:
+
+```bash
+bun run talk:add ../decks/my-talk --date 2027-01-05   # add --kind workshop, or --slug
+```
+
+This copies the folder, without hidden files, to `public/talks/<slug>/`, captures the first slide as
+the 1200x630 image shown when the link is shared, and writes the listing entry
+in `src/content/talks/<slug>.md`. Commit both. The deck opens at
+`/talks/<slug>/present.html`, and `/talks/<slug>/` embeds it with a PDF
+download. A deck that fails to start or has missing files is rejected, and the
+published copy is left alone. Run the command again to update a talk; its date,
+kind, and any fields you added are kept.
+
+HTML decks can't be `locked`, because everything in `public/` is served.
+They have no PowerPoint export.
+
+**Copy link to this slide** on a talk's page gives a link that opens the
+presentation at the slide being shown.
 
 ## Writing and project writeups
 
