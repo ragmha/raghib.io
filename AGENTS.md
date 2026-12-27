@@ -75,6 +75,7 @@ content mill. Essays link to experiments, projects, and source code where useful
   the copy. These decks can't be locked and export to PDF only.
 - Talks follow the same rule as posts: no employer, product, client, or
   customer names (`tests/no-employer.test.mjs` scans them too).
+- List an event under `events` only when the author gave the talk there.
 - `locked: true` keeps the full deck on request. The cover slide and a
   one-slide PDF preview remain public; a separate "Can I view this
   presentation?" link opens a public `view-request` issue to count demand.

@@ -1,7 +1,7 @@
 ---
 import WritingLayout from '../../layouts/WritingLayout.astro'
 import { formatDate } from '../../lib/posts'
-import { getTalks, renderCoverSlide, renderWriteup, viewRequestUrl, type Talk } from '../../lib/talks'
+import { countSlides, getTalks, renderCoverSlide, renderWriteup, talkEvents, talkLinks, viewRequestUrl, type Talk } from '../../lib/talks'
 
 export async function getStaticPaths() {
   return (await getTalks()).map((talk) => ({ params: { slug: talk.id }, props: { talk } }))
@@ -13,9 +13,12 @@ interface Props {
 
 const { talk } = Astro.props
 const { title, description, date, kind, locked } = talk.data
+const events = talkEvents(talk)
+// The page already shows the slides and a download menu.
+const links = (await talkLinks(talk)).filter(({ label }) => label !== 'Slides' && label !== 'PDF')
 const isHtml = talk.data.deck === 'html'
 const writeup = isHtml ? undefined : await renderWriteup(talk)
-const slides = talk.data.slides ?? writeup?.slides.length ?? 0
+const slides = await countSlides(talk)
 const hasNotes = writeup?.slides.some(({ notes }) => notes.length > 0)
 // Dev shows locked decks so they can be written; production shows the cover and request flow.
 const showDeck = !locked || import.meta.env.DEV
@@ -39,10 +42,28 @@ const image = isHtml ? { path: `/talks/${talk.id}/social.png`, alt: `Cover slide
         <p class="post-lede">{description}</p>
         <dl class="post-facts">
           <div><dt>Format:</dt><dd>{kind}</dd></div>
-          <div><dt>When:</dt><dd><time datetime={date.toISOString()}>{formatDate(date)}</time></dd></div>
+          <div><dt>Published:</dt><dd><time datetime={date.toISOString()}>{formatDate(date)}</time></dd></div>
+          {events.length > 0 && (
+            <div>
+              <dt>Given at:</dt>
+              <dd>
+                {events.map(({ name, location, date, url, video }) => (
+                  <span class="talk-event">
+                    {url ? <a href={url}>{name}</a> : name}, {location}, {formatDate(date)}
+                    {video && <> · <a href={video}>Watch</a></>}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          )}
           <div><dt>Slides:</dt><dd>{slides}</dd></div>
           {locked && <div><dt>Access:</dt><dd>On request</dd></div>}
         </dl>
+        {links.length > 0 && (
+          <ul class="talk-links" role="list">
+            {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        )}
         {!locked && (
           <details class="talk-download">
             <summary>Download</summary>
@@ -150,6 +171,10 @@ const image = isHtml ? { path: `/talks/${talk.id}/social.png`, alt: `Cover slide
 </script>
 
 <style>
+  .talk-event {
+    display: block;
+  }
+
   .talk-present {
     margin-bottom: 1rem;
   }

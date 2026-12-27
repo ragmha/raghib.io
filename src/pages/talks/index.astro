@@ -1,34 +1,64 @@
 ---
 import ArchiveLayout from '../../layouts/ArchiveLayout.astro'
-import PostList from '../../components/PostList.astro'
-import { formatDate } from '../../lib/posts'
-import { getTalks } from '../../lib/talks'
+import TalkList from '../../components/TalkList.astro'
+import { byFeatured, getTalks } from '../../lib/talks'
 
-const talks = await getTalks()
+const talks = byFeatured(await getTalks())
 ---
 
 <ArchiveLayout
   title="Talks"
   count={talks.length}
   itemLabel="talk"
-  description="Talks and workshops by Raghib Hasan, with slides to view online or download as PDF or PowerPoint."
+  description="Talks and workshops by Raghib Hasan, with slides to view online or download, and how to invite Raghib to speak."
 >
-  <p class="talks-intro">
-    Slides from talks and workshops. Decks marked on request are not public yet; ask, and I will send them to you.
-  </p>
-  <PostList
-    posts={talks.map((talk) => ({
-      href: `/talks/${talk.id}/`,
-      date: formatDate(talk.data.date),
-      readingTime: talk.data.locked ? `${talk.data.kind} · on request` : talk.data.kind,
-      title: talk.data.title,
-      description: talk.data.description,
-    }))}
-  />
+  <header slot="head" class="talks-head">
+    <h1>Talks</h1>
+    <p><a href="#invite">Invite me to speak</a></p>
+  </header>
+
+  <TalkList talks={talks} />
+
+  <section aria-labelledby="invite">
+    <h2 id="invite">Invite me to speak</h2>
+    <p>
+      I'm Raghib Hasan. I build software and start things. I speak about
+      turning AI into things people actually use, with ideas that work
+      whichever product you choose. I can cover:
+    </p>
+    <ul>
+      <li>How agents work, and when you don't need one</li>
+      <li>Security: prompt injection, permissions, and what an agent may do alone</li>
+      <li>Testing models and agents before and after launch</li>
+      <li>Giving agents access to company data</li>
+      <li>AI in software delivery: specs, code review, and older systems</li>
+      <li>Running AI in production: cost, failures, and recovery</li>
+    </ul>
+    <p>
+      A talk takes 30 to 60 minutes and usually includes a demo. To invite me,
+      <a href="https://www.linkedin.com/in/ragmha/">send me a message on LinkedIn</a>
+      with the event, the date, the audience, and the topic you have in mind.
+    </p>
+  </section>
 </ArchiveLayout>
 
 <style>
-  .talks-intro {
+  .talks-head h1 {
+    margin: 0;
+    font-size: 2.1rem;
+    line-height: 1.2;
+  }
+
+  .talks-head p {
+    margin: 0.75rem 0 0;
     color: var(--ink-muted);
+  }
+
+  section {
+    padding-top: 2.75rem;
+  }
+
+  section h2 {
+    margin-top: 0;
   }
 </style>

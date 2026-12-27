@@ -898,6 +898,31 @@ main {
   color: var(--ink-muted);
 }
 
+/* A talk's slides, code, write-up, and video. */
+.talk-links,
+.prose .talk-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  font-size: 0.8rem;
+  list-style: none;
+}
+
+.prose .talk-links li {
+  margin: 0;
+}
+
+.talk-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: none;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 /* ---------------------------------------------------------- tag list */
 
 .tag-list {

@@ -65,10 +65,13 @@ test('adding a deck creates its page entry, presentation, and social card', asyn
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630])
 })
 
-test('updating a deck keeps its date and kind', async () => {
+test('updating a deck keeps its date, kind, and fields added by hand', async () => {
+  const added = "featured: true\nevents:\n  - name: Sample Conf\n    location: Helsinki\n    date: '2027-02-03'\n"
+  await writeFile(entry(), (await readFile(entry(), 'utf8')).replace(/---\n$/, `${added}---\n`))
   await addTalk(source, { root })
-  const { date, kind } = talkFrontmatter(await readFile(entry(), 'utf8'))
-  assert.deepEqual([date, kind], ['2027-01-05', 'workshop'])
+  const { date, kind, featured, events } = talkFrontmatter(await readFile(entry(), 'utf8'))
+  assert.deepEqual([date, kind, featured], ['2027-01-05', 'workshop', true])
+  assert.deepEqual(events, [{ name: 'Sample Conf', location: 'Helsinki', date: '2027-02-03' }])
 })
 
 test('a broken deck leaves the published one in place', async () => {
