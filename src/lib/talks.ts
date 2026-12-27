@@ -2,8 +2,9 @@ import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { getCollection, type CollectionEntry } from 'astro:content'
 import { Marp } from '@marp-team/marp-core'
-import { formatDate, getPostSlug, getPublishedPosts } from './posts'
+import { getPostSlug, getPublishedPosts } from './posts'
 import { extractCoverSlide } from './talk-preview'
+import { renderTalkWriteup, type TalkWriteup } from './talk-writeup'
 import theme from '../styles/talk-theme.css?raw'
 
 export type Talk = CollectionEntry<'talks'>
@@ -22,7 +23,7 @@ export function talkEvents(talk: Talk): Talk['data']['events'] {
 }
 
 export async function countSlides(talk: Talk): Promise<number> {
-  return talk.data.slides ?? (await renderDeck(talk)).match(/<svg data-marpit-svg/g)?.length ?? 0
+  return talk.data.slides ?? (await renderWriteup(talk)).slides.length
 }
 
 export type TalkLinkLabel = 'Watch' | 'Slides' | 'PDF' | 'Code' | 'Write-up'
@@ -46,12 +47,8 @@ export async function talkLinks(talk: Talk): Promise<Array<{ label: TalkLinkLabe
   return links.flatMap(({ label, href }) => href ? [{ label, href }] : [])
 }
 
-// The page loads Marp's browser polyfill itself, so locked decks get it too.
-export async function renderDeck(talk: Talk): Promise<string> {
-  const marp = new Marp({ html: true, script: false })
-  marp.themeSet.default = marp.themeSet.add(theme)
-  const { html, css } = marp.render(await readFile(talk.filePath!, 'utf8'))
-  return `<style>${css}</style>${html}`
+export async function renderWriteup(talk: Talk): Promise<TalkWriteup> {
+  return renderTalkWriteup(await readFile(talk.filePath!, 'utf8'), theme)
 }
 
 export async function renderCoverSlide(talk: Talk): Promise<string> {

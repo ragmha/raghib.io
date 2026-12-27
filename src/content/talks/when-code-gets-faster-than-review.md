@@ -6,6 +6,7 @@ kind: "talk"
 locked: true
 writeup: "when-code-gets-faster-than-review"
 paginate: true
+lang: en-US
 ---
 
 <!-- _class: cover -->
