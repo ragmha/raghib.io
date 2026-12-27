@@ -1,14 +1,16 @@
 ---
-applyTo: "src/content/writing/**"
+applyTo: "src/content/writing/**,src/content/project-writeups/**"
 ---
 
-# Posts: no employer content
+# Posts and writeups: no employer content
 
 The site is independent writing about the author's interests, learning, and
-knowledge—not marketing, a CV, or company promotion. Posts never name the
-author's employer or its products, and carry no employer disclaimer.
+knowledge—not marketing, a CV, or company promotion. Posts and project
+writeups never name the author's employer or its products, and carry no
+employer disclaimer.
 `tests/no-employer.test.mjs` fails CI on Microsoft, GitHub, Copilot, Azure,
 LinkedIn, VS Code, OpenAI, Bing and similar names outside code blocks and URLs.
+It checks file names too, because a post's file name is its URL.
 The test's `ALLOWED` map holds the author's per-post exceptions; never add one
 without the author's decision.
 

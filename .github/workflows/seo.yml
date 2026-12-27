@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
+      contents: read
       pull-requests: read
     outputs:
       release: ${{ steps.lane.outputs.release }}
@@ -38,6 +39,17 @@ jobs:
             grep -qvE '^(\.agents/|\.impeccable/|\.github/instructions/|(AGENTS|DESIGN|README)\.md$|LICENSE$)' <<< "$files" || release=false
           fi
           echo "release=$release" >> "$GITHUB_OUTPUT"
+      # Skills-only PRs skip the release checks, so the skills are checked here.
+      - if: steps.lane.outputs.release == 'false'
+        uses: actions/checkout@v7
+      - if: steps.lane.outputs.release == 'false'
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.5
+      - if: steps.lane.outputs.release == 'false'
+        run: bun install --frozen-lockfile
+      - if: steps.lane.outputs.release == 'false'
+        run: node --test tests/skills.test.mjs
 
   seo:
     # The main-branch ruleset requires this exact check name.
@@ -45,8 +57,8 @@ jobs:
     needs: lanes
     # A job skipped by `if` reports success, so the required check still passes
     # for other lanes (a skipped workflow would stay pending and block merging).
-    # If `lanes` fails, its output is empty and the checks run.
-    if: ${{ !cancelled() && needs.lanes.outputs.release != 'false' }}
+    # If `lanes` fails, including on an invalid skill, the checks run.
+    if: ${{ !cancelled() && (needs.lanes.result != 'success' || needs.lanes.outputs.release != 'false') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:

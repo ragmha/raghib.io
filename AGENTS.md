@@ -36,22 +36,27 @@ content mill. Essays link to experiments, projects, and source code where useful
 ## Writing
 
 - Posts live in `src/content/writing/*.mdx`. Project skills live in
-  `.agents/skills/` in the [Agent Skills](https://agentskills.io) format, so
-  any agent harness can load them:
+  `.agents/skills/` in the [Agent Skills](https://agentskills.io) format.
+  Copilot loads them from there; Claude Code reads only `.claude/skills/`.
   - `raghib-editorial-voice` drafts and revises posts.
   - `post-layout` covers the hero machine, diagrams, and companion
     repositories.
   - `publication-preflight` checks a draft or post before review or release.
+  - `site-change` covers layouts, metadata, styles, scripts, and CI for the
+    site itself.
 - Use an isometric hero machine or Mermaid/Excalidraw diagram when it makes the
   idea easier to understand; do not add one just to satisfy a formula. A
   tutorial whose code spans more than one file, or more than 150 lines, puts
   the runnable project in a companion repository.
-- Posts never name the author's employer or its products (Microsoft, GitHub,
-  Copilot, Azure, LinkedIn, VS Code, OpenAI and similar), and carry no
-  disclaimer. `tests/no-employer.test.mjs` fails CI on any such name outside
-  code blocks and URLs. Its `ALLOWED` map lists the author's per-post
+- Posts and project writeups never name the author's employer or its products
+  (Microsoft, GitHub, Copilot, Azure, LinkedIn, VS Code, OpenAI and similar),
+  and carry no disclaimer. `tests/no-employer.test.mjs` fails CI on any such
+  name outside code blocks and URLs, including in file names.
+  Its `ALLOWED` map lists the author's per-post
   exceptions; add one only when the author decides a post must name the tool.
-- Posts use American English. `seoTitle` must be 44 characters or fewer.
+- Posts use American English. The search title (`seoTitle`, or `title`
+  without one) must be 44 characters or fewer; the publication checks enforce
+  it.
 - Published posts carry static narration in two local Kokoro voices under
   `public/audio/`; `public/audio/narration.json` records which text each file
   speaks, and a test fails when audio is missing or stale. On a pull request,
@@ -82,7 +87,11 @@ content mill. Essays link to experiments, projects, and source code where useful
 ## Checks
 
 Keep the CI job name `SEO readiness` unchanged: branch protection requires it.
-Before handing off, run what CI runs:
+Install with `bun install --frozen-lockfile`. If a user-level registry makes
+Bun rewrite `bun.lock`, use `bun install --no-save` instead: a lockfile that
+names a private registry fails CI. The build renders Mermaid in Chromium, so
+run `bunx playwright install chromium` once. Before handing off, run what CI
+runs:
 
 ```sh
 npx --yes cspell@8.19.4 lint --no-progress

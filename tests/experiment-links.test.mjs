@@ -7,7 +7,7 @@ import experiments from '../apps/experiments/astro.config.mjs'
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8')
 
 test('experiments are pages at /experiments/ in the site build, not redirects', () => {
-  assert.equal(config.redirects, undefined)
+  assert.deepEqual(Object.keys(config.redirects ?? {}).filter((path) => path.startsWith('/experiments')), [])
   assert.ok(read('../src/components/SiteNav.astro').includes('href="/experiments/"'), 'nav must link to the experiments')
   assert.ok(read('../src/pages/writing/[slug].astro').includes('href={`/experiments/${post.data.lab}/`}'))
   assert.equal(experiments.site, config.site)

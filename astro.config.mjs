@@ -17,6 +17,9 @@ for (const file of (await readdir(writingDir)).filter((file) => /\.mdx?$/.test(f
 
 export default defineConfig({
   site: 'https://raghib.io',
+  redirects: {
+    '/writing/keep-shipping-copilot-budget-limits-part-1/': '/writing/keep-shipping-budget-limits-part-1/',
+  },
   image: {
     layout: 'constrained',
     responsiveStyles: true,

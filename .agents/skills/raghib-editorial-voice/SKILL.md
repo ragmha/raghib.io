@@ -84,7 +84,10 @@ evaluation, or abstraction merely to make every piece reusable or comprehensive.
    automatically.
 6. Use a hero or diagram only when it clarifies the material. Search discovery
    and SEO are checks after the idea is written, not a reason to reshape it.
-   Run `bun run build` and `bun run check:seo` for content changes.
+   Run the checks in `AGENTS.md`: `bun test` enforces the no-employer rule,
+   diagram text alternatives and portrait layouts, and the code limit, and
+   `cspell` enforces American English. Use `publication-preflight` before
+   release.
 
 ## Audit for vendor drift
 
