@@ -66,6 +66,7 @@ test('copy preserves exact code text, announces success, and remains retryable',
     },
   })
   assert.equal(p.button.type, 'button')
+  assert.equal(p.button.title, 'Copy code')
   assert.equal(p.button.attributes['aria-label'], 'Copy code example 1')
   assert.equal(p.status.attributes.role, 'status')
   assert.equal(p.pre.block.children[0], p.pre)
@@ -93,6 +94,7 @@ test('denied and unavailable clipboard show manual-copy guidance without losing 
     const p = page(clipboard)
     await p.button.click()
     assert.match(p.status.textContent, /Copy failed.*copy manually/)
+    assert.match(p.pre.block.className, /copy-failed/)
     assert.equal(p.button.disabled, false)
     assert.equal(p.errors.length, 1)
     assert.equal(p.code.textContent, 'const x = "<value>";\n  x\n')
