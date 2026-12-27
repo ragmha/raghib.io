@@ -24,6 +24,9 @@ const prose = (text) => text
   // A readNext target is a post's URL slug, like the link paths above.
   .replace(/^  - post: (["']?)[a-z0-9-]+\1$/gm, '')
 
+// Markdown emphasis disappears on the page, so it must not hide a name.
+const unmarked = (text) => text.replace(/[*_~]|(?<!`)`(?!`)/g, '')
+
 // Elements that do not break a line, so a word can run across them.
 const INLINE = new Set('a abbr b bdi bdo cite code del em font i ins kbd mark q s small span strong sub sup u var wbr'.split(' '))
 
@@ -67,6 +70,12 @@ test('indented code blocks in Markdown slides are skipped', () => {
   assert.match(prose(deckText(slide.replace('After', 'Azure'))), BANNED)
 })
 
+test('Markdown emphasis does not hide a name', () => {
+  for (const markdown of ['VS **Code**', 'Git_Hub_', 'VS `Code`']) {
+    assert.match(unmarked(prose(deckText(`<script type="text/template">${markdown}</script>`))), BANNED, markdown)
+  }
+})
+
 test('the deck check reads words that run across inline elements', () => {
   for (const html of ['<p>VS <em>Code</em></p>', '<p>VS&nbsp;Code</p>', '<p>Git<strong>Hub</strong></p>', '<p>Git<!-- x -->Hub</p>', '<b>Azure</b><b>cloud</b>']) {
     assert.match(deckText(html), BANNED, html)
@@ -94,9 +103,10 @@ const sources = [
 for (const [name, url] of sources) {
   test(`${name} names no employer or employer product`, () => {
     const source = readFileSync(url, 'utf8')
-    let text = prose(/\.html?$/i.test(name) ? deckText(source) : source)
-    if (ALLOWED[name]) text = text.replace(ALLOWED[name], '')
-    const hit = text.match(BANNED)
+    const text = prose(/\.html?$/i.test(name) ? deckText(source) : source)
+    let words = unmarked(text)
+    if (ALLOWED[name]) words = words.replace(ALLOWED[name], '')
+    const hit = words.match(BANNED)
     assert.equal(hit?.[0], undefined, `remove "${hit?.[0]}"`)
     assert.doesNotMatch(
       text,
