@@ -120,7 +120,7 @@ one:
 bun run talk:add ../decks/my-talk --date 2027-01-05   # add --kind workshop, or --slug
 ```
 
-This copies the folder to `public/talks/<slug>/`, captures the first slide as
+This copies the folder, without hidden files, to `public/talks/<slug>/`, captures the first slide as
 the 1200x630 image shown when the link is shared, and writes the listing entry
 in `src/content/talks/<slug>.md`. Commit both. The deck opens at
 `/talks/<slug>/present.html`, and `/talks/<slug>/` embeds it with a PDF

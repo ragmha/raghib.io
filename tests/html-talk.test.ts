@@ -100,14 +100,18 @@ test('page details go into the head, not into a script that mentions it', () => 
   assert.match(publicDeckHtml('<!doctype html><title>x</title>', 'https://raghib.io/talks/x/'), /^<!doctype html>\s*<meta name="robots"/)
 })
 
-test('linked assets are published as real files', async () => {
+test('linked assets are published as real files and hidden files are left out', async () => {
   const linked = join(root, 'linked-talk')
   await mkdir(linked)
   await writeFile(join(linked, 'index.html'), deck())
   await symlink(join(source, 'deck'), join(linked, 'deck'))
   await symlink(join(source, 'demo'), join(linked, 'demo'))
+  await mkdir(join(linked, '.git'))
+  await writeFile(join(linked, '.git/config'), '')
+  await writeFile(join(linked, '.env'), '')
   await addTalk(linked, { root })
   const files = await readdir(join(root, 'public/talks/linked-talk'), { recursive: true, withFileTypes: true })
   assert.ok(files.some((file) => file.name === 'reveal.js'))
   assert.ok(!files.some((file) => file.isSymbolicLink()))
+  assert.ok(!files.some((file) => file.name.startsWith('.')))
 })
