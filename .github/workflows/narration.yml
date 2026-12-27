@@ -121,6 +121,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # Take only audio from the job that ran third-party packages.
           git apply --index --include='public/audio/*' "$RUNNER_TEMP/narration.patch"
+          # --include checks only a rename's destination, so check every path too.
+          outside=$(git diff --cached --name-only --no-renames | grep -v '^public/audio/' || true)
+          [ -z "$outside" ] || { echo "::error::The narration patch changes files outside public/audio: $outside"; exit 1; }
           git commit -m 'Generate article narration'
           git push origin "HEAD:refs/heads/$HEAD_REF"
 
