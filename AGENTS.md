@@ -79,7 +79,8 @@ content mill. Essays link to experiments, projects, and source code where useful
   or customer names. The only disclaimer is "Views are my own and not those of
   my employer." Never say who the employer is. Teach ideas that carry over
   between products, use products from several vendors as examples, say when not
-  to use one, and never promote.
+  to use one, and never promote. A `[confirm]` note marks an opinion the author
+  has not settled, and fails the test.
 - `locked: true` keeps the full deck on request. The cover slide and a
   one-slide PDF preview remain public; a separate "Can I view this
   presentation?" link opens a public `view-request` issue to count demand.
