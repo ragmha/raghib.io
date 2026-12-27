@@ -17,7 +17,7 @@ const WORKERS = 4
 const scans = []
 for (const file of (await readdir(root, { recursive: true })).filter((file) => file.endsWith('.html')).sort()) {
   if (/<meta[^>]+http-equiv="refresh"/i.test(await readFile(resolve(root, file), 'utf8'))) continue
-  for (const theme of THEMES) scans.push({ route: outputFileRoute(file), theme, copied: existsSync(resolve('public', file)) })
+  for (const theme of THEMES) scans.push({ route: outputFileRoute(file).split('/').map(encodeURIComponent).join('/'), theme, copied: existsSync(resolve('public', file)) })
 }
 assert.ok(scans.length > 0, 'The build must contain pages to scan')
 

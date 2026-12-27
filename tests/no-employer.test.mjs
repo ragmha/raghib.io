@@ -18,7 +18,7 @@ const ALLOWED = {
 }
 
 const prose = (text) => text
-  .replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, '')
+  .replace(/^[ \t]*(```|~~~)[\s\S]*?^[ \t]*\1/gm, '')
   .replace(/\]\([^)]*\)/g, ']')
   .replace(/https?:\/\/\S+/g, '')
   // A readNext target is a post's URL slug, like the link paths above.
@@ -42,7 +42,14 @@ const deckText = (html) => {
     if (node.type === 'text') {
       const value = raw ? node.value : node.value.replace(/\s+/g, ' ')
       lines[lines.length - 1] += value
-      return pieces.push(value)
+      pieces.push(value)
+      // Entities and inline HTML in Markdown show as text too.
+      if (raw) {
+        lines.push('')
+        read(fromHtml(prose(value), { fragment: true }), false)
+        lines.push('')
+      }
+      return
     }
     if (node.tagName === 'script' && !/^text\/(template|x-markdown)$/.test(node.properties.type)) return
     if (['style', 'pre'].includes(node.tagName)) return lines.push('')
@@ -67,11 +74,12 @@ test('the deck check reads what a visitor can and skips code', () => {
 test('indented code blocks in Markdown slides are skipped', () => {
   const slide = '<script type="text/template">\n  ## Slide\n  ```\n  azure login\n  ```\n  After</script>'
   assert.doesNotMatch(prose(deckText(slide)), BANNED)
+  assert.doesNotMatch(prose(deckText(slide.replaceAll('```', '~~~'))), BANNED)
   assert.match(prose(deckText(slide.replace('After', 'Azure'))), BANNED)
 })
 
 test('Markdown emphasis does not hide a name', () => {
-  for (const markdown of ['VS **Code**', 'Git_Hub_', 'VS `Code`']) {
+  for (const markdown of ['VS **Code**', 'Git_Hub_', 'VS `Code`', 'VS&nbsp;Code', 'Git<em>Hub</em>']) {
     assert.match(unmarked(prose(deckText(`<script type="text/template">${markdown}</script>`))), BANNED, markdown)
   }
 })
