@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
 import { extractCoverSlide } from '../src/lib/talk-preview'
 import { renderPresentation } from '../src/lib/talk-presentation'
+import { renderTalkWriteup } from '../src/lib/talk-writeup'
 
 for (const separator of ['---', '***', '___', '- - -']) {
   test(`a locked talk preview stops at a ${separator} slide break`, () => {
@@ -23,6 +24,34 @@ Private slide content
     assert.doesNotMatch(cover, /Hidden slide|Private slide content/)
   })
 }
+
+test('a talk write-up pairs each slide with its own notes and ignores directives', () => {
+  const { slides } = renderTalkWriteup(`---
+paginate: true
+---
+<!-- _class: cover -->
+## First
+
+<!--
+Opening thought.
+
+See [the source](https://example.com/) & <b>more</b>.
+-->
+
+---
+
+## Second
+`, '/* @theme test */')
+
+  assert.equal(slides.length, 2)
+  assert.match(slides[0].slide, /First/)
+  assert.deepEqual(slides[0].notes, [
+    'Opening thought.',
+    'See <a href="https://example.com/">the source</a> &amp; &lt;b&gt;more&lt;/b&gt;.',
+  ])
+  assert.match(slides[1].slide, /Second/)
+  assert.deepEqual(slides[1].notes, [])
+})
 
 test('a public presentation supports navigation, saved themes, and accessible motion', async () => {
   const canonical = new URL('https://raghib.example/talks/self-healing-operations/')
