@@ -8,6 +8,7 @@ document.querySelectorAll('.prose pre > code').forEach((code, index) => {
   controls.className = 'code-controls'
   const button = document.createElement('button')
   button.type = 'button'
+  button.title = 'Copy code'
   button.setAttribute('aria-label', `Copy code example ${index + 1}`)
   button.innerHTML =
     '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></svg>'
@@ -24,6 +25,7 @@ document.querySelectorAll('.prose pre > code').forEach((code, index) => {
     pending = true
     clearTimeout(timer)
     status.textContent = ''
+    block.className = 'code-block'
     try {
       await navigator.clipboard.writeText(code.textContent ?? '')
       status.textContent = 'Copied!'
@@ -31,6 +33,7 @@ document.querySelectorAll('.prose pre > code').forEach((code, index) => {
         status.textContent = ''
       }, 2000)
     } catch (error) {
+      block.className = 'code-block copy-failed'
       status.textContent = 'Copy failed. Select the code and copy manually.'
       console.error('Could not copy code to the clipboard.', error)
     } finally {

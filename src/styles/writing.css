@@ -646,6 +646,11 @@ main {
   padding-right: 3.25rem;
 }
 
+/* The failure message asks readers to select the code, so it can't cover it. */
+.prose .code-block.copy-failed pre {
+  padding-top: 3rem;
+}
+
 .code-controls {
   position: absolute;
   top: 1px;
